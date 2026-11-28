@@ -298,7 +298,7 @@ const T = {
     v_consult:"Legendas",v_reg:"Visão geral",ov_hint:"todas as coleções e subprodutos",v_map:"Mapa",
     map_title:"Países do MapBiomas Fogo",map_published:"Coleção publicada",map_upcoming:"A publicar",map_pilot:"Piloto / treinamento",
     map_loading:"Carregando o mapa…",map_fail:"Não foi possível carregar o mapa. Use a lista abaixo.",
-    map_pick:"Clique em um país no mapa ou na lista para ver as coleções.",map_nocoll:"Ainda sem coleção publicada.",
+    map_pick:"Clique em um país no mapa ou na lista para ver as coleções.",map_nocoll:"Ainda sem coleção publicada.",map_nodetail:"Coleção publicada. Detalhes ainda não cadastrados.",
     map_modeAll:"Coleções anuais",map_labels:"Rótulos no arquivo",map_preparing:"Preparando o mapa em alta resolução…",map_lab_abbr:"Sigla",map_lab_name:"Nome",map_lab_none:"Nenhum",map_titleMon:"Monitor do Fogo por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor a publicar",
     map_sumMon:"{a} países com Monitor do Fogo publicado · {b} a publicar",map_monSoon:"Monitor do Fogo previsto para este país.",
     map_showColls:"Detalhar coleções",map_monitor:"Monitor do Fogo",map_collShort:"Col. {c}",
@@ -345,7 +345,7 @@ const T = {
     v_consult:"Leyendas",v_reg:"Vista general",ov_hint:"todas las colecciones y subproductos",v_map:"Mapa",
     map_title:"Países de MapBiomas Fuego",map_published:"Colección publicada",map_upcoming:"Por publicar",map_pilot:"Piloto / capacitación",
     map_loading:"Cargando el mapa…",map_fail:"No fue posible cargar el mapa. Use la lista de abajo.",
-    map_pick:"Haga clic en un país en el mapa o en la lista para ver las colecciones.",map_nocoll:"Aún sin colección publicada.",
+    map_pick:"Haga clic en un país en el mapa o en la lista para ver las colecciones.",map_nocoll:"Aún sin colección publicada.",map_nodetail:"Colección publicada. Detalles aún no registrados.",
     map_modeAll:"Colecciones anuales",map_labels:"Etiquetas en el archivo",map_preparing:"Preparando el mapa en alta resolución…",map_lab_abbr:"Sigla",map_lab_name:"Nombre",map_lab_none:"Ninguna",map_titleMon:"Monitor del Fuego por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor por publicar",
     map_sumMon:"{a} países con Monitor del Fuego publicado · {b} por publicar",map_monSoon:"Monitor del Fuego previsto para este país.",
     map_showColls:"Detallar colecciones",map_monitor:"Monitor del Fuego",map_collShort:"Col. {c}",
@@ -392,7 +392,7 @@ const T = {
     v_consult:"Legends",v_reg:"Overview",ov_hint:"all collections and subproducts",v_map:"Map",
     map_title:"MapBiomas Fire countries",map_published:"Collection published",map_upcoming:"To be published",map_pilot:"Pilot / training",
     map_loading:"Loading the map…",map_fail:"The map could not be loaded. Use the list below.",
-    map_pick:"Click a country on the map or in the list to see its collections.",map_nocoll:"No collection published yet.",
+    map_pick:"Click a country on the map or in the list to see its collections.",map_nocoll:"No collection published yet.",map_nodetail:"Collection published. Details not registered yet.",
     map_modeAll:"Annual collections",map_labels:"Labels in the file",map_preparing:"Preparing the high-resolution map…",map_lab_abbr:"Code",map_lab_name:"Name",map_lab_none:"None",map_titleMon:"Fire Monitor by country",map_mon_published:"Monitor published",map_mon_upcoming:"Monitor to be published",
     map_sumMon:"{a} countries with the Fire Monitor published · {b} to be published",map_monSoon:"Fire Monitor planned for this country.",
     map_showColls:"Show collections",map_monitor:"Fire Monitor",map_collShort:"Coll. {c}",
@@ -531,7 +531,6 @@ const PUBLISHED = [
   {country:"bolivia",id:"1",start:1995,end:2025,sensor:"Landsat 30 m",origin:"bucket",subs:REG,layout:"reg",root:"bolivia/fire/collection_01/",ylfBand:"classification"},
   {country:"chile",id:"1",start:2013,end:2025,sensor:"Landsat 30 m",origin:"bucket",subs:REG,layout:"chile",root:"chile/fire/collection1/"},
   {country:"colombia",id:"1",start:2000,end:2025,sensor:"Landsat 30 m",origin:"bucket",subs:REG,layout:"reg",root:"colombia/fire/collection_01/"},
-  {country:"paraguay",id:"1",start:1999,end:2024,sensor:"Landsat 30 m",origin:"bucket",subs:["annual_burned"],layout:"reg",root:"paraguay/fire/collection_1/"},
   {country:"paraguay",id:"2",start:1985,end:2025,sensor:"Landsat 30 m",origin:"bucket",subs:REG,layout:"none"},
   {country:"peru",id:"2",start:1990,end:2025,sensor:"Landsat 30 m",origin:"bucket",subs:REG,layout:"reg",root:"peru/fire/collection_2/"},
   {country:"peru",id:"Monitor",start:2025,end:2026,sensor:"Sentinel-2 10 m",origin:"bucket",subs:["fire_monitor"],layout:"monitor",root:"peru/fire/monitor/mapbiomas_fire_monthly_burned_v1/"},
@@ -782,7 +781,7 @@ function renderMap(){
   $("t-mapLabels").textContent=t("map_labels");
   $("map-labels").innerHTML=["abbr","name","none"].map(m=>`<button type="button" data-maplab="${m}" aria-pressed="${S.mapLabels===m}">${esc(t("map_lab_"+m))}</button>`).join("");
   $("map-mon").innerHTML=`<button class="btn" type="button" id="map-mon-tg" aria-pressed="${S.monShow}">${esc(t("map_monitor"))}</button>`;
-  $("map-key").innerHTML=(mm?MON_ST:MAP_ST).map(s=>`<span>${swatch(`var(--m-${s})`)}${esc(stLabel(s))}</span>`).join("")
+  $("map-key").innerHTML=(mm?MON_ST:MAP_ST).filter(s=>CTRY.some(c=>stOf(c)===s)).map(s=>`<span>${swatch(`var(--m-${s})`)}${esc(stLabel(s))}</span>`).join("")
     +(!mm&&S.monShow?`<span>${swatch(DOTS_BG)}${esc(t("map_mon_published"))}</span><span>${ring()}${esc(t("map_mon_upcoming"))}</span>`:"");
   const byIso=new Map(CTRY.map(c=>[c.iso_n3,c])),box=$("worldmap");
   if(WORLD===null){box.innerHTML=`<p class="note">${t("map_loading")}</p>`;ensureWorld()}
@@ -818,7 +817,7 @@ function renderMapDetail(){
   if(!c){el.innerHTML=`<p>${esc(mm?t("map_sumMon",{a:n("published"),b:n("upcoming")}):t("map_sum",{a:n("published"),b:n("upcoming"),c:n("pilot")}))}</p><p class="note">${t("map_pick")}</p>`;return}
   const st=stOf(c),colls=PUBLISHED.filter(p=>p.country===c.country&&(!mm||p.id==="Monitor"));
   el.innerHTML=`<div class="card-h"><h3>${esc(ctryName(c))}</h3><span class="mbadge ${st}" style="background:var(--m-${st})">${esc(stLabel(st))}</span></div>`+
-    (colls.length?`<div class="mcolls">${colls.map(collCard).join("")}</div>`:`<p class="note">${t(mm?"map_monSoon":"map_nocoll")}</p>`);
+    (colls.length?`<div class="mcolls">${colls.map(collCard).join("")}</div>`:`<p class="note">${t(mm?"map_monSoon":st==="published"?"map_nodetail":"map_nocoll")}</p>`);
 }
 // Montserrat embutida no arquivo baixado (a imagem não acessa as fontes da página); se falhar, usa Helvetica/Arial
 let FONT_CSS = null;
@@ -846,12 +845,12 @@ async function hiresShapes(){
 }
 // Mapa para baixar (PNG/JPEG): cores fixas do tema claro; título e legenda em cima, como na tela
 function mapSVG(fontCss="",SH=null){
-  SH=SH||(WORLD&&SH);
+  SH=SH||(WORLD&&WORLD.shapes);
   if(!WORLD)return null;
   const C={published:"#7a1712",upcoming:"#d9463f",pilot:"#f4b4ae",none:"#d9dcd8"},mm=S.mapMode==="monitor",ink="#1e2420";
   const byIso=new Map(CTRY.map(c=>[c.iso_n3,c])),W=WORLD.W;
   // legenda (mesmos itens e símbolos da tela): quadradinho 14 px + texto 13 px
-  const keys=(mm?MON_ST:MAP_ST).map(s=>[`<rect width="14" height="14" rx="3" fill="${C[s]}"/>`,stLabel(s)]);
+  const keys=(mm?MON_ST:MAP_ST).filter(s=>CTRY.some(c=>stOf(c)===s)).map(s=>[`<rect width="14" height="14" rx="3" fill="${C[s]}"/>`,stLabel(s)]);
   if(!mm&&S.monShow)keys.push([`<rect width="14" height="14" rx="3" fill="${C.published}"/><rect width="14" height="14" rx="3" fill="url(#mp-dots)"/>`,t("map_mon_published")],
     [`<circle cx="7" cy="7" r="4.5" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`,t("map_mon_upcoming")]);
   let x=16,y=48;const g=keys.map(([sym,lab])=>{const w=21+lab.length*7.6+18;if(x+w>W-8){x=16;y+=22}

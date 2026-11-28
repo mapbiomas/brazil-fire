@@ -5523,24 +5523,6 @@
   "subproduct": "fire_monitor",
   "updatedAt": "from-repository"
  },
- "paraguay__1__annual_burned": {
-  "classes": [
-   {
-    "en": "Burned area",
-    "es": "Área quemada",
-    "hex": "#d4271e",
-    "pt": "Área queimada",
-    "src": "oficial",
-    "v": 1
-   }
-  ],
-  "collection": "1",
-  "country": "paraguay",
-  "expected": 1,
-  "status": "validada",
-  "subproduct": "annual_burned",
-  "updatedAt": "from-repository"
- },
  "paraguay__2__accumulated_burned": {
   "classes": [
    {

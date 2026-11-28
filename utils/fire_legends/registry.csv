@@ -46,7 +46,6 @@ colombia_col1_accumulated_burned_area,colombia,1,Accumulated burned area,active,
 colombia_col1_last_fire_year,colombia,1,Year of last fire,active,2000-2025,the pixel value is the year,colombia_col1_last_fire_year.csv,,colombia,1,year_last_fire
 colombia_col1_fire_frequency,colombia,1,Fire frequency,active,2000-2025,number of fires (1-26; 26 = 26 or more),colombia_col1_fire_frequency.csv,,colombia,1,fire_frequency
 colombia_col1_annual_burned_coverage,colombia,1,Annual burned coverage,active,2000-2025,land cover class of the burned pixel,colombia_col1_annual_burned_coverage.csv,,colombia,1,annual_burned_coverage
-paraguay_col1_annual_burned_area,paraguay,1,Annual burned area,active,1999-2024,1 = fire,paraguay_col1_annual_burned_area.csv,,paraguay,1,annual_burned
 paraguay_col2_annual_burned_area,paraguay,2,Annual burned area,active,1985-2025,1 = fire,paraguay_col2_annual_burned_area.csv,,paraguay,2,annual_burned
 paraguay_col2_monthly_burned_area,paraguay,2,Monthly burned area,active,1985-2025,month of the fire (1-12),paraguay_col2_monthly_burned_area.csv,,paraguay,2,monthly_burned
 paraguay_col2_fire_scar_size,paraguay,2,Fire scar size,active,1985-2025,scar size class (1-8),paraguay_col2_fire_scar_size.csv,,paraguay,2,annual_burned_scar_size_range
