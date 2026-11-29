@@ -85,3 +85,21 @@ version_05 começou só pelo pacote, pela célula 0 e pelo tema das interfaces.
 - `tests/test_m2_assembly.py::test_chunks_flow_through_mask_and_cog_before_upload_and_cleanup`
   falha também no version_04 (pixel mascarado sai `10` em vez de `0`); investigar
   se é versão do rasterio/GDAL ou regressão.
+
+## Pedidos do Wallace (2026-11-29, tarde)
+
+- **M3 no notebook (desejo, sem pressa).** Toolkit de amostras dentro do
+  notebook, com atenção às blocklists e às alternativas do toolkit do GEE (é
+  melhorar, não só simplificar). Por enquanto seguimos com o Code Editor, que
+  funciona; o notebook pode mostrar só o inventário de amostras.
+- **M1/M2:** só design, aplicando o padrão de UI.
+- **M4:** painel de treino ao vivo (rede com neurônios acendendo por
+  checkpoint, curvas, histograma, viagem no tempo) — primeira versão em
+  `core/M4_netviz.py`. Falta o painel de comparação de modelos.
+- **Índices na hora (M4 + M5):** registro único de features (mesmas fórmulas
+  do `unet_features.py` da Vera), calculado em NumPy sobre o bloco já lido;
+  `features_input` no metadata do modelo; VRT opcional para ver no QGIS.
+- **M5:** manter agendar → executar (coordenação agenda, colaboradores executam).
+- **M6/M7:** rever fluxos; escolha do modelo por região no M4 com métricas,
+  parâmetros dos filtros vindos da campanha, M8 automático.
+- Fluxograma atual e ideal: https://claude.ai/artifact/SWN59cCgnGWEHNoReysdFo

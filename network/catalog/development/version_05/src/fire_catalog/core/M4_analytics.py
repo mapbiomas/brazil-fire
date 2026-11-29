@@ -434,6 +434,20 @@ def view_analytics(model_info, out_widget=None, clear_before=True, viz_config=No
                 btn_edit_comment.on_click(lambda _: _show_comment_ui())
                 display(widgets.HBox([btn_edit_comment, comment_out], layout=widgets.Layout(margin='0 0 10px 0', align_items='center')))
 
+            # --- REDE NAQUELE CHECKPOINT (M4_netviz) ---
+            # Modelos treinados a partir do version_05 guardam pesos e ativações por checkpoint.
+            if snap_data and epoch_index is not None:
+                try:
+                    from M4_netviz import network_svg, snapshot_from_arrays, legend_html
+                    snap = snapshot_from_arrays(snap_data, epoch_index, inputs=hp.get('bands_input'),
+                                                history=hp.get('history'))
+                    prev = snapshot_from_arrays(snap_data, epoch_index - 1, inputs=hp.get('bands_input'),
+                                                history=hp.get('history')) if epoch_index else None
+                    if snap is not None:
+                        display(HTML(network_svg(snap, prev, width=540, height=240) + legend_html()))
+                except Exception as exc:
+                    display(HTML(f"<i style='color:#7a6c5c'>Network view unavailable: {exc}</i>"))
+
             # --- GRUPOS DE GRAFICOS ---
             # 1. METRICAS CLASSICAS (incluindo estaticas 3D)
             classic_keys = ['cm', 'history', 'prob', 'pr', 'pca3d_static']

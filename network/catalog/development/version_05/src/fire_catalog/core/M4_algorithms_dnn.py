@@ -37,6 +37,16 @@ def _get_tf(force=False):
         TF_ERROR = str(e)
         return None
 
+def _accepts_snapshot(fn):
+    """True when the chart callback takes a `snapshot` keyword (M4_netviz panel)."""
+    import inspect
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return False
+    return 'snapshot' in params or any(p.kind == p.VAR_KEYWORD for p in params.values())
+
+
 class ModelTrainer:
     def __init__(self, num_input, layers=None, lr=None, seed=42):
         _get_tf()
@@ -58,17 +68,26 @@ class ModelTrainer:
         self.keep_prob = tf.placeholder(tf.float32, name='keep_prob')
 
         layer = self.x
+        # Kept for the live network view (M4_netviz): Dense layers (kernels) and
+        # each hidden layer output (activations, before dropout).
+        self.dense_layers = []
+        self.layer_outputs = []
         for i, n_units in enumerate(self.layers):
-            layer = tf.keras.layers.Dense(
+            dense = tf.keras.layers.Dense(
                 n_units,
                 activation=tf.nn.relu,
                 kernel_initializer=tf.keras.initializers.glorot_uniform(seed=self.seed),
                 name=f'fc_{i}'
-            )(layer)
+            )
+            layer = dense(layer)
+            self.dense_layers.append(dense)
+            self.layer_outputs.append(layer)
             layer = tf.nn.dropout(layer, rate=1 - self.keep_prob)
         
         self.latent_tensor = layer # Captura para visualização ao vivo
-        self.logits = tf.keras.layers.Dense(1, name='output')(layer)
+        output_dense = tf.keras.layers.Dense(1, name='output')
+        self.logits = output_dense(layer)
+        self.dense_layers.append(output_dense)
         self.pred   = tf.nn.sigmoid(self.logits)
 
         self.loss = tf.reduce_mean(
@@ -76,6 +95,18 @@ class ModelTrainer:
         )
         self.train_op = tf.train.AdamOptimizer(self.lr).minimize(self.loss)
         self.saver    = tf.train.Saver()
+
+    def _kernel_variables(self):
+        """Kernel variables of the Dense layers in network order (works with tf.keras 2 and Keras 3)."""
+        by_name = {v.name.split(':')[0]: v for v in tf.global_variables()}
+        kernels = []
+        for dense in self.dense_layers:
+            match = [v for name, v in by_name.items()
+                     if name.endswith(f'{dense.name}/kernel')]
+            if not match:
+                raise KeyError(f'kernel of {dense.name} not found')
+            kernels.append(match[0])
+        return kernels
 
     def train(self, X_train, y_train, X_val=None, y_val=None, batch_size=None, n_iters=None, keep_prob=1.0, logger=None, update_chart_fn=None, snapshot_dir=None):
         # keep_prob=1.0 -> no dropout, as in legacy network/version_02. Dropout
@@ -153,11 +184,29 @@ class ModelTrainer:
                     snapshots_data[f'embeds_{step_idx}'] = embeds
                     snapshots_data[f'preds_{step_idx}'] = preds_viz.flatten()
 
+                    # Network view: weights and mean activations per neuron (M4_netviz)
+                    snapshot = None
+                    try:
+                        from M4_netviz import make_snapshot, snapshot_to_arrays
+                        hidden = sess.run(self.layer_outputs, feed_dict={self.x: X_viz, self.keep_prob: 1.0})
+                        kernels = sess.run(self._kernel_variables())
+                        inputs = list(getattr(self, '_bands_input', None) or [f'x{k}' for k in range(self.num_input)])
+                        snapshot = make_snapshot(
+                            i, n_iters, [self.num_input] + list(self.layers) + [1], inputs, kernels,
+                            [X_viz] + list(hidden) + [preds_viz], preds_viz.flatten(), y_viz)
+                        snapshots_data.update(snapshot_to_arrays(step_idx, snapshot))
+                    except Exception as exc:  # the view must never stop a training
+                        if logger:
+                            logger(f"[VIEW] network snapshot skipped: {exc}", "warning")
+
                     if logger:
                         logger(f"Iter {i:5d}/{n_iters} | Loss: {loss_val:.4f} | Acc Treino: {acc_tr:.3f} | Validação: {acc_te:.3f}", "info")
                     
                     if update_chart_fn:
-                        update_chart_fn(history, embeds, preds_viz.flatten(), y_viz)
+                        if _accepts_snapshot(update_chart_fn):
+                            update_chart_fn(history, embeds, preds_viz.flatten(), y_viz, snapshot=snapshot)
+                        else:  # older callbacks without the snapshot argument
+                            update_chart_fn(history, embeds, preds_viz.flatten(), y_viz)
 
             self._saved_vars = {v.name: sess.run(v) for v in tf.global_variables()}
             self._history = history

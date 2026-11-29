@@ -1,6 +1,7 @@
 import os
 import json
 import numpy as np
+import time
 import ipywidgets as widgets
 from IPython.display import display, clear_output, HTML
 from M0_auth_config import CONFIG, GLOBAL_OPTS, gcs_path, model_path
@@ -571,16 +572,20 @@ class ModelTrainerUI(PipelineStepUI):
         self._refresh_canvas_hub()
 
 
-    def _update_canvas_live(self, history, embeds, preds, y_true, samples, b_cfg):
-        """Atualiza apenas o painel de gráficos vivos, sem tocar na estrutura estável do canvas."""
+    def _update_canvas_live(self, history, embeds, preds, y_true, samples, b_cfg, snapshot=None):
+        """Atualiza o painel vivo no lugar (widgets HTML), sem redesenhar a célula a cada checkpoint."""
         # Inicializa a estrutura estática do cabeçalho UMA só VEZ por sessão de treino
         if not getattr(self, '_live_initialized', False):
+            from M4_netviz import TrainingPanel
             self._live_header_html = widgets.HTML()
             self._live_plots_out = widgets.Output()
+            self._train_panel = TrainingPanel(title=f"training_{self.w_training_id.value}_{self.w_shortname.value}")
+            self._train_started = time.time()
             self.canvas_output.clear_output(wait=True)
             with self.canvas_output:
-                display(HTML(f"<h2 style='color:#2c3e50; border-bottom:3px solid #3498db; padding-bottom:5px; margin-bottom:15px;'>{Lang.LIVE_TRAINING}</h2>"))
+                display(HTML(f"<h2 style='color:#3b3228; border-bottom:3px solid #c0643f; padding-bottom:5px; margin-bottom:15px;'>{Lang.LIVE_TRAINING}</h2>"))
                 display(self._live_header_html)
+                display(self._train_panel.widget)
                 display(self._live_plots_out)
             self._live_initialized = True
 
@@ -603,34 +608,31 @@ class ModelTrainerUI(PipelineStepUI):
         else:
             self._live_header_html.value = ""
 
-        # Atualiza SOMENTE o sub-container de gráficos
-        with self._live_plots_out:
-            self._live_plots_out.clear_output(wait=True)
+        # Atualiza métricas no ranking lateral (LIVE)
+        if hasattr(self, 'live_training_info') and self.live_training_info:
+            self.live_training_info['acc'] = history['val_acc'][-1] if history['val_acc'] else 0
+            self.live_training_info['f1'] = rep.get('1', {}).get('f1-score', 0)
+            self._refresh_canvas_hub()
 
-            # Atualiza métricas no ranking lateral (LIVE)
-            if hasattr(self, 'live_training_info') and self.live_training_info:
-                self.live_training_info['acc'] = history['val_acc'][-1] if history['val_acc'] else 0
-                self.live_training_info['f1'] = rep.get('1', {}).get('f1-score', 0)
-                self._refresh_canvas_hub()
-            
-            # --- SLIDER COMO BARRA DE PROGRESSO ---
-            current_step = len(history.get('steps', [])) - 1
-            if current_step >= 0:
-                if self.w_global_slider.max < current_step:
-                    self.w_global_slider.max = current_step
-                # Desabilita o observer temporariamente para evitar recálculo de canvas
-                self.w_global_slider.unobserve(self._on_global_slider_change, names='value')
-                self.w_global_slider.value = current_step
-                self.w_global_slider.observe(self._on_global_slider_change, names='value')
+        # --- SLIDER COMO BARRA DE PROGRESSO ---
+        current_step = len(history.get('steps', [])) - 1
+        if current_step >= 0:
+            if self.w_global_slider.max < current_step:
+                self.w_global_slider.max = current_step
+            # Desabilita o observer temporariamente para evitar recálculo de canvas
+            self.w_global_slider.unobserve(self._on_global_slider_change, names='value')
+            self.w_global_slider.value = current_step
+            self.w_global_slider.observe(self._on_global_slider_change, names='value')
 
-            render_diagnostic_dashboard(history, None, None, None, viz_config={'history': True})
-            
-            # 2. MODELOS DO RANKING (Comparação em Tempo Real)
-            if self.selected_models:
-                display(HTML("<div style='margin:50px 0; border-top:3px solid #3498db;'></div>"))
-                for mid, info in self.selected_models.items():
-                    view_analytics(info, out_widget=None, clear_before=False, viz_config=self.viz_config, ui=self)
-                    display(HTML("<div style='margin:40px 0; border-top:1px dashed #ccc;'></div>"))
+        # Painel da rede (M4_netviz): atualiza o HTML no lugar, sem clear_output.
+        # Os modelos do ranking não são redesenhados a cada checkpoint (era isso que fazia
+        # a célula piscar); eles voltam no canvas quando o treino termina.
+        if snapshot is not None:
+            self._train_panel.update(snapshot, history, elapsed=time.time() - self._train_started)
+        elif not self._train_panel.snapshots:
+            with self._live_plots_out:
+                self._live_plots_out.clear_output(wait=True)
+                render_diagnostic_dashboard(history, None, None, None, viz_config={'history': True})
 
     def _on_canvas_search_change(self, val):
         self.canvas_search_query = val
@@ -872,6 +874,11 @@ class ModelTrainerUI(PipelineStepUI):
             self.canvas_slider_val = max_steps - 1
             self.w_global_slider.observe(self._on_global_slider_change, names='value')
             
+            # Último treino desta sessão: painel da rede com a viagem no tempo
+            panel = getattr(self, '_train_panel', None)
+            if panel is not None and panel.snapshots:
+                display(panel.widget)
+
             # --- CONSTRUÇÃO DOS CARDS ---
             cards = []
             for mid, info in self.selected_models.items():
@@ -1027,8 +1034,8 @@ def start_training(ui):
     snap_dir = f"library_images/models/{m_id}_{m_short}"
     os.makedirs(snap_dir, exist_ok=True)
 
-    def update_chart(history, embeds=None, preds=None, y_true=None):
-        ui._update_canvas_live(history, embeds, preds, y_true, selected_samples, bands_config)
+    def update_chart(history, embeds=None, preds=None, y_true=None, snapshot=None):
+        ui._update_canvas_live(history, embeds, preds, y_true, selected_samples, bands_config, snapshot=snapshot)
         if history and history.get('steps'):
             steps = history['steps']
             n_total = iters
@@ -1045,6 +1052,8 @@ def start_training(ui):
     # --- AUDITORIA FINAL COM t-SNE (INTERATIVO) ---
     print("\n Training completed. Generating high-resolution t-SNE audit...")
     cell_log("Training completed", type='success')
+    if getattr(ui, '_train_panel', None) is not None:
+        ui._train_panel.finish()  # slider + play: viagem no tempo pelos checkpoints
     ui._live_initialized = False
     ui._live_plots_out.clear_output(wait=True)
     with ui._live_plots_out:
