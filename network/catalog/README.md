@@ -20,10 +20,14 @@ by the export/vectorization pipeline stay exactly the same.
 | `development/version_02` | Peru monitor pipeline (M0–M9, from `peru-fire/mapbiomas_fire_monitor/version_01`) | Reference copy + service-account auth |
 | `development/version_03` | campaign/target catalog (previous production source) | Stable reference; frozen |
 | `development/version_04` | `version_03` + country-wide M1 mask, M2 updates/disk safeguards, region-restricted M5, legacy M4 network (7-14-7-14-7, no dropout, 7000 iterations); burned rule unchanged | Active development + source for production |
+| `development/version_05` | `version_04` packaged as `mapbiomas-fire-catalog` (PyPI), cell 0 as a Colab form, generated notebooks, earthy interface theme; pipeline unchanged | In development (not yet promoted) |
 | `production/` | copy of `development/version_04` | Shipped release |
 
-> `version_04` is the active development copy and the source for production
-> (promoted 2026-11-16). `version_03` is kept as the previous stable reference.
+> `version_04` is the source for production (promoted 2026-11-16). `version_05`
+> is in development: the same pipeline as an installable package, where
+> production becomes a stable PyPI version instead of a copied folder (see
+> `development/version_05/README.md`). `version_03` is kept as the previous
+> stable reference.
 
 ## Layout
 
@@ -34,7 +38,8 @@ network/catalog/
 │   ├── version_00/   # Collection 1 (legacy)
 │   ├── version_01/   # Collection 2 (active)
 │   ├── version_03/   # campaign/target catalog (previous stable reference)
-│   └── version_04/   # campaign/target catalog (active development)
+│   ├── version_04/   # campaign/target catalog (source for production)
+│   └── version_05/   # version_04 as the mapbiomas-fire-catalog package (in development)
 │       ├── campaigns/  # one JSON per campaign + index.json
 │       ├── targets/    # one JSON per target (only burned_area enabled)
 │       ├── src/core/   # M_campaigns.py, M_targets.py, M_catalog.py + pipeline

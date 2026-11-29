@@ -1,0 +1,87 @@
+# Backlog — MapBiomas Fire Monitor
+
+Ideias registradas para depois; nenhuma delas está implementada.
+
+## 1. Sensor VIIRS
+
+- **Status:** não implementado (nenhuma referência no pipeline).
+- **Produto a definir:** `VNP09GA` (diário, 500 m / 1 km), `VNP09H1` (8 dias, 500 m)
+  ou outro produto VIIRS compatível com as 6 bandas espectrais + NBR.
+- **Onde implementar:**
+  - `M1_export_logic.py`: novo branch de coleção e `process_viirs` (máscara de QA,
+    seleção/renomeação de bandas, `nbr` e `dayOfYear`).
+  - `M0_auth_config.py`: `get_sensor_scale`, `get_sensor_start_year` (NPP: 2012)
+    e `known_sensors` em `get_model_scale`.
+  - `M_mosaics.py`: incluir `viirs` nos métodos suportados (opcional).
+  - `M_blocklist.py`: preencher `BLOCKLIST_SOURCES['viirs']` quando existir lista.
+- **Decisões pendentes:** produto, bandas, QA, escala e semântica da blocklist
+  (granulo/tile vs. índice temporal).
+
+## 2. Backend de inferência para modelos maiores
+
+- **Atual:** forward pass NumPy (`M_dnn.py`), thread-safe e adequado à DNN
+  pequena (4→N→1) usada hoje; sem TensorFlow no M5.
+- **Quando entrar CNN/GPU:** avaliar ONNX Runtime, TF Lite ou um processo
+  dedicado de inferência, mantendo o contrato `weights.npz` + `metadata.json`
+  ou criando um exportador explícito.
+
+## 3. Períodos temporais adicionais
+
+- **Base pronta:** `M_periods.py` centraliza o registry; anual e mensal já
+  passam por `parse_period`/`list_periods`. Semestral e trimestral estão
+  declarados no registry, mas desabilitados.
+- **Desejos:** semestral (6 meses), trimestral (3 meses), bimestral (2 meses) e
+  bianual (2 anos).
+- **Situação atual:** `monthly` e `yearly` estão fixos em:
+  - `M0_auth_config.py` (validação, paths GCS/GEE, `mosaic_name`);
+  - `M1_export_ui.py` (grade de anos/meses e datas de export);
+  - `M2_mosaic_logic.py` / `M2_mosaic_ui.py` (montagem e grid);
+  - `M_cache.py` (varredura de assets/chunks);
+  - `M4_data_extractor.py`, `M5_inference.py`, `M6_publisher.py` (paths e metadados).
+- **Proposta:** registry `PERIODS` em M0 com duração, rótulo, pasta e função
+  `period_key(year, month, period)` / `period_dates(...)`; migrar os branches
+  `if period == 'monthly'` para essas funções.
+- **Decisões pendentes:** nomenclatura (`2026_S1`, `2026_Q1`, `2026_B1`,
+  `2024_2025`), pastas (`SEMIANNUAL`, `QUARTERLY`, `BIMONTHLY`, `BIENNIAL`) e
+  compatibilidade com os dados monthly/yearly existentes.
+
+## Revisão do version_04 (2026-11-29)
+
+Críticas levantadas no mapa do ecossistema. Registradas para depois; o
+version_05 começou só pelo pacote, pela célula 0 e pelo tema das interfaces.
+
+### Replicar em qualquer região
+
+- **Sub-áreas e países fora da América do Sul.** Os prefixos assumem
+  `sudamerica/<país>/CATALOG_01` e `projects/mapbiomas-<país>`. Uma região
+  arbitrária (um bioma, um estado, um país tropical sem projeto MapBiomas) não
+  tem caminho natural. Proposta a discutir: a campanha declarar `region`/`scope`
+  e os roots seguirem um padrão neutro.
+- **Dependência de acesso privado.** Bucket `mapbiomas-fire`, conta de serviço
+  e toolkit GEE no repositório `mapbiomasworkspace1` impedem quem está fora da
+  rede de rodar de ponta a ponta. Documentar um modo "bucket próprio + projeto
+  próprio" e marcar o que exige acesso.
+- **Períodos e sensores fixos em vários módulos** (ver itens 1 e 3 acima).
+
+### Interface e notebooks
+
+- Cada módulo tem a sua UI grande e própria (M1 793, M2 887, M4 1119, M5 1408
+  linhas). O tema terroso entrou pelo `PipelineStepUI`, mas as cores inline de
+  cada módulo (M5: ~50, M4: ~17) ainda são as do version_04.
+- Os 16 notebooks agora são gerados (`tools/build_notebooks.py`), mas as células
+  dos módulos continuam específicas da campanha (anos em `run_ui(years=...)`,
+  `periodicity_active` no M5, links do M7 por país). Se a pessoa trocar a
+  campanha no formulário da célula 0, essas células não acompanham. Caminho
+  natural: as UIs lerem anos e periodicidade da campanha ativa e um notebook
+  único por tipo (monitor/coleção).
+- Experimento U-Net da Vera (branch `classification-unet`, sem PR) tem
+  interface em abas (config, treino, classificação); alinhar antes de redesenhar
+  as UIs.
+
+### Repositório
+
+- `AGENTS.md` ainda diz que `version_03` e `production` são espelhos; desde
+  2026-11-16 o par é `version_04` ↔ `production`.
+- `tests/test_m2_assembly.py::test_chunks_flow_through_mask_and_cog_before_upload_and_cleanup`
+  falha também no version_04 (pixel mascarado sai `10` em vez de `0`); investigar
+  se é versão do rasterio/GDAL ou regressão.

@@ -1,0 +1,184 @@
+"""Rebuild the setup cells of every campaign notebook (version_05).
+
+The module cells (M1-M9) of each notebook are kept as they are. This script
+rewrites, in every ``notebooks/<campaign>.ipynb``:
+
+- the title cell (campaign, sensor, periodicity and how to use);
+- the "Advanced settings" form (package version, test branch, bucket);
+- cell 0, a Colab form (campaign, language, Earth Engine project) that installs
+  ``mapbiomas-fire-catalog`` and calls ``fire_catalog.start.start``.
+
+The 16 notebooks differ only in the default campaign of the form, so a change
+to cell 0 is made here once. Run from the repository root:
+
+    python network/catalog/development/version_05/tools/build_notebooks.py
+    python network/catalog/development/version_05/tools/build_notebooks.py --check   # CI: fail if outdated
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+VERSION_DIR = Path(__file__).resolve().parents[1]
+NOTEBOOKS = VERSION_DIR / "notebooks"
+CAMPAIGNS = VERSION_DIR / "src" / "fire_catalog" / "campaigns"
+REPO_SUBDIR = "network/catalog/development/version_05"
+PACKAGE = "mapbiomas-fire-catalog"
+
+LANGUAGE_LABELS = {"pt": "Português", "en": "English", "es": "Español"}
+# Interface language suggested for each country (the person can change it in the form).
+COUNTRY_LANGUAGE = {"brazil": "pt"}
+
+SETUP_IDS = ("intro", "advanced_md", "advanced", "m0_md", "m0")
+
+
+def load_campaigns():
+    campaigns = {}
+    for path in sorted(CAMPAIGNS.glob("*.json")):
+        if path.name == "index.json":
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        campaigns[data["id"]] = data
+    return campaigns
+
+
+def notebook_name(campaign):
+    return f"{campaign['campaign'].lower()}_{campaign['country']}.ipynb"
+
+
+def lines(text):
+    parts = text.split("\n")
+    return [p + "\n" for p in parts[:-1]] + ([parts[-1]] if parts[-1] else [])
+
+
+def markdown(cell_id, text, **metadata):
+    return {"cell_type": "markdown", "metadata": {"id": cell_id, **metadata}, "source": lines(text)}
+
+
+def form(cell_id, text):
+    return {"cell_type": "code", "execution_count": None,
+            "metadata": {"cellView": "form", "id": cell_id}, "outputs": [], "source": lines(text)}
+
+
+def intro_cell(campaign):
+    country = campaign["country"].capitalize()
+    return markdown("intro", f"""# MapBiomas Fire Catalog · {country} · {campaign['campaign']}
+
+**Campaign:** `{campaign['id']}` | **Target:** `{', '.join(campaign.get('targets') or ['burned_area'])}` | **Sensor:** {', '.join(campaign['sensors'])} | **Periodicity:** {campaign['periodicity']}
+
+## How to use
+
+1. Run **0 · Connect and configure** (▶). Authorize Earth Engine when Colab asks.
+2. Run the module cells from top to bottom: **M1 → M2 → M3 → M4 → M5 → M6**. Each one reads what the previous one saved.
+3. Post-processing (**M7-M9**) runs in the Earth Engine Code Editor (links at the end).
+
+The code comes from the `{PACKAGE}` package (PyPI). Re-running is safe: what already exists in GCS is skipped.
+""")
+
+
+ADVANCED_MD = """## ⚙️ Advanced settings
+
+Change only if someone asks you to. If you change them, run the cell below **before** cell 0.
+"""
+
+ADVANCED = """#@title Advanced settings (optional)
+#@markdown Package version from PyPI (empty = latest stable), or a GitHub branch to test:
+VERSION = ''  #@param {type:"string"}
+TEST_BRANCH = ''  #@param {type:"string"}
+#@markdown Google Cloud Storage bucket of the catalog:
+GCS_BUCKET = 'mapbiomas-fire'  #@param {type:"string"}
+"""
+
+M0_MD = """## [M0] — Connect and configure
+
+Pick the campaign, the language and the Earth Engine project, then run (▶). The cell installs the catalog package, fills every path from the campaign file and connects to Earth Engine and GCS.
+"""
+
+
+def m0_cell(campaign, choices):
+    language = LANGUAGE_LABELS[COUNTRY_LANGUAGE.get(campaign["country"], "es")]
+    options = ", ".join(f'"{c}"' for c in choices)
+    languages = ", ".join(f'"{label}"' for label in LANGUAGE_LABELS.values())
+    return form("m0", f"""#@title 0 · Connect and configure
+#@markdown Campaign (country and product) to run:
+CAMPAIGN = '{campaign['id']}'  #@param [{options}]
+#@markdown Language of the interface:
+LANGUAGE = '{language}'  #@param [{languages}]
+#@markdown Earth Engine project that runs the tasks (your account needs access to it):
+GEE_PROJECT = 'mapbiomas-fire-485203'  #@param {{type:"string"}}
+
+import re, subprocess, sys
+VERSION = globals().get('VERSION', '')  # set in "Advanced settings", if someone asked
+TEST_BRANCH = globals().get('TEST_BRANCH', '')
+GCS_BUCKET = globals().get('GCS_BUCKET', 'mapbiomas-fire')
+
+FROM_GITHUB = 'git+https://github.com/mapbiomas/brazil-fire.git@{{}}#subdirectory={REPO_SUBDIR}'
+if TEST_BRANCH.strip():
+    package = FROM_GITHUB.format(TEST_BRANCH.strip())
+else:
+    package = '{PACKAGE}' + (f'=={{VERSION.strip()}}' if VERSION.strip() else '')
+print('Installing', package, '…')
+if subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package]).returncode != 0:
+    package = FROM_GITHUB.format('main')  # not on PyPI yet: use the repository
+    print('Installing', package, '…')
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package], check=True)
+for name in [m for m in sys.modules if m.split('.')[0] == 'fire_catalog' or re.match(r'M\\d*_', m)]:
+    del sys.modules[name]  # use the version just installed without restarting Colab
+
+import fire_catalog
+from fire_catalog.start import start
+print('MapBiomas Fire Catalog', fire_catalog.__version__)
+session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET)
+""")
+
+
+def is_old_setup(cell, index):
+    """version_04 setup cells: title (0), M0 markdown and M0 code."""
+    source = "".join(cell.get("source", []))
+    if index == 0 and source.startswith("# MapBiomas Fire Catalog"):
+        return True
+    return source.startswith("## [M0]") or source.startswith("# M0 -- Colab Setup")
+
+
+def rebuild(notebook, campaign, choices):
+    cells = [c for i, c in enumerate(notebook["cells"])
+             if c.get("metadata", {}).get("id") not in SETUP_IDS and not is_old_setup(c, i)]
+    first_module = next(i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("## [M1]"))
+    setup = [markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
+             markdown("m0_md", M0_MD), m0_cell(campaign, choices)]
+    notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + cells[first_module:]
+    for cell in notebook["cells"]:  # links in the module cells point to this version
+        cell["source"] = lines("".join(cell["source"]).replace("development/version_04", "development/version_05"))
+    notebook.setdefault("metadata", {}).setdefault("colab", {})["provenance"] = []
+    return notebook
+
+
+def dump(notebook):
+    return json.dumps(notebook, ensure_ascii=False, indent=1) + "\n"
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true", help="only report notebooks that are out of date")
+    args = parser.parse_args(argv)
+    campaigns = load_campaigns()
+    choices = [cid for cid, c in campaigns.items() if c.get("status", "active") == "active"]
+    outdated = []
+    for cid, campaign in campaigns.items():
+        path = NOTEBOOKS / notebook_name(campaign)
+        if not path.exists():
+            print(f"[SKIP] {path.name}: no notebook for {cid} (copy the closest one first)")
+            continue
+        current = path.read_text(encoding="utf-8")
+        new = dump(rebuild(json.loads(current), campaign, choices))
+        if new != current:
+            outdated.append(path.name)
+            if not args.check:
+                path.write_text(new, encoding="utf-8")
+    verb = "out of date" if args.check else "rebuilt"
+    print(f"{len(outdated)} notebook(s) {verb}" + (": " + ", ".join(outdated) if outdated else ""))
+    return 1 if args.check and outdated else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
