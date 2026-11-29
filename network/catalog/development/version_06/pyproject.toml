@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mapbiomas-fire-catalog"
+# Stable versions (0.5.0, 0.5.1...) are production; pre-releases (0.5.1.dev1, 0.5.1rc1)
+# are development and are only installed when asked for by number or with --pre.
+version = "0.6.0.dev1"
+description = "MapBiomas Fire Catalog: burned-area mapping pipeline (Earth Engine, GCS, DNN) for any country or region, run from Google Colab."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Wallace Vieira da Silva" }]
+requires-python = ">=3.10"
+keywords = ["mapbiomas", "fire", "burned-area", "earth-engine", "remote-sensing", "colab"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Jupyter",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+# GDAL command-line tools (gdalbuildvrt, gdal_translate) are a system dependency:
+# fire_catalog.start installs them on Colab when they are missing.
+dependencies = [
+    "earthengine-api>=0.1.390",
+    "google-auth>=2.20",
+    "google-cloud-storage>=2.10",
+    "gcsfs>=2023.9.0",
+    "rasterio>=1.3.8",
+    "shapely>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=1.5",
+    "matplotlib>=3.7",
+    "ipywidgets>=8",
+    "tqdm>=4.65",
+    "geopandas>=0.14",
+]
+
+[project.optional-dependencies]
+# M4 training (TensorFlow compat.v1). Colab already has TensorFlow.
+train = ["tensorflow>=2.13"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/mapbiomas/brazil-fire/tree/main/network/catalog/development/version_06"
+Source = "https://github.com/mapbiomas/brazil-fire/tree/main/network/catalog/development/version_06"
+Issues = "https://github.com/mapbiomas/brazil-fire/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fire_catalog*"]
+
+[tool.setuptools.package-data]
+fire_catalog = ["campaigns/*.json", "targets/*.json", "core/*.js"]

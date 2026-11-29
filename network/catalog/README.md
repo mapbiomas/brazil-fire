@@ -21,6 +21,7 @@ by the export/vectorization pipeline stay exactly the same.
 | `development/version_03` | campaign/target catalog (previous production source) | Stable reference; frozen |
 | `development/version_04` | `version_03` + country-wide M1 mask, M2 updates/disk safeguards, region-restricted M5, legacy M4 network (7-14-7-14-7, no dropout, 7000 iterations); burned rule unchanged | Active development + source for production |
 | `development/version_05` | `version_04` packaged as `mapbiomas-fire-catalog` (PyPI), cell 0 as a Colab form, generated notebooks, earthy interface theme; pipeline unchanged | In development (not yet promoted) |
+| `development/version_06` | `version_05` plus the full-Colab plan: M7 filters, M8 statistics and M9 promotion as Python modules driven by the campaign file (see `PLANO_FULL_COLAB.md`) | In development |
 | `production/` | copy of `development/version_04` | Shipped release |
 
 > `version_04` is the source for production (promoted 2026-11-16). `version_05`
@@ -39,7 +40,8 @@ network/catalog/
 │   ├── version_01/   # Collection 2 (active)
 │   ├── version_03/   # campaign/target catalog (previous stable reference)
 │   ├── version_04/   # campaign/target catalog (source for production)
-│   └── version_05/   # version_04 as the mapbiomas-fire-catalog package (in development)
+│   ├── version_05/   # version_04 as the mapbiomas-fire-catalog package (in development)
+│   └── version_06/   # full-Colab plan: M7-M9 in Python (in development)
 │       ├── campaigns/  # one JSON per campaign + index.json
 │       ├── targets/    # one JSON per target (only burned_area enabled)
 │       ├── src/core/   # M_campaigns.py, M_targets.py, M_catalog.py + pipeline
