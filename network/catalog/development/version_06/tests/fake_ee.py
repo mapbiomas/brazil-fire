@@ -92,6 +92,8 @@ class _Data:
         return {"assets": out}
 
     def getAsset(self, path):
+        if path in getattr(self, "infos", {}):
+            return self.infos[path]
         if path in self.assets or any(path == (i[0] if isinstance(i, tuple) else i) for ids in self.assets.values() for i in ids) \
                 or path in [c[1] for c in self.created]:
             return {"id": path}
@@ -99,6 +101,23 @@ class _Data:
 
     def createAsset(self, value, path):
         self.created.append((value["type"], path))
+
+    # writes used by M9
+    def copyAsset(self, src, dest):
+        self.created.append(("COPY", dest))
+        self.copies = getattr(self, "copies", []) + [(src, dest)]
+
+    def updateAsset(self, path, value, fields):
+        self.props = getattr(self, "props", {})
+        self.props[path] = value["properties"]
+
+    def deleteAsset(self, path):
+        self.deleted = getattr(self, "deleted", []) + [path]
+        for ids in self.assets.values():
+            for item in list(ids):
+                if (item[0] if isinstance(item, tuple) else item) == path:
+                    ids.remove(item)
+        self.created = [c for c in self.created if c[1] != path]
 
 
 class FakeEE:
