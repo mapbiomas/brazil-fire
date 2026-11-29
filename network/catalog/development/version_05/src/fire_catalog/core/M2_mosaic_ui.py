@@ -16,6 +16,9 @@ from M_periods import list_periods, period_state_key
 from M_cache import CacheManager
 from M_ui_components import PipelineStepUI, cell_log, ProgressTracker, make_update_note
 from M_lang import L as Lang
+from M_theme import TOKENS, campaign_label, module_header_html
+
+OK_INK, WARN_INK, MUTED_INK = TOKENS['green-ink'], TOKENS['warn'], TOKENS['muted']
 from M_mosaics import methods_for
 from M1_update_manifest import (
     find_item, load_manifest, mark_item_complete, pending_item,
@@ -308,14 +311,14 @@ class MosaicAssemblerUI(PipelineStepUI):
         matrix_row_layout = L(
             align_items='center', 
             min_height='35px', 
-            border_bottom='1px solid #eee',
+            border_bottom=f"1px solid {TOKENS['line']}",
             padding='2px 0',
             overflow='visible',
             width='100%'
         )
         
         matrix_rows = [widgets.HBox(hdr, layout=L(
-            border_bottom='2px solid #343a40', 
+            border_bottom=f"2px solid {TOKENS['muted']}", 
             padding='5px 0',
             min_height='35px',
             overflow='visible'
@@ -392,7 +395,7 @@ class MosaicAssemblerUI(PipelineStepUI):
                     gcs_url = f"https://storage.googleapis.com/{CONFIG['bucket']}/{cog_dir}/{cog_file}"
                     status_html = widgets.HTML(
                         f'<a href="{gcs_url}" target="_blank" '
-                        f'style="font-size:10px;font-weight:700;color:#155724;text-decoration:underline;">OK ↗</a>',
+                        f'style="font-size:10px;font-weight:700;color:{OK_INK};text-decoration:underline;">OK ↗</a>',
                         layout=widgets.Layout(width='32px')
                     )
                     cell = widgets.HBox(
@@ -422,8 +425,8 @@ class MosaicAssemblerUI(PipelineStepUI):
             overflow_y='auto', 
             overflow_x='hidden',
             padding='10px', 
-            border='1px solid #ddd',
-            background_color='#fff'
+            border=f"1px solid {TOKENS['line']}",
+            background_color=TOKENS['surface']
         ))
 
     def _on_select_row(self, btn):
@@ -446,18 +449,7 @@ class MosaicAssemblerUI(PipelineStepUI):
         self.chk_dict = {}
 
         # --- HEADER COMPACTO (LINHA ÚNICA) ---
-        header_html = f'''
-        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 5px 10px; background: #fff; border-bottom: 2px solid #333; margin-bottom: 5px;">
-            <div style="display: flex; align-items: center; gap: 15px;">
-                <span style="font-weight: bold; font-size: 16px; color: #333;">{Lang.M2_HEADER_TITLE}</span>
-                <span style="color: #888; font-size: 11px; font-style: italic;">{Lang.M2_HEADER_SUBTITLE}</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px; padding: 3px 12px; background: #fff1f0; border: 1px solid #ffa39e; border-radius: 4px;">
-                <span style="color: #cf1322; font-size: 10px; font-weight: bold; text-transform: uppercase;">{Lang.LABEL_PROJECT}</span>
-                <span style="color: #cf1322; font-weight: bold; font-size: 12px;">MapBiomas Fire Monitor</span>
-            </div>
-        </div>
-        '''
+        header_html = module_header_html(Lang.M2_HEADER_TITLE, Lang.M2_HEADER_SUBTITLE, Lang.LABEL_PROJECT, campaign_label())
         
         # --- FOOTER DE CONTROLE ---
         self.btn_refresh = widgets.Button(description=Lang.MOSAIC_SYNC, button_style='success', icon='refresh', layout=L(width='180px'))

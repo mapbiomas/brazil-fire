@@ -92,7 +92,7 @@ version_05 começou só pelo pacote, pela célula 0 e pelo tema das interfaces.
   notebook, com atenção às blocklists e às alternativas do toolkit do GEE (é
   melhorar, não só simplificar). Por enquanto seguimos com o Code Editor, que
   funciona; o notebook pode mostrar só o inventário de amostras.
-- **M1/M2:** só design, aplicando o padrão de UI.
+- **M1/M2:** só design, aplicando o padrão de UI. Feito em 2026-11-29: cabeçalho comum (`module_header_html`), selo da campanha ativa no lugar de "MapBiomas Fire Monitor" fixo e cores só do tema.
 - **M4:** painel de treino ao vivo (rede com neurônios acendendo por
   checkpoint, curvas, histograma, viagem no tempo) — primeira versão em
   `core/M4_netviz.py`. Falta o painel de comparação de modelos.
@@ -103,3 +103,11 @@ version_05 começou só pelo pacote, pela célula 0 e pelo tema das interfaces.
 - **M6/M7:** rever fluxos; escolha do modelo por região no M4 com métricas,
   parâmetros dos filtros vindos da campanha, M8 automático.
 - Fluxograma atual e ideal: https://claude.ai/artifact/SWN59cCgnGWEHNoReysdFo
+
+## Plano de versões (Wallace, 2026-11-29)
+
+- **version_05:** pacote no PyPI e interface (formulário da célula 0, tema, painel do treino, padrão de UI no M1 e no M2).
+- **version_06:** plano "full Colab": o que hoje sai para o Code Editor ou para fora do fluxo passa a rodar no Colab, onde for possível.
+- **version_07 a 09:** últimas mudanças no notebook; depois da 09, só correções.
+- **Plataforma:** pasta `network/catalog/platform/` ao lado de `development`, sempre com a versão mais atual (versões em tags `platform-vX.Y.Z`). Pessoa autenticada gerencia as campanhas dela e das equipes, aceita outros classificadores e formatos de predição e opera com os privilégios de hoje, via Google Groups. Importa o pacote `mapbiomas-fire-catalog` em vez de copiar os módulos.
+- **Super Accounts:** sinal vermelho para o catálogo enquanto a mbsa não exportar para o Google Cloud Storage. A plataforma copia o padrão dela (cliente, CLI e web sobre a mesma API), não a fila.

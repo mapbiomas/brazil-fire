@@ -109,7 +109,7 @@ class UpdateManifestTests(unittest.TestCase):
         self.assertIs(cell.children[0], checkbox)
         self.assertIsInstance(cell.children[1], M1_export_ui.widgets.HTML)
         self.assertIn(M1_export_ui.Lang.M1_UPDATE_LABEL, cell.children[1].value)
-        self.assertIn('#856404', cell.children[1].value)
+        self.assertIn(M1_export_ui.TOKENS['warn'], cell.children[1].value)
         self.assertIn('mfm-update', cell._dom_classes)
 
     def test_m1_only_marks_existing_gee_assets_as_updates(self):

@@ -14,6 +14,9 @@ import M0_auth_config as config_module
 from M_cache import CacheManager
 from M_ui_components import PipelineStepUI, cell_log, make_update_note
 from M_lang import L as Lang
+from M_theme import TOKENS, campaign_label, module_header_html
+
+OK_INK, WARN_INK, MUTED_INK = TOKENS['green-ink'], TOKENS['warn'], TOKENS['muted']
 from M_mosaics import methods_for
 from M1_update_manifest import (
     add_pending_item, find_item, load_manifest, mark_item_complete,
@@ -69,7 +72,7 @@ def make_link_cell(chk, url, width='auto'):
     """Checkbox + clickable OK label, matching the M2 COG cells."""
     status_html = widgets.HTML(
         f'<a href="{url}" target="_blank" '
-        'style="font-size:10px;font-weight:700;color:#155724;text-decoration:underline;">OK ↗</a>',
+        f'style="font-size:10px;font-weight:700;color:{OK_INK};text-decoration:underline;">OK ↗</a>',
         layout=widgets.Layout(width='32px'),
     )
     cell = widgets.HBox(
@@ -91,7 +94,7 @@ def make_link_cell(chk, url, width='auto'):
 def make_update_label(chk, label, width='auto'):
     """Show migration routing as a label; execution uses the grid checkbox."""
     cell = widgets.HBox(
-        [chk, widgets.HTML(f'<span style="font-size:10px;font-weight:700;color:#856404">{html.escape(label)}</span>')],
+        [chk, widgets.HTML(f'<span style="font-size:10px;font-weight:700;color:{WARN_INK}">{html.escape(label)}</span>')],
         layout=widgets.Layout(
             width=width, min_height='34px', justify_content='center',
             align_items='center', padding='0', overflow='hidden', margin='1px',
@@ -240,14 +243,14 @@ class ExportDispatcherUI(PipelineStepUI):
         matrix_row_layout = L(
             align_items='center', 
             min_height='35px', 
-            border_bottom='1px solid #eee',
+            border_bottom=f"1px solid {TOKENS['line']}",
             padding='2px 0',
             overflow='visible',
             width='100%'
         )
         
         matrix_rows = [widgets.HBox(hdr, layout=L(
-            border_bottom='2px solid #343a40', 
+            border_bottom=f"2px solid {TOKENS['muted']}", 
             padding='5px 0',
             min_height='35px',
             overflow='visible'
@@ -272,7 +275,7 @@ class ExportDispatcherUI(PipelineStepUI):
             for row_type in ['GCS', 'ASSET']:
                 cells = [
                     widgets.HTML(f'<div style="width:100px;font-family:monospace;">{date_str if row_type=="GCS" else ""}</div>'),
-                    widgets.HTML(f'<div style="width:60px;font-weight:bold;color:#666;">{row_type}</div>'),
+                    widgets.HTML(f'<div style="width:60px;font-weight:bold;color:{MUTED_INK};">{row_type}</div>'),
                 ]
                 
                 btn_s = widgets.Button(description=Lang.BTN_SELECT_ROW, layout=L(width='40px', height='28px', padding='0'))
@@ -365,8 +368,8 @@ class ExportDispatcherUI(PipelineStepUI):
             overflow_y='auto', 
             overflow_x='hidden',
             padding='10px', 
-            border='1px solid #ddd',
-            background_color='#fff'
+            border=f"1px solid {TOKENS['line']}",
+            background_color=TOKENS['surface']
         ))
 
     def _build_ui(self):
@@ -378,18 +381,7 @@ class ExportDispatcherUI(PipelineStepUI):
         L = widgets.Layout
         self.chk_dict = {}
 
-        header_html = f'''
-        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 5px 10px; background: #fff; border-bottom: 2px solid #333; margin-bottom: 10px;">
-            <div style="display: flex; align-items: center; gap: 15px;">
-                <span style="font-weight: bold; font-size: 16px; color: #333;">{Lang.M1_HEADER_TITLE}</span>
-                <span style="color: #888; font-size: 11px; font-style: italic;">{Lang.M1_HEADER_SUBTITLE}</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px; padding: 3px 12px; background: #fff1f0; border: 1px solid #ffa39e; border-radius: 4px;">
-                <span style="color: #cf1322; font-size: 10px; font-weight: bold; text-transform: uppercase;">{Lang.LABEL_PROJECT}</span>
-                <span style="color: #cf1322; font-weight: bold; font-size: 12px;">MapBiomas Fire Monitor</span>
-            </div>
-        </div>
-        '''
+        header_html = module_header_html(Lang.M1_HEADER_TITLE, Lang.M1_HEADER_SUBTITLE, Lang.LABEL_PROJECT, campaign_label())
         
         self.btn_refresh = widgets.Button(description=Lang.SYNC_DATA, button_style='success', icon='refresh', layout=L(width='180px'))
         self.btn_refresh.on_click(lambda _: self._refresh_cache())

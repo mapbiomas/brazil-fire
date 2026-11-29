@@ -97,3 +97,32 @@ def note_html(title, text="", tone="info"):
     return (f"<div style='border-left:4px solid {color};padding:6px 12px;margin:4px 0;"
             f"background:{TOKENS['surface']};border-radius:0 8px 8px 0;font-size:14px;color:{TOKENS['ink']}'>"
             f"<b>{title}</b>{body}</div>")
+
+
+def campaign_label():
+    """Short name of the active campaign (country · campaign) for module headers."""
+    try:
+        from M0_auth_config import CONFIG
+        country, campaign = CONFIG.get("country"), CONFIG.get("campaign")
+    except Exception:
+        country = campaign = None
+    parts = [str(p).replace("_", " ").title() if i == 0 else str(p) for i, p in enumerate([country, campaign]) if p]
+    return " · ".join(parts) or "MapBiomas Fogo"
+
+
+def module_header_html(title, subtitle="", badge_label="", badge_value=""):
+    """Header shared by the module interfaces: title, subtitle and the campaign badge."""
+    t = TOKENS
+    sub = (f"<span style='color:{t['muted']};font-size:12px'>{subtitle}</span>") if subtitle else ""
+    badge = ""
+    if badge_value:
+        badge = (f"<div style='display:flex;align-items:center;gap:8px;padding:3px 12px;background:{t['accent-soft']};"
+                 f"border:1px solid {t['accent']};border-radius:999px'>"
+                 f"<span style='color:{t['accent-ink']};font-size:10px;font-weight:700;text-transform:uppercase;"
+                 f"letter-spacing:.4px'>{badge_label}</span>"
+                 f"<span style='color:{t['accent-ink']};font-weight:700;font-size:12px'>{badge_value}</span></div>")
+    return (f"<div style='display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"
+            f"width:100%;padding:6px 2px 8px;border-bottom:1px solid {t['line']};margin-bottom:10px'>"
+            f"<div style='display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-left:10px;"
+            f"border-left:4px solid {t['accent']}'>"
+            f"<span style='font-weight:650;font-size:16px;color:{t['ink']}'>{title}</span>{sub}</div>{badge}</div>")
