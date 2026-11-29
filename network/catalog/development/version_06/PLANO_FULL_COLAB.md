@@ -54,6 +54,28 @@ de UI). Plano de versões: notebook evolui até a version_09; a plataforma fica 
 7. `catalog/v06-m3-inventario`: inventário de amostras no notebook.
 8. `catalog/v06-notebooks`: células M7 a M9 nos 16 notebooks (via `build_notebooks.py`).
 
+## Situação (2026-11-29)
+
+Os 8 passos estão escritos, com testes que usam um `ee` falso (sem credenciais). As branches
+ficaram empilhadas nesta ordem, uma por passo; algumas mudaram de nome no caminho:
+
+| Ordem | Branch | O que tem |
+|---|---|---|
+| 1 | `catalog/version-06-plano` | este plano |
+| 2 | `catalog/version-06-base` | cópia da v05, `0.6.0.dev1` |
+| 3 | `catalog/v06-campanha-filtros` | bloco `filters` nas 16 campanhas |
+| 4 | `catalog/v06-m7-filtros` | `M7_filters.py` (ft01-ft03) |
+| 5 | `catalog/v06-m8-estatisticas` | `M8_stats.py` |
+| 6 | `catalog/v06-m9-promocao` | `M9_promote.py` |
+| 7 | `catalog/v06-m7-merge` | `M7_merge.py` (ft00), escolha por proposta no GCS |
+| 8 | `catalog/v06-notebook-m7-m9` | `M7_ui`, `M8_ui`, `M9_ui` e as células nos 16 notebooks |
+| 9 | `catalog/v06-m3-inventario` | `M3_inventory.py` e a célula de inventário |
+
+**Falta, e só dá para fazer no Colab com Earth Engine:** a checagem de paridade pixel a pixel
+de ft00 a ft03 contra os scripts JS (mesmo período, mesma região, comparar áreas do M8), e um
+teste das três interfaces com uma campanha real. Até lá, a coluna "Colab" da tabela de
+módulos continua marcada como em teste.
+
 ## Fora da v06
 
 - Toolkit de amostras no notebook (desejo registrado; Code Editor continua).

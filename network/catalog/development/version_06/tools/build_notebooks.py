@@ -30,7 +30,7 @@ LANGUAGE_LABELS = {"pt": "Português", "en": "English", "es": "Español"}
 COUNTRY_LANGUAGE = {"brazil": "pt"}
 
 SETUP_IDS = ("intro", "advanced_md", "advanced", "m0_md", "m0")
-POST_IDS = ("m7_md", "m7", "m8_md", "m8", "m9_md", "m9", "post_gee")
+POST_IDS = ("m3_inventory", "m7_md", "m7", "m8_md", "m8", "m9_md", "m9", "post_gee")
 
 
 def load_campaigns():
@@ -158,6 +158,11 @@ M9 = """from M9_ui import run_m9_ui
 ui_m9 = run_m9_ui()"""
 
 
+M3_INVENTORY = """# Samples already in GCS for this campaign (what M4 will train on)
+from M3_inventory import show_sample_inventory
+samples = show_sample_inventory()"""
+
+
 def code(cell_id, text):
     return {"cell_type": "code", "execution_count": None, "metadata": {"id": cell_id}, "outputs": [], "source": lines(text)}
 
@@ -189,6 +194,9 @@ def rebuild(notebook, campaign, choices):
     first_module = next(i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("## [M1]"))
     setup = [markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
              markdown("m0_md", M0_MD), m0_cell(campaign, choices)]
+    toolkit = next((i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("from M3_sample_ui import")), None)
+    if toolkit is not None:
+        cells.insert(toolkit + 1, code("m3_inventory", M3_INVENTORY))
     post = [markdown("m7_md", M7_MD), code("m7", M7), markdown("m8_md", M8_MD), code("m8", M8),
             markdown("m9_md", M9_MD), code("m9", M9)] + ([post_gee_cell(old_post)] if old_post else [])
     notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + cells[first_module:] + post

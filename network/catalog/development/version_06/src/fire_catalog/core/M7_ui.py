@@ -131,6 +131,7 @@ class M7UI(PostUI):
         plan = filters_mod.plan_stage(self.campaign, self.proposal.value, self.stage.value)
         self.pending.options = [p["period"] for p in plan]
         self.pending.value = tuple(self.pending.options)
+        self.export_btn.description = f"{L.M7F_EXPORT} ({len(plan)})"
         if not plan:
             self.note(L.M7F_NOTHING)
         return plan

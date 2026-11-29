@@ -634,6 +634,16 @@ class L:
     M9P_SYNC_WARN = "Promoted without a valid origin (check by hand)"
     M9P_NO_CANDIDATES = "No filtered image yet. Run M7 first."
 
+    # ── M3 - Sample inventory in the notebook (v06) ──
+    M3I_TITLE = "M3 - Sample inventory"
+    M3I_SUBTITLE = "Samples the GEE toolkit exported to GCS (what M4 trains on)"
+    M3I_SAMPLE = "Sample"
+    M3I_CLASSES = "Polygons per class"
+    M3I_UPDATED = "Updated"
+    M3I_FILES = "sample files"
+    M3I_EMPTY = "No samples in GCS yet"
+    M3I_EMPTY_HINT = "Draw and export them with the toolkit linked above."
+
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -1347,6 +1357,15 @@ STRINGS_ES = {
     "M9P_UNPROMOTE": "Despromover",
     "M9P_SYNC_WARN": "Promovidos sin origen válido (revisar a mano)",
     "M9P_NO_CANDIDATES": "Aún no hay imágenes filtradas. Ejecuta M7 primero.",
+    # M3 - Sample inventory in the notebook (v06)
+    "M3I_TITLE": "M3 - Inventario de muestras",
+    "M3I_SUBTITLE": "Muestras que el toolkit de GEE exportó a GCS (lo que usa M4)",
+    "M3I_SAMPLE": "Muestra",
+    "M3I_CLASSES": "Polígonos por clase",
+    "M3I_UPDATED": "Actualizado",
+    "M3I_FILES": "archivos de muestras",
+    "M3I_EMPTY": "Aún no hay muestras en GCS",
+    "M3I_EMPTY_HINT": "Dibújalas y expórtalas con el toolkit de arriba.",
 }
 
 STRINGS_PT = {
@@ -1984,6 +2003,15 @@ STRINGS_PT = {
     "M9P_UNPROMOTE": "Despromover",
     "M9P_SYNC_WARN": "Promovidos sem origem válida (conferir à mão)",
     "M9P_NO_CANDIDATES": "Ainda não há imagens filtradas. Rode o M7 primeiro.",
+    # M3 - Sample inventory in the notebook (v06)
+    "M3I_TITLE": "M3 - Inventário de amostras",
+    "M3I_SUBTITLE": "Amostras que o toolkit do GEE exportou para o GCS (o que o M4 usa)",
+    "M3I_SAMPLE": "Amostra",
+    "M3I_CLASSES": "Polígonos por classe",
+    "M3I_UPDATED": "Atualizado",
+    "M3I_FILES": "arquivos de amostras",
+    "M3I_EMPTY": "Ainda não há amostras no GCS",
+    "M3I_EMPTY_HINT": "Desenhe e exporte com o toolkit acima.",
 }
 
 STRINGS_FR = {

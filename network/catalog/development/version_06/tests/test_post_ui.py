@@ -90,7 +90,7 @@ def test_m7_build_ft00_dry_run_then_start(world, peru):
 def test_m7_filters_plan_and_export(world, peru):
     ui = M7_ui.M7UI(peru)
     assert [p["period"] for p in ui.load_plan()] == ["2025_07"]
-    assert ui.pending.value == ("2025_07",)
+    assert ui.pending.value == ("2025_07",) and ui.export_btn.description.endswith("(1)")
     assert ui.export() == [p for p in m7.plan_stage(peru, "propuesta_a", "ft01")] and not world.started
     ui.dry_run.value = False
     plan = ui.export()
