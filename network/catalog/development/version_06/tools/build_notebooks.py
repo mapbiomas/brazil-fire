@@ -30,6 +30,7 @@ LANGUAGE_LABELS = {"pt": "Português", "en": "English", "es": "Español"}
 COUNTRY_LANGUAGE = {"brazil": "pt"}
 
 SETUP_IDS = ("intro", "advanced_md", "advanced", "m0_md", "m0")
+POST_IDS = ("m7_md", "m7", "m8_md", "m8", "m9_md", "m9", "post_gee")
 
 
 def load_campaigns():
@@ -70,7 +71,7 @@ def intro_cell(campaign):
 
 1. Run **0 · Connect and configure** (▶). Authorize Earth Engine when Colab asks.
 2. Run the module cells from top to bottom: **M1 → M2 → M3 → M4 → M5 → M6**. Each one reads what the previous one saved.
-3. Post-processing (**M7-M9**) runs in the Earth Engine Code Editor (links at the end).
+3. Post-processing runs here too: **M7** (model per region and filters) → **M8** (statistics) → **M9** (promotion). The Code Editor scripts stay linked at the end as a reference.
 
 The code comes from the `{PACKAGE}` package (PyPI). Re-running is safe: what already exists in GCS is skipped.
 """)
@@ -132,6 +133,47 @@ session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket
 """)
 
 
+M7_MD = """## [M7] — Filters (ft00 → ft03)
+
+**ft00:** choose one regional model per region (the choice is saved for the proposal) and build the national image of each period. **ft01-ft03:** probability, land use and temporal filters, with the parameters of the campaign file. Start with *Only show the plan* checked to see what would run.
+"""
+
+M7 = """from M7_ui import run_m7_ui
+ui_m7 = run_m7_ui()"""
+
+M8_MD = """## [M8] — Statistics
+
+Burned area by region, filter stage and land-use class. Export the CSV (GCS by default), then read it back here to compare how much each filter removed from ft00.
+"""
+
+M8 = """from M8_ui import run_m8_ui
+ui_m8 = run_m8_ui()"""
+
+M9_MD = """## [M9] — Promotion to pre-official
+
+Pick one image (proposal and stage) per period and copy it to `PRE_PUBLIC`. The copy keeps where it came from; unpromoting deletes only the copy.
+"""
+
+M9 = """from M9_ui import run_m9_ui
+ui_m9 = run_m9_ui()"""
+
+
+def code(cell_id, text):
+    return {"cell_type": "code", "execution_count": None, "metadata": {"id": cell_id}, "outputs": [], "source": lines(text)}
+
+
+def post_gee_cell(old):
+    """Keep the per-campaign Code Editor links of the old M7-M9 cell as a reference."""
+    source = "".join(old["source"])
+    table = source[source.index("| Step"):] if "| Step" in source else ""
+    return markdown("post_gee", "#### M7-M9 in the GEE Code Editor (reference)\n"
+                    "The same steps exist as Code Editor scripts. The cells above do the same in Python.\n\n" + table)
+
+
+def is_old_post(cell):
+    return "".join(cell.get("source", [])).startswith("## [M7-M9]")
+
+
 def is_old_setup(cell, index):
     """version_04 setup cells: title (0), M0 markdown and M0 code."""
     source = "".join(cell.get("source", []))
@@ -141,12 +183,15 @@ def is_old_setup(cell, index):
 
 
 def rebuild(notebook, campaign, choices):
+    old_post = next((c for c in notebook["cells"] if is_old_post(c) or c.get("metadata", {}).get("id") == "post_gee"), None)
     cells = [c for i, c in enumerate(notebook["cells"])
-             if c.get("metadata", {}).get("id") not in SETUP_IDS and not is_old_setup(c, i)]
+             if c.get("metadata", {}).get("id") not in SETUP_IDS + POST_IDS and not is_old_setup(c, i) and not is_old_post(c)]
     first_module = next(i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("## [M1]"))
     setup = [markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
              markdown("m0_md", M0_MD), m0_cell(campaign, choices)]
-    notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + cells[first_module:]
+    post = [markdown("m7_md", M7_MD), code("m7", M7), markdown("m8_md", M8_MD), code("m8", M8),
+            markdown("m9_md", M9_MD), code("m9", M9)] + ([post_gee_cell(old_post)] if old_post else [])
+    notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + cells[first_module:] + post
     for cell in notebook["cells"]:  # links in the module cells point to this version
         cell["source"] = lines("".join(cell["source"]).replace("development/version_04", "development/version_06").replace("development/version_05", "development/version_06"))
     notebook.setdefault("metadata", {}).setdefault("colab", {})["provenance"] = []

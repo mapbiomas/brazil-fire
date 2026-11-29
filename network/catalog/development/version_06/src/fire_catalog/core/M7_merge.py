@@ -72,6 +72,19 @@ def available_models(campaign, period, region_names):
     return found
 
 
+def regional_periods(campaign):
+    """Sorted periods that have at least one regional classification (any model, any region)."""
+    periods = set()
+    for col in _list(regional_root(campaign)):
+        if col.get("type") != "IMAGE_COLLECTION":
+            continue
+        for img in _list(col["id"]):
+            period = period_from_name(img["id"].split("/")[-1])
+            if period:
+                periods.add(period)
+    return sorted(periods)
+
+
 def compose(choice, available, regions, region_property):
     """National candidate from {region: model_id}. Returns (image, 'region:model,...', regions used)."""
     prob = ee.Image(0).rename("probability")

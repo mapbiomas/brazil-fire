@@ -594,6 +594,46 @@ class L:
     M7_EXPORT_OK = "GEE Asset export started for"
     M7_SUMMARY = "Configuration Summary"
 
+    # ── M7-M9 - Post-processing in the notebook (v06) ──
+    PP_PROPOSAL = "Proposal"
+    PP_PERIOD = "Period"
+    PP_LOAD = "Load"
+    PP_DRY_RUN = "Only show the plan (start nothing)"
+    PP_STARTED = "tasks started"
+    PP_PLANNED = "Plan (nothing started)"
+    PP_NO_PROPOSALS = "No proposal in FILTERED/ yet. Build ft00 in M7 first."
+    M7F_TITLE = "M7 - Filters"
+    M7F_SUBTITLE = "ft00 model per region, then ft01 probability, ft02 land use, ft03 temporal"
+    M7F_TAB_MERGE = "ft00 · Model per region"
+    M7F_TAB_FILTERS = "ft01-ft03 · Filters"
+    M7F_NO_MODEL = "(no model)"
+    M7F_NO_REGIONAL = "No regional classification in GEE for this period. Run M6 with upload first."
+    M7F_SAVE_CHOICE = "Save choice"
+    M7F_CHOICE_SAVED = "Choice saved for"
+    M7F_ALL_PERIODS = "Every period with regional images"
+    M7F_BUILD_FT00 = "Build ft00"
+    M7F_STAGE = "Stage"
+    M7F_PENDING = "Periods to export"
+    M7F_EXPORT = "Start exports"
+    M7F_NOTHING = "Nothing pending: every period of the previous stage is already done."
+    M7F_FILTERS_USED = "Filters from the campaign file"
+    M8S_TITLE = "M8 - Statistics"
+    M8S_SUBTITLE = "Burned area by region, stage and land use"
+    M8S_STAGES = "Stages"
+    M8S_TARGET = "Destination"
+    M8S_EXPORT = "Export CSV"
+    M8S_COMPARE = "Read CSV and compare stages"
+    M8S_SKIPPED = "Periods before the land-use map, skipped"
+    M8S_NO_CSV = "CSV not found yet. Wait for the export task to finish."
+    M9P_TITLE = "M9 - Promotion"
+    M9P_SUBTITLE = "One image per period goes to PRE_PUBLIC"
+    M9P_KEEP = "(do not promote)"
+    M9P_PROMOTED = "promoted"
+    M9P_PROMOTE = "Promote selected"
+    M9P_UNPROMOTE = "Unpromote"
+    M9P_SYNC_WARN = "Promoted without a valid origin (check by hand)"
+    M9P_NO_CANDIDATES = "No filtered image yet. Run M7 first."
+
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -1268,6 +1308,45 @@ STRINGS_ES = {
     "TSNE_AXIS_3": "t-SNE 3",
     "ACC_ABBR": "Prec",
     "F1_ABBR": "F1",
+    # M7-M9 - Post-processing in the notebook (v06)
+    "PP_PROPOSAL": "Propuesta",
+    "PP_PERIOD": "Período",
+    "PP_LOAD": "Cargar",
+    "PP_DRY_RUN": "Solo mostrar el plan (no inicia nada)",
+    "PP_STARTED": "tareas iniciadas",
+    "PP_PLANNED": "Plan (nada iniciado)",
+    "PP_NO_PROPOSALS": "Aún no hay propuestas en FILTERED/. Genera ft00 en M7 primero.",
+    "M7F_TITLE": "M7 - Filtros",
+    "M7F_SUBTITLE": "ft00 modelo por región, luego ft01 probabilidad, ft02 uso del suelo, ft03 temporal",
+    "M7F_TAB_MERGE": "ft00 · Modelo por región",
+    "M7F_TAB_FILTERS": "ft01-ft03 · Filtros",
+    "M7F_NO_MODEL": "(sin modelo)",
+    "M7F_NO_REGIONAL": "No hay clasificaciones regionales en GEE para este período. Ejecuta M6 con subida primero.",
+    "M7F_SAVE_CHOICE": "Guardar elección",
+    "M7F_CHOICE_SAVED": "Elección guardada para",
+    "M7F_ALL_PERIODS": "Todos los períodos con imágenes regionales",
+    "M7F_BUILD_FT00": "Generar ft00",
+    "M7F_STAGE": "Etapa",
+    "M7F_PENDING": "Períodos por exportar",
+    "M7F_EXPORT": "Iniciar exportaciones",
+    "M7F_NOTHING": "Nada pendiente: todos los períodos de la etapa anterior ya están hechos.",
+    "M7F_FILTERS_USED": "Filtros del archivo de campaña",
+    "M8S_TITLE": "M8 - Estadísticas",
+    "M8S_SUBTITLE": "Área quemada por región, etapa y uso del suelo",
+    "M8S_STAGES": "Etapas",
+    "M8S_TARGET": "Destino",
+    "M8S_EXPORT": "Exportar CSV",
+    "M8S_COMPARE": "Leer CSV y comparar etapas",
+    "M8S_SKIPPED": "Períodos anteriores al mapa de uso del suelo, omitidos",
+    "M8S_NO_CSV": "CSV aún no encontrado. Espera que termine la tarea.",
+    "M9P_TITLE": "M9 - Promoción",
+    "M9P_SUBTITLE": "Una imagen por período va a PRE_PUBLIC",
+    "M9P_KEEP": "(no promover)",
+    "M9P_PROMOTED": "promovido",
+    "M9P_PROMOTE": "Promover seleccionados",
+    "M9P_UNPROMOTE": "Despromover",
+    "M9P_SYNC_WARN": "Promovidos sin origen válido (revisar a mano)",
+    "M9P_NO_CANDIDATES": "Aún no hay imágenes filtradas. Ejecuta M7 primero.",
 }
 
 STRINGS_PT = {
@@ -1866,6 +1945,45 @@ STRINGS_PT = {
     "TSNE_AXIS_3": "t-SNE 3",
     "ACC_ABBR": "Acu",
     "F1_ABBR": "F1",
+    # M7-M9 - Post-processing in the notebook (v06)
+    "PP_PROPOSAL": "Proposta",
+    "PP_PERIOD": "Período",
+    "PP_LOAD": "Carregar",
+    "PP_DRY_RUN": "Só mostrar o plano (não inicia nada)",
+    "PP_STARTED": "tarefas iniciadas",
+    "PP_PLANNED": "Plano (nada iniciado)",
+    "PP_NO_PROPOSALS": "Ainda não há propostas em FILTERED/. Gere o ft00 no M7 primeiro.",
+    "M7F_TITLE": "M7 - Filtros",
+    "M7F_SUBTITLE": "ft00 modelo por região, depois ft01 probabilidade, ft02 uso do solo, ft03 temporal",
+    "M7F_TAB_MERGE": "ft00 · Modelo por região",
+    "M7F_TAB_FILTERS": "ft01-ft03 · Filtros",
+    "M7F_NO_MODEL": "(sem modelo)",
+    "M7F_NO_REGIONAL": "Não há classificações regionais no GEE para este período. Rode o M6 com envio primeiro.",
+    "M7F_SAVE_CHOICE": "Salvar escolha",
+    "M7F_CHOICE_SAVED": "Escolha salva para",
+    "M7F_ALL_PERIODS": "Todos os períodos com imagens regionais",
+    "M7F_BUILD_FT00": "Gerar ft00",
+    "M7F_STAGE": "Etapa",
+    "M7F_PENDING": "Períodos a exportar",
+    "M7F_EXPORT": "Iniciar exportações",
+    "M7F_NOTHING": "Nada pendente: todos os períodos da etapa anterior já estão feitos.",
+    "M7F_FILTERS_USED": "Filtros do arquivo da campanha",
+    "M8S_TITLE": "M8 - Estatísticas",
+    "M8S_SUBTITLE": "Área queimada por região, etapa e uso do solo",
+    "M8S_STAGES": "Etapas",
+    "M8S_TARGET": "Destino",
+    "M8S_EXPORT": "Exportar CSV",
+    "M8S_COMPARE": "Ler CSV e comparar etapas",
+    "M8S_SKIPPED": "Períodos anteriores ao mapa de uso do solo, pulados",
+    "M8S_NO_CSV": "CSV ainda não encontrado. Espere a tarefa terminar.",
+    "M9P_TITLE": "M9 - Promoção",
+    "M9P_SUBTITLE": "Uma imagem por período vai para PRE_PUBLIC",
+    "M9P_KEEP": "(não promover)",
+    "M9P_PROMOTED": "promovido",
+    "M9P_PROMOTE": "Promover selecionados",
+    "M9P_UNPROMOTE": "Despromover",
+    "M9P_SYNC_WARN": "Promovidos sem origem válida (conferir à mão)",
+    "M9P_NO_CANDIDATES": "Ainda não há imagens filtradas. Rode o M7 primeiro.",
 }
 
 STRINGS_FR = {
