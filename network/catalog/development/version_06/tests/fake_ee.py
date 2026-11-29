@@ -63,7 +63,16 @@ class _Export:
     class image:
         @staticmethod
         def toAsset(**kwargs):
-            return FakeTask(kwargs)
+            return FakeTask(dict(kwargs, kind="image.toAsset"))
+
+    class table:
+        @staticmethod
+        def toCloudStorage(**kwargs):
+            return FakeTask(dict(kwargs, kind="table.toCloudStorage"))
+
+        @staticmethod
+        def toDrive(**kwargs):
+            return FakeTask(dict(kwargs, kind="table.toDrive"))
 
 
 class _Batch:
@@ -76,10 +85,14 @@ class _Data:
         self.created = []
 
     def listAssets(self, params):
-        return {"assets": [{"id": i} for i in self.assets.get(params["parent"], [])]}
+        out = []
+        for item in self.assets.get(params["parent"], []):
+            i, kind = item if isinstance(item, tuple) else (item, "IMAGE")
+            out.append({"id": i, "type": kind})
+        return {"assets": out}
 
     def getAsset(self, path):
-        if path in self.assets or any(path == i for ids in self.assets.values() for i in ids) \
+        if path in self.assets or any(path == (i[0] if isinstance(i, tuple) else i) for ids in self.assets.values() for i in ids) \
                 or path in [c[1] for c in self.created]:
             return {"id": path}
         raise Exception("not found")
@@ -102,5 +115,9 @@ class FakeEE:
         self.Algorithms = _Factory("Algorithms")
         self.Number = _Factory("Number")
         self.String = _Factory("String")
+        self.Dictionary = _Factory("Dictionary")
+        self.List = _Factory("List")
+        self.Feature = _Factory("Feature")
+        self.Geometry = _Factory("Geometry")
         self.batch = _Batch
         self.data = _Data(assets or {})
