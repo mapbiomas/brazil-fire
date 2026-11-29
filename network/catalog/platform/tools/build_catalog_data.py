@@ -1,0 +1,130 @@
+"""Build ``web/catalog-data.js`` for the platform prototype from the catalog package.
+
+The platform never copies pipeline code. It reads the campaigns, filters and notebook
+links from the newest ``development/version_XX`` (or from the installed
+``mapbiomas-fire-catalog`` package) and writes one small JS file the page loads.
+
+Run from the repository root:
+
+    python network/catalog/platform/tools/build_catalog_data.py
+    python network/catalog/platform/tools/build_catalog_data.py --check   # CI: fail if outdated
+
+Statuses, runs and teams in the output are marked ``demo: true``: they are examples
+until the platform API exists (see ``API.md``).
+"""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+PLATFORM = Path(__file__).resolve().parents[1]
+CATALOG = PLATFORM.parent
+OUTPUT = PLATFORM / "web" / "catalog-data.js"
+
+# The Colab flow, in order. "runs" is where each step runs today.
+STEPS = [
+    ("M0", "colab", {"pt": "Conectar", "en": "Connect", "es": "Conectar"}),
+    ("M1", "colab", {"pt": "Exportar imagens", "en": "Export images", "es": "Exportar imágenes"}),
+    ("M2", "colab", {"pt": "Montar mosaicos", "en": "Build mosaics", "es": "Armar mosaicos"}),
+    ("M3", "gee", {"pt": "Amostras", "en": "Samples", "es": "Muestras"}),
+    ("M4", "colab", {"pt": "Treinar modelo", "en": "Train model", "es": "Entrenar modelo"}),
+    ("M5", "colab", {"pt": "Classificar", "en": "Classify", "es": "Clasificar"}),
+    ("M6", "colab", {"pt": "Publicar no GEE", "en": "Publish to GEE", "es": "Publicar en GEE"}),
+    ("M7", "colab", {"pt": "Filtros ft00–ft03", "en": "Filters ft00–ft03", "es": "Filtros ft00–ft03"}),
+    ("M8", "colab", {"pt": "Estatísticas", "en": "Statistics", "es": "Estadísticas"}),
+    ("M9", "colab", {"pt": "Promover", "en": "Promote", "es": "Promover"}),
+]
+STATES = ("SUCCEEDED", "RUNNING", "QUEUED", "PENDING", "FAILED", "CANCELLED")
+
+
+def latest_version():
+    versions = sorted((p for p in (CATALOG / "development").glob("version_*") if p.is_dir()),
+                      key=lambda p: int(p.name.split("_")[1]))
+    return versions[-1]
+
+
+def load_campaigns(version_dir):
+    """Campaigns through the package's own loader, so the platform reads what the notebooks read."""
+    sys.path.insert(0, str(version_dir / "src" / "fire_catalog" / "core"))
+    import M_campaigns
+    return M_campaigns.load_campaigns(refresh=True)
+
+
+def colab_links(version_dir):
+    path = version_dir / "COLAB_LINKS.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as handle:
+        return {row["notebook"]: row["colab_url"] for row in csv.DictReader(handle)}
+
+
+def demo_progress(index):
+    """Deterministic example states: campaign i is at step (i*3 % 10)."""
+    current = (index * 3) % len(STEPS)
+    states = []
+    for j in range(len(STEPS)):
+        if j < current:
+            states.append("SUCCEEDED")
+        elif j == current:
+            states.append(("RUNNING", "QUEUED", "FAILED", "RUNNING")[index % 4])
+        else:
+            states.append("PENDING")
+    return states
+
+
+def build(version_dir):
+    links = colab_links(version_dir)
+    campaigns = []
+    for i, (cid, c) in enumerate(sorted(load_campaigns(version_dir).items())):
+        notebook = f"{c.campaign.lower()}_{c.country}.ipynb"
+        team = f"fogo-{c.country.replace('_', '-')}"
+        campaigns.append({
+            "id": cid, "country": c.country, "campaign": c.campaign, "source": c.source,
+            "sensors": list(c.sensors), "periodicity": c.periodicity,
+            "years": [c.year_start, c.year_end], "status": c.status,
+            "gee_project": c.gee_project, "filters": c.filters,
+            "notebook": notebook, "colab_url": links.get(notebook, ""),
+            "team": team, "states": demo_progress(i),
+        })
+    runs = []
+    for i, c in enumerate(campaigns[:9]):
+        step = next((j for j, s in enumerate(c["states"]) if s != "SUCCEEDED"), len(STEPS) - 1)
+        runs.append({"id": f"run-{2026_11_29_00 + i}", "campaign": c["id"], "step": STEPS[step][0],
+                     "state": c["states"][step], "tasks": [12, 4, 30, 8, 16, 2, 24, 6, 10][i],
+                     "done": [12, 1, 18, 0, 9, 2, 3, 0, 10][i] if c["states"][step] != "PENDING" else 0})
+    teams = sorted({c["team"] for c in campaigns})
+    roles = [
+        {"role": "viewer", "group": "{team}-viewers", "can": ["read"]},
+        {"role": "operator", "group": "{team}-operators", "can": ["read", "run"]},
+        {"role": "coordinator", "group": "{team}-coordinators", "can": ["read", "run", "promote", "manage"]},
+    ]
+    return {"version": version_dir.name, "demo": True, "steps": [
+        {"id": s, "runs": where, "label": label} for s, where, label in STEPS],
+        "campaigns": campaigns, "runs": runs, "teams": teams, "roles": roles}
+
+
+def render(data):
+    body = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True)
+    return ("// Generated by network/catalog/platform/tools/build_catalog_data.py. Do not edit.\n"
+            f"window.CATALOG_DATA = {body};\n")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args(argv)
+    data = build(latest_version())
+    text = render(data)
+    current = OUTPUT.read_text(encoding="utf-8") if OUTPUT.exists() else ""
+    if args.check:
+        print("up to date" if text == current else "out of date")
+        return 0 if text == current else 1
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(text, encoding="utf-8")
+    print(f"wrote {OUTPUT.relative_to(CATALOG.parent.parent)} ({len(data['campaigns'])} campaigns from {data['version']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

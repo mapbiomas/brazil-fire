@@ -22,6 +22,7 @@ by the export/vectorization pipeline stay exactly the same.
 | `development/version_04` | `version_03` + country-wide M1 mask, M2 updates/disk safeguards, region-restricted M5, legacy M4 network (7-14-7-14-7, no dropout, 7000 iterations); burned rule unchanged | Active development + source for production |
 | `development/version_05` | `version_04` packaged as `mapbiomas-fire-catalog` (PyPI), cell 0 as a Colab form, generated notebooks, earthy interface theme; pipeline unchanged | In development (not yet promoted) |
 | `development/version_06` | `version_05` plus the full-Colab plan: M7 filters, M8 statistics and M9 promotion as Python modules driven by the campaign file (see `PLANO_FULL_COLAB.md`) | In development |
+| `platform` | Web platform prototype: campaigns per team, the Colab flow M0-M9, runs and access from Google Groups; reads the package, copies no code (see `platform/README.md`) | Prototype |
 | `production/` | copy of `development/version_04` | Shipped release |
 
 > `version_04` is the source for production (promoted 2026-11-16). `version_05`
@@ -47,6 +48,7 @@ network/catalog/
 │       ├── src/core/   # M_campaigns.py, M_targets.py, M_catalog.py + pipeline
 │       ├── notebooks/  # one thin notebook per country/campaign
 │       └── COLAB_LINKS.csv|txt
+├── platform/         # web platform prototype (always latest; releases are tags platform-vX.Y.Z)
 └── production/       # copy of version_04 (shipped release)
     ├── campaigns/
     ├── targets/

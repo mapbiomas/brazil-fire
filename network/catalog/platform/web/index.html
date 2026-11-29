@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- /wrapper -->
+<title>mapbiomas.fire_catalog</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: app shell — header, collapsible side nav, cards of campaigns; the Colab flow M0→M9 as a 10-cell strip per campaign. */
+:root {
+  --bg: #f6f1e7; --surface: #fffbf4; --ink: #3b3228; --muted: #7a6c5c; --line: #e6dccb; --sel: #f0e7d8;
+  --accent: #c0643f; --accent-soft: #f5e2d5; --accent-ink: #9c4a2b;
+  --green: #5f8160; --green-soft: #e2eadb; --green-ink: #3f5c40;
+  --warn: #96702a; --warn-soft: #f3e6c6; --danger: #a33b2b; --danger-soft: #f6dcd5;
+  --sky: #7f9cab; --sky-soft: #e3ebee; --sky-ink: #3f5d6b; --shadow: rgba(92, 70, 45, .12);
+  --on-accent: #ffffff;
+  --f-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #2f2924; --surface: #3a332c; --ink: #f0e7da; --muted: #bcad99; --line: #4d443a; --sel: #443b32;
+  --accent: #e49b78; --accent-soft: #4c372c; --accent-ink: #f0b597;
+  --green: #a9c4a0; --green-soft: #37422f; --green-ink: #c6dbbf;
+  --warn: #dcbc72; --warn-soft: #4b4028; --danger: #e8907f; --danger-soft: #4d2f29;
+  --sky: #9fbccb; --sky-soft: #2f3b40; --sky-ink: #c3d8e2; --shadow: rgba(0, 0, 0, .25);
+  --on-accent: #2f2924; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #2f2924; --surface: #3a332c; --ink: #f0e7da; --muted: #bcad99; --line: #4d443a; --sel: #443b32;
+  --accent: #e49b78; --accent-soft: #4c372c; --accent-ink: #f0b597;
+  --green: #a9c4a0; --green-soft: #37422f; --green-ink: #c6dbbf;
+  --warn: #dcbc72; --warn-soft: #4b4028; --danger: #e8907f; --danger-soft: #4d2f29;
+  --sky: #9fbccb; --sky-soft: #2f3b40; --sky-ink: #c3d8e2; --shadow: rgba(0, 0, 0, .25);
+  --on-accent: #2f2924; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-sans); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: var(--accent-ink); }
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, .mono { font-family: var(--f-mono); font-size: 12px; }
+code { background: var(--sel); border-radius: 4px; padding: 0 4px; }
+
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; padding-left: 10px; border-left: 4px solid var(--accent); margin-right: auto; }
+.brand b { font-size: 16px; font-weight: 650; }
+.brand span { color: var(--muted); font-size: 12px; }
+.top select { background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; }
+.who { display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 12px; }
+.who i { width: 24px; height: 24px; border-radius: 50%; background: var(--green-soft); color: var(--green-ink); display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 11px; }
+
+.shell { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; max-width: 1180px; margin: 0 auto;
+  padding-block: 18px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 70px); align-self: start; }
+nav a { display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+nav a:hover { background: var(--sel); }
+nav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+nav a small { color: var(--muted); font-variant-numeric: tabular-nums; }
+nav .sep { height: 1px; background: var(--line); margin: 8px 4px; }
+nav p { margin: 0; padding: 0 10px; color: var(--muted); font-size: 12px; }
+
+main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.demo { background: var(--sky-soft); border: 1px solid var(--line); border-left: 4px solid var(--sky); border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: 13px; color: var(--ink); }
+h1 { font-size: 20px; font-weight: 650; margin: 0; text-wrap: balance; }
+h2 { font-size: 15px; font-weight: 650; margin: 0 0 8px; }
+.lead { color: var(--muted); margin: 2px 0 0; max-width: 65ch; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 5px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--green-soft); color: var(--green-ink); font-weight: 600; }
+input[type="search"] { background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; min-width: 0; flex: 1 1 180px; max-width: 280px; }
+
+.list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.4fr) 130px; gap: 14px; align-items: center;
+  padding: 12px 14px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--sel); }
+.row .name b { display: block; font-weight: 600; }
+.row .name span, .row .meta { color: var(--muted); font-size: 12px; }
+.strip { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.strip i { height: 10px; border-radius: 3px; background: var(--line); }
+.strip-labels { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; font-size: 10px; color: var(--muted); text-align: center; margin-top: 3px; font-family: var(--f-mono); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  letter-spacing: .3px; white-space: nowrap; border: 1px solid transparent; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.s-SUCCEEDED { background: var(--green-soft); color: var(--green-ink); }
+.s-RUNNING { background: var(--warn-soft); color: var(--warn); }
+.s-QUEUED { background: var(--sky-soft); color: var(--sky-ink); }
+.s-PENDING { background: var(--surface); color: var(--muted); border-color: var(--line); }
+.s-FAILED { background: var(--danger-soft); color: var(--danger); }
+.s-CANCELLED { background: var(--sel); color: var(--muted); }
+.strip i.s-PENDING { background: var(--line); }
+.strip i.s-SUCCEEDED { background: var(--green); } .strip i.s-RUNNING { background: var(--warn); }
+.strip i.s-QUEUED { background: var(--sky); } .strip i.s-FAILED { background: var(--danger); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; }
+.steps .id { font-family: var(--f-mono); font-weight: 700; color: var(--muted); }
+.steps li.now .id { color: var(--accent-ink); }
+.steps .where { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--sel); text-decoration: none; color: var(--ink); cursor: pointer; font-weight: 600; }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+dl.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 13px; }
+dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: .4px; text-transform: uppercase; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.progress { width: 110px; height: 6px; background: var(--sel); border-radius: 6px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+.progress span { display: block; height: 100%; background: var(--accent); }
+.cli { background: var(--sel); border-radius: 8px; padding: 10px 12px; font-family: var(--f-mono); font-size: 12px; white-space: pre; overflow-x: auto; }
+.empty { padding: 24px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+@media (max-width: 760px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  nav .sep, nav p { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .meta { display: none; }
+  .row .flow { grid-column: 1 / -1; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { .row, nav a { transition: background .15s; } }
+</style>
+<!-- wrapper -->
+</head>
+<body>
+<!-- /wrapper -->
+<header class="top">
+  <div class="brand"><b>mapbiomas.fire_catalog</b><span data-t="tagline"></span></div>
+  <label class="mono" for="lang" hidden>Idioma</label>
+  <select id="lang" aria-label="Idioma / Language / Idioma">
+    <option value="pt">Português</option><option value="en">English</option><option value="es">Español</option>
+  </select>
+  <div class="who" title="Google"><i>WS</i><span data-t="signed"></span></div>
+</header>
+<div class="shell">
+  <nav id="nav">
+    <a href="#campanhas" data-view="campanhas"><span data-t="nav_campaigns"></span><small id="n-campaigns"></small></a>
+    <a href="#execucoes" data-view="execucoes"><span data-t="nav_runs"></span><small id="n-runs"></small></a>
+    <a href="#equipes" data-view="equipes"><span data-t="nav_teams"></span><small id="n-teams"></small></a>
+    <div class="sep"></div>
+    <p data-t="nav_note"></p>
+  </nav>
+  <main id="main"></main>
+</div>
+<script src="catalog-data.js"></script>
+<script>
+const T = {
+  pt: {
+    tagline: "Catálogo de fogo · protótipo", signed: "Entrou com Google (exemplo)",
+    nav_campaigns: "Campanhas", nav_runs: "Execuções", nav_teams: "Equipes e acesso",
+    nav_note: "Mesma API para a página, o cliente Python e o CLI, no molde da Super Accounts.",
+    demo: "Protótipo. Campanhas, filtros e links vêm do pacote ({v}). Status, execuções e grupos são exemplos até a API existir.",
+    campaigns_title: "Campanhas", campaigns_lead: "Cada campanha percorre o fluxo do Colab, de M0 a M9. A faixa mostra em que passo ela está.",
+    all: "Todas", mine: "Minhas equipes", monitor: "Monitor", collection: "Coleção", search: "Buscar país ou campanha",
+    none: "Nenhuma campanha com esse filtro. Limpe a busca para ver todas.",
+    step_now: "Passo atual", where_colab: "Colab", where_gee: "Code Editor",
+    open_colab: "Abrir {n} no Colab", back: "← Campanhas", flow: "Fluxo", details: "Campanha", filters: "Filtros (M7)",
+    team: "Equipe", years: "Anos", sensor: "Sensor", periodicity: "Periodicidade", project: "Projeto GEE",
+    monthly: "mensal", yearly: "anual",
+    runs_title: "Execuções", runs_lead: "Uma execução é um lote de tarefas de um passo, como na fila da Super Accounts. Mesmos estados em todas as telas.",
+    th_run: "Execução", th_campaign: "Campanha", th_step: "Passo", th_state: "Estado", th_progress: "Progresso",
+    of: "de", cli: "O mesmo pelo CLI (planejado)",
+    teams_title: "Equipes e acesso", teams_lead: "O acesso vem dos Google Groups que já usamos. A plataforma só lê os grupos; não cria contas.",
+    th_role: "Papel", th_group: "Grupo (padrão)", th_can: "Pode",
+    role_viewer: "Leitura", role_operator: "Operador", role_coordinator: "Coordenação",
+    can_read: "ver", can_run: "rodar passos", can_promote: "promover (M9)", can_manage: "gerir campanha",
+    teams_list: "Equipes encontradas nas campanhas",
+    SUCCEEDED: "pronto", RUNNING: "rodando", QUEUED: "na fila", PENDING: "pendente", FAILED: "erro", CANCELLED: "cancelado"
+  },
+  en: {
+    tagline: "Fire catalog · prototype", signed: "Signed in with Google (example)",
+    nav_campaigns: "Campaigns", nav_runs: "Runs", nav_teams: "Teams and access",
+    nav_note: "One API for the page, the Python client and the CLI, shaped like Super Accounts.",
+    demo: "Prototype. Campaigns, filters and links come from the package ({v}). States, runs and groups are examples until the API exists.",
+    campaigns_title: "Campaigns", campaigns_lead: "Each campaign goes through the Colab flow, M0 to M9. The strip shows which step it is on.",
+    all: "All", mine: "My teams", monitor: "Monitor", collection: "Collection", search: "Search country or campaign",
+    none: "No campaign matches this filter. Clear the search to see all.",
+    step_now: "Current step", where_colab: "Colab", where_gee: "Code Editor",
+    open_colab: "Open {n} in Colab", back: "← Campaigns", flow: "Flow", details: "Campaign", filters: "Filters (M7)",
+    team: "Team", years: "Years", sensor: "Sensor", periodicity: "Periodicity", project: "GEE project",
+    monthly: "monthly", yearly: "yearly",
+    runs_title: "Runs", runs_lead: "A run is a batch of tasks of one step, as in the Super Accounts queue. Same states on every screen.",
+    th_run: "Run", th_campaign: "Campaign", th_step: "Step", th_state: "State", th_progress: "Progress",
+    of: "of", cli: "The same from the CLI (planned)",
+    teams_title: "Teams and access", teams_lead: "Access comes from the Google Groups we already use. The platform only reads the groups; it creates no accounts.",
+    th_role: "Role", th_group: "Group (pattern)", th_can: "Can",
+    role_viewer: "Viewer", role_operator: "Operator", role_coordinator: "Coordinator",
+    can_read: "view", can_run: "run steps", can_promote: "promote (M9)", can_manage: "manage campaign",
+    teams_list: "Teams found in the campaigns",
+    SUCCEEDED: "done", RUNNING: "running", QUEUED: "queued", PENDING: "pending", FAILED: "failed", CANCELLED: "cancelled"
+  },
+  es: {
+    tagline: "Catálogo de fuego · prototipo", signed: "Sesión con Google (ejemplo)",
+    nav_campaigns: "Campañas", nav_runs: "Ejecuciones", nav_teams: "Equipos y acceso",
+    nav_note: "Una API para la página, el cliente Python y el CLI, al estilo de Super Accounts.",
+    demo: "Prototipo. Campañas, filtros y enlaces vienen del paquete ({v}). Estados, ejecuciones y grupos son ejemplos hasta que exista la API.",
+    campaigns_title: "Campañas", campaigns_lead: "Cada campaña recorre el flujo de Colab, de M0 a M9. La franja muestra en qué paso está.",
+    all: "Todas", mine: "Mis equipos", monitor: "Monitor", collection: "Colección", search: "Buscar país o campaña",
+    none: "Ninguna campaña con ese filtro. Limpia la búsqueda para ver todas.",
+    step_now: "Paso actual", where_colab: "Colab", where_gee: "Code Editor",
+    open_colab: "Abrir {n} en Colab", back: "← Campañas", flow: "Flujo", details: "Campaña", filters: "Filtros (M7)",
+    team: "Equipo", years: "Años", sensor: "Sensor", periodicity: "Periodicidad", project: "Proyecto GEE",
+    monthly: "mensual", yearly: "anual",
+    runs_title: "Ejecuciones", runs_lead: "Una ejecución es un lote de tareas de un paso, como en la cola de Super Accounts. Mismos estados en todas las pantallas.",
+    th_run: "Ejecución", th_campaign: "Campaña", th_step: "Paso", th_state: "Estado", th_progress: "Progreso",
+    of: "de", cli: "Lo mismo desde el CLI (planeado)",
+    teams_title: "Equipos y acceso", teams_lead: "El acceso viene de los Google Groups que ya usamos. La plataforma solo lee los grupos; no crea cuentas.",
+    th_role: "Rol", th_group: "Grupo (patrón)", th_can: "Puede",
+    role_viewer: "Lectura", role_operator: "Operador", role_coordinator: "Coordinación",
+    can_read: "ver", can_run: "ejecutar pasos", can_promote: "promover (M9)", can_manage: "gestionar campaña",
+    teams_list: "Equipos encontrados en las campañas",
+    SUCCEEDED: "listo", RUNNING: "ejecutando", QUEUED: "en cola", PENDING: "pendiente", FAILED: "error", CANCELLED: "cancelado"
+  }
+};
+const D = window.CATALOG_DATA || { campaigns: [], runs: [], teams: [], roles: [], steps: [], version: "?" };
+const MY_TEAMS = ["fogo-brazil", "fogo-peru"]; // example of the signed-in person's groups
+let lang = "pt", source = "all", query = "";
+try { lang = localStorage.getItem("fc-lang") || "pt"; } catch (e) {}
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const t = (k, vars = {}) => (T[lang][k] || T.en[k] || k).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? "");
+const country = c => c.replace(/_/g, " ").replace(/\b\w/g, m => m.toUpperCase());
+const slug = id => "c-" + id.replace(/[._]/g, "-");
+const chip = s => `<span class="chip s-${s}">${esc(t(s))}</span>`;
+const current = c => { const i = c.states.findIndex(s => s !== "SUCCEEDED"); return i < 0 ? c.states.length - 1 : i; };
+const strip = c => `<div class="strip" aria-hidden="true">${c.states.map(s => `<i class="s-${s}"></i>`).join("")}</div>`;
+const labels = `<div class="strip-labels" aria-hidden="true">${D.steps.map(s => `<span>${s.id}</span>`).join("")}</div>`;
+
+function campaignsView() {
+  const list = D.campaigns.filter(c => (source === "all" || (source === "mine" ? MY_TEAMS.includes(c.team) : c.source === source))
+    && (!query || (c.country + " " + c.campaign + " " + c.id).toLowerCase().includes(query.toLowerCase())));
+  const rows = list.map(c => { const i = current(c); return `
+    <a class="row" href="#${slug(c.id)}">
+      <div class="name"><b>${esc(country(c.country))} · ${esc(c.campaign)}</b><span class="mono">${esc(c.id)}</span></div>
+      <div class="meta">${esc(c.sensors.join(", "))} · ${esc(t(c.periodicity === "monthly" ? "monthly" : "yearly"))} · ${c.years.join("–")}</div>
+      <div class="flow">${strip(c)}${labels}</div>
+      <div>${chip(c.states[i])} <span class="mono">${D.steps[i].id}</span></div>
+    </a>`; }).join("");
+  const seg = ["all", "mine", "monitor", "collection"].map(k => `<button type="button" data-src="${k}" aria-pressed="${source === k}">${esc(t(k))}</button>`).join("");
+  return `<div><h1>${t("campaigns_title")}</h1><p class="lead">${t("campaigns_lead")}</p></div>
+    <div class="bar"><div class="seg" role="group">${seg}</div>
+      <input id="q" type="search" placeholder="${esc(t("search"))}" value="${esc(query)}" aria-label="${esc(t("search"))}"></div>
+    ${list.length ? `<div class="list">${rows}</div>` : `<div class="empty">${t("none")}</div>`}`;
+}
+
+function campaignView(c) {
+  const i = current(c);
+  const steps = D.steps.map((s, j) => `<li class="${j === i ? "now" : ""}"><span class="id">${s.id}</span>
+      <div><div>${esc(s.label[lang])}</div><div class="where">${t(s.runs === "gee" ? "where_gee" : "where_colab")}</div></div>${chip(c.states[j])}</li>`).join("");
+  const f = c.filters || {};
+  const filters = Object.keys(f).map(k => `<dt class="mono">${esc(k)}</dt><dd><code>${esc(JSON.stringify(f[k]))}</code></dd>`).join("");
+  return `<div><a href="#campanhas">${t("back")}</a></div>
+    <div class="bar" style="justify-content:space-between"><div><h1>${esc(country(c.country))} · ${esc(c.campaign)}</h1>
+      <p class="lead">${t("step_now")}: <b>${D.steps[i].id} · ${esc(D.steps[i].label[lang])}</b> ${chip(c.states[i])}</p></div>
+      ${c.colab_url ? `<a class="btn main" href="${esc(c.colab_url)}" target="_blank" rel="noopener">${esc(t("open_colab", { n: c.notebook }))}</a>` : ""}</div>
+    <div class="cols">
+      <section class="card"><h2>${t("flow")}</h2><ol class="steps">${steps}</ol></section>
+      <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+        <section class="card"><h2>${t("details")}</h2><dl class="kv">
+          <dt>ID</dt><dd class="mono">${esc(c.id)}</dd><dt>${t("sensor")}</dt><dd>${esc(c.sensors.join(", "))}</dd>
+          <dt>${t("periodicity")}</dt><dd>${esc(t(c.periodicity === "monthly" ? "monthly" : "yearly"))}</dd>
+          <dt>${t("years")}</dt><dd>${c.years.join("–")}</dd><dt>${t("project")}</dt><dd class="mono">${esc(c.gee_project)}</dd>
+          <dt>${t("team")}</dt><dd class="mono">${esc(c.team)}</dd></dl></section>
+        <section class="card"><h2>${t("filters")}</h2><dl class="kv">${filters}</dl></section>
+      </div>
+    </div>`;
+}
+
+function runsView() {
+  const rows = D.runs.map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="mono">${esc(r.campaign)}</td><td class="mono">${esc(r.step)}</td>
+    <td>${chip(r.state)}</td><td><span class="progress"><span style="width:${Math.round(100 * r.done / r.tasks)}%"></span></span>${r.done} ${t("of")} ${r.tasks}</td></tr>`).join("");
+  const sample = D.runs[0] || { campaign: "peru.monitor_01" };
+  return `<div><h1>${t("runs_title")}</h1><p class="lead">${t("runs_lead")}</p></div>
+    <div class="card scroll"><table><thead><tr><th>${t("th_run")}</th><th>${t("th_campaign")}</th><th>${t("th_step")}</th><th>${t("th_state")}</th><th>${t("th_progress")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <section class="card"><h2>${t("cli")}</h2><div class="cli">$ fire-catalog runs list --campaign ${esc(sample.campaign)} --state RUNNING
+$ fire-catalog run start --campaign ${esc(sample.campaign)} --step M7 --stage ft01 --dry-run</div></section>`;
+}
+
+function teamsView() {
+  const rows = D.roles.map(r => `<tr><td><b>${t("role_" + r.role)}</b></td><td class="mono">${esc(r.group.replace("{team}", "fogo-peru"))}</td>
+    <td>${r.can.map(k => t("can_" + k)).join(", ")}</td></tr>`).join("");
+  return `<div><h1>${t("teams_title")}</h1><p class="lead">${t("teams_lead")}</p></div>
+    <div class="card scroll"><table><thead><tr><th>${t("th_role")}</th><th>${t("th_group")}</th><th>${t("th_can")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <section class="card"><h2>${t("teams_list")}</h2><div class="bar">${D.teams.map(x => `<code>${esc(x)}</code>`).join("")}</div></section>`;
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  $("#lang").value = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  $("#n-campaigns").textContent = D.campaigns.length; $("#n-runs").textContent = D.runs.length; $("#n-teams").textContent = D.teams.length;
+  const hash = location.hash.slice(1) || "campanhas";
+  const camp = D.campaigns.find(c => slug(c.id) === hash);
+  const view = camp ? "campanhas" : (["campanhas", "execucoes", "equipes"].includes(hash) ? hash : "campanhas");
+  document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.dataset.view === view ? "page" : "false"));
+  const body = camp ? campaignView(camp) : view === "execucoes" ? runsView() : view === "equipes" ? teamsView() : campaignsView();
+  $("#main").innerHTML = `<div class="demo">${esc(t("demo", { v: D.version }))}</div>${body}`;
+  const q = $("#q");
+  if (q) q.addEventListener("input", e => { query = e.target.value; const pos = e.target.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
+  document.querySelectorAll("[data-src]").forEach(b => b.addEventListener("click", () => { source = b.dataset.src; render(); }));
+}
+$("#lang").addEventListener("change", e => { lang = e.target.value; try { localStorage.setItem("fc-lang", lang); } catch (err) {} render(); });
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+render();
+</script>
+<!-- wrapper -->
+</body>
+</html>
