@@ -19,6 +19,19 @@ CAMPAIGNS_DIR = os.path.abspath(
 )
 INDEX_FILE = 'index.json'
 
+# Post-processing parameters (M7 ft01-ft03). Values match the presets of the
+# GEE scripts in src/gee; a campaign file may override any of them in "filters".
+DEFAULT_FILTERS = {
+    'prob_threshold_pct': 0,            # ft01: keep probability >= max(1, pct x 10)
+    'lulc_asset': None,                 # ft02: MapBiomas LULC coverage of the country
+    'lulc_last_year': None,             # ft02: None = latest classification_YYYY band of the asset
+    'lulc_classes_to_mask': [31, 33, 34],
+    'lulc_classes_by_region': {},       # ft02: {region_id: [classes]}; empty = global list
+    'min_connected_pixels': 2,          # ft02: patches <= this size are removed
+    'months_to_look_back': 4,           # ft03: monthly campaigns
+    'years_to_look_back': 1,            # ft03: yearly campaigns
+}
+
 
 @dataclass(frozen=True)
 class Campaign:
@@ -43,6 +56,7 @@ class Campaign:
     personal_task_flag: str = 'FUEGO'
     targets: tuple = field(default_factory=tuple)
     status: str = 'active'
+    filters: dict = field(default_factory=lambda: dict(DEFAULT_FILTERS), compare=False, hash=False)
 
     @property
     def years(self):
@@ -81,6 +95,7 @@ class Campaign:
             personal_task_flag=data.get('personal_task_flag', 'FUEGO'),
             targets=tuple(data.get('targets') or ('burned_area',)),
             status=data.get('status', 'active'),
+            filters={**DEFAULT_FILTERS, **(data.get('filters') or {})},
         )
 
     def as_dict(self):
@@ -106,6 +121,7 @@ class Campaign:
             'personal_task_flag': self.personal_task_flag,
             'targets': list(self.targets),
             'status': self.status,
+            'filters': dict(self.filters),
         }
 
 

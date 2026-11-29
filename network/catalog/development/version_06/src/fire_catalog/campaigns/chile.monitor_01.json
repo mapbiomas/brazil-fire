@@ -26,5 +26,19 @@
     "burned_area"
   ],
   "status": "active",
-  "personal_task_flag": "MONITOR"
+  "personal_task_flag": "MONITOR",
+  "filters": {
+    "prob_threshold_pct": 0,
+    "lulc_asset": "projects/mapbiomas-public/assets/chile/lulc/collection2/mapbiomas_chile_collection2_coverage_v2",
+    "lulc_last_year": null,
+    "lulc_classes_to_mask": [
+      31,
+      33,
+      34
+    ],
+    "lulc_classes_by_region": {},
+    "min_connected_pixels": 2,
+    "months_to_look_back": 4,
+    "years_to_look_back": 1
+  }
 }
