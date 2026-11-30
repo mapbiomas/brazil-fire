@@ -240,10 +240,11 @@ ui_m2 = run_m2(years=session.years)"""
 
 M3_MD = """## [M3] — Samples (GEE toolkit)
 
-Draw `fire` and `notFire` polygons for each region and period in the Earth Engine toolkit. They are exported to GEE and GCS with their metadata (sensor, date, region, campaign).
+M3 stays a Code Editor script (the toolkit): draw `fire` and `notFire` polygons for each region and period over the mosaics. They are exported to GEE and GCS with their metadata (sensor, date, region, campaign).
 """
-M3 = """from M3_sample_ui import show_toolkit_links
-show_toolkit_links()"""
+M3 = """# The toolkit runs in the Earth Engine Code Editor: what it reads and writes, and whether it already ran
+from M_gee_steps import show_gee_steps
+show_gee_steps(["m3"])"""
 M3_INVENTORY = """# Samples already in GCS for this campaign (what M4 will train on)
 from M3_inventory import show_sample_inventory
 samples = show_sample_inventory()"""
@@ -279,6 +280,15 @@ M7_MD = """## [M7] — Filters (ft00 → ft03)
 M7 = """from M7_ui import run_m7_ui
 ui_m7 = run_m7_ui()"""
 
+GEE_MD = """#### Or in the Earth Engine Code Editor
+
+The same steps exist as Code Editor scripts. Each card says what the script reads and writes, opens it, lists the campaign values to use there and shows whether the step already ran.
+"""
+GEE_M7 = """from M_gee_steps import show_gee_steps
+show_gee_steps(["ft00", "filters"])"""
+GEE_M8_M9 = """from M_gee_steps import show_gee_steps
+show_gee_steps(["m8", "m9"])"""
+
 M8_MD = """## [M8] — Statistics
 
 Burned area by region, filter stage and land-use class. Export the CSV (GCS by default), then read it back here to compare how much each filter removed from ft00.
@@ -313,9 +323,11 @@ def step_cells(name):
         "03_treino": [markdown("m4_md", M4_MD), code("m4", M4)],
         "04_classificacao": [markdown("m5_md", M5_MD), code("m5", M5)],
         "05_publicacao": [markdown("m6_md", M6_MD), code("m6", M6)],
-        "06_pos_processamento": [markdown("m7_md", M7_MD), code("m7", M7)],
+        "06_pos_processamento": [markdown("m7_md", M7_MD), code("m7", M7),
+                                 markdown("gee_md", GEE_MD), code("gee_m7", GEE_M7)],
         "07_estatisticas_promocao": [markdown("m8_md", M8_MD), code("m8", M8),
-                                     markdown("m9_md", M9_MD), code("m9", M9)],
+                                     markdown("m9_md", M9_MD), code("m9", M9),
+                                     markdown("gee_md", GEE_MD), code("gee_m8_m9", GEE_M8_M9)],
         "90_nova_campanha": [markdown("new_md", NEW_CAMPAIGN_MD), code("new", NEW_CAMPAIGN)],
     }[name]
 

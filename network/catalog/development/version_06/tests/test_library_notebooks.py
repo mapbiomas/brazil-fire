@@ -53,8 +53,8 @@ class LibraryNotebooksTest(unittest.TestCase):
                     self.assertNotIn("years=[", source)
 
     def test_every_module_has_a_home(self):
-        text = "".join(path.read_text(encoding="utf-8") for path in self.notebooks())
-        for call in ("run_panel(", "run_m1(", "run_m2(years=", "show_toolkit_links()", "show_sample_inventory()",
+        text = "".join(src for path in self.notebooks() for src in code_cells(path).values())
+        for call in ("run_panel(", "run_m1(", "run_m2(years=", 'show_gee_steps(["m3"])', 'show_gee_steps(["ft00", "filters"])', 'show_gee_steps(["m8", "m9"])', "show_sample_inventory()",
                      "run_m4()", "run_m5(", "run_m6()", "run_m7_ui()", "run_m8_ui()", "run_m9_ui()",
                      "run_new_campaign()"):
             with self.subTest(call=call):
