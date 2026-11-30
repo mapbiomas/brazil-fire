@@ -43,6 +43,9 @@ jobs:
           python3 utils/fire_repo_map/build_repo_map.py
           mkdir -p _site/repo_map
           cp -r utils/fire_repo_map/app/. _site/repo_map/
+          python3 network/catalog/site/build_site.py
+          mkdir -p _site/catalog
+          cp -r network/catalog/site/app/. _site/catalog/
           mkdir -p _site/global_analises
           cp global_analises/index.html _site/global_analises/
           cp -r global_analises/data _site/global_analises/

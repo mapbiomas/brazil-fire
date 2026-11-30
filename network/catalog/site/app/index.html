@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Fogo · biblioteca de Colabs</title>
+<meta name="description" content="Biblioteca de notebooks Colab do Catálogo MapBiomas Fogo: um notebook por etapa, para qualquer região.">
+<style>
+  :root {
+    --bg: #f6f1e7; --surface: #fffbf4; --ink: #3b3228; --muted: #7a6c5c; --line: #e6dccb;
+    --accent: #c0643f; --accent-soft: #f5e2d5; --accent-ink: #9c4a2b; --green: #5f8160; --green-soft: #e2eadb;
+    --warn: #96702a; --warn-soft: #f3e6c6; --code: #faf5ec; --shadow: rgba(92, 70, 45, .12);
+    --f-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #2f2924; --surface: #3a332c; --ink: #f0e7da; --muted: #bcad99; --line: #4d443a;
+      --accent: #e49b78; --accent-soft: #4c372c; --accent-ink: #f3c3aa; --green: #a9c4a0; --green-soft: #37422f;
+      --warn: #dcbc72; --warn-soft: #4b4028; --code: #342e28; --shadow: rgba(0, 0, 0, .25);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-sans); }
+  a { color: inherit; }
+  header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 0; }
+  .top a.home { font: 13px var(--f-mono); color: var(--muted); text-decoration: none; }
+  .top a.home:hover { color: var(--ink); }
+  .lang { margin-left: auto; display: flex; gap: 2px; }
+  .lang button { font: 12px var(--f-sans); border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    padding: 3px 9px; border-radius: 99px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .hero { padding: 28px 0 32px; }
+  .hero h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+  .hero p { margin: 0 0 18px; max-width: 680px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; font-weight: 600;
+    text-decoration: none; background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn:hover { box-shadow: 0 2px 10px var(--shadow); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  main { padding: 28px 0 56px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 36px 0 12px; font-weight: 600; }
+  h2:first-child { margin-top: 0; }
+  .lead { color: var(--muted); margin: -4px 0 14px; max-width: 720px; }
+  ol.lib { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  ol.lib li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px; }
+  ol.lib li.start { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .num { font: 600 12px var(--f-mono); color: var(--accent-ink); background: var(--accent-soft); border-radius: 6px; padding: 1px 7px; }
+  .head { display: flex; align-items: center; gap: 8px; }
+  .head b { font-size: 16px; }
+  .meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+  .desc { font-size: 14px; flex: 1; }
+  .open { align-self: flex-start; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--accent-ink);
+    border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+  .open:hover { border-color: var(--accent); }
+  .scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .mono { font-family: var(--f-mono); font-size: 12px; }
+  .chip { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--green-soft); color: var(--green); }
+  .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .layer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .layer b { display: block; margin-bottom: 4px; }
+  .layer p { margin: 0 0 6px; font-size: 14px; }
+  .layer small { color: var(--muted); }
+  ol.how { margin: 0; padding-left: 20px; max-width: 760px; }
+  ol.how li { margin-bottom: 6px; }
+  code { background: var(--code); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font: 12px var(--f-mono); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 18px 0 32px; }
+  footer a { margin-right: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="home" href="../">mapbiomas.github.io/brazil-fire</a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <h1 data-t="title"></h1>
+    <p data-t="lead"></p>
+    <div class="actions">
+      <a class="btn" id="start" target="_blank" rel="noopener"></a>
+      <a class="btn ghost" href="https://github.com/mapbiomas/brazil-fire/tree/main/network/catalog" target="_blank" rel="noopener" data-t="repo"></a>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<script>
+const DATA = {"campaigns": [{"campaign": "COLLECTION_02", "id": "bolivia.collection_02", "label": "Bolivia - COLLECTION_02", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "bolivia.monitor_01", "label": "Bolivia - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_06", "id": "brazil.collection_06", "label": "Brazil - COLLECTION_06", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "brazil.monitor_01", "label": "Brazil - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_02", "id": "chile.collection_02", "label": "Chile - COLLECTION_02", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "chile.monitor_01", "label": "Chile - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_02", "id": "colombia.collection_02", "label": "Colombia - COLLECTION_02", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "colombia.monitor_01", "label": "Colombia - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_02", "id": "ecuador.collection_02", "label": "Ecuador - COLLECTION_02", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "ecuador.monitor_01", "label": "Ecuador - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_03", "id": "paraguay.collection_03", "label": "Paraguay - COLLECTION_03", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "paraguay.monitor_01", "label": "Paraguay - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_03", "id": "peru.collection_03", "label": "Peru - COLLECTION_03", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "peru.monitor_01", "label": "Peru - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}, {"campaign": "COLLECTION_02", "id": "venezuela.collection_02", "label": "Venezuela - COLLECTION_02", "periodicity": "yearly", "sensors": ["landsat"], "source": "collection", "status": "active", "year_end": 2025, "year_start": 2018}, {"campaign": "MONITOR_01", "id": "venezuela.monitor_01", "label": "Venezuela - MONITOR_01", "periodicity": "monthly", "sensors": ["sentinel2"], "source": "monitor", "status": "active", "year_end": 2026, "year_start": 2025}], "notebooks": [{"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb", "modules": "M0", "name": "00_painel_campanha", "role": "todos", "texts": {"en": ["Campaign panel", "Connects, checks access and shows what already exists at each stage and which notebook comes next."], "es": ["Panel de la campaña", "Conecta, revisa el acceso y muestra lo que ya existe en cada etapa y cuál es el próximo notebook."], "pt": ["Painel da campanha", "Conecta, confere o acesso e mostra o que já existe em cada etapa e qual é o próximo notebook."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_imagens.ipynb", "modules": "M1 + M2", "name": "01_imagens", "role": "operador", "texts": {"en": ["Images", "Exports the Earth Engine mosaics to GCS and assembles the COGs."], "es": ["Imágenes", "Exporta los mosaicos de Earth Engine a GCS y arma los COG."], "pt": ["Imagens", "Exporta os mosaicos do Earth Engine para o GCS e monta os COGs."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_amostras.ipynb", "modules": "M3", "name": "02_amostras", "role": "operador", "texts": {"en": ["Samples", "GEE toolkit links to draw polygons and the inventory of the samples already saved."], "es": ["Muestras", "Enlaces del toolkit GEE para dibujar polígonos y el inventario de las muestras guardadas."], "pt": ["Amostras", "Links do toolkit GEE para desenhar polígonos e o inventário das amostras já salvas."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_treino.ipynb", "modules": "M4", "name": "03_treino", "role": "operador", "texts": {"en": ["Training", "Trains the network with the live panel and compares models."], "es": ["Entrenamiento", "Entrena la red con el panel en vivo y compara los modelos."], "pt": ["Treino", "Treina a rede com o painel ao vivo e compara os modelos."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/04_classificacao.ipynb", "modules": "M5", "name": "04_classificacao", "role": "operador", "texts": {"en": ["Classification", "Classifies tile by tile with the live map."], "es": ["Clasificación", "Clasifica por tiles con el mapa en vivo."], "pt": ["Classificação", "Classifica por tiles com o mapa ao vivo."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/05_publicacao.ipynb", "modules": "M6", "name": "05_publicacao", "role": "operador", "texts": {"en": ["Publication", "Regional mosaics, statistics and upload to Earth Engine."], "es": ["Publicación", "Mosaicos regionales, estadísticas y envío a Earth Engine."], "pt": ["Publicação", "Mosaicos regionais, estatísticas e envio ao Earth Engine."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/06_pos_processamento.ipynb", "modules": "M7", "name": "06_pos_processamento", "role": "revisor", "texts": {"en": ["Post-processing", "ft00 (one model per region, national image) and the ft01–ft03 filters."], "es": ["Posprocesamiento", "ft00 (un modelo por región, imagen nacional) y los filtros ft01–ft03."], "pt": ["Pós-processamento", "ft00 (um modelo por região, imagem nacional) e os filtros ft01–ft03."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/07_estatisticas_promocao.ipynb", "modules": "M8 + M9", "name": "07_estatisticas_promocao", "role": "revisor", "texts": {"en": ["Statistics and promotion", "Burned area by filter stage and promotion of the chosen version to PRE_PUBLIC."], "es": ["Estadísticas y promoción", "Área quemada por etapa de filtro y promoción de la versión elegida a PRE_PUBLIC."], "pt": ["Estatísticas e promoção", "Área queimada por etapa de filtro e promoção da versão escolhida a PRE_PUBLIC."]}}, {"colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb", "modules": "—", "name": "90_nova_campanha", "role": "coordenador", "texts": {"en": ["New campaign", "Creates the campaign of a new region: regions, sensors, folders and filters. Validates and writes the file."], "es": ["Nueva campaña", "Crea la campaña de una región nueva: regiones, sensores, carpetas y filtros. Valida y genera el archivo."], "pt": ["Nova campanha", "Cria a campanha de uma região nova: regiões, sensores, pastas e filtros. Valida e gera o arquivo."]}}], "version": "network/catalog/development/version_06"};
+const T = {
+  pt: {
+    title: "Catálogo de Fogo · biblioteca de Colabs",
+    lead: "Um notebook por etapa, os mesmos para qualquer região. Você escolhe a campanha na célula 0 e o catálogo faz o resto no Earth Engine e no Cloud Storage.",
+    start: "Começar pelo painel da campanha", repo: "Código no GitHub",
+    lib: "A biblioteca", lib_lead: "Comece todo dia pelo 00: ele confere o acesso e mostra o que já existe e qual notebook vem depois.",
+    open: "Abrir no Colab", modules: "Módulos", role: "Quem usa",
+    roles: { todos: "todos", operador: "operador", revisor: "revisor", coordenador: "coordenação" },
+    layers: "O que é código e o que é configuração",
+    l_module: "Módulo", l_module_p: "Código M0–M9, interfaces, tema, textos pt/en/es e parâmetros padrão.", l_module_w: "pacote mapbiomas-fire-catalog (PyPI)",
+    l_campaign: "Campanha", l_campaign_p: "Região, sensores, periodicidade, asset de regiões, pastas no GEE e GCS, filtros do M7.", l_campaign_w: "network/catalog/campaigns (um JSON por campanha)",
+    l_session: "Sessão", l_session_p: "Seu projeto Earth Engine, idioma e pasta de teste (MONITOR_DEV).", l_session_w: "formulário da célula 0",
+    camps: "Campanhas registradas", camps_lead: "Lidas do registro no GitHub pela célula 0 de cada notebook.",
+    th_id: "Campanha", th_region: "Região", th_product: "Produto", th_sensor: "Sensor", th_per: "Periodicidade", th_years: "Anos", th_status: "Situação",
+    monthly: "mensal", yearly: "anual", monitor: "monitor", collection: "coleção", active: "ativa",
+    add: "Mapear uma região nova", add_steps: [
+      "Tenha um projeto Earth Engine e o asset com as regiões de fogo da área.",
+      "Abra <b>90_nova_campanha</b>, preencha região, sensores, anos e filtros e clique em Conferir.",
+      "Salve: o botão do GitHub abre o arquivo pronto para virar um pull request; ou guarde no seu bucket.",
+      "Entre no grupo da equipe e use os notebooks 00 a 07 escolhendo a campanha nova."],
+    access: "Acesso", access_p: "O acesso ao bucket e ao Earth Engine vem do Google Group do catálogo. Peça para entrar no grupo; nenhuma senha ou chave circula em notebooks ou slides.",
+    foot_pypi: "Pacote no PyPI", foot_reg: "Registro de campanhas", foot_v: "Gerado a partir de {v}."
+  },
+  en: {
+    title: "Fire Catalog · Colab library",
+    lead: "One notebook per step, the same for any region. Choose the campaign in cell 0 and the catalog does the rest in Earth Engine and Cloud Storage.",
+    start: "Start with the campaign panel", repo: "Code on GitHub",
+    lib: "The library", lib_lead: "Start every day at 00: it checks access and shows what already exists and which notebook comes next.",
+    open: "Open in Colab", modules: "Modules", role: "Used by",
+    roles: { todos: "everyone", operador: "operator", revisor: "reviewer", coordenador: "coordination" },
+    layers: "What is code and what is configuration",
+    l_module: "Module", l_module_p: "M0–M9 code, interfaces, theme, pt/en/es texts and default parameters.", l_module_w: "mapbiomas-fire-catalog package (PyPI)",
+    l_campaign: "Campaign", l_campaign_p: "Region, sensors, periodicity, regions asset, GEE and GCS folders, M7 filters.", l_campaign_w: "network/catalog/campaigns (one JSON per campaign)",
+    l_session: "Session", l_session_p: "Your Earth Engine project, language and test folder (MONITOR_DEV).", l_session_w: "cell 0 form",
+    camps: "Registered campaigns", camps_lead: "Read from the registry on GitHub by cell 0 of every notebook.",
+    th_id: "Campaign", th_region: "Region", th_product: "Product", th_sensor: "Sensor", th_per: "Periodicity", th_years: "Years", th_status: "Status",
+    monthly: "monthly", yearly: "yearly", monitor: "monitor", collection: "collection", active: "active",
+    add: "Map a new region", add_steps: [
+      "Have an Earth Engine project and the asset with the fire regions of the area.",
+      "Open <b>90_nova_campanha</b>, fill region, sensors, years and filters, and click Check.",
+      "Save: the GitHub button opens the file ready to become a pull request; or keep it in your bucket.",
+      "Join the team's group and use notebooks 00 to 07 with the new campaign."],
+    access: "Access", access_p: "Access to the bucket and to Earth Engine comes from the catalog's Google Group. Ask to join it; no password or key goes around in notebooks or slides.",
+    foot_pypi: "Package on PyPI", foot_reg: "Campaign registry", foot_v: "Built from {v}."
+  },
+  es: {
+    title: "Catálogo de Fuego · biblioteca de Colabs",
+    lead: "Un notebook por etapa, los mismos para cualquier región. Elija la campaña en la celda 0 y el catálogo hace el resto en Earth Engine y Cloud Storage.",
+    start: "Empezar por el panel de la campaña", repo: "Código en GitHub",
+    lib: "La biblioteca", lib_lead: "Empiece cada día por el 00: revisa el acceso y muestra lo que ya existe y qué notebook sigue.",
+    open: "Abrir en Colab", modules: "Módulos", role: "Quién lo usa",
+    roles: { todos: "todos", operador: "operador", revisor: "revisor", coordenador: "coordinación" },
+    layers: "Qué es código y qué es configuración",
+    l_module: "Módulo", l_module_p: "Código M0–M9, interfaces, tema, textos pt/en/es y parámetros por defecto.", l_module_w: "paquete mapbiomas-fire-catalog (PyPI)",
+    l_campaign: "Campaña", l_campaign_p: "Región, sensores, periodicidad, asset de regiones, carpetas en GEE y GCS, filtros del M7.", l_campaign_w: "network/catalog/campaigns (un JSON por campaña)",
+    l_session: "Sesión", l_session_p: "Su proyecto Earth Engine, idioma y carpeta de prueba (MONITOR_DEV).", l_session_w: "formulario de la celda 0",
+    camps: "Campañas registradas", camps_lead: "Leídas del registro en GitHub por la celda 0 de cada notebook.",
+    th_id: "Campaña", th_region: "Región", th_product: "Producto", th_sensor: "Sensor", th_per: "Periodicidad", th_years: "Años", th_status: "Estado",
+    monthly: "mensual", yearly: "anual", monitor: "monitor", collection: "colección", active: "activa",
+    add: "Mapear una región nueva", add_steps: [
+      "Tenga un proyecto Earth Engine y el asset con las regiones de fuego del área.",
+      "Abra <b>90_nova_campanha</b>, complete región, sensores, años y filtros y haga clic en Revisar.",
+      "Guarde: el botón de GitHub abre el archivo listo para ser un pull request; o guárdelo en su bucket.",
+      "Ingrese al grupo del equipo y use los notebooks 00 a 07 eligiendo la campaña nueva."],
+    access: "Acceso", access_p: "El acceso al bucket y a Earth Engine viene del Google Group del catálogo. Pida ingresar; ninguna contraseña o llave circula en notebooks o diapositivas.",
+    foot_pypi: "Paquete en PyPI", foot_reg: "Registro de campañas", foot_v: "Generado a partir de {v}."
+  }
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let lang = "pt";
+try { lang = localStorage.getItem("fc-lang") || new URLSearchParams(location.search).get("lang") || (navigator.language || "pt").slice(0, 2); } catch (e) {}
+if (!T[lang]) lang = "pt";
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const first = DATA.notebooks[0];
+  const start = $("#start"); start.href = first.colab_url; start.textContent = t.start + " →";
+  const cards = DATA.notebooks.map((n, i) => `<li class="${i === 0 ? "start" : ""}">
+      <div class="head"><span class="num">${esc(n.name.slice(0, 2))}</span><b>${esc(n.texts[lang][0])}</b></div>
+      <div class="meta"><span>${esc(t.modules)}: ${esc(n.modules)}</span><span>${esc(t.role)}: ${esc(t.roles[n.role] || n.role)}</span></div>
+      <div class="desc">${esc(n.texts[lang][1])}</div>
+      <a class="open" href="${esc(n.colab_url)}" target="_blank" rel="noopener">${esc(t.open)} ↗</a></li>`).join("");
+  const rows = DATA.campaigns.map(c => `<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.label.split(" - ")[0])}</td>
+      <td>${esc(t[c.source] || c.source)} · ${esc(c.campaign)}</td><td>${esc(c.sensors.join(", "))}</td>
+      <td>${esc(t[c.periodicity] || c.periodicity)}</td><td>${c.year_start}–${c.year_end}</td>
+      <td><span class="chip">${esc(t[c.status] || c.status)}</span></td></tr>`).join("");
+  const layer = k => `<div class="layer"><b>${esc(t["l_" + k])}</b><p>${esc(t["l_" + k + "_p"])}</p><small><code>${esc(t["l_" + k + "_w"])}</code></small></div>`;
+  $("#main").innerHTML = `
+    <h2>${esc(t.lib)}</h2><p class="lead">${esc(t.lib_lead)}</p><ol class="lib">${cards}</ol>
+    <h2>${esc(t.layers)}</h2><div class="layers">${layer("module")}${layer("campaign")}${layer("session")}</div>
+    <h2>${esc(t.camps)}</h2><p class="lead">${esc(t.camps_lead)}</p>
+    <div class="scroll"><table><thead><tr><th>${t.th_id}</th><th>${t.th_region}</th><th>${t.th_product}</th><th>${t.th_sensor}</th><th>${t.th_per}</th><th>${t.th_years}</th><th>${t.th_status}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <h2>${esc(t.add)}</h2><ol class="how">${t.add_steps.map(s => `<li>${s}</li>`).join("")}</ol>
+    <h2>${esc(t.access)}</h2><p class="lead">${esc(t.access_p)}</p>`;
+  $("#foot").innerHTML = `<a href="https://pypi.org/project/mapbiomas-fire-catalog/" target="_blank" rel="noopener">${esc(t.foot_pypi)}</a>
+    <a href="https://github.com/mapbiomas/brazil-fire/tree/main/network/catalog/campaigns" target="_blank" rel="noopener">${esc(t.foot_reg)}</a>
+    <span>${esc(t.foot_v.replace("{v}", DATA.version))}</span>`;
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("fc-lang", lang); } catch (e) {} render(); }));
+render();
+</script>
+</body>
+</html>
