@@ -102,6 +102,8 @@ def m0_cell(campaign, choices):
     return form("m0", f"""#@title 0 · Connect and configure
 #@markdown Campaign (country and product) to run:
 CAMPAIGN = '{campaign['id']}'  #@param [{options}]
+#@markdown Campaign folder (empty = the campaign's own, e.g. MONITOR_01). Type MONITOR_DEV to test without touching the official folder:
+CAMPAIGN_FOLDER = ''  #@param {{type:"string"}}
 #@markdown Language of the interface:
 LANGUAGE = '{language}'  #@param [{languages}]
 #@markdown Earth Engine project that runs the tasks (your account needs access to it):
@@ -143,7 +145,8 @@ for name in [m for m in sys.modules if m.split('.')[0] == 'fire_catalog' or re.m
 import fire_catalog
 from fire_catalog.start import start
 print('MapBiomas Fire Catalog', fire_catalog.__version__)
-session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET)
+session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET,
+                campaign_folder=CAMPAIGN_FOLDER)
 """)
 
 
