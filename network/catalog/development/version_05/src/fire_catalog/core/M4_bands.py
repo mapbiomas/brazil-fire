@@ -1,10 +1,10 @@
 """Band picker of the M4 wizard: reduction first, then bands in spectral order.
 
-    Reduction   [QualityMosaic] [Median] [Mean]     Sensor [S2] [Landsat]   [ ] INPE buffer
-    Quality     NBR · minimum   (change)
+    Reduction   [minNBR] [QualityMosaic] [Median] [Mean]   [ ] INPE buffer
+    Quality     NBR · minimum   (change)          (only with QualityMosaic)
     Bands       BLUE GREEN RED NIR SWIR1 SWIR2 | NBR NDVI ... | DAYOFYEAR
 
-Default: QualityMosaic of the minimum NBR with red, nir, swir1 and swir2 (the monitor
+Default: minNBR, the quality mosaic of the minimum NBR, with red, nir, swir1 and swir2 (the monitor
 suggestion). While the quality band is being changed, the band pills choose the quality
 band instead (one click picks it and the pills go back to choosing bands).
 
@@ -22,11 +22,11 @@ from M_lang import L
 SPECTRAL = ["coastal", "blue", "green", "red", "rededge1", "rededge2", "rededge3", "nir", "nir2", "swir1", "swir2"]
 LAST = ["dayofyear"]
 DEFAULT_BANDS = ("red", "nir", "swir1", "swir2")
-REDUCTIONS = [("QualityMosaic", "quality"), ("Median", "median"), ("Mean", "mean")]
+REDUCTIONS = [("minNBR", "minnbr"), ("QualityMosaic", "quality"), ("Median", "median"), ("Mean", "mean")]
 
 # Standard recipes: one click sets the reduction, the bands and the network.
 # "free" keeps whatever is chosen by hand.
-_RECIPE = {"reduction": "quality", "quality": "nbr", "sense": "min", "buffer": False,
+_RECIPE = {"reduction": "minnbr", "quality": "nbr", "sense": "min", "buffer": False,
            "bands": DEFAULT_BANDS, "layers": "7, 14, 7, 14, 7"}
 STANDARDS = {
     "annual": dict(_RECIPE, period="anual"),
@@ -145,8 +145,10 @@ class BandPicker:
         sensor = checked[0][0] if checked else ("sentinel2" if "sentinel2" in self.sensors else self.sensors[0])
         mosaic = checked[0][1] if checked else ("minnbr" if "minnbr" in self.mosaics or not self.mosaics else self.mosaics[0])
         reduction, quality, sense, buffer = parse_mosaic(mosaic)
+        if (reduction, quality, sense) == ("quality", "nbr", "min"):
+            reduction = "minnbr"  # the usual quality mosaic has its own button
         if reduction not in dict((v, n) for n, v in REDUCTIONS):
-            reduction, quality, sense = "quality", "nbr", "min"
+            reduction, quality, sense = "minnbr", "nbr", "min"
         bands = {k[3] for k in checked if k[0] == sensor and k[1] == mosaic} or set(DEFAULT_BANDS)
         return {"sensor": sensor, "reduction": reduction, "quality": quality or "nbr", "sense": sense or "min",
                 "buffer": buffer, "bands": bands}

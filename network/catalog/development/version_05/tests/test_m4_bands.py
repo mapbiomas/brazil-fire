@@ -35,7 +35,7 @@ def test_parse_and_build_mosaic_ids():
 def test_default_is_min_nbr_quality_mosaic_with_red_nir_swir():
     t = FakeTrainer()
     p = mb.BandPicker(t)
-    assert p.reduction.value == "quality" and p.mosaic == "minnbr"
+    assert p.reduction.value == "minnbr" and p.mosaic == "minnbr" and p.quality_row.layout.display == "none"
     assert checked(t) == [("sentinel2", "minnbr", b) for b in ("nir", "red", "swir1", "swir2")]
     assert list(p.pills)[:6] == ["blue", "green", "red", "nir", "swir1", "swir2"]
     assert "fc-band-blue" in p.pills["blue"]._dom_classes
@@ -46,7 +46,7 @@ def test_reduction_and_buffer_move_the_same_bands():
     p = mb.BandPicker(t)
     p.reduction.value = "median"
     assert {k[1] for k in checked(t)} == {"median"} and p.quality_row.layout.display == "none"
-    p.reduction.value = "quality"
+    p.reduction.value = "minnbr"
     p.buffer.value = True
     assert {k[1] for k in checked(t)} == {"minnbr_buffer"}
     p.pills["blue"].value = True
@@ -57,6 +57,8 @@ def test_pills_pick_the_quality_band_for_a_moment():
     t = FakeTrainer()
     changes = []
     p = mb.BandPicker(t, on_change=lambda: changes.append(1))
+    p.reduction.value = "quality"
+    assert p.quality_row.layout.display == "" and p.mosaic == "minnbr"
     p.change_quality.click()
     assert p.quality_mode and "fc-bands-quality" in p.pill_row._dom_classes
     p.pills["ndvi"].value = True          # chooses NDVI as quality band, does not add the band
