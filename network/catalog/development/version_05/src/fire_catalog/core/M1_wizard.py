@@ -116,6 +116,11 @@ class M1Wizard:
         return False  # already moved to the result
 
 
+    def run(self):
+        """Start the heavy step from its own notebook cell (``ui_m1.run()``)."""
+        return self.wiz.run()
+
+
 def run_m1(years=None):
     """M1 in one cell: choose months, check the estimate, export, see the result."""
     from M1_export_ui import ExportDispatcherUI
@@ -127,5 +132,6 @@ def run_m1(years=None):
     grid = [c for c in grid if not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
     app = M1Wizard(dispatcher)
     app.wiz.set_page(0, PipelineStepUI.get_status_css(), *grid, dispatcher.log_output)
+    app.wiz.run_in_cell("ui_m1.run()")
     app.wiz.display()
     return app

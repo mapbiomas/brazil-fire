@@ -98,11 +98,17 @@ class M5Wizard:
         return True
 
 
+    def run(self):
+        """Start the heavy step from its own notebook cell (``ui_m5.run()``)."""
+        return self.wiz.run()
+
+
 def run_m5(years=None, periodicity_active=None, n_workers=None):
     """M5 in one cell: choose, check the plan, classify with the live map."""
     from M0_auth_config import CONFIG
     from M5_classifier import _auto_workers
     app = M5Wizard(build_ui(years, periodicity_active), workers=n_workers or _auto_workers(),
                    campaign=CONFIG.get("campaign"))
+    app.wiz.run_in_cell("ui_m5.run()")
     app.wiz.display()
     return app

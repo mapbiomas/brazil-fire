@@ -194,6 +194,29 @@ from M6_wizard import run_m6
 ui_m6 = run_m6()"""
 
 
+# Heavy work starts from its own cell, under the interface: a button callback does not keep
+# Colab busy, so its output gets lost and the runtime goes idle after hours.
+RUN_CELL_PREFIX = "# ▶ Run "
+RUN_CELLS = {
+    "ui_m1 = run_m1(": ("M1", "send the chosen exports to Earth Engine", "ui_m1"),
+    "ui_m2 = run_m2(": ("M2", "assemble the chosen COGs", "ui_m2"),
+    "ui_m4 = run_m4(": ("M4", "train the model", "ui_m4"),
+    "ui_m5 = run_m5(": ("M5", "classify the planned tiles", "ui_m5"),
+    "ui_m6 = run_m6(": ("M6", "publish the chosen groups", "ui_m6"),
+}
+
+
+def run_cell_for(source):
+    """The trigger cell that goes under an interface cell, or None."""
+    hit = next((v for k, v in RUN_CELLS.items() if k in source), None)
+    if hit is None:
+        return None
+    module, what, var = hit
+    return (f"{RUN_CELL_PREFIX}{module}: {what} (choose in the interface above first).\n"
+            f"# Keep this cell running until it ends; it can be run again, finished items are skipped.\n"
+            f"{var}.run()")
+
+
 # Module cells rewritten to the step-by-step interfaces (v05 redesign).
 # (prefix of the old or current cell, new source builder or None to drop the cell)
 MODULE_CELLS = [
@@ -212,6 +235,7 @@ MODULE_CELLS = [
     ("# 3. M6 Scheduling Interface", lambda _s: M6_CELL),
     ("# M6 in steps:", lambda _s: M6_CELL),
     ("# 2. M6 Publish", None),
+    (RUN_CELL_PREFIX, None),  # regenerated under each interface cell
 ]
 
 
@@ -223,7 +247,12 @@ def modernize(cells):
         if rule is None:
             out.append(cell)
         elif rule[1] is not None:
-            out.append(dict(cell, source=lines(rule[1](source)), outputs=[], execution_count=None))
+            new = rule[1](source)
+            out.append(dict(cell, source=lines(new), outputs=[], execution_count=None))
+            run = run_cell_for(new)
+            if run:
+                out.append({"cell_type": "code", "metadata": {}, "source": lines(run),
+                            "outputs": [], "execution_count": None})
     return out
 
 

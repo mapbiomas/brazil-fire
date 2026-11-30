@@ -131,6 +131,11 @@ class M2Wizard:
         return False  # already moved to the result
 
 
+    def run(self):
+        """Start the heavy step from its own notebook cell (``ui_m2.run()``)."""
+        return self.wiz.run()
+
+
 def run_m2(years=None):
     """M2 in one cell: choose mosaics, check the estimate, assemble the COGs, see the result."""
     from M2_mosaic_ui import MosaicAssemblerUI
@@ -141,5 +146,6 @@ def run_m2(years=None):
             if c is not None and not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
     app = M2Wizard(assembler)
     app.wiz.set_page(0, PipelineStepUI.get_status_css(), *keep)
+    app.wiz.run_in_cell("ui_m2.run()")
     app.wiz.display()
     return app

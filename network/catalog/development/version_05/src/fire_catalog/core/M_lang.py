@@ -686,6 +686,10 @@ class L:
     BRAND_SUPPORT = "Support"
     BRAND_GOOGLE_TOOLS = "Google tools we use: Google Earth Engine (mosaics, classification, publishing and the Code Editor scripts) · Google Cloud Storage (transit to GEE, COGs, samples, models and results) · Google Colab (managing the processing routines) · Cloud Score+ (Sentinel-2 cloud mask) · Google Groups (team access) · Google Sites (project pages) · Google Workspace (email, Drive and team documents)"
     BRAND_IAMAP_TITLE = "Instituto de Apoio ao MapBiomas (IAMap)"
+    W_RUN_IN_CELL = "To {action}, run the next cell"
+    W_RUN_EMPTY = "Nothing selected: choose in the interface above, then run this cell again."
+    W_RUN_DONE = "Done. The result is in the interface above."
+    W_RUN_NOTHING = "Nothing to run here."
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -765,6 +769,10 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "W_RUN_IN_CELL": "Para {action}, ejecuta la celda siguiente",
+    "W_RUN_EMPTY": "Nada seleccionado: elige en la interfaz de arriba y vuelve a ejecutar esta celda.",
+    "W_RUN_DONE": "Listo. El resultado está en la interfaz de arriba.",
+    "W_RUN_NOTHING": "Nada que ejecutar aquí.",
     "BRAND_IAMAP_TITLE": "Instituto de Apoio ao MapBiomas (IAMap)",
     "BRAND_GOOGLE_TOOLS": "Herramientas de Google que usamos: Google Earth Engine (mosaicos, clasificación, publicación y los scripts del Code Editor) · Google Cloud Storage (tránsito hacia GEE, COGs, muestras, modelos y resultados) · Google Colab (gestión de las rutinas de procesamiento) · Cloud Score+ (máscara de nubes de Sentinel-2) · Google Groups (acceso de los equipos) · Google Sites (páginas del proyecto) · Google Workspace (correo, Drive y documentos del equipo)",
     "BRAND_SUPPORT": "Apoyo",
@@ -1455,6 +1463,10 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "W_RUN_IN_CELL": "Para {action}, rode a próxima célula",
+    "W_RUN_EMPTY": "Nada selecionado: escolha na interface acima e rode esta célula de novo.",
+    "W_RUN_DONE": "Pronto. O resultado está na interface acima.",
+    "W_RUN_NOTHING": "Nada para rodar aqui.",
     "BRAND_IAMAP_TITLE": "Instituto de Apoio ao MapBiomas (IAMap)",
     "BRAND_GOOGLE_TOOLS": "Ferramentas do Google que usamos: Google Earth Engine (mosaicos, classificação, publicação e os scripts do Code Editor) · Google Cloud Storage (trânsito para o GEE, COGs, amostras, modelos e resultados) · Google Colab (gerenciamento das rotinas de processamento) · Cloud Score+ (máscara de nuvens do Sentinel-2) · Google Groups (acesso das equipes) · Google Sites (páginas do projeto) · Google Workspace (e-mail, Drive e documentos da equipe)",
     "BRAND_SUPPORT": "Apoio",

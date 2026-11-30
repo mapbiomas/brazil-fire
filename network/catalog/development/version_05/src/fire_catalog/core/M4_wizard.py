@@ -186,8 +186,14 @@ class M4Wizard:
         return True  # move on to Compare
 
 
+    def run(self):
+        """Start the heavy step from its own notebook cell (``ui_m4.run()``)."""
+        return self.wiz.run()
+
+
 def run_m4():
     """M4 in one cell: samples, bands and network, live training, comparison."""
     app = M4Wizard(build_trainer())
+    app.wiz.run_in_cell("ui_m4.run()")
     app.wiz.display()
     return app

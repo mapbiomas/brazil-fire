@@ -34,6 +34,9 @@ _CSS = """
 .fc-root .fc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .fc-root .fc-card.fc-on { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-soft); }
 .fc-root .fc-nav { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; }
+.fc-root .fc-cellhint { background: var(--green-soft); color: var(--green-ink); border: 1px solid var(--green);
+  border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.fc-root .fc-cellhint code { background: transparent; color: inherit; font-weight: 700; }
 .fc-root .fc-hover { position: relative; display: block; cursor: help; }
 .fc-root .fc-hover .fc-tip { display: none; position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 10; width: 300px;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
@@ -159,6 +162,12 @@ def card_html(title, body="", chip=None, selected=False):
     return f"<div class='{cls}'>{top}{small}</div>"
 
 
+def cell_hint_html(label, call):
+    """'▶ Run the next cell: ui_m2.run()' next to Back, where the button used to be."""
+    text = getattr(L, "W_RUN_IN_CELL", "To {action}, run the next cell").format(action=label[:1].lower() + label[1:])
+    return (f"<div class='fc-cellhint'>▶ {html.escape(text)}: <code>{html.escape(call)}</code></div>")
+
+
 class Wizard:
     """Header, step bar, live summary, one page per step and Back / Next / main action."""
 
@@ -177,11 +186,15 @@ class Wizard:
         self.back = widgets.Button(description=L.BACK, icon="arrow-left")
         self.next = widgets.Button(icon="arrow-right", button_style="primary", layout=widgets.Layout(width="auto"))
         self.action = widgets.Button(button_style="success", layout=widgets.Layout(width="auto"))
+        # Heavy work runs from its own notebook cell (``app.run()``): a widget callback does not
+        # keep Colab busy, loses its output and the runtime goes idle after hours.
+        self.cell_hint = widgets.HTML()
+        self.cell_call = None
         self.details = widgets.Output()
         self.details_box = widgets.Accordion(children=[self.details])
         self.details_box.set_title(0, getattr(L, "DETAILS", "Details"))
         self.details_box.selected_index = None
-        nav = widgets.HBox([self.back, widgets.HTML(layout=widgets.Layout(flex="1")), self.action, self.next])
+        nav = widgets.HBox([self.back, widgets.HTML(layout=widgets.Layout(flex="1")), self.cell_hint, self.action, self.next])
         nav.add_class("fc-nav")
         self.root = widgets.VBox([style_widget(), widgets.HTML(f"<style>{_CSS}</style>"), self.header, self.stepper,
                                   self.summary, *self.pages, nav, self.details_box,
@@ -201,10 +214,40 @@ class Wizard:
         self._enter[index] = callback
 
     def set_action(self, index, label, callback, then_next=True):
-        """Main button of a step (verb + number). ``then_next`` moves on after it runs."""
+        """Main action of a step (verb + number). ``then_next`` moves on after it runs.
+
+        With ``run_in_cell(call)`` set, the step shows which cell to run instead of a button.
+        """
         self._actions[index] = (label, callback, then_next)
         if index == self.stepper.value:
             self._show(run_enter=False)
+
+    def run_in_cell(self, call):
+        """Heavy actions start from the next notebook cell (``call``, e.g. ``ui_m2.run()``)."""
+        self.cell_call = call
+        self._show(run_enter=False)
+
+    def run(self):
+        """Run the main action from a notebook cell, so Colab stays busy while it works."""
+        if not self._actions:
+            print(getattr(L, "W_RUN_NOTHING", "Nothing to run here."))
+            return None
+        index = min(self._actions)
+        label, callback, then_next = self._actions[index]
+        print(f"▶ {label}")
+        self.action.disabled = True
+        try:
+            result = callback()
+        finally:
+            self.action.disabled = False
+        if result is False:
+            print("⚠ " + getattr(L, "W_RUN_EMPTY", "Nothing selected: choose in the interface above, then run this cell again."))
+            self.go(index)
+            return result
+        if then_next:
+            self.go(index + 1)
+        print("✓ " + getattr(L, "W_RUN_DONE", "Done. The result is in the interface above."))
+        return result
 
     def set_summary(self, parts):
         self.summary.value = summary_html(parts)
@@ -230,9 +273,13 @@ class Wizard:
         self.back.disabled = index == 0
         last = index == len(self.steps) - 1
         action = self._actions.get(index)
-        self.action.layout.display = "" if action else "none"
+        by_cell = bool(action and self.cell_call)
+        self.action.layout.display = "" if action and not by_cell else "none"
+        self.cell_hint.layout.display = "" if by_cell else "none"
         if action:
             self.action.description = action[0]
+        if by_cell:
+            self.cell_hint.value = cell_hint_html(action[0], self.cell_call)
         self.next.layout.display = "none" if (last or action) else ""
         if not last:
             self.next.description = f"{getattr(L, 'NEXT', 'Next')}: {self.steps[index + 1]}"

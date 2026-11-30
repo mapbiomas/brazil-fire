@@ -127,8 +127,14 @@ class M6Wizard:
         return True  # move on to the dashboard
 
 
+    def run(self):
+        """Start the heavy step from its own notebook cell (``ui_m6.run()``)."""
+        return self.wiz.run()
+
+
 def run_m6():
     """M6 in one cell: choose what is ready, check, publish, see the dashboard."""
     app = M6Wizard(build_ui())
+    app.wiz.run_in_cell("ui_m6.run()")
     app.wiz.display()
     return app

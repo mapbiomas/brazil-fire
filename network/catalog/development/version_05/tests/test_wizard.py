@@ -62,3 +62,30 @@ def test_iamap_is_a_wordmark_supporter():
     assert "Instituto de Apoio ao MapBiomas (IAMap)" in footer
     assert footer.index("IPAM_Amazonia") < footer.index("MapBiomas_") < footer.index("IAMap</span>")
     assert footer.index("IAMap</span>") < footer.index("EcoStage") < footer.index("Google.png")
+
+
+def test_heavy_action_runs_from_its_own_cell():
+    wiz = wz.Wizard("T", "s", ["a", "b", "c"])
+    calls = []
+    wiz.set_action(1, "Assemble 3 COGs", lambda: calls.append(1))
+    wiz.run_in_cell("ui_m2.run()")
+    wiz.go(1)
+    assert wiz.action.layout.display == "none" and wiz.cell_hint.layout.display == ""
+    assert "ui_m2.run()" in wiz.cell_hint.value and "assemble 3 COGs" in wiz.cell_hint.value
+    wiz.go(0)
+    wiz.run()  # from the cell, whatever step is on screen
+    assert calls == [1] and wiz.step == 2
+
+
+def test_cell_run_with_nothing_chosen_goes_back_to_the_choice(capsys):
+    wiz = wz.Wizard("T", "s", ["a", "b", "c"])
+    wiz.set_action(1, "Train", lambda: False)
+    wiz.run_in_cell("ui_m4.run()")
+    assert wiz.run() is False and wiz.step == 1
+    assert "⚠" in capsys.readouterr().out
+
+
+def test_without_a_cell_the_button_stays():
+    wiz = wz.Wizard("T", "s", ["a", "b"])
+    wiz.set_action(0, "Go", lambda: True)
+    assert wiz.action.layout.display == "" and wiz.cell_hint.layout.display == "none"
