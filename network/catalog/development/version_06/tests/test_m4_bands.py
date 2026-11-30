@@ -57,12 +57,16 @@ def test_pills_pick_the_quality_band_for_a_moment():
     t = FakeTrainer()
     changes = []
     p = mb.BandPicker(t, on_change=lambda: changes.append(1))
-    p.reduction.value = "quality"
-    assert p.quality_row.layout.display == "" and p.mosaic == "minnbr"
-    p.change_quality.click()
+    p.reduction.value = "quality"                # goes straight to picking the quality band
+    assert p.quality_row.layout.display == "" and p.mosaic == "minnbr" and p.change_quality.description == "NBR …"
     assert p.quality_mode and "fc-bands-quality" in p.pill_row._dom_classes
     p.pills["ndvi"].value = True          # chooses NDVI as quality band, does not add the band
     assert not p.quality_mode and p.quality_band == "ndvi" and not p.pills["ndvi"].value
+    assert p.change_quality.description == "NDVI"
+    p.change_quality.click()                     # the quality pill reopens the choice
+    assert p.quality_mode
+    p.change_quality.click()
+    assert not p.quality_mode
     p.sense.value = "max"
     assert p.mosaic == "maxndvi" and checked(t) == []
     assert "maxndvi" in p.status.value and changes

@@ -1,12 +1,13 @@
 """Band picker of the M4 wizard: reduction first, then bands in spectral order.
 
     Reduction   [minNBR] [QualityMosaic] [Median] [Mean]   [ ] INPE buffer
-    Quality     NBR · minimum   (change)          (only with QualityMosaic)
+    Quality     (NBR) minimum / maximum            (only with QualityMosaic; click NBR to change it)
     Bands       BLUE GREEN RED NIR SWIR1 SWIR2 | NBR NDVI ... | DAYOFYEAR
 
 Default: minNBR, the quality mosaic of the minimum NBR, with red, nir, swir1 and swir2 (the monitor
 suggestion). While the quality band is being changed, the band pills choose the quality
-band instead (one click picks it and the pills go back to choosing bands).
+band instead (one click picks it and the pills go back to choosing bands). Choosing
+QualityMosaic starts there; clicking the quality pill starts it again.
 
 The picker only writes the checkboxes of ``ModelTrainerUI.band_chk_map`` (keys
 ``(sensor, mosaic, period, band)``), so training keeps reading the same structure. A
@@ -98,8 +99,9 @@ class BandPicker:
                                            style={"button_width": "auto"})
         self.buffer = widgets.Checkbox(value=start["buffer"], description=L.M4B_BUFFER, indent=False)
         self.quality_band = start["quality"]
-        self.quality_label = widgets.HTML()
-        self.change_quality = widgets.Button(description=L.M4B_CHANGE_QUALITY, icon="pencil", layout=widgets.Layout(width="auto"))
+        # The quality band is shown as its own pill; clicking it lets the band pills pick another one.
+        self.change_quality = widgets.Button(layout=widgets.Layout(width="auto"), tooltip=L.M4B_PICK_QUALITY)
+        self.change_quality.add_class("fc-band")
         self.hint = widgets.HTML()
         self.status = widgets.HTML()
 
@@ -123,7 +125,7 @@ class BandPicker:
                                 layout=widgets.Layout(align_items="center", flex_flow="row wrap"))
         self.sensor_row = labelled(L.M4B_SENSOR, self.sensor)
         self.sensor_row.layout.display = "" if len(self.sensors) > 1 else "none"
-        self.quality_row = labelled(L.M4B_QUALITY, self.quality_label, self.sense, self.change_quality)
+        self.quality_row = labelled(L.M4B_QUALITY, self.change_quality, self.sense)
         self.box = widgets.VBox([
             widgets.HTML(f"<style>{CSS}</style>"),
             labelled(L.M4B_REDUCTION, self.reduction, self.buffer),
@@ -133,8 +135,9 @@ class BandPicker:
             self.hint,
             self.status,
         ])
-        for w in (self.sensor, self.reduction, self.sense, self.buffer):
+        for w in (self.sensor, self.sense, self.buffer):
             w.observe(lambda _c: None if self._syncing else self.apply(), names="value")
+        self.reduction.observe(self._on_reduction, names="value")
         self.change_quality.on_click(lambda _b: self.set_quality_mode(not self.quality_mode))
         self.apply()
 
@@ -175,6 +178,16 @@ class BandPicker:
             self.pill_row.remove_class("fc-bands-quality")
         self.apply()
 
+    def _on_reduction(self, change):
+        if self._syncing:
+            return
+        if change["new"] == "quality":
+            self.set_quality_mode(True)  # choosing QualityMosaic goes straight to picking its band
+        else:
+            self.quality_mode = False
+            self.pill_row.remove_class("fc-bands-quality")
+            self.apply()
+
     def _on_pill(self, band, change):
         if self._syncing:
             return
@@ -193,8 +206,7 @@ class BandPicker:
         """Show the state and write it to the trainer's checkboxes."""
         quality = self.reduction.value == "quality"
         self.quality_row.layout.display = "" if quality else "none"
-        self.quality_label.value = f"<b>{html.escape(self.quality_band.upper())}</b>"
-        self.change_quality.description = L.M4B_DONE_QUALITY if self.quality_mode else L.M4B_CHANGE_QUALITY
+        self.change_quality.description = self.quality_band.upper() + (" …" if self.quality_mode else "")
         self.buffer.layout.display = "" if any(m.endswith("_buffer") for m in self.mosaics) or self.buffer.value else "none"
         available = self.available()
         for band, pill in self.pills.items():
