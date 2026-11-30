@@ -22,7 +22,7 @@ from pathlib import Path
 
 VERSION_DIR = Path(__file__).resolve().parents[1]
 NOTEBOOKS = VERSION_DIR / "notebooks"
-CAMPAIGNS = VERSION_DIR / "src" / "fire_catalog" / "campaigns"
+CAMPAIGNS = VERSION_DIR.parents[1] / "campaigns"  # shared registry (network/catalog/campaigns)
 REPO_SUBDIR = "network/catalog/development/version_06"
 PACKAGE = "mapbiomas-fire-catalog"
 
@@ -89,6 +89,8 @@ VERSION = ''  #@param {type:"string"}
 TEST_BRANCH = ''  #@param {type:"string"}
 #@markdown Google Cloud Storage bucket of the catalog:
 GCS_BUCKET = 'mapbiomas-fire'  #@param {type:"string"}
+#@markdown Campaign registry (empty = network/catalog/campaigns on GitHub). Also github@<branch>, gs://bucket/prefix or a URL; several separated by commas:
+CAMPAIGNS_SOURCE = ''  #@param {type:"string"}
 """
 
 M0_MD = """## [M0] — Connect and configure
@@ -102,8 +104,8 @@ def m0_cell(campaign, choices):
     options = ", ".join(f'"{c}"' for c in choices)
     languages = ", ".join(f'"{label}"' for label in LANGUAGE_LABELS.values())
     return form("m0", f"""#@title 0 · Connect and configure
-#@markdown Campaign (country and product) to run:
-CAMPAIGN = '{campaign['id']}'  #@param [{options}]
+#@markdown Campaign (country and product) to run. A campaign that is not in the list can be typed:
+CAMPAIGN = '{campaign['id']}'  #@param [{options}] {{allow-input: true}}
 #@markdown Campaign folder (empty = the campaign's own, e.g. MONITOR_01). Type MONITOR_DEV to test without touching the official folder:
 CAMPAIGN_FOLDER = ''  #@param {{type:"string"}}
 #@markdown Language of the interface:
@@ -115,6 +117,7 @@ import re, subprocess, sys
 VERSION = globals().get('VERSION', '')  # set in "Advanced settings", if someone asked
 TEST_BRANCH = globals().get('TEST_BRANCH', '')
 GCS_BUCKET = globals().get('GCS_BUCKET', 'mapbiomas-fire')
+CAMPAIGNS_SOURCE = globals().get('CAMPAIGNS_SOURCE', '') or (f'github@{{TEST_BRANCH.strip()}}' if TEST_BRANCH.strip() else '')
 
 FROM_GITHUB = 'git+https://github.com/mapbiomas/brazil-fire.git@{{}}#subdirectory={REPO_SUBDIR}'
 def pip_install(package):
@@ -148,7 +151,7 @@ import fire_catalog
 from fire_catalog.start import start
 print('MapBiomas Fire Catalog', fire_catalog.__version__)
 session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET,
-                campaign_folder=CAMPAIGN_FOLDER)
+                campaign_folder=CAMPAIGN_FOLDER, campaigns_source=CAMPAIGNS_SOURCE)
 """)
 
 

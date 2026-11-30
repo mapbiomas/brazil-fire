@@ -14,10 +14,26 @@ import os
 from dataclasses import dataclass, field
 
 
+# Snapshot of the shared registry (network/catalog/campaigns/) shipped inside the
+# package, so the catalog still works offline. tools/sync_campaigns.py keeps it equal.
 CAMPAIGNS_DIR = os.path.abspath(
     os.path.join(os.path.dirname(__file__), '..', 'campaigns')
 )
 INDEX_FILE = 'index.json'
+
+# The shared registry lives in the repository, outside any version of the package:
+# a new country or region is a pull request there, not a new package release.
+REPO = 'mapbiomas/brazil-fire'
+REGISTRY_PATH = 'network/catalog/campaigns'
+GITHUB_REGISTRY = 'https://raw.githubusercontent.com/{repo}/{ref}/{path}'
+
+# Where campaigns are read from, in order (a later source overrides an earlier one
+# with the same id). The bundled snapshot is always read first. Set by
+# ``set_registry`` or by the FIRE_CATALOG_CAMPAIGNS environment variable
+# (comma-separated: a folder, an https URL, gs://bucket/prefix or "github[@ref]").
+_SOURCES = []
+LAST_LOAD = {'sources': [], 'errors': []}
+
 
 # Post-processing parameters (M7 ft01-ft03). Values match the presets of the
 # GEE scripts in src/gee; a campaign file may override any of them in "filters".
@@ -125,20 +141,83 @@ class Campaign:
         }
 
 
-def load_campaigns(refresh=False):
-    """Return {campaign_id: Campaign} from the registry directory."""
+def resolve_source(source):
+    """'github' / 'github@branch' -> raw URL of the shared registry; anything else as given."""
+    source = str(source or '').strip()
+    if source == 'github' or source.startswith('github@'):
+        ref = source.partition('@')[2].strip() or 'main'
+        return GITHUB_REGISTRY.format(repo=REPO, ref=ref, path=REGISTRY_PATH)
+    return source.rstrip('/')
+
+
+def set_registry(*sources):
+    """Choose the extra registries read after the bundled snapshot; clears the cache.
+
+    ``set_registry('github')`` reads the registry of the main branch;
+    ``set_registry('github@catalog/version-06', 'gs://my-bucket/campaigns')`` adds a
+    test branch and a private registry kept in a bucket. No argument = bundled only.
+    """
+    _SOURCES[:] = [resolve_source(s) for s in sources if str(s or '').strip()]
+    _CACHE.clear()
+    return list(_SOURCES)
+
+
+def _env_sources():
+    raw = os.environ.get('FIRE_CATALOG_CAMPAIGNS', '')
+    return [resolve_source(s) for s in raw.split(',') if s.strip()]
+
+
+def _read_local(path):
+    with open(path, 'r', encoding='utf-8') as handle:
+        return handle.read()
+
+
+def _read_text(location, timeout=20):
+    """Text of a local file, an http(s) URL or a gs:// object."""
+    if location.startswith(('http://', 'https://')):
+        from urllib.request import urlopen
+        with urlopen(location, timeout=timeout) as response:
+            return response.read().decode('utf-8')
+    if location.startswith('gs://'):
+        from google.cloud import storage
+        bucket, _, name = location[len('gs://'):].partition('/')
+        return storage.Client().bucket(bucket).blob(name).download_as_text()
+    with open(location, 'r', encoding='utf-8') as handle:
+        return handle.read()
+
+
+def _read_source(source, read_text=_read_text):
+    """[campaign dict] from one registry: its index.json names the files to read."""
+    if os.path.isdir(source):
+        names = sorted(n for n in os.listdir(source) if n.endswith('.json') and n != INDEX_FILE)
+        return [json.loads(_read_local(os.path.join(source, n))) for n in names]
+    index = json.loads(read_text(f'{source}/{INDEX_FILE}'))
+    return [json.loads(read_text(f"{source}/{item['id']}.json"))
+            for item in index.get('campaigns', [])]
+
+
+def load_campaigns(refresh=False, read_text=None):
+    """Return {campaign_id: Campaign}: bundled snapshot, then each registry source.
+
+    A source that cannot be read is skipped and noted in ``LAST_LOAD['errors']``,
+    so Colab keeps working with the bundled snapshot when GitHub is unreachable.
+    """
     if not refresh and _CACHE:
         return dict(_CACHE)
-    campaigns = {}
     if not os.path.isdir(CAMPAIGNS_DIR):
         raise FileNotFoundError(f'Campaign registry not found: {CAMPAIGNS_DIR}')
-    for name in sorted(os.listdir(CAMPAIGNS_DIR)):
-        if not name.endswith('.json') or name == INDEX_FILE:
+    campaigns, used, errors = {}, [], []
+    for source in [CAMPAIGNS_DIR] + _env_sources() + list(_SOURCES):
+        try:
+            items = _read_source(source, read_text=read_text or _read_text)
+            found = [Campaign.from_dict(data) for data in items]
+        except Exception as exc:  # unreachable or invalid registry: keep what we have
+            errors.append(f'{source}: {exc}')
             continue
-        path = os.path.join(CAMPAIGNS_DIR, name)
-        with open(path, 'r', encoding='utf-8') as handle:
-            campaign = Campaign.from_dict(json.load(handle))
-        campaigns[campaign.id] = campaign
+        for campaign in found:
+            campaigns[campaign.id] = campaign
+        used.append(source)
+    LAST_LOAD.update(sources=used, errors=errors)
     _CACHE.clear()
     _CACHE.update(campaigns)
     return dict(campaigns)

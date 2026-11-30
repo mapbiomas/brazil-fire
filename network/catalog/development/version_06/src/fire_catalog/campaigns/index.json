@@ -1,9 +1,18 @@
 {
   "campaigns": [
     {
-      "id": "brazil.monitor_01",
-      "label": "Brazil - MONITOR_01",
-      "country": "brazil",
+      "id": "bolivia.collection_02",
+      "label": "Bolivia - COLLECTION_02",
+      "country": "bolivia",
+      "source": "collection",
+      "campaign": "COLLECTION_02",
+      "periodicity": "yearly",
+      "status": "active"
+    },
+    {
+      "id": "bolivia.monitor_01",
+      "label": "Bolivia - MONITOR_01",
+      "country": "bolivia",
       "source": "monitor",
       "campaign": "MONITOR_01",
       "periodicity": "monthly",
@@ -19,45 +28,9 @@
       "status": "active"
     },
     {
-      "id": "bolivia.monitor_01",
-      "label": "Bolivia - MONITOR_01",
-      "country": "bolivia",
-      "source": "monitor",
-      "campaign": "MONITOR_01",
-      "periodicity": "monthly",
-      "status": "active"
-    },
-    {
-      "id": "bolivia.collection_02",
-      "label": "Bolivia - COLLECTION_02",
-      "country": "bolivia",
-      "source": "collection",
-      "campaign": "COLLECTION_02",
-      "periodicity": "yearly",
-      "status": "active"
-    },
-    {
-      "id": "colombia.monitor_01",
-      "label": "Colombia - MONITOR_01",
-      "country": "colombia",
-      "source": "monitor",
-      "campaign": "MONITOR_01",
-      "periodicity": "monthly",
-      "status": "active"
-    },
-    {
-      "id": "colombia.collection_02",
-      "label": "Colombia - COLLECTION_02",
-      "country": "colombia",
-      "source": "collection",
-      "campaign": "COLLECTION_02",
-      "periodicity": "yearly",
-      "status": "active"
-    },
-    {
-      "id": "chile.monitor_01",
-      "label": "Chile - MONITOR_01",
-      "country": "chile",
+      "id": "brazil.monitor_01",
+      "label": "Brazil - MONITOR_01",
+      "country": "brazil",
       "source": "monitor",
       "campaign": "MONITOR_01",
       "periodicity": "monthly",
@@ -73,18 +46,27 @@
       "status": "active"
     },
     {
-      "id": "peru.monitor_01",
-      "label": "Peru - MONITOR_01",
-      "country": "peru",
+      "id": "chile.monitor_01",
+      "label": "Chile - MONITOR_01",
+      "country": "chile",
       "source": "monitor",
       "campaign": "MONITOR_01",
       "periodicity": "monthly",
       "status": "active"
     },
     {
-      "id": "ecuador.monitor_01",
-      "label": "Ecuador - MONITOR_01",
-      "country": "ecuador",
+      "id": "colombia.collection_02",
+      "label": "Colombia - COLLECTION_02",
+      "country": "colombia",
+      "source": "collection",
+      "campaign": "COLLECTION_02",
+      "periodicity": "yearly",
+      "status": "active"
+    },
+    {
+      "id": "colombia.monitor_01",
+      "label": "Colombia - MONITOR_01",
+      "country": "colombia",
       "source": "monitor",
       "campaign": "MONITOR_01",
       "periodicity": "monthly",
@@ -100,9 +82,9 @@
       "status": "active"
     },
     {
-      "id": "paraguay.monitor_01",
-      "label": "Paraguay - MONITOR_01",
-      "country": "paraguay",
+      "id": "ecuador.monitor_01",
+      "label": "Ecuador - MONITOR_01",
+      "country": "ecuador",
       "source": "monitor",
       "campaign": "MONITOR_01",
       "periodicity": "monthly",
@@ -118,6 +100,15 @@
       "status": "active"
     },
     {
+      "id": "paraguay.monitor_01",
+      "label": "Paraguay - MONITOR_01",
+      "country": "paraguay",
+      "source": "monitor",
+      "campaign": "MONITOR_01",
+      "periodicity": "monthly",
+      "status": "active"
+    },
+    {
       "id": "peru.collection_03",
       "label": "Peru - COLLECTION_03",
       "country": "peru",
@@ -127,9 +118,9 @@
       "status": "active"
     },
     {
-      "id": "venezuela.monitor_01",
-      "label": "Venezuela - MONITOR_01",
-      "country": "venezuela",
+      "id": "peru.monitor_01",
+      "label": "Peru - MONITOR_01",
+      "country": "peru",
       "source": "monitor",
       "campaign": "MONITOR_01",
       "periodicity": "monthly",
@@ -142,6 +133,15 @@
       "source": "collection",
       "campaign": "COLLECTION_02",
       "periodicity": "yearly",
+      "status": "active"
+    },
+    {
+      "id": "venezuela.monitor_01",
+      "label": "Venezuela - MONITOR_01",
+      "country": "venezuela",
+      "source": "monitor",
+      "campaign": "MONITOR_01",
+      "periodicity": "monthly",
       "status": "active"
     }
   ]

@@ -36,6 +36,7 @@ TEXTS = {
         "gcs_warn": "O Earth Engine conectou, mas o bucket gs://{bucket} não respondeu com a conta de serviço.",
         "gcs_hint": "Peça para entrar no grupo da conta de serviço. Enquanto isso, as etapas que leem o GCS podem falhar.",
         "gdal": "Instalando GDAL (gdalbuildvrt, gdal_translate) para o M2…",
+        "registry_warn": "Não consegui ler o registro de campanhas em {source}; usando a cópia que vem no pacote.",
         "unknown_campaign": "Campanha “{campaign}” não existe. Disponíveis: {choices}",
     },
     "en": {
@@ -47,6 +48,7 @@ TEXTS = {
         "gcs_warn": "Earth Engine is connected, but gs://{bucket} did not answer with the service account.",
         "gcs_hint": "Ask to join the service-account group. Until then, steps that read GCS may fail.",
         "gdal": "Installing GDAL (gdalbuildvrt, gdal_translate) for M2…",
+        "registry_warn": "Could not read the campaign registry at {source}; using the copy shipped in the package.",
         "unknown_campaign": "Campaign “{campaign}” does not exist. Available: {choices}",
     },
     "es": {
@@ -58,6 +60,7 @@ TEXTS = {
         "gcs_warn": "Earth Engine conectó, pero gs://{bucket} no respondió con la cuenta de servicio.",
         "gcs_hint": "Pida ingresar al grupo de la cuenta de servicio. Mientras tanto, los pasos que leen GCS pueden fallar.",
         "gdal": "Instalando GDAL (gdalbuildvrt, gdal_translate) para el M2…",
+        "registry_warn": "No pude leer el registro de campañas en {source}; uso la copia que viene en el paquete.",
         "unknown_campaign": "La campaña “{campaign}” no existe. Disponibles: {choices}",
     },
 }
@@ -206,12 +209,38 @@ class Session:
         return self
 
 
+DEFAULT_REGISTRY = "github"  # network/catalog/campaigns on the main branch
+
+
+def use_registry(campaigns_source=None):
+    """Point the campaign registry at ``campaigns_source`` (comma-separated, see M_campaigns).
+
+    Empty = the shared registry on GitHub (main). Returns the errors of sources that
+    could not be read; the bundled snapshot is used for those.
+    """
+    from M_campaigns import LAST_LOAD, load_campaigns, set_registry
+    if isinstance(campaigns_source, (list, tuple)):
+        sources = list(campaigns_source)
+    else:
+        sources = [s for s in str(campaigns_source or "").split(",") if s.strip()]
+    set_registry(*(sources or [DEFAULT_REGISTRY]))
+    load_campaigns(refresh=True)
+    return list(LAST_LOAD["errors"])
+
+
 def start(campaign, language="English", gee_project=None, gcs_bucket=None, mosaic_methods=None,
-          install_gdal=True, show=True, campaign_folder=None):
+          install_gdal=True, show=True, campaign_folder=None, campaigns_source=None):
     """Configure the campaign, install GDAL if needed, authenticate and show a status card.
 
     ``campaign_folder`` (e.g. ``MONITOR_DEV``) runs the same campaign under another folder.
+    ``campaigns_source`` chooses the campaign registry (default: GitHub main; also
+    ``github@<branch>``, a folder, an https URL or ``gs://bucket/prefix``).
     """
+    registry_errors = use_registry(campaigns_source)
+    if registry_errors:
+        lang = language_code(language)
+        for error in registry_errors:
+            print("[CAMPAIGNS][WARN]", _t(lang, "registry_warn", source=error.split(": ")[0]))
     if campaign_folder and str(campaign_folder).strip():
         from M_campaigns import with_campaign_folder
         campaign = with_campaign_folder(campaign, campaign_folder)
