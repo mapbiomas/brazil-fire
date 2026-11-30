@@ -136,7 +136,7 @@ def _logo(file, name, site=None, badge=None, height=20, hover=None):
 
 
 def brand_footer_html():
-    """Small footer: MapBiomas Fire logo (UI language) and IPAM, linking to their sites, then the supporters."""
+    """Small footer: IPAM and the MapBiomas Fire logo (UI language), linking to their sites, then the supporters."""
     logo = getattr(L, "BRAND_LOGO_FILE", "MapBiomas_Fire_EN.png")
     name = getattr(L, "BRAND_FIRE_NAME", "MapBiomas Fire")
     ipam = getattr(L, "BRAND_IPAM_TITLE", "IPAM")
@@ -144,8 +144,8 @@ def brand_footer_html():
     support = "".join(_logo(*s) for s in SUPPORTERS)
     return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;"
             f"gap:14px;margin-top:6px'>"
-            + _logo(logo, name, FIRE_SITE, None, 26) + sep
-            + _logo(IPAM_LOGO, ipam, IPAM_SITE, IPAM_GREEN, 20)
+            + _logo(IPAM_LOGO, ipam, IPAM_SITE, IPAM_GREEN, 20) + sep
+            + _logo(logo, name, FIRE_SITE, None, 26)
             + (sep + f"<span style='font-size:11px;color:{TOKENS['muted']}'>{html.escape(getattr(L, 'BRAND_SUPPORT', 'Support'))}</span>"
                + support if support else "")
             + "</div>")
