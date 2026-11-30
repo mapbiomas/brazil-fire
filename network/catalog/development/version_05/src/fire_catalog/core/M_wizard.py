@@ -92,7 +92,8 @@ def estimate_html(headline, line="", detail="", tone="ok"):
 LOGO_BASE = "https://raw.githubusercontent.com/mapbiomas/brazil-fire/main/utils/_base/logos/"
 FIRE_SITE = "https://fogo.mapbiomas.org/"
 IPAM_SITE = "https://ipam.org.br/"
-IPAM_LOGO = "IPAM_Amazonia.png"
+IPAM_LOGO = "variacoes/IPAM_Amazonia_30anos_white.png"  # white, shown on the IPAM green
+IPAM_GREEN = "#00a653"
 
 
 def brand_footer_html():
@@ -106,7 +107,8 @@ def brand_footer_html():
             f"<img src='{LOGO_BASE}{html.escape(logo)}' alt='{html.escape(name)}' style='height:26px;display:block'></a>"
             f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
             f"<a href='{IPAM_SITE}' target='_blank' rel='noopener' title='{html.escape(ipam)}'>"
-            f"<img src='{LOGO_BASE}{IPAM_LOGO}' alt='IPAM' style='height:30px;display:block;border-radius:4px'></a></div>")
+            f"<span style='display:block;background:{IPAM_GREEN};border-radius:6px;padding:4px 8px'>"
+            f"<img src='{LOGO_BASE}{IPAM_LOGO}' alt='IPAM Amazônia' style='height:20px;display:block'></span></a></div>")
 
 
 def card_html(title, body="", chip=None, selected=False):
