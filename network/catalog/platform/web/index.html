@@ -74,7 +74,7 @@ h2 { font-size: 15px; font-weight: 650; margin: 0 0 8px; }
 input[type="search"] { background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; min-width: 0; flex: 1 1 180px; max-width: 280px; }
 
 .list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.4fr) 130px; gap: 14px; align-items: center;
+.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 2fr) 120px; gap: 14px; align-items: center;
   padding: 12px 14px; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
 .row:first-child { border-top: 0; }
 .row:hover { background: var(--sel); }
@@ -82,6 +82,11 @@ input[type="search"] { background: var(--surface); border: 1px solid var(--line)
 .row .name span, .row .meta { color: var(--muted); font-size: 12px; }
 .strip { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
 .strip i { height: 10px; border-radius: 3px; background: var(--line); }
+.strip-values { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; font-size: 10px; text-align: center; margin-top: 1px;
+  font-family: var(--f-mono); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.strip-values span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: help; border-radius: 3px; }
+.strip-values span:hover, .strip-values span:focus-visible { background: var(--sel); }
+.num { font-family: var(--f-mono); font-weight: 700; font-variant-numeric: tabular-nums; background: var(--sel); border-radius: 6px; padding: 1px 8px; cursor: help; }
 .strip-labels { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; font-size: 10px; color: var(--muted); text-align: center; margin-top: 3px; font-family: var(--f-mono); }
 
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
@@ -100,7 +105,7 @@ input[type="search"] { background: var(--surface); border: 1px solid var(--line)
 .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .steps li:first-child { border-top: 0; }
 .steps .id { font-family: var(--f-mono); font-weight: 700; color: var(--muted); }
 .steps li.now .id { color: var(--accent-ink); }
@@ -194,6 +199,7 @@ const T = {
     invite_note: "Exemplo: nenhum e-mail é enviado. Na plataforma, a pessoa recebe um link de uso único, entra com Google e passa a fazer parte do grupo da equipe.",
     invites: "Convites pendentes", th_email: "E-mail", th_team: "Equipe", th_expires: "Vence em",
     invite_bad: "Escreva um e-mail válido, como nome@instituicao.org.", invite_added: "Convite criado para {e} (exemplo, nada foi enviado).",
+    last: "Última movimentação", never: "sem movimento", metric: "Número", m_M0: "1 = conectada (Earth Engine e GCS respondem); 0 = ainda não conectou", m_M1: "Períodos que faltam exportar até o mês ou ano esperado (negativo = atrasado; 0 = em dia)", m_M2: "COGs prontos / COGs a montar", m_M3: "Conjuntos de amostras (coleções de polígonos fogo / não fogo)", m_M4: "Modelos treinados", m_M5: "Região × período classificados / planejados", m_M6: "Períodos publicados no GEE / classificados", m_M7: "Candidatos filtrados (ft00–ft03) prontos para comparar", m_M8: "Área queimada mapeada (km²)", m_M9: "Última versão promovida a oficial", 
     SUCCEEDED: "pronto", RUNNING: "rodando", QUEUED: "na fila", PENDING: "pendente", FAILED: "erro", CANCELLED: "cancelado"
   },
   en: {
@@ -227,6 +233,7 @@ const T = {
     invite_note: "Example: no e-mail is sent. On the platform, the person gets a single-use link, signs in with Google and joins the team's group.",
     invites: "Pending invites", th_email: "E-mail", th_team: "Team", th_expires: "Expires",
     invite_bad: "Write a valid e-mail, like name@institution.org.", invite_added: "Invite created for {e} (example, nothing was sent).",
+    last: "Last movement", never: "no movement", metric: "Number", m_M0: "1 = connected (Earth Engine and GCS answer); 0 = not connected yet", m_M1: "Periods still to export up to the expected month or year (negative = behind; 0 = up to date)", m_M2: "COGs ready / COGs to build", m_M3: "Sample sets (collections of fire / not-fire polygons)", m_M4: "Models trained", m_M5: "Region × period classified / planned", m_M6: "Periods published to GEE / classified", m_M7: "Filtered candidates (ft00–ft03) ready to compare", m_M8: "Burned area mapped (km²)", m_M9: "Latest version promoted to official", 
     SUCCEEDED: "done", RUNNING: "running", QUEUED: "queued", PENDING: "pending", FAILED: "failed", CANCELLED: "cancelled"
   },
   es: {
@@ -260,6 +267,7 @@ const T = {
     invite_note: "Ejemplo: no se envía ningún correo. En la plataforma, la persona recibe un enlace de un solo uso, entra con Google y pasa al grupo del equipo.",
     invites: "Invitaciones pendientes", th_email: "Correo", th_team: "Equipo", th_expires: "Vence",
     invite_bad: "Escribe un correo válido, como nombre@institucion.org.", invite_added: "Invitación creada para {e} (ejemplo, no se envió nada).",
+    last: "Último movimiento", never: "sin movimiento", metric: "Número", m_M0: "1 = conectada (Earth Engine y GCS responden); 0 = aún no se conectó", m_M1: "Periodos que faltan exportar hasta el mes o año esperado (negativo = atrasado; 0 = al día)", m_M2: "COGs listos / COGs por armar", m_M3: "Conjuntos de muestras (colecciones de polígonos fuego / no fuego)", m_M4: "Modelos entrenados", m_M5: "Región × periodo clasificados / planificados", m_M6: "Periodos publicados en GEE / clasificados", m_M7: "Candidatos filtrados (ft00–ft03) listos para comparar", m_M8: "Área quemada mapeada (km²)", m_M9: "Última versión promovida a oficial", 
     SUCCEEDED: "listo", RUNNING: "ejecutando", QUEUED: "en cola", PENDING: "pendiente", FAILED: "error", CANCELLED: "cancelado"
   }
 };
@@ -277,6 +285,11 @@ const chip = s => `<span class="chip s-${s}">${esc(t(s))}</span>`;
 const current = c => { const i = c.states.findIndex(s => s !== "SUCCEEDED"); return i < 0 ? c.states.length - 1 : i; };
 const strip = c => `<div class="strip" aria-hidden="true">${c.states.map(s => `<i class="s-${s}"></i>`).join("")}</div>`;
 const labels = `<div class="strip-labels" aria-hidden="true">${D.steps.map(s => `<span>${s.id}</span>`).join("")}</div>`;
+const metric = (c, j) => (c.metrics || [])[j] || { value: "", last: null };
+const day = iso => iso ? new Date(iso + "T12:00:00").toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "2-digit", month: "short" }) : t("never");
+const lastMove = c => (c.metrics || []).reduce((best, m, j) => m.last && (!best || m.last > best.last) ? { last: m.last, step: D.steps[j].id } : best, null);
+const values = c => `<div class="strip-values">${D.steps.map((s, j) => { const m = metric(c, j);
+  return `<span tabindex="0" title="${esc(s.id + " · " + t("m_" + s.id) + " · " + t("last") + ": " + day(m.last))}">${esc(m.value)}</span>`; }).join("")}</div>`;
 
 function campaignsView() {
   const list = D.campaigns.filter(c => (source === "all" || (source === "mine" ? MY_TEAMS.includes(c.team) : c.source === source))
@@ -284,8 +297,9 @@ function campaignsView() {
   const rows = list.map(c => { const i = current(c); return `
     <a class="row" href="#${slug(c.id)}">
       <div class="name"><b>${esc(country(c.country))} · ${esc(c.campaign)}</b><span class="mono">${esc(c.id)}</span></div>
-      <div class="meta">${esc(c.sensors.join(", "))} · ${esc(t(c.periodicity === "monthly" ? "monthly" : "yearly"))} · ${c.years.join("–")}</div>
-      <div class="flow">${strip(c)}${labels}</div>
+      <div class="meta">${esc(c.sensors.join(", "))} · ${esc(t(c.periodicity === "monthly" ? "monthly" : "yearly"))} · ${c.years.join("–")}
+        <br>${t("last")}: ${(m => m ? `<b>${esc(day(m.last))}</b> (${m.step})` : esc(t("never")))(lastMove(c))}</div>
+      <div class="flow">${strip(c)}${labels}${values(c)}</div>
       <div>${chip(c.states[i])} <span class="mono">${D.steps[i].id}</span></div>
     </a>`; }).join("");
   const seg = ["all", "mine", "monitor", "collection"].map(k => `<button type="button" data-src="${k}" aria-pressed="${source === k}">${esc(t(k))}</button>`).join("");
@@ -297,8 +311,9 @@ function campaignsView() {
 
 function campaignView(c) {
   const i = current(c);
-  const steps = D.steps.map((s, j) => `<li class="${j === i ? "now" : ""}"><span class="id">${s.id}</span>
-      <div><div>${esc(s.label[lang])}</div><div class="where">${t(s.runs === "gee" ? "where_gee" : "where_colab")}</div></div>${chip(c.states[j])}</li>`).join("");
+  const steps = D.steps.map((s, j) => { const m = metric(c, j); return `<li class="${j === i ? "now" : ""}"><span class="id">${s.id}</span>
+      <div><div>${esc(s.label[lang])}</div><div class="where">${t(s.runs === "gee" ? "where_gee" : "where_colab")} · ${esc(t("last"))}: ${esc(day(m.last))}</div></div>
+      <span class="num" tabindex="0" title="${esc(t("m_" + s.id))}">${esc(m.value)}</span>${chip(c.states[j])}</li>`; }).join("");
   const f = c.filters || {};
   const filters = Object.keys(f).map(k => `<dt class="mono">${esc(k)}</dt><dd><code>${esc(JSON.stringify(f[k]))}</code></dd>`).join("");
   return `<div><a href="#campanhas">${t("back")}</a></div>

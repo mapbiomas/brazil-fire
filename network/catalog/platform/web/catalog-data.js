@@ -21,6 +21,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-bolivia",
    "id": "bolivia.collection_02",
+   "metrics": [
+    {
+     "last": "2026-11-10",
+     "value": "1"
+    },
+    {
+     "last": null,
+     "value": "−8"
+    },
+    {
+     "last": null,
+     "value": "0/40"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/32"
+    },
+    {
+     "last": null,
+     "value": "0/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -66,6 +108,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-bolivia",
    "id": "bolivia.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-09",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-11",
+     "value": "−1"
+    },
+    {
+     "last": "2026-11-13",
+     "value": "55/60"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/60"
+    },
+    {
+     "last": null,
+     "value": "0/12"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -111,6 +195,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-brazil",
    "id": "brazil.collection_06",
+   "metrics": [
+    {
+     "last": "2026-11-08",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-10",
+     "value": "−2"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "30/40"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "3"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "3"
+    },
+    {
+     "last": "2026-11-18",
+     "value": "36/48"
+    },
+    {
+     "last": "2026-11-20",
+     "value": "6/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -156,6 +282,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-brazil",
    "id": "brazil.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-10",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "−3"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "45/60"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-18",
+     "value": "4"
+    },
+    {
+     "last": "2026-11-20",
+     "value": "63/84"
+    },
+    {
+     "last": "2026-11-22",
+     "value": "9/12"
+    },
+    {
+     "last": "2026-11-24",
+     "value": "4"
+    },
+    {
+     "last": "2026-11-26",
+     "value": "6.600"
+    },
+    {
+     "last": "2026-11-28",
+     "value": "v1"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -201,6 +369,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-chile",
    "id": "chile.collection_02",
+   "metrics": [
+    {
+     "last": "2026-11-09",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-11",
+     "value": "0"
+    },
+    {
+     "last": "2026-11-13",
+     "value": "40/40"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/64"
+    },
+    {
+     "last": null,
+     "value": "0/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -246,6 +456,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-chile",
    "id": "chile.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-08",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-10",
+     "value": "−1"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "55/60"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "3"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "2"
+    },
+    {
+     "last": null,
+     "value": "0/48"
+    },
+    {
+     "last": null,
+     "value": "0/12"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -291,6 +543,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-colombia",
    "id": "colombia.collection_02",
+   "metrics": [
+    {
+     "last": "2026-11-10",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "−2"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "30/40"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-18",
+     "value": "3"
+    },
+    {
+     "last": "2026-11-20",
+     "value": "30/40"
+    },
+    {
+     "last": "2026-11-22",
+     "value": "6/8"
+    },
+    {
+     "last": "2026-11-24",
+     "value": "4"
+    },
+    {
+     "last": "2026-11-26",
+     "value": "9.900"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -336,6 +630,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-colombia",
    "id": "colombia.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-09",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-11",
+     "value": "−12"
+    },
+    {
+     "last": null,
+     "value": "0/60"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/72"
+    },
+    {
+     "last": null,
+     "value": "0/12"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -381,6 +717,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-ecuador",
    "id": "ecuador.collection_02",
+   "metrics": [
+    {
+     "last": "2026-11-08",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-10",
+     "value": "0"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "40/40"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "3"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "1"
+    },
+    {
+     "last": null,
+     "value": "0/56"
+    },
+    {
+     "last": null,
+     "value": "0/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -426,6 +804,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-ecuador",
    "id": "ecuador.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-10",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "−1"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "55/60"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-18",
+     "value": "2"
+    },
+    {
+     "last": "2026-11-20",
+     "value": "88/96"
+    },
+    {
+     "last": "2026-11-22",
+     "value": "11/12"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -471,6 +891,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-paraguay",
    "id": "paraguay.collection_03",
+   "metrics": [
+    {
+     "last": "2026-11-09",
+     "value": "1"
+    },
+    {
+     "last": null,
+     "value": "−8"
+    },
+    {
+     "last": null,
+     "value": "0/40"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/32"
+    },
+    {
+     "last": null,
+     "value": "0/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -516,6 +978,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-paraguay",
    "id": "paraguay.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-08",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-10",
+     "value": "−3"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "45/60"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "3"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/60"
+    },
+    {
+     "last": null,
+     "value": "0/12"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -561,6 +1065,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-peru",
    "id": "peru.collection_03",
+   "metrics": [
+    {
+     "last": "2026-11-10",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "0"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "40/40"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-18",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-20",
+     "value": "48/48"
+    },
+    {
+     "last": "2026-11-22",
+     "value": "8/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -606,6 +1152,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-peru",
    "id": "peru.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-09",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-11",
+     "value": "−1"
+    },
+    {
+     "last": "2026-11-13",
+     "value": "55/60"
+    },
+    {
+     "last": "2026-11-15",
+     "value": "2"
+    },
+    {
+     "last": "2026-11-17",
+     "value": "2"
+    },
+    {
+     "last": "2026-11-19",
+     "value": "77/84"
+    },
+    {
+     "last": "2026-11-21",
+     "value": "11/12"
+    },
+    {
+     "last": "2026-11-23",
+     "value": "4"
+    },
+    {
+     "last": "2026-11-25",
+     "value": "17.600"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
@@ -651,6 +1239,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-venezuela",
    "id": "venezuela.collection_02",
+   "metrics": [
+    {
+     "last": "2026-11-08",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-10",
+     "value": "−2"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "30/40"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0/64"
+    },
+    {
+     "last": null,
+     "value": "0/8"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
@@ -696,6 +1326,48 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-venezuela",
    "id": "venezuela.monitor_01",
+   "metrics": [
+    {
+     "last": "2026-11-10",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-12",
+     "value": "−3"
+    },
+    {
+     "last": "2026-11-14",
+     "value": "45/60"
+    },
+    {
+     "last": "2026-11-16",
+     "value": "1"
+    },
+    {
+     "last": "2026-11-18",
+     "value": "4"
+    },
+    {
+     "last": "2026-11-20",
+     "value": "36/48"
+    },
+    {
+     "last": null,
+     "value": "0/12"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "0"
+    },
+    {
+     "last": null,
+     "value": "—"
+    }
+   ],
    "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [

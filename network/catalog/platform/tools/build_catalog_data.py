@@ -39,6 +39,11 @@ STEPS = [
 WORKERS = ("colab_personal", "colab_enterprise", "cloud_run_job", "earth_engine")
 EE_STEPS = {"M1", "M3", "M7", "M8", "M9"}
 STATES = ("SUCCEEDED", "RUNNING", "QUEUED", "PENDING", "FAILED", "CANCELLED")
+# One number per step, explained by a hint on the page (key "m_<step>"):
+# M0 1/0 connected · M1 -N periods missing up to the expected one · M2 COGs ready/planned ·
+# M3 sample sets · M4 models trained · M5 region-periods classified/planned ·
+# M6 periods published/classified · M7 filtered candidates · M8 burned area mapped (km²) ·
+# M9 promoted version.
 
 
 def latest_version():
@@ -76,6 +81,32 @@ def demo_progress(index):
     return states
 
 
+def demo_metrics(index, states, periodicity):
+    """Example number and last movement of each step (the API will fill the real ones)."""
+    from datetime import date, timedelta
+    expected = 12 if periodicity == "monthly" else 8  # periods up to the expected month/year
+    regions = 4 + index % 5
+    done = sum(1 for s in states if s == "SUCCEEDED")
+    started = [s in ("SUCCEEDED", "RUNNING", "FAILED") for s in states]
+    exported = expected - (index % 4 if done > 1 else expected)
+    values = [
+        "1" if started[0] else "0",
+        f"−{expected - exported}" if exported < expected else "0",
+        f"{exported * 5 if started[2] else 0}/{expected * 5}",
+        str(1 + index % 3 if started[3] else 0),
+        str(index % 4 + 1 if started[4] else 0),
+        f"{regions * exported if started[5] else 0}/{regions * expected}",
+        f"{exported if started[6] else 0}/{expected}",
+        str(4 if started[7] else 0),
+        f"{(3 + index) * 1100:,}".replace(",", ".") if started[8] else "0",
+        f"v{1 + index % 3}" if started[9] else "—",
+    ]
+    today = date(2026, 11, 30)
+    last = [(today - timedelta(days=(len(states) - j) * 2 + index % 3)).isoformat() if started[j] else None
+            for j in range(len(states))]
+    return [{"value": v, "last": d} for v, d in zip(values, last)]
+
+
 def build(version_dir):
     links = colab_links(version_dir)
     campaigns = []
@@ -90,6 +121,7 @@ def build(version_dir):
             "notebook": notebook, "colab_url": links.get(notebook, ""),
             "team": team, "states": demo_progress(i),
         })
+        campaigns[-1]["metrics"] = demo_metrics(i, campaigns[-1]["states"], c.periodicity)
     runs = []
     for i, c in enumerate(campaigns[:9]):
         step = next((j for j, s in enumerate(c["states"]) if s != "SUCCEEDED"), len(STEPS) - 1)
