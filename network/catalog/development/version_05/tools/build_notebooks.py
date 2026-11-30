@@ -16,6 +16,7 @@ to cell 0 is made here once. Run from the repository root:
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -158,13 +159,45 @@ def is_old_setup(cell, index):
     return source.startswith("## [M0]") or source.startswith("# M0 -- Colab Setup")
 
 
+def _years_arg(source, default="[]"):
+    match = re.search(r"years=(\[[^\]]*\])", source)
+    return match.group(1) if match else default
+
+
+def _m1_cell(source):
+    return f"""# M1 in steps: choose months, check the estimate, export, see the result
+from M1_wizard import run_m1
+ui_m1 = run_m1(years={_years_arg(source)})"""
+
+
+# Module cells rewritten to the step-by-step interfaces (v05 redesign).
+# (prefix of the old or current cell, new source builder or None to drop the cell)
+MODULE_CELLS = [
+    ("from M1_export_ui import run_ui, start_export", _m1_cell),
+    ("# M1 in steps:", _m1_cell),
+    ("# Export trigger", None),
+]
+
+
+def modernize(cells):
+    out = []
+    for cell in cells:
+        source = "".join(cell.get("source", []))
+        rule = next((r for r in MODULE_CELLS if cell.get("cell_type") == "code" and source.startswith(r[0])), None)
+        if rule is None:
+            out.append(cell)
+        elif rule[1] is not None:
+            out.append(dict(cell, source=lines(rule[1](source)), outputs=[], execution_count=None))
+    return out
+
+
 def rebuild(notebook, campaign, choices):
     cells = [c for i, c in enumerate(notebook["cells"])
              if c.get("metadata", {}).get("id") not in SETUP_IDS and not is_old_setup(c, i)]
     first_module = next(i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("## [M1]"))
     setup = [markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
              markdown("m0_md", M0_MD), m0_cell(campaign, choices)]
-    notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + cells[first_module:]
+    notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + modernize(cells[first_module:])
     for cell in notebook["cells"]:  # links in the module cells point to this version
         cell["source"] = lines("".join(cell["source"]).replace("development/version_04", "development/version_05"))
     notebook.setdefault("metadata", {}).setdefault("colab", {})["provenance"] = []

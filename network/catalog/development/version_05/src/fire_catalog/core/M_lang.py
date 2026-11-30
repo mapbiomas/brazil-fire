@@ -596,6 +596,24 @@ class L:
     M7_EXPORT_OK = "GEE Asset export started for"
     M7_SUMMARY = "Configuration Summary"
 
+    W_STEP_CHOOSE_MONTHS = "Choose months"
+    W_STEP_CHECK = "Check"
+    W_STEP_EXPORT = "Export"
+    W_STEP_RESULT = "Result"
+    W_MONTHS = "Months:"
+    W_MOSAICS = "Mosaics:"
+    W_TASKS = "Tasks:"
+    W_NONE = "none"
+    W_NOTHING_CHOSEN = "Nothing chosen yet. Go back and mark the months."
+    M1W_ACTION = "Export {n} mosaics"
+    M1W_EST_HEAD = "{time} on Earth Engine for {n} tasks"
+    M1W_EST_LINE = "They run on Google's servers; you can close Colab after sending."
+    M1W_EST_DETAIL = "Average estimate. What already exists in GCS is not exported again: it goes to the M2 update."
+    M1W_RESULT = "{ok} of {n} sent to Earth Engine"
+    M1W_NEXT_HINT = "When the tasks finish, run M2 to build the mosaics (COG). Follow them at code.earthengine.google.com/tasks."
+    M1W_DESTINATION = "Destination"
+    M1W_PERIOD = "Period"
+    M1W_BAND = "Band"
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -675,6 +693,24 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "W_STEP_CHOOSE_MONTHS": "Elegir meses",
+    "W_STEP_CHECK": "Revisar",
+    "W_STEP_EXPORT": "Exportar",
+    "W_STEP_RESULT": "Resultado",
+    "W_MONTHS": "Meses:",
+    "W_MOSAICS": "Mosaicos:",
+    "W_TASKS": "Tareas:",
+    "W_NONE": "ninguno",
+    "W_NOTHING_CHOSEN": "Nada elegido aún. Vuelve y marca los meses.",
+    "M1W_ACTION": "Exportar {n} mosaicos",
+    "M1W_EST_HEAD": "{time} en Earth Engine para {n} tareas",
+    "M1W_EST_LINE": "Corren en los servidores de Google; puedes cerrar Colab después de enviar.",
+    "M1W_EST_DETAIL": "Estimación media. Lo que ya existe en GCS no se exporta de nuevo: va a la actualización del M2.",
+    "M1W_RESULT": "{ok} de {n} enviados a Earth Engine",
+    "M1W_NEXT_HINT": "Cuando terminen las tareas, ejecuta M2 para armar los mosaicos (COG). Síguelas en code.earthengine.google.com/tasks.",
+    "M1W_DESTINATION": "Destino",
+    "M1W_PERIOD": "Período",
+    "M1W_BAND": "Banda",
     "NEXT": "Avanzar",
     "DETAILS": "Detalles",
     # General
@@ -1275,6 +1311,24 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "W_STEP_CHOOSE_MONTHS": "Escolher meses",
+    "W_STEP_CHECK": "Conferir",
+    "W_STEP_EXPORT": "Exportar",
+    "W_STEP_RESULT": "Resultado",
+    "W_MONTHS": "Meses:",
+    "W_MOSAICS": "Mosaicos:",
+    "W_TASKS": "Tarefas:",
+    "W_NONE": "nenhum",
+    "W_NOTHING_CHOSEN": "Nada escolhido ainda. Volte e marque os meses.",
+    "M1W_ACTION": "Exportar {n} mosaicos",
+    "M1W_EST_HEAD": "{time} no Earth Engine para {n} tarefas",
+    "M1W_EST_LINE": "Rodam nos servidores do Google; pode fechar o Colab depois de enviar.",
+    "M1W_EST_DETAIL": "Estimativa média. O que já existe no GCS não é exportado de novo: vai para a atualização do M2.",
+    "M1W_RESULT": "{ok} de {n} enviados ao Earth Engine",
+    "M1W_NEXT_HINT": "Quando as tarefas terminarem, rode o M2 para montar os mosaicos (COG). Acompanhe em code.earthengine.google.com/tasks.",
+    "M1W_DESTINATION": "Destino",
+    "M1W_PERIOD": "Período",
+    "M1W_BAND": "Banda",
     "NEXT": "Avançar",
     "DETAILS": "Detalhes",
     # General
