@@ -107,20 +107,21 @@ IPAM_GREEN = "#00a653"
 # ("wordmark:<color>", name, site, ...), e.g. IAMap, whose logo is its name in bold dark green.
 # A logo made for dark backgrounds sits on a small dark badge so it reads on the light theme.
 SUPPORTERS = [
+    ("wordmark:#09371b", "IAMap", "https://iamap.org.br/", None, 17, "BRAND_IAMAP_TITLE"),
     ("partners/EcoStage_for_dark_bg.png", "EcoStage", "https://ecostage.com.br/", "#33373a", 18, None),
     ("partners/Google.png", "Google", None, None, 20, "BRAND_GOOGLE_TOOLS"),
-    ("wordmark:#09371b", "IAMap", "https://iamap.org.br/", None, 17, None),
 ]
 
 
 def _logo(file, name, site=None, badge=None, height=20, hover=None):
     if file.startswith("wordmark:"):
         color = file.split(":", 1)[1]
+        title = getattr(L, hover, name) if hover else name  # a wordmark's hover is a plain tooltip
         img = (f"<span style='display:block;font:800 {height}px/1 Nunito,Montserrat,\"Segoe UI\",system-ui,sans-serif;"
                f"letter-spacing:-.01em;color:{color};opacity:.9'>{html.escape(name)}</span>")
         if site:
-            return f"<a href='{site}' target='_blank' rel='noopener' title='{html.escape(name)}' style='text-decoration:none'>{img}</a>"
-        return f"<span title='{html.escape(name)}'>{img}</span>"
+            return f"<a href='{site}' target='_blank' rel='noopener' title='{html.escape(title)}' style='text-decoration:none'>{img}</a>"
+        return f"<span title='{html.escape(title)}'>{img}</span>"
     img = f"<img src='{LOGO_BASE}{html.escape(file)}' alt='{html.escape(name)}' style='height:{height}px;display:block;opacity:.85'>"
     if badge:
         img = f"<span style='display:block;background:{badge};border-radius:6px;padding:4px 8px'>{img}</span>"

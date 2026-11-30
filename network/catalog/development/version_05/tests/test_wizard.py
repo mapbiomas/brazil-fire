@@ -59,3 +59,5 @@ def test_iamap_is_a_wordmark_supporter():
     import M_wizard as mw
     footer = mw.brand_footer_html()
     assert ">IAMap</span>" in footer and "#09371b" in footer and "iamap.org.br" in footer
+    assert "Instituto de Apoio ao MapBiomas (IAMap)" in footer
+    assert footer.index("IAMap</span>") < footer.index("EcoStage") < footer.index("Google.png")
