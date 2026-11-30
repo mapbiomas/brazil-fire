@@ -7,7 +7,7 @@
 M4 decides nothing about how mosaics are made: the reduction (minNBR, median, ...) is
 chosen and exported in M1 and assembled in M2. Here the buttons only list the mosaics
 that exist for the campaign, and the pills the bands each one has. Default: minNBR with
-red, nir, swir1 and swir2 (the monitor suggestion).
+the campaign's ``model_bands`` (red, nir, swir1 and swir2 unless the registry says otherwise).
 
 The picker only writes the checkboxes of ``ModelTrainerUI.band_chk_map`` (keys
 ``(sensor, mosaic, period, band)``), so training keeps reading the same structure.
@@ -46,6 +46,16 @@ CSS = (
     + "".join(f".fc-root .fc-band-{b}.widget-toggle-button::before {{ content:''; display:inline-block; width:8px;"
               f" height:8px; border-radius:50%; background:{c}; margin-right:6px; vertical-align:middle; }}"
               for b, c in _COLORS.items()))
+
+
+def default_bands():
+    """The campaign's model_bands (fixed when it was registered), else the monitor suggestion."""
+    try:
+        import M0_auth_config
+        bands = (M0_auth_config.CONFIG or {}).get("model_bands")
+    except Exception:
+        bands = None
+    return tuple(bands) if bands else DEFAULT_BANDS
 
 
 def band_rank(band):
@@ -89,7 +99,7 @@ class BandPicker:
         keys = list(trainer.band_chk_map)
         self.sensors = sorted({k[0] for k in keys}) or ["sentinel2"]
         self.period = keys[0][2] if keys else ""
-        bands = sorted({k[3] for k in keys} or set(DEFAULT_BANDS), key=band_rank)
+        bands = sorted({k[3] for k in keys} or set(default_bands()), key=band_rank)
 
         start = self._initial()
         self.sensor = widgets.ToggleButtons(options=[(s.upper() if s != "sentinel2" else "Sentinel-2", s) for s in self.sensors],
@@ -143,7 +153,7 @@ class BandPicker:
             bands = {k[3] for k in checked if k[0] == sensor and k[1] == mosaic}
         else:
             sensor = "sentinel2" if "sentinel2" in self.sensors else self.sensors[0]
-            mosaic, bands = DEFAULT_MOSAIC, set(DEFAULT_BANDS)
+            mosaic, bands = DEFAULT_MOSAIC, set(default_bands())
         return {"sensor": sensor, "mosaic": mosaic, "bands": bands}
 
     def _fill_mosaics(self, wanted):

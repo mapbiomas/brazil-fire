@@ -183,6 +183,8 @@ class Session:
         authenticate = authenticate or m0.authenticate
         print_config = print_config or m0.print_config
         set_global_opts(**self.options)
+        from M_campaigns import apply_campaign_bands, get_campaign
+        apply_campaign_bands(get_campaign(self.campaign_id), m0.CONFIG)
         try:
             authenticate()
         except Exception as exc:  # GEE refused: explain instead of a long traceback
