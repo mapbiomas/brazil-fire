@@ -684,7 +684,7 @@ class L:
     BRAND_FIRE_NAME = "MapBiomas Fire"
     BRAND_IPAM_TITLE = "IPAM - Amazon Environmental Research Institute"
     BRAND_SUPPORT = "Support"
-    BRAND_GOOGLE_TOOLS = "Google tools we use: Google Earth Engine (mosaics, classification, publishing and the Code Editor scripts) · Google Cloud Storage (chunks, COGs, samples, models and tiles) · Google Colab (these notebooks) · Cloud Score+ (Sentinel-2 cloud mask)"
+    BRAND_GOOGLE_TOOLS = "Google tools we use: Google Earth Engine (mosaics, classification, publishing and the Code Editor scripts) · Google Cloud Storage (chunks, COGs, samples, models and tiles) · Google Colab (these notebooks) · Cloud Score+ (Sentinel-2 cloud mask) · Google Groups (team access) · Google Sites (project pages) · Google Workspace (email, Drive and team documents)"
     BRAND_IAMAP_TITLE = "Instituto de Apoio ao MapBiomas (IAMap)"
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
@@ -766,7 +766,7 @@ class L:
 
 STRINGS_ES = {
     "BRAND_IAMAP_TITLE": "Instituto de Apoio ao MapBiomas (IAMap)",
-    "BRAND_GOOGLE_TOOLS": "Herramientas de Google que usamos: Google Earth Engine (mosaicos, clasificación, publicación y los scripts del Code Editor) · Google Cloud Storage (pedazos, COGs, muestras, modelos y tiles) · Google Colab (estos notebooks) · Cloud Score+ (máscara de nubes de Sentinel-2)",
+    "BRAND_GOOGLE_TOOLS": "Herramientas de Google que usamos: Google Earth Engine (mosaicos, clasificación, publicación y los scripts del Code Editor) · Google Cloud Storage (pedazos, COGs, muestras, modelos y tiles) · Google Colab (estos notebooks) · Cloud Score+ (máscara de nubes de Sentinel-2) · Google Groups (acceso de los equipos) · Google Sites (páginas del proyecto) · Google Workspace (correo, Drive y documentos del equipo)",
     "BRAND_SUPPORT": "Apoyo",
     "BRAND_LOGO_FILE": "MapBiomas_Fuego_ES.png",
     "BRAND_FIRE_NAME": "MapBiomas Fuego",
@@ -1456,7 +1456,7 @@ STRINGS_ES = {
 
 STRINGS_PT = {
     "BRAND_IAMAP_TITLE": "Instituto de Apoio ao MapBiomas (IAMap)",
-    "BRAND_GOOGLE_TOOLS": "Ferramentas do Google que usamos: Google Earth Engine (mosaicos, classificação, publicação e os scripts do Code Editor) · Google Cloud Storage (pedaços, COGs, amostras, modelos e tiles) · Google Colab (estes notebooks) · Cloud Score+ (máscara de nuvens do Sentinel-2)",
+    "BRAND_GOOGLE_TOOLS": "Ferramentas do Google que usamos: Google Earth Engine (mosaicos, classificação, publicação e os scripts do Code Editor) · Google Cloud Storage (pedaços, COGs, amostras, modelos e tiles) · Google Colab (estes notebooks) · Cloud Score+ (máscara de nuvens do Sentinel-2) · Google Groups (acesso das equipes) · Google Sites (páginas do projeto) · Google Workspace (e-mail, Drive e documentos da equipe)",
     "BRAND_SUPPORT": "Apoio",
     "BRAND_LOGO_FILE": "MapBiomas_Fogo_PT.png",
     "BRAND_FIRE_NAME": "MapBiomas Fogo",
