@@ -170,6 +170,12 @@ from M1_wizard import run_m1
 ui_m1 = run_m1(years={_years_arg(source)})"""
 
 
+def _m2_cell(source):
+    return f"""# M2 in steps: choose mosaics, check the estimate, assemble the COGs, see the result
+from M2_wizard import run_m2
+ui_m2 = run_m2(years={_years_arg(source)})"""
+
+
 M4_CELL = """# M4 in steps: samples, bands and network, live training, comparison
 from M4_wizard import run_m4
 ui_m4 = run_m4()"""
@@ -194,6 +200,9 @@ MODULE_CELLS = [
     ("from M1_export_ui import run_ui, start_export", _m1_cell),
     ("# M1 in steps:", _m1_cell),
     ("# Export trigger", None),
+    ("from M2_mosaic_ui import run_ui, start_mosaic_assembly", _m2_cell),
+    ("# M2 in steps:", _m2_cell),
+    ("# Mosaic trigger", None),
     ("from M4_model_trainer import run_ui, start_training", lambda _s: M4_CELL),
     ("# M4 in steps:", lambda _s: M4_CELL),
     ("# Training trigger", None),

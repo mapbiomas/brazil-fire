@@ -676,6 +676,17 @@ class L:
     M4B_STD_FREE = "Free"
     M4B_NET_CUSTOM = "Free"
     M4B_STD_PERIOD = "This standard uses mosaics of another periodicity than the ones loaded for this campaign. Export them in M1 or pick the other standard."
+    W_COGS = "COGs:"
+    W_STEP_CHOOSE_MOSAICS = "Choose mosaics"
+    W_STEP_ASSEMBLE = "Assemble"
+    M2W_ACTION = "Assemble {n} COGs"
+    M2W_EST_HEAD = "{time} in this Colab for {n} COGs"
+    M2W_EST_LINE = "The chunks exported by M1 are joined into one COG per band and period; keep Colab open until it ends."
+    M2W_RESOURCES = "This machine: {cpu} CPUs · {ram} RAM free · {disk} disk free · {w} at a time. Rough average estimate."
+    M2W_RUNNING = "Assembling {n} COGs... the progress is under Details."
+    M2W_RESULT = "{ok} of {n} COGs ready · {failed} failed · {skipped} not started"
+    M2W_NO_SUMMARY = "The assembly ended without a summary. See Details."
+    M2W_NEXT_HINT = "The ready COGs show OK in the grid. Next: samples in M3 or training in M4."
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -755,6 +766,17 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "W_COGS": "COGs:",
+    "W_STEP_CHOOSE_MOSAICS": "Elegir mosaicos",
+    "W_STEP_ASSEMBLE": "Montar",
+    "M2W_ACTION": "Montar {n} COGs",
+    "M2W_EST_HEAD": "{time} en este Colab para {n} COGs",
+    "M2W_EST_LINE": "Los pedazos exportados por M1 se unen en un COG por banda y periodo; deja Colab abierto hasta el final.",
+    "M2W_RESOURCES": "Esta máquina: {cpu} CPUs · {ram} RAM libre · {disk} disco libre · {w} a la vez. Estimación promedio aproximada.",
+    "M2W_RUNNING": "Montando {n} COGs... el progreso está en Detalles.",
+    "M2W_RESULT": "{ok} de {n} COGs listos · {failed} fallaron · {skipped} sin empezar",
+    "M2W_NO_SUMMARY": "El montaje terminó sin resumen. Mira Detalles.",
+    "M2W_NEXT_HINT": "Los COGs listos aparecen como OK en la grilla. Siguiente: muestras en M3 o entrenamiento en M4.",
     "M4B_STANDARD": "Estándar",
     "M4B_STD_ANNUAL": "Fire colección anual",
     "M4B_STD_MONTHLY": "Fire monitor mensual",
@@ -1435,6 +1457,17 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "W_COGS": "COGs:",
+    "W_STEP_CHOOSE_MOSAICS": "Escolher mosaicos",
+    "W_STEP_ASSEMBLE": "Montar",
+    "M2W_ACTION": "Montar {n} COGs",
+    "M2W_EST_HEAD": "{time} neste Colab para {n} COGs",
+    "M2W_EST_LINE": "Os pedaços exportados pelo M1 viram um COG por banda e período; deixe o Colab aberto até o fim.",
+    "M2W_RESOURCES": "Esta máquina: {cpu} CPUs · {ram} de RAM livre · {disk} de disco livre · {w} por vez. Estimativa média aproximada.",
+    "M2W_RUNNING": "Montando {n} COGs... o progresso está em Detalhes.",
+    "M2W_RESULT": "{ok} de {n} COGs prontos · {failed} falharam · {skipped} não começaram",
+    "M2W_NO_SUMMARY": "A montagem terminou sem resumo. Veja Detalhes.",
+    "M2W_NEXT_HINT": "Os COGs prontos aparecem como OK na grade. Próximo: amostras no M3 ou treino no M4.",
     "M4B_STANDARD": "Padrão",
     "M4B_STD_ANNUAL": "Fire coleção anual",
     "M4B_STD_MONTHLY": "Fire monitor mensal",
