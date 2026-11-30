@@ -34,7 +34,8 @@ What is code and what is configuration:
 | Campaign | region, sensors, periodicity, regions asset, GEE/GCS roots, M7 filters | `network/catalog/campaigns/*.json` (a copy ships in the package for offline use) |
 | Session | Earth Engine project, language, `CAMPAIGN_FOLDER`, test branch | cell 0 form and "Advanced settings" |
 
-Access is given by the catalog's Google Group, never by keys in notebooks or slides.
+Access is given by the catalog's Google Group, never by keys in notebooks or slides:
+see [`network/catalog/ACCESS.md`](../../ACCESS.md).
 
 ## Changes from version_04
 
