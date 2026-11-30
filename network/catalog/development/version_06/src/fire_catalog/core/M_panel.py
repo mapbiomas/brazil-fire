@@ -185,7 +185,8 @@ def run_panel(notebook_url=None):
     access = widgets.HTML(access_html(lang, m0.LAST_AUTH_CHECK, config.get("gee_project", ""),
                                       config.get("bucket", ""), m0.SERVICE_ACCOUNT_GROUP))
     body = widgets.HTML("…")
-    root = widgets.VBox([style_widget(), header, access, body])
+    from M_wizard import brand_footer_html
+    root = widgets.VBox([style_widget(), header, access, body, widgets.HTML(brand_footer_html())])
     root.add_class("fc-root")
     display(root)
     body.value = panel_html(stage_counts(campaign), lang, notebook_url)

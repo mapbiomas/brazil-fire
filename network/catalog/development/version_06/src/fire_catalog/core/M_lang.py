@@ -730,6 +730,9 @@ class L:
     M2W_NEXT_HINT = "The ready COGs show OK in the grid. Next: samples in M3 or training in M4."
     M4B_MOSAIC = "Mosaic"
     M4B_NO_MOSAICS = "No mosaic for this sensor yet. Export it in M1 and assemble it in M2."
+    BRAND_LOGO_FILE = "MapBiomas_Fire_EN.png"
+    BRAND_FIRE_NAME = "MapBiomas Fire"
+    BRAND_IPAM_TITLE = "IPAM - Amazon Environmental Research Institute"
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -809,6 +812,9 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "BRAND_LOGO_FILE": "MapBiomas_Fuego_ES.png",
+    "BRAND_FIRE_NAME": "MapBiomas Fuego",
+    "BRAND_IPAM_TITLE": "IPAM - Instituto de Investigación Ambiental de la Amazonía",
     "M4B_MOSAIC": "Mosaico",
     "M4B_NO_MOSAICS": "Aún no hay mosaicos para este sensor. Expórtalo en M1 y móntalo en M2.",
     "W_COGS": "COGs:",
@@ -1541,6 +1547,9 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "BRAND_LOGO_FILE": "MapBiomas_Fogo_PT.png",
+    "BRAND_FIRE_NAME": "MapBiomas Fogo",
+    "BRAND_IPAM_TITLE": "IPAM - Instituto de Pesquisa Ambiental da Amazônia",
     "M4B_MOSAIC": "Mosaico",
     "M4B_NO_MOSAICS": "Ainda não há mosaicos para este sensor. Exporte no M1 e monte no M2.",
     "W_COGS": "COGs:",
