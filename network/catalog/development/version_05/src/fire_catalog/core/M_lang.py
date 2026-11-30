@@ -670,6 +670,12 @@ class L:
     M4B_PICK_QUALITY = "Click the band to use as quality band."
     M4B_NOT_EXPORTED = "The {mosaic} mosaic was not exported in M1 for this sensor yet. Export it in M1 or pick another reduction."
     M4B_MATRIX = "All mosaics and bands (manual)"
+    M4B_STANDARD = "Standard"
+    M4B_STD_ANNUAL = "Fire annual collection"
+    M4B_STD_MONTHLY = "Fire monthly monitor"
+    M4B_STD_FREE = "Free"
+    M4B_NET_CUSTOM = "Free"
+    M4B_STD_PERIOD = "This standard uses mosaics of another periodicity than the ones loaded for this campaign. Export them in M1 or pick the other standard."
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -749,6 +755,12 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "M4B_STANDARD": "Estándar",
+    "M4B_STD_ANNUAL": "Fire colección anual",
+    "M4B_STD_MONTHLY": "Fire monitor mensual",
+    "M4B_STD_FREE": "Libre",
+    "M4B_NET_CUSTOM": "Libre",
+    "M4B_STD_PERIOD": "Este estándar usa mosaicos de otra periodicidad que los cargados para esta campaña. Expórtalos en M1 o elige el otro estándar.",
     "W_MOSAIC": "Mosaico:",
     "M4B_REDUCTION": "Reducción",
     "M4B_SENSOR": "Sensor",
@@ -1423,6 +1435,12 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "M4B_STANDARD": "Padrão",
+    "M4B_STD_ANNUAL": "Fire coleção anual",
+    "M4B_STD_MONTHLY": "Fire monitor mensal",
+    "M4B_STD_FREE": "Livre",
+    "M4B_NET_CUSTOM": "Livre",
+    "M4B_STD_PERIOD": "Este padrão usa mosaicos de outra periodicidade, diferente dos carregados nesta campanha. Exporte no M1 ou escolha o outro padrão.",
     "W_MOSAIC": "Mosaico:",
     "M4B_REDUCTION": "Redução",
     "M4B_SENSOR": "Sensor",

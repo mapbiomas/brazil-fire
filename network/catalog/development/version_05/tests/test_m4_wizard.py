@@ -52,3 +52,19 @@ def test_train_needs_samples_and_bands_then_goes_to_compare():
     app.wiz.set_action(1, "Train", lambda: app.train(start=calls.append))
     app.wiz.action.click()
     assert calls == [t] and app.wiz.step == 3
+
+
+def test_standard_sets_reduction_bands_and_network_and_hand_changes_make_it_free():
+    t = FakeTrainer()
+    t.band_chk_map = {("sentinel2", m, "mensal", b): widgets.Checkbox(value=False)
+                      for m in ("minnbr", "median") for b in ("red", "nir", "swir1", "swir2", "nbr")}
+    app = m4w.M4Wizard(t)
+    assert app.standard.value == "monthly" and app.standard_note.value == ""
+    app.t.w_layers.value = "14, 28, 14"            # network by hand
+    assert app.standard.value == "free" and app.preset.value == ""
+    app.standard.value = "monthly"
+    assert t.w_layers.value == "7, 14, 7, 14, 7" and app.preset.value == "7, 14, 7, 14, 7"
+    app.bands.reduction.value = "median"           # reduction by hand
+    assert app.standard.value == "free"
+    app.standard.value = "annual"                  # campaign loaded monthly mosaics
+    assert app.standard.value == "annual" and app.bands.mosaic == "minnbr" and "⚠" in app.standard_note.value

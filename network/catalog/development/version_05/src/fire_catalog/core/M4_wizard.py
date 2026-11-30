@@ -12,9 +12,9 @@ import ipywidgets as widgets
 
 from M_lang import L
 from M_wizard import Wizard, estimate_html
-from M4_bands import BandPicker, band_rank
+from M4_bands import STANDARDS, BandPicker, band_rank
 
-# Hidden layer presets (the text field stays editable under Advanced).
+# Hidden layer presets; the text field next to them takes any other network.
 NETWORK_PRESETS = [("Light", "7, 14, 7"), ("Medium", "7, 14, 7, 14, 7"), ("Deep", "14, 28, 14, 28, 14")]
 
 
@@ -72,10 +72,19 @@ class M4Wizard:
         hp = children[5] if len(children) > 5 else widgets.VBox()
         dest = children[7] if len(children) > 7 else widgets.VBox()
 
-        self.preset = widgets.ToggleButtons(options=[(name, value) for name, value in NETWORK_PRESETS] + [("Custom", "")],
+        self.preset = widgets.ToggleButtons(options=[(name, value) for name, value in NETWORK_PRESETS] + [(L.M4B_NET_CUSTOM, "")],
                                             value=self._preset_value(), description=L.W_NETWORK)
         self.preset.observe(self._on_preset, names="value")
+        self.t.w_layers.observe(lambda _c: self._sync_preset(), names="value")
+        self.standard = widgets.ToggleButtons(options=[(L.M4B_STD_ANNUAL, "annual"), (L.M4B_STD_MONTHLY, "monthly"),
+                                                       (L.M4B_STD_FREE, "free")],
+                                              value="free", description=L.M4B_STANDARD, style={"button_width": "auto"})
+        self.standard.observe(self._on_standard, names="value")
+        self.standard_note = widgets.HTML()
         self.bands = BandPicker(trainer, on_change=lambda: self.refresh() if hasattr(self, "check") else None)
+        self._applying = True
+        self.standard.value = self._recipe_now()
+        self._applying = False
         advanced = widgets.Accordion(children=[widgets.VBox([hp, widgets.HTML(f"<b>{L.M4B_MATRIX}</b>"),
                                                              *(w for w in (bands,) if w is not None)])])
         advanced.set_title(0, L.M4W_ADVANCED)
@@ -84,7 +93,8 @@ class M4Wizard:
         self.status = widgets.HTML()
 
         self.wiz.set_page(0, *(w for w in (samples,) if w is not None))
-        self.wiz.set_page(1, self.bands.box, self.preset, advanced, dest, self.check)
+        network = widgets.HBox([self.preset, self.t.w_layers], layout=widgets.Layout(flex_flow="row wrap", align_items="center"))
+        self.wiz.set_page(1, self.standard, self.standard_note, self.bands.box, network, advanced, dest, self.check)
         self.wiz.set_page(2, self.status, trainer.canvas_output)
         self.wiz.set_page(3, trainer.canvas_area if hasattr(trainer, "canvas_area") else widgets.VBox())
         self.wiz.on_enter(1, self.refresh)
@@ -95,6 +105,48 @@ class M4Wizard:
     def _preset_value(self):
         current = self.t.w_layers.value.replace(" ", "")
         return next((v for _n, v in NETWORK_PRESETS if v.replace(" ", "") == current), "")
+
+    def _sync_preset(self):
+        value = self._preset_value()
+        if self.preset.value != value:
+            self.preset.value = value
+
+    def _recipe_now(self):
+        return next((k for k, r in STANDARDS.items() if r["period"] == self.bands.period and self.bands.matches(r)
+                     and self.t.w_layers.value.replace(" ", "") == r["layers"].replace(" ", "")), "free")
+
+    def _on_standard(self, change):
+        recipe = STANDARDS.get(change["new"])
+        if recipe and not self._applying:
+            self._applying = True
+            try:
+                self.t.w_layers.value = recipe["layers"]
+                self.bands.set_state(**recipe)
+            finally:
+                self._applying = False
+        self._standard_note()
+
+    def _standard_note(self):
+        recipe = STANDARDS.get(self.standard.value)
+        if recipe and self.bands.period and recipe["period"] != self.bands.period:
+            self.standard_note.value = (f"<div style='font-size:12px;color:#9a5b00'>⚠ "
+                                        f"{L.M4B_STD_PERIOD}</div>")
+        else:
+            self.standard_note.value = ""
+
+    def _follow_hand_changes(self):
+        """A change by hand that leaves the recipe turns the standard into Free."""
+        if self._applying or not hasattr(self, "standard"):
+            return
+        recipe = STANDARDS.get(self.standard.value)
+        if recipe and not (self.bands.matches(recipe)
+                           and self.t.w_layers.value.replace(" ", "") == recipe["layers"].replace(" ", "")):
+            self._applying = True
+            self.standard.value = "free"
+            self._applying = False
+            self._standard_note()
+
+    _applying = False
 
     def _on_preset(self, change):
         if change["new"]:
@@ -114,6 +166,7 @@ class M4Wizard:
             w.observe(lambda _c: self.refresh(), names="value")
 
     def refresh(self):
+        self._follow_hand_changes()
         self.wiz.set_summary(summary_parts(self.t))
         self.check.value = check_html(self.t)
         self.wiz.set_action(1, L.M4W_ACTION.format(name=model_name(self.t)), self.train)

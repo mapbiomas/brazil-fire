@@ -24,6 +24,16 @@ LAST = ["dayofyear"]
 DEFAULT_BANDS = ("red", "nir", "swir1", "swir2")
 REDUCTIONS = [("QualityMosaic", "quality"), ("Median", "median"), ("Mean", "mean")]
 
+# Standard recipes: one click sets the reduction, the bands and the network.
+# "free" keeps whatever is chosen by hand.
+_RECIPE = {"reduction": "quality", "quality": "nbr", "sense": "min", "buffer": False,
+           "bands": DEFAULT_BANDS, "layers": "7, 14, 7, 14, 7"}
+STANDARDS = {
+    "annual": dict(_RECIPE, period="anual"),
+    "monthly": dict(_RECIPE, period="mensal"),
+}
+PERIOD_LABELS = {"monthly": "mensal", "yearly": "anual"}
+
 # Visible bands get their own color; NIR/SWIR a warm tone, indices a neutral one.
 _COLORS = {"blue": "#2f6fd6", "green": "#2e9e4f", "red": "#d64545", "coastal": "#5b5bd6",
            "rededge1": "#b5523b", "rededge2": "#a8553f", "rededge3": "#9a5842", "nir": "#8a5a44",
@@ -124,7 +134,7 @@ class BandPicker:
             self.status,
         ])
         for w in (self.sensor, self.reduction, self.sense, self.buffer):
-            w.observe(lambda _c: self.apply(), names="value")
+            w.observe(lambda _c: None if self._syncing else self.apply(), names="value")
         self.change_quality.on_click(lambda _b: self.set_quality_mode(not self.quality_mode))
         self.apply()
 
@@ -202,6 +212,29 @@ class BandPicker:
         else:
             self.status.value = ""
         self.on_change()
+
+    def state(self):
+        return {"reduction": self.reduction.value, "quality": self.quality_band, "sense": self.sense.value,
+                "buffer": self.buffer.value, "bands": tuple(sorted(self.selected(), key=band_rank))}
+
+    def set_state(self, reduction, quality, sense, buffer, bands, **_ignored):
+        """Apply a whole recipe at once (one refresh at the end)."""
+        self._syncing = True
+        try:
+            self.quality_mode = False
+            self.pill_row.remove_class("fc-bands-quality")
+            self.reduction.value, self.quality_band, self.sense.value, self.buffer.value = reduction, quality, sense, buffer
+            for band, pill in self.pills.items():
+                pill.value = band in bands
+        finally:
+            self._syncing = False
+        self.apply()
+
+    def matches(self, recipe):
+        here = self.state()
+        return (all(here[k] == recipe[k] for k in ("reduction", "sense", "buffer"))
+                and (recipe["reduction"] != "quality" or here["quality"] == recipe["quality"])
+                and set(here["bands"]) == set(recipe["bands"]))
 
     def describe(self):
         """'QualityMosaic min NBR' / 'Median' (+ buffer)."""
