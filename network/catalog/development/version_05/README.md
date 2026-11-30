@@ -33,13 +33,15 @@ Full URLs are also available in [`COLAB_LINKS.csv`](./COLAB_LINKS.csv).
   `import fire_catalog` puts `fire_catalog/core` on `sys.path`, so the module
   cells of the notebooks did not change. Campaigns and targets moved inside the
   package (`src/fire_catalog/campaigns`, `src/fire_catalog/targets`).
-- **Cell 0 is a form.** Campaign, language and Earth Engine project are Colab
-  form fields; every path comes from the campaign file through
-  `fire_catalog.start.build_options` (same values the version_04 notebooks wrote
-  by hand, checked in `tests/test_start.py`). The cell installs the package
-  instead of cloning the repository, installs GDAL only when it is missing, and
-  shows a status card instead of a traceback when Earth Engine refuses the project.
-- **Advanced settings** (optional cell): package version, test branch, bucket.
+- **M0 is two form cells.** "0 · Install" installs the package (PyPI version or
+  test branch) instead of cloning the repository. "0 · Connect" has the campaign,
+  language and Earth Engine project, and under Advanced the campaign folder and
+  bucket; every path comes from the campaign file through
+  `fire_catalog.start.build_options` (checked in `tests/test_start.py`). Signing in
+  runs in the cell, installs GDAL only when it is missing, and shows a status card
+  instead of a traceback when Earth Engine refuses the project.
+- **Heavy steps run from their own cell** (`ui_m2.run()` …) under each interface,
+  so Colab stays busy while they work.
 - **Notebooks are generated.** `tools/build_notebooks.py` writes the title and
   setup cells of the 16 notebooks; the module cells are kept. Run it after
   changing cell 0 or adding a campaign (`--check` fails when a notebook is out of date).
