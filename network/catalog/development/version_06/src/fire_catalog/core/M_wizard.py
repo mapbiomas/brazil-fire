@@ -99,7 +99,7 @@ IPAM_GREEN = "#00a653"
 # Supporters shown after MapBiomas Fogo and IPAM: (file under LOGO_BASE, name, site or None, badge color or None, height px).
 # A logo made for dark backgrounds sits on a small dark badge so it reads on the light theme.
 SUPPORTERS = [
-    ("partners/EcoStage_for_dark_bg.png", "EcoStage", None, "#33373a", 18),
+    ("partners/EcoStage_for_dark_bg.png", "EcoStage", "https://ecostage.com.br/", "#33373a", 18),
     ("partners/Google.png", "Google", None, None, 20),
 ]
 
