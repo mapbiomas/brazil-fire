@@ -52,7 +52,7 @@ def test_brand_footer_links_fire_logo_and_ipam():
 def test_google_logo_lists_the_google_tools_on_hover():
     import M_wizard as mw
     footer = mw.brand_footer_html()
-    assert "Google Earth Engine" in footer and "Google Cloud Storage" in footer and "Google Colab" in footer
+    assert "Google Earth Engine" in footer and "Google Cloud Storage" in footer and "Google Colab" in footer and "Google Groups" in footer and "Google Workspace" in footer
 
 
 def test_iamap_is_a_wordmark_supporter():
