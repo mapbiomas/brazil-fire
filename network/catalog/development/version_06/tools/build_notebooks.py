@@ -312,17 +312,46 @@ from M_new_campaign import run_new_campaign
 ui_new = run_new_campaign()"""
 
 
+# Heavy work starts from its own cell, under the interface: a button callback does not keep
+# Colab busy, so its output gets lost and the runtime goes idle after hours.
+RUN_CELL_PREFIX = "# ▶ Run "
+RUN_CELLS = {
+    "ui_m1 = run_m1(": ("M1", "send the chosen exports to Earth Engine", "ui_m1"),
+    "ui_m2 = run_m2(": ("M2", "assemble the chosen COGs", "ui_m2"),
+    "ui_m4 = run_m4(": ("M4", "train the model", "ui_m4"),
+    "ui_m5 = run_m5(": ("M5", "classify the planned tiles", "ui_m5"),
+    "ui_m6 = run_m6(": ("M6", "publish the chosen groups", "ui_m6"),
+}
+
+
+def run_cell_for(source):
+    """The trigger cell that goes under an interface cell, or None."""
+    hit = next((v for k, v in RUN_CELLS.items() if k in source), None)
+    if hit is None:
+        return None
+    module, what, var = hit
+    return (f"{RUN_CELL_PREFIX}{module}: {what} (choose in the interface above first).\n"
+            f"# Keep this cell running until it ends; it can be run again, finished items are skipped.\n"
+            f"{var}.run()")
+
+
+def heavy(cell_id, text):
+    """Interface cell plus, for the long steps, the cell that starts the work."""
+    run = run_cell_for(text)
+    return [code(cell_id, text)] + ([code(f"{cell_id}_run", run)] if run else [])
+
+
 def step_cells(name):
     """Cells of each library notebook after cell 0."""
     return {
         "00_painel_campanha": [code("panel", PANEL), markdown("library", library_table()),
                                markdown("where", GUIDE_WHERE), markdown("good", GUIDE_GOOD)],
-        "01_imagens": [markdown("m1_md", M1_MD), code("m1", M1), markdown("m2_md", M2_MD),
-                       code("m2", M2)],
+        "01_imagens": [markdown("m1_md", M1_MD), *heavy("m1", M1), markdown("m2_md", M2_MD),
+                       *heavy("m2", M2)],
         "02_amostras": [markdown("m3_md", M3_MD), code("m3", M3), code("m3_inventory", M3_INVENTORY)],
-        "03_treino": [markdown("m4_md", M4_MD), code("m4", M4)],
-        "04_classificacao": [markdown("m5_md", M5_MD), code("m5", M5)],
-        "05_publicacao": [markdown("m6_md", M6_MD), code("m6", M6)],
+        "03_treino": [markdown("m4_md", M4_MD), *heavy("m4", M4)],
+        "04_classificacao": [markdown("m5_md", M5_MD), *heavy("m5", M5)],
+        "05_publicacao": [markdown("m6_md", M6_MD), *heavy("m6", M6)],
         "06_pos_processamento": [markdown("m7_md", M7_MD), code("m7", M7),
                                  markdown("gee_md", GEE_MD), code("gee_m7", GEE_M7)],
         "07_estatisticas_promocao": [markdown("m8_md", M8_MD), code("m8", M8),

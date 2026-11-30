@@ -26,6 +26,17 @@ class LibraryNotebooksTest(unittest.TestCase):
             self.assertTrue(path.exists(), path.name)
         return paths
 
+    def test_heavy_steps_start_from_their_own_cell(self):
+        expected = {"01_imagens": ("m1", "m2"), "03_treino": ("m4",), "04_classificacao": ("m5",),
+                    "05_publicacao": ("m6",)}
+        for name, steps in expected.items():
+            notebook = json.loads((NOTEBOOKS / f"{name}.ipynb").read_text(encoding="utf-8"))
+            ids = [cell.get("metadata", {}).get("id") for cell in notebook["cells"]]
+            cells = code_cells(NOTEBOOKS / f"{name}.ipynb")
+            for step in steps:
+                self.assertEqual(ids[ids.index(step) + 1], f"{step}_run", name)
+                self.assertIn(f"ui_{step}.run()", cells[f"{step}_run"])
+
     def test_only_library_notebooks_remain(self):
         names = {p.name for p in NOTEBOOKS.glob("*.ipynb")}
         self.assertEqual(names, {f"{n}.ipynb" for n in library.NAMES} | {"validate_gcs_export.ipynb"})
