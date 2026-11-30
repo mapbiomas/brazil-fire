@@ -234,10 +234,9 @@ M2_MD = """## [M2] — Mosaic assembly (COG)
 
 Joins the exported chunks into Cloud-Optimized GeoTIFFs per region and period. To inspect exports and errors, use [validate_gcs_export](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/validate_gcs_export.ipynb).
 """
-M2 = """from M2_mosaic_ui import run_ui, start_mosaic_assembly
-ui_assembler = run_ui(years=session.years)"""
-M2_RUN = """# Mosaic trigger (Local/GCS COG)
-start_mosaic_assembly(ui_assembler)"""
+M2 = """# M2 in steps: choose mosaics, check the estimate, assemble the COGs, see the result
+from M2_wizard import run_m2
+ui_m2 = run_m2(years=session.years)"""
 
 M3_MD = """## [M3] — Samples (GEE toolkit)
 
@@ -309,7 +308,7 @@ def step_cells(name):
         "00_painel_campanha": [code("panel", PANEL), markdown("library", library_table()),
                                markdown("where", GUIDE_WHERE), markdown("good", GUIDE_GOOD)],
         "01_imagens": [markdown("m1_md", M1_MD), code("m1", M1), markdown("m2_md", M2_MD),
-                       code("m2", M2), code("m2_run", M2_RUN)],
+                       code("m2", M2)],
         "02_amostras": [markdown("m3_md", M3_MD), code("m3", M3), code("m3_inventory", M3_INVENTORY)],
         "03_treino": [markdown("m4_md", M4_MD), code("m4", M4)],
         "04_classificacao": [markdown("m5_md", M5_MD), code("m5", M5)],

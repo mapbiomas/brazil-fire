@@ -54,7 +54,7 @@ class LibraryNotebooksTest(unittest.TestCase):
 
     def test_every_module_has_a_home(self):
         text = "".join(path.read_text(encoding="utf-8") for path in self.notebooks())
-        for call in ("run_panel(", "run_m1(", "run_ui(years=", "show_toolkit_links()", "show_sample_inventory()",
+        for call in ("run_panel(", "run_m1(", "run_m2(years=", "show_toolkit_links()", "show_sample_inventory()",
                      "run_m4()", "run_m5(", "run_m6()", "run_m7_ui()", "run_m8_ui()", "run_m9_ui()",
                      "run_new_campaign()"):
             with self.subTest(call=call):
