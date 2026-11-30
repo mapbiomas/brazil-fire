@@ -733,6 +733,7 @@ class L:
     BRAND_LOGO_FILE = "MapBiomas_Fire_EN.png"
     BRAND_FIRE_NAME = "MapBiomas Fire"
     BRAND_IPAM_TITLE = "IPAM - Amazon Environmental Research Institute"
+    BRAND_SUPPORT = "Support"
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -812,6 +813,7 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "BRAND_SUPPORT": "Apoyo",
     "BRAND_LOGO_FILE": "MapBiomas_Fuego_ES.png",
     "BRAND_FIRE_NAME": "MapBiomas Fuego",
     "BRAND_IPAM_TITLE": "IPAM - Instituto de Investigación Ambiental de la Amazonía",
@@ -1547,6 +1549,7 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "BRAND_SUPPORT": "Apoio",
     "BRAND_LOGO_FILE": "MapBiomas_Fogo_PT.png",
     "BRAND_FIRE_NAME": "MapBiomas Fogo",
     "BRAND_IPAM_TITLE": "IPAM - Instituto de Pesquisa Ambiental da Amazônia",
