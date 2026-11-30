@@ -34,6 +34,12 @@ _CSS = """
 .fc-root .fc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
 .fc-root .fc-card.fc-on { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-soft); }
 .fc-root .fc-nav { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; }
+.fc-root .fc-hover { position: relative; display: block; cursor: help; }
+.fc-root .fc-hover .fc-tip { display: none; position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 10; width: 300px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+  box-shadow: 0 4px 14px var(--shadow); font-size: 12px; line-height: 1.45; text-align: left; }
+.fc-root .fc-hover:hover .fc-tip, .fc-root .fc-hover:focus .fc-tip { display: block; }
+.fc-root .fc-tip ul { margin: 4px 0 0; padding-left: 16px; }
 """
 
 
@@ -96,20 +102,26 @@ IPAM_LOGO = "variacoes/IPAM_Amazonia_30anos_white.png"  # white, shown on the IP
 IPAM_GREEN = "#00a653"
 
 
-# Supporters shown after MapBiomas Fogo and IPAM: (file under LOGO_BASE, name, site or None, badge color or None, height px).
+# Supporters shown after MapBiomas Fogo and IPAM: (file under LOGO_BASE, name, site or None, badge color or None, height px,
+# name of an L string shown on hover or None).
 # A logo made for dark backgrounds sits on a small dark badge so it reads on the light theme.
 SUPPORTERS = [
-    ("partners/EcoStage_for_dark_bg.png", "EcoStage", "https://ecostage.com.br/", "#33373a", 18),
-    ("partners/Google.png", "Google", None, None, 20),
+    ("partners/EcoStage_for_dark_bg.png", "EcoStage", "https://ecostage.com.br/", "#33373a", 18, None),
+    ("partners/Google.png", "Google", None, None, 20, "BRAND_GOOGLE_TOOLS"),
 ]
 
 
-def _logo(file, name, site=None, badge=None, height=20):
-    img = f"<img src='{LOGO_BASE}{html.escape(file)}' alt='{html.escape(name)}' style='height:{height}px;display:block'>"
+def _logo(file, name, site=None, badge=None, height=20, hover=None):
+    img = f"<img src='{LOGO_BASE}{html.escape(file)}' alt='{html.escape(name)}' style='height:{height}px;display:block;opacity:.85'>"
     if badge:
         img = f"<span style='display:block;background:{badge};border-radius:6px;padding:4px 8px'>{img}</span>"
     if site:
         return f"<a href='{site}' target='_blank' rel='noopener' title='{html.escape(name)}'>{img}</a>"
+    if hover:
+        head, _, items = str(getattr(L, hover, name)).partition(": ")
+        tip = (f"<b>{html.escape(head)}</b><ul>"
+               + "".join(f"<li>{html.escape(x.strip())}</li>" for x in items.split(" · ") if x.strip()) + "</ul>")
+        return f"<span class='fc-hover' tabindex='0' aria-label='{html.escape(name)}'>{img}<span class='fc-tip'>{tip}</span></span>"
     return f"<span title='{html.escape(name)}'>{img}</span>"
 
 
@@ -121,7 +133,7 @@ def brand_footer_html():
     sep = f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
     support = "".join(_logo(*s) for s in SUPPORTERS)
     return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;"
-            f"gap:14px;margin-top:6px;opacity:.85'>"
+            f"gap:14px;margin-top:6px'>"
             + _logo(logo, name, FIRE_SITE, None, 26) + sep
             + _logo(IPAM_LOGO, ipam, IPAM_SITE, IPAM_GREEN, 20)
             + (sep + f"<span style='font-size:11px;color:{TOKENS['muted']}'>{html.escape(getattr(L, 'BRAND_SUPPORT', 'Support'))}</span>"

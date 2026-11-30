@@ -147,8 +147,8 @@ def show_gee_steps(keys, check=True):
     header = widgets.HTML(module_header_html(_t(lang, "title"), _t(lang, "subtitle"),
                                              "campanha" if lang == "pt" else "campaign", campaign_label()))
     cards = widgets.HTML("".join(card_html(k, campaign, status.get(k, False) if check else None, lang) for k in keys))
-    from M_wizard import brand_footer_html
-    root = widgets.VBox([style_widget(), header, cards, widgets.HTML(brand_footer_html())])
+    from M_wizard import _CSS, brand_footer_html
+    root = widgets.VBox([style_widget(), header, cards, widgets.HTML(f"<style>{_CSS}</style>" + brand_footer_html())])
     root.add_class("fc-root")
     display(root)
     return root
