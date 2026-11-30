@@ -88,6 +88,29 @@ def estimate_html(headline, line="", detail="", tone="ok"):
             + "</div>")
 
 
+# Shared logos live in utils/_base/logos (single source); Colab reads them from main.
+LOGO_BASE = "https://raw.githubusercontent.com/mapbiomas/brazil-fire/main/utils/_base/logos/"
+FIRE_SITE = "https://fogo.mapbiomas.org/"
+IPAM_SITE = "https://ipam.org.br/"
+
+
+def brand_footer_html():
+    """Small footer with the MapBiomas Fire logo (in the UI language) and IPAM, both linking to their sites.
+
+    IPAM has no logo file in utils/_base/logos yet, so it is a text link until one is added there.
+    """
+    logo = getattr(L, "BRAND_LOGO_FILE", "MapBiomas_Fire_EN.png")
+    name = getattr(L, "BRAND_FIRE_NAME", "MapBiomas Fire")
+    ipam = getattr(L, "BRAND_IPAM_TITLE", "IPAM")
+    return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;gap:14px;"
+            f"margin-top:6px;opacity:.8;font-size:12px'>"
+            f"<a href='{FIRE_SITE}' target='_blank' rel='noopener' title='{html.escape(name)}'>"
+            f"<img src='{LOGO_BASE}{html.escape(logo)}' alt='{html.escape(name)}' style='height:26px;display:block'></a>"
+            f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
+            f"<a href='{IPAM_SITE}' target='_blank' rel='noopener' title='{html.escape(ipam)}' "
+            f"style='color:{TOKENS['muted']};font-weight:700;letter-spacing:.08em;text-decoration:none'>IPAM</a></div>")
+
+
 def card_html(title, body="", chip=None, selected=False):
     """Result or choice card (title, optional chip, small body text)."""
     top = f"<b>{html.escape(str(title))}</b>" + (f" {chip}" if chip else "")
@@ -121,7 +144,8 @@ class Wizard:
         nav = widgets.HBox([self.back, widgets.HTML(layout=widgets.Layout(flex="1")), self.action, self.next])
         nav.add_class("fc-nav")
         self.root = widgets.VBox([style_widget(), widgets.HTML(f"<style>{_CSS}</style>"), self.header, self.stepper,
-                                  self.summary, *self.pages, nav, self.details_box])
+                                  self.summary, *self.pages, nav, self.details_box,
+                                  widgets.HTML(brand_footer_html())])
         self.root.add_class("fc-root")
         self.stepper.observe(lambda _c: self._show(), names="value")
         self.back.on_click(lambda _b: self.go(self.stepper.value - 1))

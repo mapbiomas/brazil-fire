@@ -39,3 +39,11 @@ def test_action_returning_false_stays():
     wiz.set_action(0, "Go", lambda: False)
     wiz.action.click()
     assert wiz.step == 0
+
+
+def test_brand_footer_links_fire_logo_and_ipam():
+    import M_wizard as mw
+    footer = mw.brand_footer_html()
+    assert "utils/_base/logos/" in footer and "fogo.mapbiomas.org" in footer and "ipam.org.br" in footer
+    wiz = mw.Wizard("T", "S", ["A", "B"])
+    assert any("fc-brand" in str(getattr(c, "value", "")) for c in wiz.root.children)
