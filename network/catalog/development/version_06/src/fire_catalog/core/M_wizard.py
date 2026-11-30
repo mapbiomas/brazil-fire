@@ -92,23 +92,21 @@ def estimate_html(headline, line="", detail="", tone="ok"):
 LOGO_BASE = "https://raw.githubusercontent.com/mapbiomas/brazil-fire/main/utils/_base/logos/"
 FIRE_SITE = "https://fogo.mapbiomas.org/"
 IPAM_SITE = "https://ipam.org.br/"
+IPAM_LOGO = "IPAM_Amazonia.png"
 
 
 def brand_footer_html():
-    """Small footer with the MapBiomas Fire logo (in the UI language) and IPAM, both linking to their sites.
-
-    IPAM has no logo file in utils/_base/logos yet, so it is a text link until one is added there.
-    """
+    """Small footer with the MapBiomas Fire logo (in the UI language) and the IPAM logo, each linking to its site."""
     logo = getattr(L, "BRAND_LOGO_FILE", "MapBiomas_Fire_EN.png")
     name = getattr(L, "BRAND_FIRE_NAME", "MapBiomas Fire")
     ipam = getattr(L, "BRAND_IPAM_TITLE", "IPAM")
     return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;gap:14px;"
-            f"margin-top:6px;opacity:.8;font-size:12px'>"
+            f"margin-top:6px;opacity:.85'>"
             f"<a href='{FIRE_SITE}' target='_blank' rel='noopener' title='{html.escape(name)}'>"
             f"<img src='{LOGO_BASE}{html.escape(logo)}' alt='{html.escape(name)}' style='height:26px;display:block'></a>"
             f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
-            f"<a href='{IPAM_SITE}' target='_blank' rel='noopener' title='{html.escape(ipam)}' "
-            f"style='color:{TOKENS['muted']};font-weight:700;letter-spacing:.08em;text-decoration:none'>IPAM</a></div>")
+            f"<a href='{IPAM_SITE}' target='_blank' rel='noopener' title='{html.escape(ipam)}'>"
+            f"<img src='{LOGO_BASE}{IPAM_LOGO}' alt='IPAM' style='height:30px;display:block;border-radius:4px'></a></div>")
 
 
 def card_html(title, body="", chip=None, selected=False):
