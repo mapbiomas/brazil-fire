@@ -32,6 +32,8 @@ class L:
     ALL_F = "All"
     NONE = "None"
     BACK = "Back"
+    NEXT = "Next"
+    DETAILS = "Details"
     OK = "OK"
     CONFIRM = "Confirm"
     CANCEL = "Cancel"
@@ -673,6 +675,8 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "NEXT": "Avanzar",
+    "DETAILS": "Detalles",
     # General
     "LOADING": "Cargando...",
     "PROCESSING": "Procesando...",
@@ -1271,6 +1275,8 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "NEXT": "Avançar",
+    "DETAILS": "Detalhes",
     # General
     "LOADING": "Carregando...",
     "PROCESSING": "Processando...",
@@ -1869,6 +1875,8 @@ STRINGS_PT = {
 }
 
 STRINGS_FR = {
+    "NEXT": "Suivant",
+    "DETAILS": "Détails",
     # General
     "LOADING": "Chargement...",
     "PROCESSING": "Traitement...",

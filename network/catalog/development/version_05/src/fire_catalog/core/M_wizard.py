@@ -1,0 +1,191 @@
+"""Step-by-step shell shared by the module interfaces (M1, M4, M5, M6).
+
+Same pattern as the GIF Factory: numbered steps with Back / Next, a one-line summary
+that is always visible, an estimate card before anything runs, one main button per step
+(verb + number) and results as cards, with technical logs folded under "Details".
+
+A module builds one ``Wizard`` and gives it one page per step::
+
+    wiz = Wizard("M1 · Export images", "Sentinel-2 mosaics to GCS", ["Choose", "Check", "Run", "Result"])
+    wiz.set_page(0, widgets.VBox([...]))
+    wiz.on_enter(1, refresh_estimate)          # called every time step 1 opens
+    wiz.set_action(1, "Export 10 mosaics", start_export)   # main button of step 1
+    wiz.set_summary([("Months:", "2025_12, 2026_01"), ("Tasks:", "10")])
+    wiz.display()
+
+Only presentation lives here; the modules keep their own logic.
+"""
+import html
+
+import ipywidgets as widgets
+
+from M_lang import L
+from M_theme import TOKENS, module_header_html, style_widget
+
+_CSS = """
+.fc-root .fc-steps { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden; background: var(--surface); }
+.fc-root .fc-steps .widget-toggle-button { flex: 1 1 auto; border: 0 !important; border-right: 1px solid var(--line) !important;
+  border-radius: 0 !important; background: transparent !important; color: var(--muted) !important; margin: 0 !important; }
+.fc-root .fc-steps .widget-toggle-button.mod-active { background: var(--accent-soft) !important; color: var(--accent-ink) !important;
+  font-weight: 650; }
+.fc-root .fc-summary { border-left: 4px solid var(--green); background: var(--surface); border-radius: 0 10px 10px 0;
+  padding: 6px 12px; font-size: 13px; box-shadow: 0 1px 3px var(--shadow); }
+.fc-root .fc-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.fc-root .fc-card.fc-on { border-color: var(--green); box-shadow: 0 0 0 2px var(--green-soft); }
+.fc-root .fc-nav { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; }
+"""
+
+
+def fmt_minutes(seconds):
+    """'~35 min', '~1 h 20 min', '< 1 min'."""
+    seconds = max(0, float(seconds or 0))
+    if seconds < 60:
+        return "< 1 min"
+    minutes = round(seconds / 60)
+    if minutes < 60:
+        return f"~{minutes} min"
+    hours, rest = divmod(minutes, 60)
+    return f"~{hours} h" + (f" {rest} min" if rest else "")
+
+
+def fmt_size(mb):
+    mb = max(0, float(mb or 0))
+    if mb >= 1024:
+        return f"~{mb / 1024:.1f} GB".replace(".", ",")
+    return f"~{mb:.0f} MB"
+
+
+def chip_html(text, tone="pend"):
+    """Status chip. tone: ok, run, queued, new, pend, fail (same names as the platform states)."""
+    colors = {
+        "ok": (TOKENS["green-soft"], TOKENS["green-ink"]), "run": (TOKENS["warn-soft"], TOKENS["warn"]),
+        "queued": (TOKENS["sky-soft"], "#3f5d6b"), "new": (TOKENS["accent-soft"], TOKENS["accent-ink"]),
+        "fail": (TOKENS["danger-soft"], TOKENS["danger"]), "pend": (TOKENS["surface"], TOKENS["muted"]),
+    }
+    bg, fg = colors.get(tone, colors["pend"])
+    return (f"<span style='display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;"
+            f"font-size:11px;font-weight:700;white-space:nowrap;background:{bg};color:{fg};border:1px solid {TOKENS['line']}'>"
+            f"<span style='width:6px;height:6px;border-radius:50%;background:{fg}'></span>{html.escape(str(text))}</span>")
+
+
+def summary_html(parts):
+    """One line: [('Months:', '2025_12, 2026_01'), ('Tasks:', '10')]. Values are escaped."""
+    if not parts:
+        return ""
+    body = " &nbsp;·&nbsp; ".join(f"<b>{html.escape(str(k))}</b> {html.escape(str(v))}" for k, v in parts)
+    return f"<div class='fc-summary'>{body}</div>"
+
+
+def estimate_html(headline, line="", detail="", tone="ok"):
+    """Estimate card shown before running: headline (time), one sentence, small detail (volume, skipped)."""
+    border = {"ok": TOKENS["green"], "warn": TOKENS["warn"], "error": TOKENS["danger"]}.get(tone, TOKENS["green"])
+    bg = {"ok": TOKENS["green-soft"], "warn": TOKENS["warn-soft"], "error": TOKENS["danger-soft"]}.get(tone, TOKENS["green-soft"])
+    return (f"<div style='border-left:4px solid {border};background:{bg};border-radius:0 10px 10px 0;padding:8px 12px;"
+            f"color:{TOKENS['ink']}'><div style='font-size:15px;font-weight:700'>{html.escape(headline)}</div>"
+            + (f"<div>{html.escape(line)}</div>" if line else "")
+            + (f"<div style='font-size:12px;color:{TOKENS['muted']}'>{html.escape(detail)}</div>" if detail else "")
+            + "</div>")
+
+
+def card_html(title, body="", chip=None, selected=False):
+    """Result or choice card (title, optional chip, small body text)."""
+    top = f"<b>{html.escape(str(title))}</b>" + (f" {chip}" if chip else "")
+    cls = "fc-card fc-on" if selected else "fc-card"
+    small = f"<div style='font-size:12px;color:{TOKENS['muted']}'>{body}</div>" if body else ""
+    return f"<div class='{cls}'>{top}{small}</div>"
+
+
+class Wizard:
+    """Header, step bar, live summary, one page per step and Back / Next / main action."""
+
+    def __init__(self, title, subtitle, steps, badge_label=None, badge_value=None):
+        from M_theme import campaign_label
+        self.steps = list(steps)
+        self.pages = [widgets.VBox() for _ in self.steps]
+        self._enter = {}
+        self._actions = {}
+        self.header = widgets.HTML(module_header_html(title, subtitle, badge_label or L.LABEL_PROJECT,
+                                                      badge_value or campaign_label()))
+        self.stepper = widgets.ToggleButtons(options=[(f"{i + 1} · {s}", i) for i, s in enumerate(self.steps)],
+                                             value=0, style={"button_width": "auto"})
+        self.stepper.add_class("fc-steps")
+        self.summary = widgets.HTML()
+        self.back = widgets.Button(description=L.BACK, icon="arrow-left")
+        self.next = widgets.Button(icon="arrow-right", button_style="primary", layout=widgets.Layout(width="auto"))
+        self.action = widgets.Button(button_style="success", layout=widgets.Layout(width="auto"))
+        self.details = widgets.Output()
+        self.details_box = widgets.Accordion(children=[self.details])
+        self.details_box.set_title(0, getattr(L, "DETAILS", "Details"))
+        self.details_box.selected_index = None
+        nav = widgets.HBox([self.back, widgets.HTML(layout=widgets.Layout(flex="1")), self.action, self.next])
+        nav.add_class("fc-nav")
+        self.root = widgets.VBox([style_widget(), widgets.HTML(f"<style>{_CSS}</style>"), self.header, self.stepper,
+                                  self.summary, *self.pages, nav, self.details_box])
+        self.root.add_class("fc-root")
+        self.stepper.observe(lambda _c: self._show(), names="value")
+        self.back.on_click(lambda _b: self.go(self.stepper.value - 1))
+        self.next.on_click(lambda _b: self.go(self.stepper.value + 1))
+        self.action.on_click(lambda _b: self._run_action())
+        self._show()
+
+    # configuration
+    def set_page(self, index, *children):
+        self.pages[index].children = tuple(children)
+
+    def on_enter(self, index, callback):
+        self._enter[index] = callback
+
+    def set_action(self, index, label, callback, then_next=True):
+        """Main button of a step (verb + number). ``then_next`` moves on after it runs."""
+        self._actions[index] = (label, callback, then_next)
+        if index == self.stepper.value:
+            self._show(run_enter=False)
+
+    def set_summary(self, parts):
+        self.summary.value = summary_html(parts)
+
+    def log(self, message):
+        """Technical line, folded under Details."""
+        with self.details:
+            print(message)
+
+    # navigation
+    @property
+    def step(self):
+        return self.stepper.value
+
+    def go(self, index):
+        if 0 <= index < len(self.steps):
+            self.stepper.value = index
+
+    def _show(self, run_enter=True):
+        index = self.stepper.value
+        for i, page in enumerate(self.pages):
+            page.layout.display = "" if i == index else "none"
+        self.back.disabled = index == 0
+        last = index == len(self.steps) - 1
+        action = self._actions.get(index)
+        self.action.layout.display = "" if action else "none"
+        if action:
+            self.action.description = action[0]
+        self.next.layout.display = "none" if (last or action) else ""
+        if not last:
+            self.next.description = f"{getattr(L, 'NEXT', 'Next')}: {self.steps[index + 1]}"
+        if run_enter and index in self._enter:
+            self._enter[index]()
+
+    def _run_action(self):
+        label, callback, then_next = self._actions[self.stepper.value]
+        self.action.disabled = True
+        try:
+            result = callback()
+        finally:
+            self.action.disabled = False
+        if then_next and result is not False:
+            self.go(self.stepper.value + 1)
+
+    def display(self):
+        from IPython.display import display
+        display(self.root)
+        return self

@@ -1,0 +1,41 @@
+"""The step-by-step shell shared by M1, M4, M5 and M6."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "fire_catalog" / "core"))
+
+import M_wizard as wz
+
+
+def test_formatters():
+    assert wz.fmt_minutes(30) == "< 1 min" and wz.fmt_minutes(35 * 60) == "~35 min"
+    assert wz.fmt_minutes(80 * 60) == "~1 h 20 min" and wz.fmt_minutes(120 * 60) == "~2 h"
+    assert wz.fmt_size(380) == "~380 MB" and wz.fmt_size(2150) == "~2,1 GB"
+
+
+def test_summary_and_cards_escape():
+    assert "&lt;x&gt;" in wz.summary_html([("Tasks:", "<x>")]) and wz.summary_html([]) == ""
+    assert "fc-on" in wz.card_html("a", selected=True) and "2026_01" in wz.chip_html("2026_01", "ok")
+    assert "~35 min" in wz.estimate_html("~35 min", "line", "detail", "warn")
+
+
+def test_navigation_actions_and_enter_hooks():
+    seen = []
+    wiz = wz.Wizard("M1", "sub", ["Choose", "Check", "Run"], badge_value="Peru · MONITOR_01")
+    wiz.on_enter(1, lambda: seen.append("check"))
+    wiz.set_action(1, "Export 10 mosaics", lambda: seen.append("run"))
+    assert wiz.back.disabled and wiz.next.layout.display == "" and wiz.action.layout.display == "none"
+    wiz.go(1)
+    assert seen == ["check"] and wiz.action.description == "Export 10 mosaics" and wiz.next.layout.display == "none"
+    wiz.action.click()
+    assert seen == ["check", "run"] and wiz.step == 2 and wiz.next.layout.display == "none"
+    wiz.go(5)
+    assert wiz.step == 2
+    assert [p.layout.display for p in wiz.pages] == ["none", "none", ""]
+
+
+def test_action_returning_false_stays():
+    wiz = wz.Wizard("M1", "", ["A", "B"])
+    wiz.set_action(0, "Go", lambda: False)
+    wiz.action.click()
+    assert wiz.step == 0
