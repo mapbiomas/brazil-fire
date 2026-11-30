@@ -383,7 +383,7 @@ class ModelTrainerUI(PipelineStepUI):
             selected_period = GLOBAL_OPTS['PERIODICITY'][0]
             period_label = {'monthly': 'mensal', 'yearly': 'anual'}.get(selected_period, selected_period)
             all_combos = {
-                (sensor, mosaic, period_label): {'red', 'nir', 'swir1', 'swir2', 'nbr', 'ndvi', 'dayOfYear'}
+                (sensor, mosaic, period_label): {'blue', 'green', 'red', 'nir', 'swir1', 'swir2', 'dayOfYear'}  # what M1 exports
                 for sensor in ('sentinel2', 'landsat')
                 for mosaic in ('minnbr', 'minnbr_buffer')
             }
