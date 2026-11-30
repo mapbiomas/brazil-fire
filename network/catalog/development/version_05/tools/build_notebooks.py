@@ -113,15 +113,30 @@ TEST_BRANCH = globals().get('TEST_BRANCH', '')
 GCS_BUCKET = globals().get('GCS_BUCKET', 'mapbiomas-fire')
 
 FROM_GITHUB = 'git+https://github.com/mapbiomas/brazil-fire.git@{{}}#subdirectory={REPO_SUBDIR}'
-if TEST_BRANCH.strip():
-    package = FROM_GITHUB.format(TEST_BRANCH.strip())
-else:
-    package = '{PACKAGE}' + (f'=={{VERSION.strip()}}' if VERSION.strip() else '')
-print('Installing', package, '…')
-if subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package]).returncode != 0:
-    package = FROM_GITHUB.format('main')  # not on PyPI yet: use the repository
+def pip_install(package):
+    # install quietly; return the last lines of pip's error when it fails
     print('Installing', package, '…')
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package], check=True)
+    run = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package],
+                         capture_output=True, text=True)
+    if run.returncode == 0:
+        return ''
+    return '\\n'.join((run.stderr or run.stdout or '').strip().splitlines()[-6:]) or f'pip exit code {{run.returncode}}'
+
+if TEST_BRANCH.strip():
+    candidates = [FROM_GITHUB.format(TEST_BRANCH.strip())]
+else:  # PyPI first, then the repository's main branch
+    candidates = ['{PACKAGE}' + (f'=={{VERSION.strip()}}' if VERSION.strip() else ''), FROM_GITHUB.format('main')]
+errors = []
+for package in candidates:
+    error = pip_install(package)
+    if not error:
+        break
+    errors.append(f'{{package}}\\n{{error}}')
+else:
+    raise RuntimeError(
+        'Could not install the catalog package.\\n\\n' + '\\n\\n'.join(errors) + '\\n\\n'
+        'If this version is not on PyPI or on main yet, fill TEST_BRANCH in "Advanced settings" '
+        '(the branch of this notebook, e.g. catalog/version-05), run that cell, then run this one again.')
 for name in [m for m in sys.modules if m.split('.')[0] == 'fire_catalog' or re.match(r'M\\d*_', m)]:
     del sys.modules[name]  # use the version just installed without restarting Colab
 
