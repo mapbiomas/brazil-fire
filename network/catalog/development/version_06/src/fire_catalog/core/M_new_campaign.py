@@ -32,8 +32,8 @@ TEXTS = {
     "pt": {
         "title": "Nova campanha", "subtitle": "região, sensores, mosaicos, filtros, conferir e salvar",
         "steps": ["Região", "Sensores e pastas", "Mosaicos", "Filtros", "Conferir e salvar"],
-        "methods": "Reduções do mosaico", "export_bands": "Bandas exportadas (M1)", "model_bands": "Bandas para o modelo (M4)",
-        "mosaics_help": "Defina aqui o que o M1 exporta. O M4 começa com as bandas para o modelo já escolhidas. Bandas extras (elevação, declividade, qualidade) entram nas exportadas para testes.",
+        "methods": "Reduções (em ordem de prioridade)", "export_bands": "Bandas exportadas (M1)", "model_bands": "Bandas para o modelo (M4)",
+        "mosaics_help": "Defina aqui o que o M1 exporta. As reduções vão na ordem de prioridade: a primeira é a principal e vira a aba 1 do M1 ({known}). O M4 começa com as bandas para o modelo já escolhidas. Bandas extras (elevação, declividade, qualidade) entram nas exportadas para testes.",
         "err_methods": "Escolha pelo menos uma redução conhecida: {known}.",
         "err_export_bands": "Informe pelo menos uma banda exportada.",
         "err_model_bands": "As bandas para o modelo precisam estar entre as exportadas. Fora: {missing}.",
@@ -57,8 +57,8 @@ TEXTS = {
     "en": {
         "title": "New campaign", "subtitle": "region, sensors, mosaics, filters, check and save",
         "steps": ["Region", "Sensors and folders", "Mosaics", "Filters", "Check and save"],
-        "methods": "Mosaic reductions", "export_bands": "Exported bands (M1)", "model_bands": "Bands for the model (M4)",
-        "mosaics_help": "Set here what M1 exports. M4 starts with the bands for the model already selected. Extra bands (elevation, slope, quality) go in the exported ones for testing.",
+        "methods": "Reductions (in order of priority)", "export_bands": "Exported bands (M1)", "model_bands": "Bands for the model (M4)",
+        "mosaics_help": "Set here what M1 exports. Reductions go in order of priority: the first is the main one and becomes tab 1 in M1 ({known}). M4 starts with the bands for the model already selected. Extra bands (elevation, slope, quality) go in the exported ones for testing.",
         "err_methods": "Choose at least one known reduction: {known}.",
         "err_export_bands": "Give at least one exported band.",
         "err_model_bands": "The bands for the model must be among the exported ones. Missing: {missing}.",
@@ -82,8 +82,8 @@ TEXTS = {
     "es": {
         "title": "Nueva campaña", "subtitle": "región, sensores, mosaicos, filtros, revisar y guardar",
         "steps": ["Región", "Sensores y carpetas", "Mosaicos", "Filtros", "Revisar y guardar"],
-        "methods": "Reducciones del mosaico", "export_bands": "Bandas exportadas (M1)", "model_bands": "Bandas para el modelo (M4)",
-        "mosaics_help": "Defina aquí lo que exporta el M1. El M4 empieza con las bandas para el modelo ya elegidas. Bandas extra (elevación, pendiente, calidad) van en las exportadas para pruebas.",
+        "methods": "Reducciones (en orden de prioridad)", "export_bands": "Bandas exportadas (M1)", "model_bands": "Bandas para el modelo (M4)",
+        "mosaics_help": "Defina aquí lo que exporta el M1. Las reducciones van en orden de prioridad: la primera es la principal y es la pestaña 1 del M1 ({known}). El M4 empieza con las bandas para el modelo ya elegidas. Bandas extra (elevación, pendiente, calidad) van en las exportadas para pruebas.",
         "err_methods": "Elija al menos una reducción conocida: {known}.",
         "err_export_bands": "Indique al menos una banda exportada.",
         "err_model_bands": "Las bandas para el modelo deben estar entre las exportadas. Fuera: {missing}.",
@@ -285,14 +285,14 @@ def run_new_campaign():
     lulc_asset = widgets.Text(description=t("lulc_asset"), layout=widgets.Layout(width="760px"), style=style)
     lulc_classes = widgets.Text(value="31, 33, 34", description=t("lulc_classes"), layout=wide, style=style)
     min_pixels = widgets.BoundedIntText(value=2, min=0, max=100, description=t("min_pixels"), style=style)
-    from M_mosaics import all_methods, method_label
-    methods = widgets.SelectMultiple(options=[(method_label(m), m) for m in all_methods()], value=("minnbr",),
-                                     description=t("methods"), rows=4, style=style)
+    from M_mosaics import all_methods
+    methods = widgets.Text(value="minnbr, minnbr_buffer", description=t("methods"),
+                           placeholder=", ".join(all_methods()), layout=widgets.Layout(width="760px"), style=style)
     export_bands = widgets.Text(value=", ".join(DEFAULT_EXPORT_BANDS), description=t("export_bands"),
                                 layout=widgets.Layout(width="760px"), style=style)
     model_bands = widgets.Text(value=", ".join(DEFAULT_MODEL_BANDS), description=t("model_bands"),
                                layout=widgets.Layout(width="760px"), style=style)
-    mosaics_help = widgets.HTML(note_html(html.escape(t("mosaics_help"))))
+    mosaics_help = widgets.HTML(note_html(html.escape(t("mosaics_help", known=", ".join(all_methods())))))
     prob = widgets.BoundedIntText(value=0, min=0, max=100, description=t("prob"), style=style)
     report = widgets.HTML()
     save_box = widgets.HBox()
@@ -316,7 +316,7 @@ def run_new_campaign():
         classes = [int(c) for c in re.findall(r"\d+", lulc_classes.value)]
         return draft_campaign(region.value, folder.value, source.value, sensors.value, gee_project.value,
                               gcs_root.value, gee_root.value, asset_regions.value, years.value[0], years.value[1],
-                              region_property.value, mosaic_methods=methods.value,
+                              region_property.value, mosaic_methods=parse_bands(methods.value.lower()),
                               export_bands=parse_bands(export_bands.value), model_bands=parse_bands(model_bands.value),
                               filters={"lulc_asset": lulc_asset.value.strip() or None, "lulc_classes_to_mask": classes,
                                        "min_connected_pixels": min_pixels.value, "prob_threshold_pct": prob.value})

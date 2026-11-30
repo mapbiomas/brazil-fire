@@ -28,8 +28,9 @@ Required keys: `id`, `country`, `source`, `campaign`, `sensors`, `periodicity`,
 The mosaics are decided when the campaign is registered, so M1 and the following
 steps only export and offer what was agreed for it:
 
-- `mosaic_methods`: the reductions M1 exports (`minnbr`, `minnbr_buffer`, `median`,
-  `minndvi`; the list lives in `M_mosaics.py`).
+- `mosaic_methods`: the reductions M1 exports, in order of priority: the first is the
+  main one and is tab 1 in M1 (`minnbr`, `minnbr_buffer`, `median`, `minndvi`; the list
+  lives in `M_mosaics.py`).
 - `export_bands`: the bands M1 exports for each reduction. Default
   `blue, green, red, nir, swir1, swir2, dayOfYear` (`dayOfYear` is the Julian day of the
   minNBR). Extra bands for tests (elevation, slope, a quality band) go here.

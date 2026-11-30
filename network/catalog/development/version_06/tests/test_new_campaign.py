@@ -101,3 +101,8 @@ def test_every_registered_campaign_declares_its_mosaics():
         data = json.loads(path.read_text("utf-8"))
         assert data["export_bands"] and data["model_bands"], path.name
         assert nc.check_mosaics(data) == [], path.name
+
+
+def test_the_order_of_the_reductions_is_kept_as_the_priority():
+    data = acre(mosaic_methods=nc.parse_bands("minnbr_buffer, minnbr"))
+    assert data["mosaic_methods"] == ["minnbr_buffer", "minnbr"]
