@@ -658,17 +658,8 @@ class L:
     M6W_RUNNING = "Publishing {n} groups..."
     M6W_DONE = "{n} groups processed. See the result in Dashboard."
     W_MOSAIC = "Mosaic:"
-    M4B_REDUCTION = "Reduction"
     M4B_SENSOR = "Sensor"
-    M4B_QUALITY = "Quality band"
     M4B_BANDS = "Bands"
-    M4B_MIN = "minimum"
-    M4B_MAX = "maximum"
-    M4B_BUFFER = "INPE buffer"
-    M4B_CHANGE_QUALITY = "Change"
-    M4B_DONE_QUALITY = "Cancel"
-    M4B_PICK_QUALITY = "Click the band to use as quality band."
-    M4B_NOT_EXPORTED = "The {mosaic} mosaic was not exported in M1 for this sensor yet. Export it in M1 or pick another reduction."
     M4B_MATRIX = "All mosaics and bands (manual)"
     M4B_STANDARD = "Standard"
     M4B_STD_ANNUAL = "Fire annual collection"
@@ -687,6 +678,8 @@ class L:
     M2W_RESULT = "{ok} of {n} COGs ready · {failed} failed · {skipped} not started"
     M2W_NO_SUMMARY = "The assembly ended without a summary. See Details."
     M2W_NEXT_HINT = "The ready COGs show OK in the grid. Next: samples in M3 or training in M4."
+    M4B_MOSAIC = "Mosaic"
+    M4B_NO_MOSAICS = "No mosaic for this sensor yet. Export it in M1 and assemble it in M2."
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -766,6 +759,8 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "M4B_MOSAIC": "Mosaico",
+    "M4B_NO_MOSAICS": "Aún no hay mosaicos para este sensor. Expórtalo en M1 y móntalo en M2.",
     "W_COGS": "COGs:",
     "W_STEP_CHOOSE_MOSAICS": "Elegir mosaicos",
     "W_STEP_ASSEMBLE": "Montar",
@@ -784,17 +779,8 @@ STRINGS_ES = {
     "M4B_NET_CUSTOM": "Libre",
     "M4B_STD_PERIOD": "Este estándar usa mosaicos de otra periodicidad que los cargados para esta campaña. Expórtalos en M1 o elige el otro estándar.",
     "W_MOSAIC": "Mosaico:",
-    "M4B_REDUCTION": "Reducción",
     "M4B_SENSOR": "Sensor",
-    "M4B_QUALITY": "Banda de calidad",
     "M4B_BANDS": "Bandas",
-    "M4B_MIN": "mínimo",
-    "M4B_MAX": "máximo",
-    "M4B_BUFFER": "Buffer INPE",
-    "M4B_CHANGE_QUALITY": "Cambiar",
-    "M4B_DONE_QUALITY": "Cancelar",
-    "M4B_PICK_QUALITY": "Haz clic en la banda que será la banda de calidad.",
-    "M4B_NOT_EXPORTED": "El mosaico {mosaic} aún no fue exportado en M1 para este sensor. Expórtalo en M1 o elige otra reducción.",
     "M4B_MATRIX": "Todos los mosaicos y bandas (manual)",
     "W_STEP_READY": "Listo",
     "W_STEP_PUBLISH": "Publicar",
@@ -1457,6 +1443,8 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "M4B_MOSAIC": "Mosaico",
+    "M4B_NO_MOSAICS": "Ainda não há mosaicos para este sensor. Exporte no M1 e monte no M2.",
     "W_COGS": "COGs:",
     "W_STEP_CHOOSE_MOSAICS": "Escolher mosaicos",
     "W_STEP_ASSEMBLE": "Montar",
@@ -1475,17 +1463,8 @@ STRINGS_PT = {
     "M4B_NET_CUSTOM": "Livre",
     "M4B_STD_PERIOD": "Este padrão usa mosaicos de outra periodicidade, diferente dos carregados nesta campanha. Exporte no M1 ou escolha o outro padrão.",
     "W_MOSAIC": "Mosaico:",
-    "M4B_REDUCTION": "Redução",
     "M4B_SENSOR": "Sensor",
-    "M4B_QUALITY": "Banda de qualidade",
     "M4B_BANDS": "Bandas",
-    "M4B_MIN": "mínimo",
-    "M4B_MAX": "máximo",
-    "M4B_BUFFER": "Buffer INPE",
-    "M4B_CHANGE_QUALITY": "Trocar",
-    "M4B_DONE_QUALITY": "Cancelar",
-    "M4B_PICK_QUALITY": "Clique na banda que será a banda de qualidade.",
-    "M4B_NOT_EXPORTED": "O mosaico {mosaic} ainda não foi exportado no M1 para este sensor. Exporte no M1 ou escolha outra redução.",
     "M4B_MATRIX": "Todos os mosaicos e bandas (manual)",
     "W_STEP_READY": "Pronto",
     "W_STEP_PUBLISH": "Publicar",

@@ -64,7 +64,7 @@ def test_standard_sets_reduction_bands_and_network_and_hand_changes_make_it_free
     assert app.standard.value == "free" and app.preset.value == ""
     app.standard.value = "monthly"
     assert t.w_layers.value == "7, 14, 7, 14, 7" and app.preset.value == "7, 14, 7, 14, 7"
-    app.bands.reduction.value = "median"           # reduction by hand
+    app.bands.mosaic_buttons.value = "median"      # mosaic by hand
     assert app.standard.value == "free"
     app.standard.value = "annual"                  # campaign loaded monthly mosaics
     assert app.standard.value == "annual" and app.bands.mosaic == "minnbr" and "⚠" in app.standard_note.value
