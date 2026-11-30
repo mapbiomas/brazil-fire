@@ -170,12 +170,20 @@ from M1_wizard import run_m1
 ui_m1 = run_m1(years={_years_arg(source)})"""
 
 
+M4_CELL = """# M4 in steps: samples, bands and network, live training, comparison
+from M4_wizard import run_m4
+ui_m4 = run_m4()"""
+
+
 # Module cells rewritten to the step-by-step interfaces (v05 redesign).
 # (prefix of the old or current cell, new source builder or None to drop the cell)
 MODULE_CELLS = [
     ("from M1_export_ui import run_ui, start_export", _m1_cell),
     ("# M1 in steps:", _m1_cell),
     ("# Export trigger", None),
+    ("from M4_model_trainer import run_ui, start_training", lambda _s: M4_CELL),
+    ("# M4 in steps:", lambda _s: M4_CELL),
+    ("# Training trigger", None),
 ]
 
 

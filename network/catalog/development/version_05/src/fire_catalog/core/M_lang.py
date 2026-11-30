@@ -614,6 +614,21 @@ class L:
     M1W_DESTINATION = "Destination"
     M1W_PERIOD = "Period"
     M1W_BAND = "Band"
+    W_STEP_SAMPLES = "Samples"
+    W_STEP_BANDS_NET = "Bands and network"
+    W_STEP_TRAIN = "Train"
+    W_STEP_COMPARE = "Compare"
+    W_SAMPLES = "Samples:"
+    W_BANDS = "Bands:"
+    W_NETWORK = "Network:"
+    W_MODEL = "Model:"
+    M4W_ACTION = "Train {name}"
+    M4W_EST_HEAD = "Model {name}"
+    M4W_EST_LINE = "{s} sample collections, {b} bands, hidden layers {layers}, {iters} iterations."
+    M4W_EST_DETAIL = "First the pixels are extracted from the M2 mosaics, then the network trains. The live panel shows the time left."
+    M4W_NEED = "Choose at least one sample collection and one band."
+    M4W_DONE = "Training finished. Compare it with the other models in the next step."
+    M4W_ADVANCED = "Advanced: iterations, batch, learning rate"
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -693,6 +708,21 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "W_STEP_SAMPLES": "Muestras",
+    "W_STEP_BANDS_NET": "Bandas y red",
+    "W_STEP_TRAIN": "Entrenar",
+    "W_STEP_COMPARE": "Comparar",
+    "W_SAMPLES": "Muestras:",
+    "W_BANDS": "Bandas:",
+    "W_NETWORK": "Red:",
+    "W_MODEL": "Modelo:",
+    "M4W_ACTION": "Entrenar {name}",
+    "M4W_EST_HEAD": "Modelo {name}",
+    "M4W_EST_LINE": "{s} colecciones de muestras, {b} bandas, capas ocultas {layers}, {iters} iteraciones.",
+    "M4W_EST_DETAIL": "Primero se extraen los píxeles de los mosaicos del M2, luego entrena la red. El panel en vivo muestra el tiempo restante.",
+    "M4W_NEED": "Elige al menos una colección de muestras y una banda.",
+    "M4W_DONE": "Entrenamiento terminado. Compáralo con los otros modelos en el siguiente paso.",
+    "M4W_ADVANCED": "Avanzado: iteraciones, lote, tasa de aprendizaje",
     "W_STEP_CHOOSE_MONTHS": "Elegir meses",
     "W_STEP_CHECK": "Revisar",
     "W_STEP_EXPORT": "Exportar",
@@ -1311,6 +1341,21 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "W_STEP_SAMPLES": "Amostras",
+    "W_STEP_BANDS_NET": "Bandas e rede",
+    "W_STEP_TRAIN": "Treinar",
+    "W_STEP_COMPARE": "Comparar",
+    "W_SAMPLES": "Amostras:",
+    "W_BANDS": "Bandas:",
+    "W_NETWORK": "Rede:",
+    "W_MODEL": "Modelo:",
+    "M4W_ACTION": "Treinar {name}",
+    "M4W_EST_HEAD": "Modelo {name}",
+    "M4W_EST_LINE": "{s} coleções de amostras, {b} bandas, camadas ocultas {layers}, {iters} iterações.",
+    "M4W_EST_DETAIL": "Primeiro os pixels são extraídos dos mosaicos do M2, depois a rede treina. O painel ao vivo mostra o tempo restante.",
+    "M4W_NEED": "Escolha pelo menos uma coleção de amostras e uma banda.",
+    "M4W_DONE": "Treino terminado. Compare com os outros modelos no próximo passo.",
+    "M4W_ADVANCED": "Avançado: iterações, lote, taxa de aprendizado",
     "W_STEP_CHOOSE_MONTHS": "Escolher meses",
     "W_STEP_CHECK": "Conferir",
     "W_STEP_EXPORT": "Exportar",
