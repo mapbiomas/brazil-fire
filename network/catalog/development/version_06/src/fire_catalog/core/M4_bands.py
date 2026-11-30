@@ -30,19 +30,22 @@ STANDARDS = {
     "monthly": dict(_RECIPE, period="mensal"),
 }
 
-# Visible bands get their own color; NIR/SWIR a warm tone, indices a neutral one.
+# Visible bands get a colored dot (blue, green, red); NIR/SWIR a warm one. Selection looks
+# the same for every band (filled pill), so the color never reads as "selected".
 _COLORS = {"blue": "#2f6fd6", "green": "#2e9e4f", "red": "#d64545", "coastal": "#5b5bd6",
            "rededge1": "#b5523b", "rededge2": "#a8553f", "rededge3": "#9a5842", "nir": "#8a5a44",
            "nir2": "#8a5a44", "swir1": "#a0703a", "swir2": "#86602f"}
 
-CSS = "".join(
-    f".fc-root .fc-band-{b}.widget-toggle-button {{ border:1px solid {c} !important; color:{c} !important; }}"
-    f".fc-root .fc-band-{b}.widget-toggle-button.mod-active {{ background:{c} !important; color:#fff !important; }}"
-    for b, c in _COLORS.items()) + (
-    ".fc-root .fc-band.widget-toggle-button { border-radius:999px !important; font-weight:650; margin:2px 3px !important; }"
-    ".fc-root .fc-band.widget-toggle-button.mod-active { box-shadow:none !important; }"
+CSS = (
+    ".fc-root .fc-band.widget-toggle-button { border-radius:999px !important; margin:2px 3px !important;"
+    " border:1px solid var(--line) !important; background:var(--surface) !important; color:var(--ink) !important; }"
+    ".fc-root .fc-band.widget-toggle-button.mod-active { background:var(--green-soft) !important;"
+    " border-color:var(--green) !important; color:var(--green-ink) !important; font-weight:650; box-shadow:none !important; }"
     ".fc-root .fc-band.widget-toggle-button:disabled { opacity:.35; }"
-    ".fc-root .fc-band-sep { width:1px; align-self:stretch; background:var(--line); margin:0 6px; }")
+    ".fc-root .fc-band-sep { width:1px; align-self:stretch; background:var(--line); margin:0 6px; }"
+    + "".join(f".fc-root .fc-band-{b}.widget-toggle-button::before {{ content:''; display:inline-block; width:8px;"
+              f" height:8px; border-radius:50%; background:{c}; margin-right:6px; vertical-align:middle; }}"
+              for b, c in _COLORS.items()))
 
 
 def band_rank(band):
