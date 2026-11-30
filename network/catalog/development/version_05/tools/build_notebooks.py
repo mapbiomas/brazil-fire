@@ -175,6 +175,19 @@ from M4_wizard import run_m4
 ui_m4 = run_m4()"""
 
 
+def _m5_cell(source):
+    match = re.search(r"periodicity_active=(\[[^\]]*\])", source)
+    periodicity = match.group(1) if match else '["monthly"]'
+    return f"""# M5 in steps: choose, check the plan, classify with the live map
+from M5_wizard import run_m5
+ui_m5 = run_m5(years={_years_arg(source)}, periodicity_active={periodicity})"""
+
+
+M6_CELL = """# M6 in steps: what is ready, check, publish, dashboard
+from M6_wizard import run_m6
+ui_m6 = run_m6()"""
+
+
 # Module cells rewritten to the step-by-step interfaces (v05 redesign).
 # (prefix of the old or current cell, new source builder or None to drop the cell)
 MODULE_CELLS = [
@@ -184,6 +197,12 @@ MODULE_CELLS = [
     ("from M4_model_trainer import run_ui, start_training", lambda _s: M4_CELL),
     ("# M4 in steps:", lambda _s: M4_CELL),
     ("# Training trigger", None),
+    ("# 1. M5 Scheduling Interface", _m5_cell),
+    ("# M5 in steps:", _m5_cell),
+    ("# 2. M5 Async Processing Engine", None),
+    ("# 3. M6 Scheduling Interface", lambda _s: M6_CELL),
+    ("# M6 in steps:", lambda _s: M6_CELL),
+    ("# 2. M6 Publish", None),
 ]
 
 

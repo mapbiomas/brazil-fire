@@ -629,6 +629,34 @@ class L:
     M4W_NEED = "Choose at least one sample collection and one band."
     M4W_DONE = "Training finished. Compare it with the other models in the next step."
     M4W_ADVANCED = "Advanced: iterations, batch, learning rate"
+    W_STEP_CHOOSE = "Choose"
+    W_STEP_PLAN = "Plan"
+    W_STEP_CLASSIFY = "Classify"
+    W_STEP_NEXT_MODULE = "Next"
+    W_JOBS = "Jobs:"
+    W_MODELS = "Models:"
+    W_REGIONS = "Regions:"
+    W_PERIODS = "Periods:"
+    M5W_ACTION = "Classify {n} jobs"
+    M5W_EST_HEAD = "{n} jobs with {w} processes at once"
+    M5W_EST_LINE = "Keep the Colab tab open. If it drops, run again: finished tiles are skipped."
+    M5W_EST_DETAIL = "Another person can run this plan: it is saved in GCS. The map in the next step fills in live."
+    M5W_EMPTY = "The plan is empty. Choose model, regions and periods and add them to the plan."
+    M5W_DONE = "Classification finished. Run M6 to build the mosaics, compute the area and publish to Earth Engine."
+    W_STEP_READY = "Ready"
+    W_STEP_PUBLISH = "Publish"
+    W_STEP_DASHBOARD = "Dashboard"
+    W_GROUPS = "Groups:"
+    M6_HEADER_SUBTITLE = "Classified tiles to mosaics, statistics and Earth Engine"
+    M6W_EMPTY = "Check at least one card in Ready."
+    M6W_EST_HEAD = "{time} to publish {n} groups"
+    M6W_EST_LINE = "Each group gets its mosaic, its burned area statistics and its Earth Engine asset."
+    M6W_EST_LINE_NO_GEE = "Each group gets its mosaic and its burned area statistics (no Earth Engine upload)."
+    M6W_EST_DETAIL = "Green = already done, it is skipped. Blue = will be made now."
+    M6W_GEE = "Upload mosaics to Earth Engine"
+    M6W_ACTION = "Publish {n} groups"
+    M6W_RUNNING = "Publishing {n} groups..."
+    M6W_DONE = "{n} groups processed. See the result in Dashboard."
     # ── M3 - Samples ────────────────────────────────────
     M3_TITLE = "M3 - Sample Collection (GEE Toolkit Gateway)"
     M3_SOURCE = "Source code (GitHub)"
@@ -708,6 +736,34 @@ class L:
 # ── Locale dictionaries ────────────────────────────────────
 
 STRINGS_ES = {
+    "W_STEP_READY": "Listo",
+    "W_STEP_PUBLISH": "Publicar",
+    "W_STEP_DASHBOARD": "Panel",
+    "W_GROUPS": "Grupos:",
+    "M6_HEADER_SUBTITLE": "Tiles clasificados a mosaicos, estadísticas y Earth Engine",
+    "M6W_EMPTY": "Marca al menos una tarjeta en Listo.",
+    "M6W_EST_HEAD": "{time} para publicar {n} grupos",
+    "M6W_EST_LINE": "Cada grupo recibe su mosaico, sus estadísticas de área quemada y su asset en Earth Engine.",
+    "M6W_EST_LINE_NO_GEE": "Cada grupo recibe su mosaico y sus estadísticas de área quemada (sin subir a Earth Engine).",
+    "M6W_EST_DETAIL": "Verde = ya hecho, se omite. Azul = se hará ahora.",
+    "M6W_GEE": "Subir mosaicos a Earth Engine",
+    "M6W_ACTION": "Publicar {n} grupos",
+    "M6W_RUNNING": "Publicando {n} grupos...",
+    "M6W_DONE": "{n} grupos procesados. Mira el resultado en Panel.",
+    "W_STEP_CHOOSE": "Elegir",
+    "W_STEP_PLAN": "Plan",
+    "W_STEP_CLASSIFY": "Clasificar",
+    "W_STEP_NEXT_MODULE": "Siguiente",
+    "W_JOBS": "Trabajos:",
+    "W_MODELS": "Modelos:",
+    "W_REGIONS": "Regiones:",
+    "W_PERIODS": "Períodos:",
+    "M5W_ACTION": "Clasificar {n} trabajos",
+    "M5W_EST_HEAD": "{n} trabajos con {w} procesos a la vez",
+    "M5W_EST_LINE": "Deja la pestaña de Colab abierta. Si se cae, ejecuta de nuevo: los tiles listos se saltan.",
+    "M5W_EST_DETAIL": "Otra persona puede ejecutar este plan: queda guardado en GCS. El mapa del siguiente paso se llena en vivo.",
+    "M5W_EMPTY": "El plan está vacío. Elige modelo, regiones y períodos y agrégalos al plan.",
+    "M5W_DONE": "Clasificación terminada. Ejecuta M6 para armar los mosaicos, calcular el área y publicar en Earth Engine.",
     "W_STEP_SAMPLES": "Muestras",
     "W_STEP_BANDS_NET": "Bandas y red",
     "W_STEP_TRAIN": "Entrenar",
@@ -1341,6 +1397,34 @@ STRINGS_ES = {
 }
 
 STRINGS_PT = {
+    "W_STEP_READY": "Pronto",
+    "W_STEP_PUBLISH": "Publicar",
+    "W_STEP_DASHBOARD": "Painel",
+    "W_GROUPS": "Grupos:",
+    "M6_HEADER_SUBTITLE": "Tiles classificados para mosaicos, estatísticas e Earth Engine",
+    "M6W_EMPTY": "Marque pelo menos um card em Pronto.",
+    "M6W_EST_HEAD": "{time} para publicar {n} grupos",
+    "M6W_EST_LINE": "Cada grupo ganha o mosaico, as estatísticas de área queimada e o asset no Earth Engine.",
+    "M6W_EST_LINE_NO_GEE": "Cada grupo ganha o mosaico e as estatísticas de área queimada (sem enviar ao Earth Engine).",
+    "M6W_EST_DETAIL": "Verde = já feito, é pulado. Azul = será feito agora.",
+    "M6W_GEE": "Enviar mosaicos ao Earth Engine",
+    "M6W_ACTION": "Publicar {n} grupos",
+    "M6W_RUNNING": "Publicando {n} grupos...",
+    "M6W_DONE": "{n} grupos processados. Veja o resultado em Painel.",
+    "W_STEP_CHOOSE": "Escolher",
+    "W_STEP_PLAN": "Plano",
+    "W_STEP_CLASSIFY": "Classificar",
+    "W_STEP_NEXT_MODULE": "Próximo",
+    "W_JOBS": "Trabalhos:",
+    "W_MODELS": "Modelos:",
+    "W_REGIONS": "Regiões:",
+    "W_PERIODS": "Períodos:",
+    "M5W_ACTION": "Classificar {n} trabalhos",
+    "M5W_EST_HEAD": "{n} trabalhos com {w} processos ao mesmo tempo",
+    "M5W_EST_LINE": "Deixe a aba do Colab aberta. Se cair, rode de novo: os tiles prontos são pulados.",
+    "M5W_EST_DETAIL": "Outra pessoa pode rodar este plano: ele fica salvo no GCS. O mapa do próximo passo enche ao vivo.",
+    "M5W_EMPTY": "O plano está vazio. Escolha modelo, regiões e períodos e adicione ao plano.",
+    "M5W_DONE": "Classificação terminada. Rode o M6 para montar os mosaicos, calcular a área e publicar no Earth Engine.",
     "W_STEP_SAMPLES": "Amostras",
     "W_STEP_BANDS_NET": "Bandas e rede",
     "W_STEP_TRAIN": "Treinar",
