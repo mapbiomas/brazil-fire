@@ -96,19 +96,37 @@ IPAM_LOGO = "variacoes/IPAM_Amazonia_30anos_white.png"  # white, shown on the IP
 IPAM_GREEN = "#00a653"
 
 
+# Supporters shown after MapBiomas Fogo and IPAM: (file under LOGO_BASE, name, site or None, badge color or None, height px).
+# A logo made for dark backgrounds sits on a small dark badge so it reads on the light theme.
+SUPPORTERS = [
+    ("partners/EcoStage_for_dark_bg.png", "EcoStage", None, "#33373a", 18),
+    ("partners/Google.png", "Google", None, None, 20),
+]
+
+
+def _logo(file, name, site=None, badge=None, height=20):
+    img = f"<img src='{LOGO_BASE}{html.escape(file)}' alt='{html.escape(name)}' style='height:{height}px;display:block'>"
+    if badge:
+        img = f"<span style='display:block;background:{badge};border-radius:6px;padding:4px 8px'>{img}</span>"
+    if site:
+        return f"<a href='{site}' target='_blank' rel='noopener' title='{html.escape(name)}'>{img}</a>"
+    return f"<span title='{html.escape(name)}'>{img}</span>"
+
+
 def brand_footer_html():
-    """Small footer with the MapBiomas Fire logo (in the UI language) and the IPAM logo, each linking to its site."""
+    """Small footer: MapBiomas Fire logo (UI language) and IPAM, linking to their sites, then the supporters."""
     logo = getattr(L, "BRAND_LOGO_FILE", "MapBiomas_Fire_EN.png")
     name = getattr(L, "BRAND_FIRE_NAME", "MapBiomas Fire")
     ipam = getattr(L, "BRAND_IPAM_TITLE", "IPAM")
-    return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;gap:14px;"
-            f"margin-top:6px;opacity:.85'>"
-            f"<a href='{FIRE_SITE}' target='_blank' rel='noopener' title='{html.escape(name)}'>"
-            f"<img src='{LOGO_BASE}{html.escape(logo)}' alt='{html.escape(name)}' style='height:26px;display:block'></a>"
-            f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
-            f"<a href='{IPAM_SITE}' target='_blank' rel='noopener' title='{html.escape(ipam)}'>"
-            f"<span style='display:block;background:{IPAM_GREEN};border-radius:6px;padding:4px 8px'>"
-            f"<img src='{LOGO_BASE}{IPAM_LOGO}' alt='IPAM Amazônia' style='height:20px;display:block'></span></a></div>")
+    sep = f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
+    support = "".join(_logo(*s) for s in SUPPORTERS)
+    return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;"
+            f"gap:14px;margin-top:6px;opacity:.85'>"
+            + _logo(logo, name, FIRE_SITE, None, 26) + sep
+            + _logo(IPAM_LOGO, ipam, IPAM_SITE, IPAM_GREEN, 20)
+            + (sep + f"<span style='font-size:11px;color:{TOKENS['muted']}'>{html.escape(getattr(L, 'BRAND_SUPPORT', 'Support'))}</span>"
+               + support if support else "")
+            + "</div>")
 
 
 def card_html(title, body="", chip=None, selected=False):
