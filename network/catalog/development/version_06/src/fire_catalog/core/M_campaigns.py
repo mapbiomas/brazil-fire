@@ -48,6 +48,12 @@ DEFAULT_FILTERS = {
     'years_to_look_back': 1,            # ft03: yearly campaigns
 }
 
+# Bands are fixed when the campaign is registered, so M1-M5 only show them.
+# export_bands: what M1 exports for every mosaic method (extras such as elevation,
+# slope or a quality band go here). model_bands: the default selection in M4/M5.
+EXPORT_BANDS = ('blue', 'green', 'red', 'nir', 'swir1', 'swir2', 'dayOfYear')
+MODEL_BANDS = ('red', 'nir', 'swir1', 'swir2')
+
 
 @dataclass(frozen=True)
 class Campaign:
@@ -73,6 +79,8 @@ class Campaign:
     targets: tuple = field(default_factory=tuple)
     status: str = 'active'
     filters: dict = field(default_factory=lambda: dict(DEFAULT_FILTERS), compare=False, hash=False)
+    export_bands: tuple = EXPORT_BANDS
+    model_bands: tuple = MODEL_BANDS
 
     @property
     def years(self):
@@ -88,6 +96,13 @@ class Campaign:
         if missing:
             raise ValueError(
                 f"Campaign '{data.get('id', '?')}' is missing: {', '.join(missing)}"
+            )
+        export_bands = tuple(data.get('export_bands') or EXPORT_BANDS)
+        model_bands = tuple(data.get('model_bands') or MODEL_BANDS)
+        extra = [b for b in model_bands if b.lower() not in {e.lower() for e in export_bands}]
+        if extra:
+            raise ValueError(
+                f"Campaign '{data['id']}': model_bands {extra} are not in export_bands"
             )
         return cls(
             id=data['id'],
@@ -112,6 +127,8 @@ class Campaign:
             targets=tuple(data.get('targets') or ('burned_area',)),
             status=data.get('status', 'active'),
             filters={**DEFAULT_FILTERS, **(data.get('filters') or {})},
+            export_bands=export_bands,
+            model_bands=model_bands,
         )
 
     def as_dict(self):
@@ -138,6 +155,8 @@ class Campaign:
             'targets': list(self.targets),
             'status': self.status,
             'filters': dict(self.filters),
+            'export_bands': list(self.export_bands),
+            'model_bands': list(self.model_bands),
         }
 
 
@@ -304,6 +323,16 @@ def campaign_gee_paths(campaign):
     }
 
 
+def apply_campaign_bands(campaign, config):
+    """Write the registered bands into CONFIG: M1/M2 export ``bands_all``, M4/M5 default to ``model_bands``."""
+    if config is None:
+        return config
+    config['bands_all'] = list(campaign.export_bands)
+    config['export_bands'] = list(campaign.export_bands)
+    config['model_bands'] = list(campaign.model_bands)
+    return config
+
+
 def set_campaign(campaign_id, target_id='burned_area', language='en',
                  personal_task_flag=None, clean_cache=False):
     """Resolve a campaign + target and configure the pipeline globals.
@@ -353,4 +382,5 @@ def set_campaign(campaign_id, target_id='burned_area', language='en',
     CONFIG['campaign_collection'] = campaign.collection
     CONFIG['campaign_engine'] = campaign.engine
     CONFIG['target_id'] = target.id
+    apply_campaign_bands(campaign, CONFIG)
     return CONFIG

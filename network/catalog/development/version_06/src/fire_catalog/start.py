@@ -202,6 +202,8 @@ class Session:
         set_global_opts(**self.options)
         if isinstance(getattr(m0, "CONFIG", None), dict):
             m0.CONFIG["campaign_id"] = self.campaign_id  # read by the panel and the library notebooks
+            from M_campaigns import apply_campaign_bands, get_campaign
+            apply_campaign_bands(get_campaign(self.campaign_id), m0.CONFIG)  # bands_all, export_bands, model_bands
         try:
             authenticate()
         except Exception as exc:  # GEE refused: explain instead of a long traceback

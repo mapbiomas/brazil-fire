@@ -24,9 +24,9 @@ SENSORS = ("sentinel2", "landsat", "hls", "modis")
 PERIODICITY_BY_SOURCE = {"monitor": "monthly", "collection": "yearly"}
 SLUG = re.compile(r"^[a-z][a-z0-9_]*$")
 FOLDER = re.compile(r"^[A-Z][A-Z0-9_]*$")
-# What M1 exports for each mosaic, and what M4/M5 offer for training (a subset).
-DEFAULT_EXPORT_BANDS = ("blue", "green", "red", "nir", "swir1", "swir2", "dayOfYear")
-DEFAULT_MODEL_BANDS = ("red", "nir", "swir1", "swir2")
+# What M1 exports for each mosaic, and what M4 selects by default (a subset).
+DEFAULT_EXPORT_BANDS = M_campaigns.EXPORT_BANDS
+DEFAULT_MODEL_BANDS = M_campaigns.MODEL_BANDS
 
 TEXTS = {
     "pt": {
