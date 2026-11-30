@@ -30,7 +30,7 @@ TEXTS = {
     "pt": {
         "connected": "Pronto · {label}",
         "summary": "Sensor {sensor} · {periodicity} · mosaicos {mosaics} · Earth Engine {project} · bucket {bucket}",
-        "next": "Agora rode as células dos módulos, de cima para baixo (M1 → M6).",
+        "next": "Agora rode as células abaixo, de cima para baixo. O 00_painel_campanha mostra o que já existe e qual notebook vem depois.",
         "gee_failed": "Não foi possível conectar ao Earth Engine",
         "gee_hint": "Confira se a sua conta tem acesso ao projeto “{project}” ou escreva outro em GEE_PROJECT e rode a célula 0 de novo.",
         "gcs_warn": "O Earth Engine conectou, mas o bucket gs://{bucket} não respondeu com a conta de serviço.",
@@ -42,7 +42,7 @@ TEXTS = {
     "en": {
         "connected": "Ready · {label}",
         "summary": "Sensor {sensor} · {periodicity} · mosaics {mosaics} · Earth Engine {project} · bucket {bucket}",
-        "next": "Now run the module cells from top to bottom (M1 → M6).",
+        "next": "Now run the cells below, from top to bottom. 00_painel_campanha shows what already exists and which notebook comes next.",
         "gee_failed": "Could not connect to Earth Engine",
         "gee_hint": "Check that your account can use the project “{project}”, or type another one in GEE_PROJECT and run cell 0 again.",
         "gcs_warn": "Earth Engine is connected, but gs://{bucket} did not answer with the service account.",
@@ -54,7 +54,7 @@ TEXTS = {
     "es": {
         "connected": "Listo · {label}",
         "summary": "Sensor {sensor} · {periodicity} · mosaicos {mosaics} · Earth Engine {project} · bucket {bucket}",
-        "next": "Ahora ejecute las celdas de los módulos, de arriba hacia abajo (M1 → M6).",
+        "next": "Ahora ejecute las celdas de abajo, de arriba hacia abajo. 00_painel_campanha muestra lo que ya existe y qué notebook sigue.",
         "gee_failed": "No fue posible conectar con Earth Engine",
         "gee_hint": "Verifique que su cuenta tenga acceso al proyecto “{project}” o escriba otro en GEE_PROJECT y ejecute la celda 0 de nuevo.",
         "gcs_warn": "Earth Engine conectó, pero gs://{bucket} no respondió con la cuenta de servicio.",
@@ -143,6 +143,20 @@ class Session:
         self._show = show
         self.widget = None
 
+    @property
+    def campaign(self):
+        from M_campaigns import get_campaign
+        return get_campaign(self.campaign_id)
+
+    @property
+    def years(self):
+        """Years of the campaign file (year_start..year_end): the library notebooks pass them on."""
+        return self.campaign.years
+
+    @property
+    def periodicities(self):
+        return [self.campaign.periodicity]
+
     def _card(self, html):
         if not self._show:
             return
@@ -186,6 +200,8 @@ class Session:
         authenticate = authenticate or m0.authenticate
         print_config = print_config or m0.print_config
         set_global_opts(**self.options)
+        if isinstance(getattr(m0, "CONFIG", None), dict):
+            m0.CONFIG["campaign_id"] = self.campaign_id  # read by the panel and the library notebooks
         try:
             authenticate()
         except Exception as exc:  # GEE refused: explain instead of a long traceback

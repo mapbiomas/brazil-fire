@@ -3,7 +3,7 @@ window.CATALOG_DATA = {
  "campaigns": [
   {
    "campaign": "COLLECTION_02",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_bolivia.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "bolivia",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/bolivia/lulc/collection4/mapbiomas_bolivia_collection4_coverage_v1",
@@ -21,7 +21,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-bolivia",
    "id": "bolivia.collection_02",
-   "notebook": "collection_02_bolivia.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -48,7 +48,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_bolivia.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "bolivia",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/bolivia/lulc/collection4/mapbiomas_bolivia_collection4_coverage_v1",
@@ -66,7 +66,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-bolivia",
    "id": "bolivia.monitor_01",
-   "notebook": "monitor_01_bolivia.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -93,7 +93,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_06",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_06_brazil.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "brazil",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/brazil/lulc/collection10_1/mapbiomas_brazil_collection10_1_coverage_v1",
@@ -111,7 +111,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-brazil",
    "id": "brazil.collection_06",
-   "notebook": "collection_06_brazil.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -138,7 +138,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_brazil.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "brazil",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/brazil/lulc/collection10_1/mapbiomas_brazil_collection10_1_coverage_v1",
@@ -156,7 +156,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-brazil",
    "id": "brazil.monitor_01",
-   "notebook": "monitor_01_brazil.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -183,7 +183,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_02",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_chile.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "chile",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/chile/lulc/collection2/mapbiomas_chile_collection2_coverage_v2",
@@ -201,7 +201,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-chile",
    "id": "chile.collection_02",
-   "notebook": "collection_02_chile.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -228,7 +228,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_chile.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "chile",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/chile/lulc/collection2/mapbiomas_chile_collection2_coverage_v2",
@@ -246,7 +246,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-chile",
    "id": "chile.monitor_01",
-   "notebook": "monitor_01_chile.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -273,7 +273,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_02",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_colombia.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "colombia",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/colombia/lulc/collection3/mapbiomas_colombia_collection3_coverage_v2",
@@ -291,7 +291,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-colombia",
    "id": "colombia.collection_02",
-   "notebook": "collection_02_colombia.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -318,7 +318,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_colombia.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "colombia",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/colombia/lulc/collection3/mapbiomas_colombia_collection3_coverage_v2",
@@ -336,7 +336,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-colombia",
    "id": "colombia.monitor_01",
-   "notebook": "monitor_01_colombia.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -363,7 +363,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_02",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_ecuador.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "ecuador",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/ecuador/lulc/collection4/mapbiomas_ecuador_collection4_coverage_v1",
@@ -381,7 +381,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-ecuador",
    "id": "ecuador.collection_02",
-   "notebook": "collection_02_ecuador.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -408,7 +408,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_ecuador.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "ecuador",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/ecuador/lulc/collection4/mapbiomas_ecuador_collection4_coverage_v1",
@@ -426,7 +426,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-ecuador",
    "id": "ecuador.monitor_01",
-   "notebook": "monitor_01_ecuador.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -453,7 +453,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_03",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_paraguay.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "paraguay",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/paraguay/lulc/collection3/mapbiomas_paraguay_collection3_coverage_v1",
@@ -471,7 +471,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-paraguay",
    "id": "paraguay.collection_03",
-   "notebook": "collection_03_paraguay.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -498,7 +498,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_paraguay.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "paraguay",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/paraguay/lulc/collection3/mapbiomas_paraguay_collection3_coverage_v1",
@@ -516,7 +516,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-paraguay",
    "id": "paraguay.monitor_01",
-   "notebook": "monitor_01_paraguay.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -543,7 +543,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_03",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_peru.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "peru",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/peru/collection4/mapbiomas_peru_collection4_coverage_v1",
@@ -561,7 +561,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-peru",
    "id": "peru.collection_03",
-   "notebook": "collection_03_peru.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -588,7 +588,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_peru.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "peru",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/peru/collection4/mapbiomas_peru_collection4_coverage_v1",
@@ -606,7 +606,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-peru",
    "id": "peru.monitor_01",
-   "notebook": "monitor_01_peru.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"
@@ -633,7 +633,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "COLLECTION_02",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_venezuela.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "venezuela",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/venezuela/lulc/collection4/mapbiomas_venezuela_collection4_coverage_v1",
@@ -651,7 +651,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-venezuela",
    "id": "venezuela.collection_02",
-   "notebook": "collection_02_venezuela.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "yearly",
    "sensors": [
     "landsat"
@@ -678,7 +678,7 @@ window.CATALOG_DATA = {
   },
   {
    "campaign": "MONITOR_01",
-   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_venezuela.ipynb",
+   "colab_url": "https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb",
    "country": "venezuela",
    "filters": {
     "lulc_asset": "projects/mapbiomas-public/assets/venezuela/lulc/collection4/mapbiomas_venezuela_collection4_coverage_v1",
@@ -696,7 +696,7 @@ window.CATALOG_DATA = {
    },
    "gee_project": "mapbiomas-venezuela",
    "id": "venezuela.monitor_01",
-   "notebook": "monitor_01_venezuela.ipynb",
+   "notebook": "00_painel_campanha.ipynb",
    "periodicity": "monthly",
    "sensors": [
     "sentinel2"

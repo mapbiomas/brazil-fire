@@ -1,22 +1,24 @@
-"""Rebuild the setup cells of every campaign notebook (version_06).
+"""Build the library of Colab notebooks (version_06): one notebook per step.
 
-The module cells (M1-M9) of each notebook are kept as they are. This script
-rewrites, in every ``notebooks/<campaign>.ipynb``:
+Every notebook in ``notebooks/`` is generated here from ``fire_catalog.library``:
 
-- the title cell (campaign, sensor, periodicity and how to use);
-- the "Advanced settings" form (package version, test branch, bucket);
+- a title cell (what the notebook does, previous and next notebook);
+- the "Advanced settings" form (package version, test branch, bucket, registry);
 - cell 0, a Colab form (campaign, language, Earth Engine project) that installs
-  ``mapbiomas-fire-catalog`` and calls ``fire_catalog.start.start``.
+  ``mapbiomas-fire-catalog`` and calls ``fire_catalog.start.start``;
+- the cells of its step, which read the years and periodicity from the campaign.
 
-The 16 notebooks differ only in the default campaign of the form, so a change
-to cell 0 is made here once. Run from the repository root:
+The campaign list of the form comes from the shared registry
+(``network/catalog/campaigns``); a campaign that is not listed can be typed.
+Run from anywhere:
 
     python network/catalog/development/version_06/tools/build_notebooks.py
     python network/catalog/development/version_06/tools/build_notebooks.py --check   # CI: fail if outdated
 """
 import argparse
+import csv
+import io
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -25,13 +27,17 @@ NOTEBOOKS = VERSION_DIR / "notebooks"
 CAMPAIGNS = VERSION_DIR.parents[1] / "campaigns"  # shared registry (network/catalog/campaigns)
 REPO_SUBDIR = "network/catalog/development/version_06"
 PACKAGE = "mapbiomas-fire-catalog"
+DEFAULT_CAMPAIGN = "brazil.monitor_01"
+
+sys.path.insert(0, str(VERSION_DIR / "src"))
+from fire_catalog import library  # noqa: E402
 
 LANGUAGE_LABELS = {"pt": "Português", "en": "English", "es": "Español"}
 # Interface language suggested for each country (the person can change it in the form).
 COUNTRY_LANGUAGE = {"brazil": "pt"}
 
-SETUP_IDS = ("intro", "advanced_md", "advanced", "m0_md", "m0")
-POST_IDS = ("m3_inventory", "m7_md", "m7", "m8_md", "m8", "m9_md", "m9", "post_gee")
+# Notebooks that are not part of the library but stay in the folder.
+KEEP = {"validate_gcs_export.ipynb"}
 
 
 def load_campaigns():
@@ -42,10 +48,6 @@ def load_campaigns():
         data = json.loads(path.read_text(encoding="utf-8"))
         campaigns[data["id"]] = data
     return campaigns
-
-
-def notebook_name(campaign):
-    return f"{campaign['campaign'].lower()}_{campaign['country']}.ipynb"
 
 
 def lines(text):
@@ -62,19 +64,39 @@ def form(cell_id, text):
             "metadata": {"cellView": "form", "id": cell_id}, "outputs": [], "source": lines(text)}
 
 
-def intro_cell(campaign):
-    country = campaign["country"].capitalize()
-    return markdown("intro", f"""# MapBiomas Fire Catalog · {country} · {campaign['campaign']}
+def code(cell_id, text):
+    return {"cell_type": "code", "execution_count": None, "metadata": {"id": cell_id}, "outputs": [], "source": lines(text)}
 
-**Campaign:** `{campaign['id']}` | **Target:** `{', '.join(campaign.get('targets') or ['burned_area'])}` | **Sensor:** {', '.join(campaign['sensors'])} | **Periodicity:** {campaign['periodicity']}
+
+def badge(name):
+    url = library.colab_url(name)
+    return f"[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)]({url})"
+
+
+def link(name):
+    return f"[{name}]({library.colab_url(name)})" if name else "—"
+
+
+def intro_cell(name):
+    title, what = library.describe(name, "en")
+    previous, following = library.neighbours(name)
+    modules = next(n[1] for n in library.NOTEBOOKS if n[0] == name)
+    nav = (f"**Before:** {link(previous)} · **Next:** {link(following)}"
+           if not name.startswith("9") else "**Library:** start again at " + link("00_painel_campanha"))
+    return markdown("intro", f"""# MapBiomas Fire Catalog · {name[:2]} · {title}
+
+{what}
+
+**Modules:** {modules} · {nav}
 
 ## How to use
 
-1. Run **0 · Connect and configure** (▶). Authorize Earth Engine when Colab asks.
-2. Run the module cells from top to bottom: **M1 → M2 → M3 → M4 → M5 → M6**. Each one reads what the previous one saved.
-3. Post-processing runs here too: **M7** (model per region and filters) → **M8** (statistics) → **M9** (promotion). The Code Editor scripts stay linked at the end as a reference.
+1. Run **0 · Connect and configure** (▶) after choosing the campaign. Authorize Earth Engine when Colab asks.
+2. Run the cells below from top to bottom. Each step reads what the previous one saved in GCS and GEE.
 
-The code comes from the `{PACKAGE}` package (PyPI). Re-running is safe: what already exists in GCS is skipped.
+This notebook is the same for every campaign (country, state, biome): the campaign comes from the
+shared registry (`network/catalog/campaigns`). The code comes from the `{PACKAGE}` package (PyPI).
+Re-running is safe: what already exists is skipped.
 """)
 
 
@@ -155,11 +177,106 @@ session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket
 """)
 
 
+GUIDE_WHERE = """#### Where things are saved
+
+```
+GCS {gcs_library_images_prefix}/LIBRARY_IMAGES/{SENSOR}/{PERIODICITY}/{MOSAIC}/{period}/
+    CHUNKS/  (M1)    COG/  (M2)
+
+GCS {gcs_campaigns_prefix}/{campaign}/
+    LIBRARY_SAMPLES/                    M3  sample_{id}_{region}_{period}.csv
+    LIBRARY_MODELS/{model}/             M4  weights, metadata, metrics
+    LIBRARY_CLASSIFICATIONS/{model}/
+        CLASSIFIED_TILES/               M5  tile_{region}_{cell}_{period}.tif
+        CLASSIFIED_REGION/              M6  region_{region}_{model}_{period}.tif
+        STATS/                          M6  stats_tile.csv, stats_region.csv
+
+GEE {gee_campaigns_prefix}/{campaign}/
+    AUXILIARY/                          M0  fire regions
+    LIBRARY_SAMPLES/                    M3  sample polygons
+    LIBRARY_CLASSIFICATIONS/REGIONAL/   M6  probability + dayOfYear per region
+    LIBRARY_CLASSIFICATIONS/FILTERED/   M7  ft00, ft01, ft02, ft03
+    PRE_PUBLIC/                         M9  promoted versions
+```
+
+Model name: `training_{id}_{shortname}_{sensor}` (e.g. `training_0001_amazon_sentinel2`).
+"""
+
+GUIDE_GOOD = """#### Good to know
+
+- Colab and its disk are temporary. Everything that matters is saved in GCS and GEE, so a session that drops can be resumed: run cell 0 again and the step skips what is done.
+- In the selection lists, **Select remaining** marks only pending items; re-marking a green (done) item overwrites it.
+- Access comes from the Google Group of the catalog. If cell 0 or the panel shows a warning about GEE or GCS, ask to join the group.
+"""
+
+
+def library_table():
+    rows = ["| Notebook | Modules | What it does |", "|---|---|---|"]
+    for name, modules, _role, texts in library.NOTEBOOKS:
+        rows.append(f"| {link(name)} | {modules} | {texts['en'][1]} |")
+    return "#### The library\n\n" + "\n".join(rows) + "\n"
+
+
+PANEL = """# What exists for this campaign and which notebook comes next
+from M_panel import run_panel
+from fire_catalog.library import colab_url
+panel = run_panel(notebook_url=colab_url)"""
+
+M1_MD = """## [M1] — Export (GEE → GCS)
+
+One mosaic per period (`minnbr`: the lowest-NBR observation, where a burn scar shows best), exported from Earth Engine to GCS in chunks. Choose the months, check the estimate, export.
+"""
+M1 = """# M1 in steps: choose months, check the estimate, export, see the result
+from M1_wizard import run_m1
+ui_m1 = run_m1(years=session.years)"""
+
+M2_MD = """## [M2] — Mosaic assembly (COG)
+
+Joins the exported chunks into Cloud-Optimized GeoTIFFs per region and period. To inspect exports and errors, use [validate_gcs_export](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/validate_gcs_export.ipynb).
+"""
+M2 = """from M2_mosaic_ui import run_ui, start_mosaic_assembly
+ui_assembler = run_ui(years=session.years)"""
+M2_RUN = """# Mosaic trigger (Local/GCS COG)
+start_mosaic_assembly(ui_assembler)"""
+
+M3_MD = """## [M3] — Samples (GEE toolkit)
+
+Draw `fire` and `notFire` polygons for each region and period in the Earth Engine toolkit. They are exported to GEE and GCS with their metadata (sensor, date, region, campaign).
+"""
+M3 = """from M3_sample_ui import show_toolkit_links
+show_toolkit_links()"""
+M3_INVENTORY = """# Samples already in GCS for this campaign (what M4 will train on)
+from M3_inventory import show_sample_inventory
+samples = show_sample_inventory()"""
+
+M4_MD = """## [M4] — Training
+
+A neural network (DNN) learns burned vs. unburned from the samples. Choose samples, bands and network, follow the live panel, compare models.
+"""
+M4 = """# M4 in steps: samples, bands and network, live training, comparison
+from M4_wizard import run_m4
+ui_m4 = run_m4()"""
+
+M5_MD = """## [M5] — Classification
+
+The model scans each region tile by tile and saves, for every pixel, the burn probability (x1000) and the day of the burn (int16 GeoTIFF, nodata `-9999`). Because the probability is kept, a stricter cut can be tested later without classifying again.
+"""
+M5 = """# M5 in steps: choose, check the plan, classify with the live map
+from M5_wizard import run_m5
+ui_m5 = run_m5(years=session.years, periodicity_active=session.periodicities)"""
+
+M6_MD = """## [M6] — Publication
+
+Regional mosaics, statistics and upload to Earth Engine as ImageCollections, with a dashboard of the batch.
+"""
+M6 = """# M6 in steps: what is ready, check, publish, dashboard
+from M6_wizard import run_m6
+ui_m6 = run_m6()"""
+
 M7_MD = """## [M7] — Filters (ft00 → ft03)
 
 **ft00:** choose one regional model per region (the choice is saved for the proposal) and build the national image of each period. **ft01-ft03:** probability, land use and temporal filters, with the parameters of the campaign file. Start with *Only show the plan* checked to see what would run.
 """
-
 M7 = """from M7_ui import run_m7_ui
 ui_m7 = run_m7_ui()"""
 
@@ -167,7 +284,6 @@ M8_MD = """## [M8] — Statistics
 
 Burned area by region, filter stage and land-use class. Export the CSV (GCS by default), then read it back here to compare how much each filter removed from ft00.
 """
-
 M8 = """from M8_ui import run_m8_ui
 ui_m8 = run_m8_ui()"""
 
@@ -175,144 +291,96 @@ M9_MD = """## [M9] — Promotion to pre-official
 
 Pick one image (proposal and stage) per period and copy it to `PRE_PUBLIC`. The copy keeps where it came from; unpromoting deletes only the copy.
 """
-
 M9 = """from M9_ui import run_m9_ui
 ui_m9 = run_m9_ui()"""
 
+NEW_CAMPAIGN_MD = """## New campaign
 
-M3_INVENTORY = """# Samples already in GCS for this campaign (what M4 will train on)
-from M3_inventory import show_sample_inventory
-samples = show_sample_inventory()"""
-
-
-def code(cell_id, text):
-    return {"cell_type": "code", "execution_count": None, "metadata": {"id": cell_id}, "outputs": [], "source": lines(text)}
-
-
-def post_gee_cell(old):
-    """Keep the per-campaign Code Editor links of the old M7-M9 cell as a reference."""
-    source = "".join(old["source"])
-    table = source[source.index("| Step"):] if "| Step" in source else ""
-    return markdown("post_gee", "#### M7-M9 in the GEE Code Editor (reference)\n"
-                    "The same steps exist as Code Editor scripts. The cells above do the same in Python.\n\n" + table)
+Fill the form of the new region, check it, and save the campaign file. Then open a pull request with it in `network/catalog/campaigns/` (or keep it in your bucket and add it to `CAMPAIGNS_SOURCE`).
+"""
+NEW_CAMPAIGN = """# New campaign in steps: region, sensors and folders, filters, check and save
+from M_new_campaign import run_new_campaign
+ui_new = run_new_campaign()"""
 
 
-def is_old_post(cell):
-    return "".join(cell.get("source", [])).startswith("## [M7-M9]")
+def step_cells(name):
+    """Cells of each library notebook after cell 0."""
+    return {
+        "00_painel_campanha": [code("panel", PANEL), markdown("library", library_table()),
+                               markdown("where", GUIDE_WHERE), markdown("good", GUIDE_GOOD)],
+        "01_imagens": [markdown("m1_md", M1_MD), code("m1", M1), markdown("m2_md", M2_MD),
+                       code("m2", M2), code("m2_run", M2_RUN)],
+        "02_amostras": [markdown("m3_md", M3_MD), code("m3", M3), code("m3_inventory", M3_INVENTORY)],
+        "03_treino": [markdown("m4_md", M4_MD), code("m4", M4)],
+        "04_classificacao": [markdown("m5_md", M5_MD), code("m5", M5)],
+        "05_publicacao": [markdown("m6_md", M6_MD), code("m6", M6)],
+        "06_pos_processamento": [markdown("m7_md", M7_MD), code("m7", M7)],
+        "07_estatisticas_promocao": [markdown("m8_md", M8_MD), code("m8", M8),
+                                     markdown("m9_md", M9_MD), code("m9", M9)],
+        "90_nova_campanha": [markdown("new_md", NEW_CAMPAIGN_MD), code("new", NEW_CAMPAIGN)],
+    }[name]
 
 
-def is_old_setup(cell, index):
-    """version_04 setup cells: title (0), M0 markdown and M0 code."""
-    source = "".join(cell.get("source", []))
-    if index == 0 and source.startswith("# MapBiomas Fire Catalog"):
-        return True
-    return source.startswith("## [M0]") or source.startswith("# M0 -- Colab Setup")
-
-
-def _years_arg(source, default="[]"):
-    match = re.search(r"years=(\[[^\]]*\])", source)
-    return match.group(1) if match else default
-
-
-def _m1_cell(source):
-    return f"""# M1 in steps: choose months, check the estimate, export, see the result
-from M1_wizard import run_m1
-ui_m1 = run_m1(years={_years_arg(source)})"""
-
-
-M4_CELL = """# M4 in steps: samples, bands and network, live training, comparison
-from M4_wizard import run_m4
-ui_m4 = run_m4()"""
-
-
-def _m5_cell(source):
-    match = re.search(r"periodicity_active=(\[[^\]]*\])", source)
-    periodicity = match.group(1) if match else '["monthly"]'
-    return f"""# M5 in steps: choose, check the plan, classify with the live map
-from M5_wizard import run_m5
-ui_m5 = run_m5(years={_years_arg(source)}, periodicity_active={periodicity})"""
-
-
-M6_CELL = """# M6 in steps: what is ready, check, publish, dashboard
-from M6_wizard import run_m6
-ui_m6 = run_m6()"""
-
-
-# Module cells rewritten to the step-by-step interfaces (v05 redesign).
-# (prefix of the old or current cell, new source builder or None to drop the cell)
-MODULE_CELLS = [
-    ("from M1_export_ui import run_ui, start_export", _m1_cell),
-    ("# M1 in steps:", _m1_cell),
-    ("# Export trigger", None),
-    ("from M4_model_trainer import run_ui, start_training", lambda _s: M4_CELL),
-    ("# M4 in steps:", lambda _s: M4_CELL),
-    ("# Training trigger", None),
-    ("# 1. M5 Scheduling Interface", _m5_cell),
-    ("# M5 in steps:", _m5_cell),
-    ("# 2. M5 Async Processing Engine", None),
-    ("# 3. M6 Scheduling Interface", lambda _s: M6_CELL),
-    ("# M6 in steps:", lambda _s: M6_CELL),
-    ("# 2. M6 Publish", None),
-]
-
-
-def modernize(cells):
-    out = []
-    for cell in cells:
-        source = "".join(cell.get("source", []))
-        rule = next((r for r in MODULE_CELLS if cell.get("cell_type") == "code" and source.startswith(r[0])), None)
-        if rule is None:
-            out.append(cell)
-        elif rule[1] is not None:
-            out.append(dict(cell, source=lines(rule[1](source)), outputs=[], execution_count=None))
-    return out
-
-
-def rebuild(notebook, campaign, choices):
-    old_post = next((c for c in notebook["cells"] if is_old_post(c) or c.get("metadata", {}).get("id") == "post_gee"), None)
-    cells = [c for i, c in enumerate(notebook["cells"])
-             if c.get("metadata", {}).get("id") not in SETUP_IDS + POST_IDS and not is_old_setup(c, i) and not is_old_post(c)]
-    first_module = next(i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("## [M1]"))
-    setup = [markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
-             markdown("m0_md", M0_MD), m0_cell(campaign, choices)]
-    cells = cells[:first_module] + modernize(cells[first_module:])
-    toolkit = next((i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("from M3_sample_ui import")), None)
-    if toolkit is not None:
-        cells.insert(toolkit + 1, code("m3_inventory", M3_INVENTORY))
-    post = [markdown("m7_md", M7_MD), code("m7", M7), markdown("m8_md", M8_MD), code("m8", M8),
-            markdown("m9_md", M9_MD), code("m9", M9)] + ([post_gee_cell(old_post)] if old_post else [])
-    notebook["cells"] = [intro_cell(campaign)] + cells[:first_module] + setup + cells[first_module:] + post
-    for cell in notebook["cells"]:  # links in the module cells point to this version
-        cell["source"] = lines("".join(cell["source"]).replace("development/version_04", "development/version_06").replace("development/version_05", "development/version_06"))
-    notebook.setdefault("metadata", {}).setdefault("colab", {})["provenance"] = []
-    return notebook
+def build(name, campaign, choices):
+    cells = [intro_cell(name), markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
+             markdown("m0_md", M0_MD), m0_cell(campaign, choices)] + step_cells(name)
+    return {
+        "cells": cells,
+        "metadata": {"colab": {"provenance": [], "toc_visible": True},
+                     "kernelspec": {"display_name": "Python 3", "name": "python3"},
+                     "language_info": {"name": "python"}},
+        "nbformat": 4, "nbformat_minor": 0,
+    }
 
 
 def dump(notebook):
     return json.dumps(notebook, ensure_ascii=False, indent=1) + "\n"
 
 
+def colab_links_csv():
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["notebook", "modulos", "papel", "titulo", "colab_url"])
+    for name, modules, role, texts in library.NOTEBOOKS:
+        writer.writerow([f"{name}.ipynb", modules, role, texts["pt"][0], library.colab_url(name)])
+    return out.getvalue()
+
+
+def colab_links_txt():
+    rows = ["MapBiomas Fire Catalog - library of Colab notebooks",
+            "Repository: https://github.com/mapbiomas/brazil-fire",
+            f"Path: {REPO_SUBDIR}/notebooks",
+            "The same notebooks serve every campaign: choose it in cell 0.", ""]
+    for name, _modules, _role, texts in library.NOTEBOOKS:
+        rows.append(f"{name:<26} {library.colab_url(name)}")
+    return "\n".join(rows) + "\n"
+
+
+def wanted_files(campaigns):
+    choices = [cid for cid, c in campaigns.items() if c.get("status", "active") == "active"]
+    campaign = campaigns.get(DEFAULT_CAMPAIGN) or next(iter(campaigns.values()))
+    files = {NOTEBOOKS / f"{name}.ipynb": dump(build(name, campaign, choices)) for name in library.NAMES}
+    files[VERSION_DIR / "COLAB_LINKS.csv"] = colab_links_csv()
+    files[VERSION_DIR / "COLAB_LINKS.txt"] = colab_links_txt()
+    return files
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="only report notebooks that are out of date")
+    parser.add_argument("--check", action="store_true", help="only report files that are out of date")
     args = parser.parse_args(argv)
-    campaigns = load_campaigns()
-    choices = [cid for cid, c in campaigns.items() if c.get("status", "active") == "active"]
-    outdated = []
-    for cid, campaign in campaigns.items():
-        path = NOTEBOOKS / notebook_name(campaign)
-        if not path.exists():
-            print(f"[SKIP] {path.name}: no notebook for {cid} (copy the closest one first)")
-            continue
-        current = path.read_text(encoding="utf-8")
-        new = dump(rebuild(json.loads(current), campaign, choices))
-        if new != current:
-            outdated.append(path.name)
-            if not args.check:
-                path.write_text(new, encoding="utf-8")
-    verb = "out of date" if args.check else "rebuilt"
-    print(f"{len(outdated)} notebook(s) {verb}" + (": " + ", ".join(outdated) if outdated else ""))
-    return 1 if args.check and outdated else 0
+    files = wanted_files(load_campaigns())
+    outdated = [p for p, text in files.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
+    extra = [p for p in NOTEBOOKS.glob("*.ipynb") if p not in files and p.name not in KEEP]
+    if not args.check:
+        for path in outdated:
+            path.write_text(files[path], encoding="utf-8")
+        for path in extra:  # old per-campaign notebooks: the library replaces them
+            path.unlink()
+    verb = "out of date" if args.check else "written"
+    names = [p.name for p in outdated] + [f"{p.name} (removed)" for p in extra]
+    print(f"{len(names)} file(s) {verb}" + (": " + ", ".join(names) if names else ""))
+    return 1 if args.check and names else 0
 
 
 if __name__ == "__main__":

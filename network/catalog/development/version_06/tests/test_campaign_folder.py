@@ -32,5 +32,5 @@ def test_empty_or_same_folder_is_the_campaign_itself_and_bad_names_fail():
 
 
 def test_cell_zero_has_the_folder_field():
-    nb = (ROOT.parents[1] / "notebooks" / "monitor_01_peru.ipynb").read_text(encoding="utf-8")
+    nb = (ROOT.parents[1] / "notebooks" / "01_imagens.ipynb").read_text(encoding="utf-8")
     assert "CAMPAIGN_FOLDER = ''" in nb and "campaign_folder=CAMPAIGN_FOLDER" in nb

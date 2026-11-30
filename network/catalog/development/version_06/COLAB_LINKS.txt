@@ -1,23 +1,14 @@
-MapBiomas Fire Catalog - Google Colab links
+MapBiomas Fire Catalog - library of Colab notebooks
 Repository: https://github.com/mapbiomas/brazil-fire
 Path: network/catalog/development/version_06/notebooks
+The same notebooks serve every campaign: choose it in cell 0.
 
-MONITOR_01 (Sentinel-2 monthly)
-Brazil     https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_brazil.ipynb
-Bolivia    https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_bolivia.ipynb
-Colombia   https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_colombia.ipynb
-Chile      https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_chile.ipynb
-Ecuador    https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_ecuador.ipynb
-Paraguay   https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_paraguay.ipynb
-Venezuela  https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_venezuela.ipynb
-Peru       https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_peru.ipynb
-
-ANNUAL (Landsat, Collection 02/06)
-Brazil     https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_06_brazil.ipynb
-Bolivia    https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_bolivia.ipynb
-Colombia   https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_colombia.ipynb
-Chile      https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_chile.ipynb
-Ecuador    https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_ecuador.ipynb
-Paraguay   https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_paraguay.ipynb
-Venezuela  https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_venezuela.ipynb
-Peru       https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_peru.ipynb
+00_painel_campanha         https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb
+01_imagens                 https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_imagens.ipynb
+02_amostras                https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_amostras.ipynb
+03_treino                  https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_treino.ipynb
+04_classificacao           https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/04_classificacao.ipynb
+05_publicacao              https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/05_publicacao.ipynb
+06_pos_processamento       https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/06_pos_processamento.ipynb
+07_estatisticas_promocao   https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/07_estatisticas_promocao.ipynb
+90_nova_campanha           https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb

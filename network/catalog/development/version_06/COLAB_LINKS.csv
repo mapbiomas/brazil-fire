@@ -1,17 +1,10 @@
-pais,campanha,tipo,notebook,colab_url
-Brasil,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_brazil.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_brazil.ipynb
-Brasil,COLLECTION_06,anual (Landsat),collection_06_brazil.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_06_brazil.ipynb
-Bolivia,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_bolivia.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_bolivia.ipynb
-Bolivia,COLLECTION_02,anual (Landsat),collection_02_bolivia.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_bolivia.ipynb
-Colombia,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_colombia.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_colombia.ipynb
-Colombia,COLLECTION_02,anual (Landsat),collection_02_colombia.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_colombia.ipynb
-Chile,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_chile.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_chile.ipynb
-Chile,COLLECTION_02,anual (Landsat),collection_02_chile.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_chile.ipynb
-Ecuador,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_ecuador.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_ecuador.ipynb
-Ecuador,COLLECTION_02,anual (Landsat),collection_02_ecuador.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_ecuador.ipynb
-Paraguay,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_paraguay.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_paraguay.ipynb
-Paraguay,COLLECTION_03,anual (Landsat),collection_03_paraguay.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_paraguay.ipynb
-Venezuela,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_venezuela.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_venezuela.ipynb
-Venezuela,COLLECTION_02,anual (Landsat),collection_02_venezuela.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_venezuela.ipynb
-Peru,MONITOR_01,monitor (Sentinel-2 mensal),monitor_01_peru.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_peru.ipynb
-Peru,COLLECTION_03,anual (Landsat),collection_03_peru.ipynb,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_peru.ipynb
+notebook,modulos,papel,titulo,colab_url
+00_painel_campanha.ipynb,M0,todos,Painel da campanha,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb
+01_imagens.ipynb,M1 + M2,operador,Imagens,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_imagens.ipynb
+02_amostras.ipynb,M3,operador,Amostras,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_amostras.ipynb
+03_treino.ipynb,M4,operador,Treino,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_treino.ipynb
+04_classificacao.ipynb,M5,operador,Classificação,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/04_classificacao.ipynb
+05_publicacao.ipynb,M6,operador,Publicação,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/05_publicacao.ipynb
+06_pos_processamento.ipynb,M7,revisor,Pós-processamento,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/06_pos_processamento.ipynb
+07_estatisticas_promocao.ipynb,M8 + M9,revisor,Estatísticas e promoção,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/07_estatisticas_promocao.ipynb
+90_nova_campanha.ipynb,—,coordenador,Nova campanha,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb

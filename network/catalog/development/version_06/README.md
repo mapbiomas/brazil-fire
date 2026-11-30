@@ -1,29 +1,40 @@
-# MapBiomas Fire Catalog - Version 05 (development)
+# MapBiomas Fire Catalog - Version 06 (development)
 
-> **Based on `version_04`** (production since 2026-11-16). version_06 turns the
-> catalog into a Python package, **`mapbiomas-fire-catalog`**, and replaces the
-> hand-written cell 0 of every notebook with a Colab form, following the GIF
-> Factory (`utils/mapbiomas_gif_factory`). The pipeline itself (M0-M9) is the
-> same as version_04. See [Changes from version_04](#changes-from-version_04).
+> **Based on `version_05`.** version_06 runs the whole catalog from Google Colab
+> (M7-M9 included) and organizes it as a **library of notebooks, one per step**,
+> the same for every campaign. The campaign (country, state, biome) is chosen in
+> cell 0 and read from the shared registry
+> [`network/catalog/campaigns`](../../campaigns/README.md), outside the package.
 >
 > Colab links: [`COLAB_LINKS.csv`](./COLAB_LINKS.csv) /
 > [`COLAB_LINKS.txt`](./COLAB_LINKS.txt). Review notes and ideas for later:
 > [`docs/backlog.md`](./docs/backlog.md).
 
-## Colab links
+## The library
 
-| Country | MONITOR_01 (S2 monthly) | Annual (Landsat) |
+Start at **00** every day: it checks access and shows what exists and which notebook comes next.
+
+| # | Notebook | Modules | What it does |
+|---|---|---|---|
+| 00 | [00_painel_campanha](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb) | M0 | Connects, checks access and shows what already exists at each stage and which notebook comes next. |
+| 01 | [01_imagens](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_imagens.ipynb) | M1 + M2 | Exports the Earth Engine mosaics to GCS and assembles the COGs. |
+| 02 | [02_amostras](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_amostras.ipynb) | M3 | GEE toolkit links to draw polygons and the inventory of the samples already saved. |
+| 03 | [03_treino](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_treino.ipynb) | M4 | Trains the network with the live panel and compares models. |
+| 04 | [04_classificacao](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/04_classificacao.ipynb) | M5 | Classifies tile by tile with the live map. |
+| 05 | [05_publicacao](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/05_publicacao.ipynb) | M6 | Regional mosaics, statistics and upload to Earth Engine. |
+| 06 | [06_pos_processamento](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/06_pos_processamento.ipynb) | M7 | ft00 (one model per region, national image) and the ft01–ft03 filters. |
+| 07 | [07_estatisticas_promocao](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/07_estatisticas_promocao.ipynb) | M8 + M9 | Burned area by filter stage and promotion of the chosen version to PRE_PUBLIC. |
+| 90 | [90_nova_campanha](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb) | — | Creates the campaign of a new region: regions, sensors, folders and filters. Validates and writes the file. |
+
+What is code and what is configuration:
+
+| Layer | What | Where |
 |---|---|---|
-| Brazil | [monitor_01_brazil.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_brazil.ipynb) | [collection_06_brazil.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_06_brazil.ipynb) |
-| Bolivia | [monitor_01_bolivia.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_bolivia.ipynb) | [collection_02_bolivia.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_bolivia.ipynb) |
-| Colombia | [monitor_01_colombia.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_colombia.ipynb) | [collection_02_colombia.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_colombia.ipynb) |
-| Chile | [monitor_01_chile.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_chile.ipynb) | [collection_02_chile.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_chile.ipynb) |
-| Ecuador | [monitor_01_ecuador.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_ecuador.ipynb) | [collection_02_ecuador.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_ecuador.ipynb) |
-| Paraguay | [monitor_01_paraguay.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_paraguay.ipynb) | [collection_03_paraguay.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_paraguay.ipynb) |
-| Venezuela | [monitor_01_venezuela.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_venezuela.ipynb) | [collection_02_venezuela.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_02_venezuela.ipynb) |
-| Peru | [monitor_01_peru.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/monitor_01_peru.ipynb) | [collection_03_peru.ipynb](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/collection_03_peru.ipynb) |
+| Module | M0-M9 code, interfaces, theme, pt/en/es texts, defaults, GEE scripts | package `mapbiomas-fire-catalog` (`src/fire_catalog`) |
+| Campaign | region, sensors, periodicity, regions asset, GEE/GCS roots, M7 filters | `network/catalog/campaigns/*.json` (a copy ships in the package for offline use) |
+| Session | Earth Engine project, language, `CAMPAIGN_FOLDER`, test branch | cell 0 form and "Advanced settings" |
 
-Full URLs are also available in [`COLAB_LINKS.csv`](./COLAB_LINKS.csv).
+Access is given by the catalog's Google Group, never by keys in notebooks or slides.
 
 ## Changes from version_04
 
@@ -40,9 +51,10 @@ Full URLs are also available in [`COLAB_LINKS.csv`](./COLAB_LINKS.csv).
   instead of cloning the repository, installs GDAL only when it is missing, and
   shows a status card instead of a traceback when Earth Engine refuses the project.
 - **Advanced settings** (optional cell): package version, test branch, bucket.
-- **Notebooks are generated.** `tools/build_notebooks.py` writes the title and
-  setup cells of the 16 notebooks; the module cells are kept. Run it after
-  changing cell 0 or adding a campaign (`--check` fails when a notebook is out of date).
+- **Notebooks are generated.** `tools/build_notebooks.py` writes the whole
+  library from `fire_catalog/library.py`. Run it after changing a cell
+  (`--check` fails when a notebook is out of date). `tools/sync_campaigns.py`
+  validates the campaign registry and refreshes the copy inside the package.
 - **Earthy theme** (`core/M_theme.py`, same palette as the GIF Factory) applied
   to the shared `PipelineStepUI`, so every module interface (M1, M2, M4, M5, M6)
   gets it. Module-specific inline colors are still the version_04 ones.
