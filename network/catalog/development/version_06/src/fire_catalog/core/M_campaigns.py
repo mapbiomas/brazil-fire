@@ -156,6 +156,35 @@ def get_campaign(campaign_id):
     return campaigns[campaign_id]
 
 
+def with_campaign_folder(campaign_id, folder):
+    """Same campaign under another campaign folder (e.g. MONITOR_DEV for tests).
+
+    Like version_04, where CAMPAIGN_SELECTED could be any folder: country, sensor,
+    periodicity and roots stay those of ``campaign_id``; only the campaign folder (and
+    the regions asset path, when it contains the folder) changes. The variant is
+    registered in memory so ``get_campaign`` finds it. Returns the new campaign id.
+    """
+    base = get_campaign(campaign_id)
+    folder = (folder or '').strip().upper()
+    if not folder or folder == base.campaign:
+        return base.id
+    if not all(ch.isalnum() or ch == '_' for ch in folder):
+        raise ValueError(f"Campaign folder '{folder}' may only use letters, digits and _")
+    data = base.as_dict()
+    marker = f"/{base.campaign}/"
+    data.update(
+        id=f"{base.country}.{folder.lower()}",
+        label=f"{base.country.replace('_', ' ').title()} - {folder}",
+        campaign=folder,
+        asset_regions=base.asset_regions.replace(marker, f"/{folder}/", 1),
+        status='dev',
+    )
+    variant = Campaign.from_dict(data)
+    load_campaigns()
+    _CACHE[variant.id] = variant
+    return variant.id
+
+
 def list_campaigns(country=None, source=None, periodicity=None, status=None):
     result = []
     for campaign in load_campaigns().values():

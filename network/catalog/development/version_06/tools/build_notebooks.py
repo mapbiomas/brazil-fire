@@ -16,6 +16,7 @@ to cell 0 is made here once. Run from the repository root:
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -103,6 +104,8 @@ def m0_cell(campaign, choices):
     return form("m0", f"""#@title 0 · Connect and configure
 #@markdown Campaign (country and product) to run:
 CAMPAIGN = '{campaign['id']}'  #@param [{options}]
+#@markdown Campaign folder (empty = the campaign's own, e.g. MONITOR_01). Type MONITOR_DEV to test without touching the official folder:
+CAMPAIGN_FOLDER = ''  #@param {{type:"string"}}
 #@markdown Language of the interface:
 LANGUAGE = '{language}'  #@param [{languages}]
 #@markdown Earth Engine project that runs the tasks (your account needs access to it):
@@ -114,22 +117,38 @@ TEST_BRANCH = globals().get('TEST_BRANCH', '')
 GCS_BUCKET = globals().get('GCS_BUCKET', 'mapbiomas-fire')
 
 FROM_GITHUB = 'git+https://github.com/mapbiomas/brazil-fire.git@{{}}#subdirectory={REPO_SUBDIR}'
-if TEST_BRANCH.strip():
-    package = FROM_GITHUB.format(TEST_BRANCH.strip())
-else:
-    package = '{PACKAGE}' + (f'=={{VERSION.strip()}}' if VERSION.strip() else '')
-print('Installing', package, '…')
-if subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package]).returncode != 0:
-    package = FROM_GITHUB.format('main')  # not on PyPI yet: use the repository
+def pip_install(package):
+    # install quietly; return the last lines of pip's error when it fails
     print('Installing', package, '…')
-    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package], check=True)
+    run = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--upgrade', package],
+                         capture_output=True, text=True)
+    if run.returncode == 0:
+        return ''
+    return '\\n'.join((run.stderr or run.stdout or '').strip().splitlines()[-6:]) or f'pip exit code {{run.returncode}}'
+
+if TEST_BRANCH.strip():
+    candidates = [FROM_GITHUB.format(TEST_BRANCH.strip())]
+else:  # PyPI first, then the repository's main branch
+    candidates = ['{PACKAGE}' + (f'=={{VERSION.strip()}}' if VERSION.strip() else ''), FROM_GITHUB.format('main')]
+errors = []
+for package in candidates:
+    error = pip_install(package)
+    if not error:
+        break
+    errors.append(f'{{package}}\\n{{error}}')
+else:
+    raise RuntimeError(
+        'Could not install the catalog package.\\n\\n' + '\\n\\n'.join(errors) + '\\n\\n'
+        'If this version is not on PyPI or on main yet, fill TEST_BRANCH in "Advanced settings" '
+        '(the branch of this notebook, e.g. catalog/version-05), run that cell, then run this one again.')
 for name in [m for m in sys.modules if m.split('.')[0] == 'fire_catalog' or re.match(r'M\\d*_', m)]:
     del sys.modules[name]  # use the version just installed without restarting Colab
 
 import fire_catalog
 from fire_catalog.start import start
 print('MapBiomas Fire Catalog', fire_catalog.__version__)
-session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET)
+session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET,
+                campaign_folder=CAMPAIGN_FOLDER)
 """)
 
 
@@ -187,6 +206,65 @@ def is_old_setup(cell, index):
     return source.startswith("## [M0]") or source.startswith("# M0 -- Colab Setup")
 
 
+def _years_arg(source, default="[]"):
+    match = re.search(r"years=(\[[^\]]*\])", source)
+    return match.group(1) if match else default
+
+
+def _m1_cell(source):
+    return f"""# M1 in steps: choose months, check the estimate, export, see the result
+from M1_wizard import run_m1
+ui_m1 = run_m1(years={_years_arg(source)})"""
+
+
+M4_CELL = """# M4 in steps: samples, bands and network, live training, comparison
+from M4_wizard import run_m4
+ui_m4 = run_m4()"""
+
+
+def _m5_cell(source):
+    match = re.search(r"periodicity_active=(\[[^\]]*\])", source)
+    periodicity = match.group(1) if match else '["monthly"]'
+    return f"""# M5 in steps: choose, check the plan, classify with the live map
+from M5_wizard import run_m5
+ui_m5 = run_m5(years={_years_arg(source)}, periodicity_active={periodicity})"""
+
+
+M6_CELL = """# M6 in steps: what is ready, check, publish, dashboard
+from M6_wizard import run_m6
+ui_m6 = run_m6()"""
+
+
+# Module cells rewritten to the step-by-step interfaces (v05 redesign).
+# (prefix of the old or current cell, new source builder or None to drop the cell)
+MODULE_CELLS = [
+    ("from M1_export_ui import run_ui, start_export", _m1_cell),
+    ("# M1 in steps:", _m1_cell),
+    ("# Export trigger", None),
+    ("from M4_model_trainer import run_ui, start_training", lambda _s: M4_CELL),
+    ("# M4 in steps:", lambda _s: M4_CELL),
+    ("# Training trigger", None),
+    ("# 1. M5 Scheduling Interface", _m5_cell),
+    ("# M5 in steps:", _m5_cell),
+    ("# 2. M5 Async Processing Engine", None),
+    ("# 3. M6 Scheduling Interface", lambda _s: M6_CELL),
+    ("# M6 in steps:", lambda _s: M6_CELL),
+    ("# 2. M6 Publish", None),
+]
+
+
+def modernize(cells):
+    out = []
+    for cell in cells:
+        source = "".join(cell.get("source", []))
+        rule = next((r for r in MODULE_CELLS if cell.get("cell_type") == "code" and source.startswith(r[0])), None)
+        if rule is None:
+            out.append(cell)
+        elif rule[1] is not None:
+            out.append(dict(cell, source=lines(rule[1](source)), outputs=[], execution_count=None))
+    return out
+
+
 def rebuild(notebook, campaign, choices):
     old_post = next((c for c in notebook["cells"] if is_old_post(c) or c.get("metadata", {}).get("id") == "post_gee"), None)
     cells = [c for i, c in enumerate(notebook["cells"])
@@ -194,6 +272,7 @@ def rebuild(notebook, campaign, choices):
     first_module = next(i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("## [M1]"))
     setup = [markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
              markdown("m0_md", M0_MD), m0_cell(campaign, choices)]
+    cells = cells[:first_module] + modernize(cells[first_module:])
     toolkit = next((i for i, c in enumerate(cells) if "".join(c.get("source", [])).startswith("from M3_sample_ui import")), None)
     if toolkit is not None:
         cells.insert(toolkit + 1, code("m3_inventory", M3_INVENTORY))
