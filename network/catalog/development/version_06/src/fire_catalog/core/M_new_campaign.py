@@ -11,7 +11,7 @@ Engine regions asset) and saves it where the person chooses:
 - **download**: the JSON file, to send to someone.
 
 The logic functions are plain Python (tested without Colab); ``run_new_campaign``
-draws the four-step interface.
+draws the five-step interface.
 """
 import json
 import re
@@ -24,11 +24,19 @@ SENSORS = ("sentinel2", "landsat", "hls", "modis")
 PERIODICITY_BY_SOURCE = {"monitor": "monthly", "collection": "yearly"}
 SLUG = re.compile(r"^[a-z][a-z0-9_]*$")
 FOLDER = re.compile(r"^[A-Z][A-Z0-9_]*$")
+# What M1 exports for each mosaic, and what M4/M5 offer for training (a subset).
+DEFAULT_EXPORT_BANDS = ("blue", "green", "red", "nir", "swir1", "swir2", "dayOfYear")
+DEFAULT_MODEL_BANDS = ("red", "nir", "swir1", "swir2")
 
 TEXTS = {
     "pt": {
-        "title": "Nova campanha", "subtitle": "região, sensores, filtros, conferir e salvar",
-        "steps": ["Região", "Sensores e pastas", "Filtros", "Conferir e salvar"],
+        "title": "Nova campanha", "subtitle": "região, sensores, mosaicos, filtros, conferir e salvar",
+        "steps": ["Região", "Sensores e pastas", "Mosaicos", "Filtros", "Conferir e salvar"],
+        "methods": "Reduções do mosaico", "export_bands": "Bandas exportadas (M1)", "model_bands": "Bandas para o modelo (M4)",
+        "mosaics_help": "Defina aqui o que o M1 exporta. O M4 começa com as bandas para o modelo já escolhidas. Bandas extras (elevação, declividade, qualidade) entram nas exportadas para testes.",
+        "err_methods": "Escolha pelo menos uma redução conhecida: {known}.",
+        "err_export_bands": "Informe pelo menos uma banda exportada.",
+        "err_model_bands": "As bandas para o modelo precisam estar entre as exportadas. Fora: {missing}.",
         "region": "Região (minúsculas, ex. acre, mato_grosso, honduras)", "source": "Produto",
         "folder": "Pasta da campanha", "gee_project": "Projeto Earth Engine",
         "asset_regions": "Asset das regiões de fogo", "region_property": "Propriedade com o nome da região",
@@ -47,8 +55,13 @@ TEXTS = {
         "warn_no_lulc": "Sem asset de uso e cobertura: o filtro ft02 não vai mascarar classes.",
     },
     "en": {
-        "title": "New campaign", "subtitle": "region, sensors, filters, check and save",
-        "steps": ["Region", "Sensors and folders", "Filters", "Check and save"],
+        "title": "New campaign", "subtitle": "region, sensors, mosaics, filters, check and save",
+        "steps": ["Region", "Sensors and folders", "Mosaics", "Filters", "Check and save"],
+        "methods": "Mosaic reductions", "export_bands": "Exported bands (M1)", "model_bands": "Bands for the model (M4)",
+        "mosaics_help": "Set here what M1 exports. M4 starts with the bands for the model already selected. Extra bands (elevation, slope, quality) go in the exported ones for testing.",
+        "err_methods": "Choose at least one known reduction: {known}.",
+        "err_export_bands": "Give at least one exported band.",
+        "err_model_bands": "The bands for the model must be among the exported ones. Missing: {missing}.",
         "region": "Region (lowercase, e.g. acre, mato_grosso, honduras)", "source": "Product",
         "folder": "Campaign folder", "gee_project": "Earth Engine project",
         "asset_regions": "Fire regions asset", "region_property": "Property with the region name",
@@ -67,8 +80,13 @@ TEXTS = {
         "warn_no_lulc": "No land use asset: filter ft02 will not mask any class.",
     },
     "es": {
-        "title": "Nueva campaña", "subtitle": "región, sensores, filtros, revisar y guardar",
-        "steps": ["Región", "Sensores y carpetas", "Filtros", "Revisar y guardar"],
+        "title": "Nueva campaña", "subtitle": "región, sensores, mosaicos, filtros, revisar y guardar",
+        "steps": ["Región", "Sensores y carpetas", "Mosaicos", "Filtros", "Revisar y guardar"],
+        "methods": "Reducciones del mosaico", "export_bands": "Bandas exportadas (M1)", "model_bands": "Bandas para el modelo (M4)",
+        "mosaics_help": "Defina aquí lo que exporta el M1. El M4 empieza con las bandas para el modelo ya elegidas. Bandas extra (elevación, pendiente, calidad) van en las exportadas para pruebas.",
+        "err_methods": "Elija al menos una reducción conocida: {known}.",
+        "err_export_bands": "Indique al menos una banda exportada.",
+        "err_model_bands": "Las bandas para el modelo deben estar entre las exportadas. Fuera: {missing}.",
         "region": "Región (minúsculas, ej. acre, mato_grosso, honduras)", "source": "Producto",
         "folder": "Carpeta de la campaña", "gee_project": "Proyecto Earth Engine",
         "asset_regions": "Asset de las regiones de fuego", "region_property": "Propiedad con el nombre de la región",
@@ -106,7 +124,8 @@ def suggest_paths(region, folder, gee_project, parent="custom", catalog="CATALOG
 
 def draft_campaign(region, folder, source, sensors, gee_project, gcs_root, gee_root, asset_regions,
                    year_start, year_end, region_property="region_nam", mosaic_methods=("minnbr",),
-                   filters=None, catalog="CATALOG_01"):
+                   filters=None, catalog="CATALOG_01", export_bands=DEFAULT_EXPORT_BANDS,
+                   model_bands=DEFAULT_MODEL_BANDS):
     """Campaign dict in the registry format (same keys as the existing files)."""
     region, folder = str(region).strip().lower(), str(folder).strip().upper()
     return {
@@ -118,7 +137,9 @@ def draft_campaign(region, folder, source, sensors, gee_project, gcs_root, gee_r
         "collection": folder if source == "collection" else None,
         "sensors": list(sensors),
         "periodicity": PERIODICITY_BY_SOURCE.get(source, "monthly"),
-        "mosaic_methods": list(mosaic_methods),
+        "mosaic_methods": [str(m).strip().lower() for m in mosaic_methods],
+        "export_bands": list(export_bands),
+        "model_bands": list(model_bands),
         "catalog": catalog,
         "gcs_root": gcs_root.strip().strip("/"),
         "gee_project": gee_project.strip(),
@@ -149,6 +170,7 @@ def check_campaign(data, lang="en", existing=None, asset_properties=None):
         problems.append(("error", _t(lang, "err_folder")))
     if int(data.get("year_end", 0)) < int(data.get("year_start", 0)):
         problems.append(("error", _t(lang, "err_years")))
+    problems += check_mosaics(data, lang)
     try:
         M_campaigns.Campaign.from_dict(data)
     except ValueError as exc:
@@ -167,6 +189,35 @@ def check_campaign(data, lang="en", existing=None, asset_properties=None):
                                               found=", ".join(found[:12]) or "—")))
     if not data.get("filters", {}).get("lulc_asset"):
         problems.append(("warn", _t(lang, "warn_no_lulc")))
+    return problems
+
+
+def parse_bands(text):
+    """'red, nir; swir1' -> ['red', 'nir', 'swir1'] (dayofyear spelled as M1 names it)."""
+    bands = []
+    for band in re.split(r"[\s,;]+", str(text or "")):
+        band = "dayOfYear" if band.lower() == "dayofyear" else band
+        if band and band not in bands:
+            bands.append(band)
+    return bands
+
+
+def check_mosaics(data, lang="en"):
+    """Problems with mosaic_methods, export_bands and model_bands (missing keys use the defaults)."""
+    from M_mosaics import all_methods
+    known = all_methods()
+    problems = []
+    methods = data.get("mosaic_methods") or []
+    if not methods or any(m not in known for m in methods):
+        problems.append(("error", _t(lang, "err_methods", known=", ".join(known))))
+    exported = data.get("export_bands", list(DEFAULT_EXPORT_BANDS))
+    if not exported:
+        problems.append(("error", _t(lang, "err_export_bands")))
+    model = data.get("model_bands", list(DEFAULT_MODEL_BANDS))
+    lower = {b.lower() for b in exported}
+    missing = [b for b in model if b.lower() not in lower]
+    if exported and (missing or not model):
+        problems.append(("error", _t(lang, "err_model_bands", missing=", ".join(missing) or "—")))
     return problems
 
 
@@ -204,7 +255,7 @@ def ee_properties(asset_id):
 
 
 def run_new_campaign():
-    """Four steps: region, sensors and folders, filters, check and save."""
+    """Five steps: region, sensors and folders, mosaics, filters, check and save."""
     import html
 
     import ipywidgets as widgets
@@ -234,6 +285,14 @@ def run_new_campaign():
     lulc_asset = widgets.Text(description=t("lulc_asset"), layout=widgets.Layout(width="760px"), style=style)
     lulc_classes = widgets.Text(value="31, 33, 34", description=t("lulc_classes"), layout=wide, style=style)
     min_pixels = widgets.BoundedIntText(value=2, min=0, max=100, description=t("min_pixels"), style=style)
+    from M_mosaics import all_methods, method_label
+    methods = widgets.SelectMultiple(options=[(method_label(m), m) for m in all_methods()], value=("minnbr",),
+                                     description=t("methods"), rows=4, style=style)
+    export_bands = widgets.Text(value=", ".join(DEFAULT_EXPORT_BANDS), description=t("export_bands"),
+                                layout=widgets.Layout(width="760px"), style=style)
+    model_bands = widgets.Text(value=", ".join(DEFAULT_MODEL_BANDS), description=t("model_bands"),
+                               layout=widgets.Layout(width="760px"), style=style)
+    mosaics_help = widgets.HTML(note_html(html.escape(t("mosaics_help"))))
     prob = widgets.BoundedIntText(value=0, min=0, max=100, description=t("prob"), style=style)
     report = widgets.HTML()
     save_box = widgets.HBox()
@@ -257,7 +316,8 @@ def run_new_campaign():
         classes = [int(c) for c in re.findall(r"\d+", lulc_classes.value)]
         return draft_campaign(region.value, folder.value, source.value, sensors.value, gee_project.value,
                               gcs_root.value, gee_root.value, asset_regions.value, years.value[0], years.value[1],
-                              region_property.value,
+                              region_property.value, mosaic_methods=methods.value,
+                              export_bands=parse_bands(export_bands.value), model_bands=parse_bands(model_bands.value),
                               filters={"lulc_asset": lulc_asset.value.strip() or None, "lulc_classes_to_mask": classes,
                                        "min_connected_pixels": min_pixels.value, "prob_threshold_pct": prob.value})
 
@@ -298,9 +358,10 @@ def run_new_campaign():
     wiz = Wizard(t("title"), t("subtitle"), t("steps"))
     wiz.set_page(0, region, source, folder, gee_project)
     wiz.set_page(1, sensors, years, gcs_root, gee_root, asset_regions, region_property)
-    wiz.set_page(2, lulc_asset, lulc_classes, min_pixels, prob)
-    wiz.set_page(3, report, save_box, saved)
+    wiz.set_page(2, mosaics_help, methods, export_bands, model_bands)
+    wiz.set_page(3, lulc_asset, lulc_classes, min_pixels, prob)
+    wiz.set_page(4, report, save_box, saved)
     wiz.on_enter(1, fill_paths)
-    wiz.on_enter(3, check)
-    wiz.set_action(3, t("check"), check, then_next=False)
+    wiz.on_enter(4, check)
+    wiz.set_action(4, t("check"), check, then_next=False)
     return wiz.display()

@@ -12,6 +12,21 @@
   "mosaic_methods": [
     "minnbr"
   ],
+  "export_bands": [
+    "blue",
+    "green",
+    "red",
+    "nir",
+    "swir1",
+    "swir2",
+    "dayOfYear"
+  ],
+  "model_bands": [
+    "red",
+    "nir",
+    "swir1",
+    "swir2"
+  ],
   "catalog": "CATALOG_01",
   "gcs_root": "sudamerica/colombia/CATALOG_01",
   "gee_project": "mapbiomas-colombia",

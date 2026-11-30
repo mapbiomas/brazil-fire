@@ -22,3 +22,18 @@ parameters. It is **configuration, not code**: every version of the catalog read
 Required keys: `id`, `country`, `source`, `campaign`, `sensors`, `periodicity`,
 `gcs_root`, `gee_project`, `gee_root`, `asset_regions`. The rest has defaults
 (see `Campaign.from_dict` in `src/fire_catalog/core/M_campaigns.py`).
+
+## Mosaics
+
+The mosaics are decided when the campaign is registered, so M1 and the following
+steps only export and offer what was agreed for it:
+
+- `mosaic_methods`: the reductions M1 exports (`minnbr`, `minnbr_buffer`, `median`,
+  `minndvi`; the list lives in `M_mosaics.py`).
+- `export_bands`: the bands M1 exports for each reduction. Default
+  `blue, green, red, nir, swir1, swir2, dayOfYear` (`dayOfYear` is the Julian day of the
+  minNBR). Extra bands for tests (elevation, slope, a quality band) go here.
+- `model_bands`: the bands M4 selects by default for training. Default
+  `red, nir, swir1, swir2`. They must be among `export_bands`.
+
+Notebook `90_nova_campanha` asks for them in its "Mosaics" step and checks them.

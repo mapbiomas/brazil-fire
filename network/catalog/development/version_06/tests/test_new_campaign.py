@@ -76,3 +76,28 @@ def test_bucket_registry_keeps_an_index_that_cell_0_can_read():
     finally:
         M_campaigns.set_registry()
         M_campaigns.load_campaigns(refresh=True)
+
+
+def test_mosaics_are_defined_when_the_campaign_is_registered():
+    data = acre(mosaic_methods=["MINNBR", "minnbr_buffer"], export_bands=nc.parse_bands("red nir, swir1;swir2 DAYOFYEAR elevation"),
+                model_bands=["red", "nir", "swir1", "swir2"])
+    assert data["mosaic_methods"] == ["minnbr", "minnbr_buffer"]
+    assert data["export_bands"] == ["red", "nir", "swir1", "swir2", "dayOfYear", "elevation"]
+    assert nc.check_campaign(data, "en", existing=set()) == []
+
+
+def test_model_bands_must_be_exported_and_methods_known():
+    bad = acre(mosaic_methods=["maxndvi"], export_bands=["red", "nir"], model_bands=["red", "swir1"])
+    messages = [m for tone, m in nc.check_campaign(bad, "pt", existing=set()) if tone == "error"]
+    assert any("redução" in m for m in messages)
+    assert any("swir1" in m for m in messages)
+    assert any("exportada" in m for m in nc.check_mosaics(dict(acre(), export_bands=[]), "pt")[0])
+
+
+def test_every_registered_campaign_declares_its_mosaics():
+    for path in (ROOT / "campaigns").glob("*.json"):
+        if path.name == "index.json":
+            continue
+        data = json.loads(path.read_text("utf-8"))
+        assert data["export_bands"] and data["model_bands"], path.name
+        assert nc.check_mosaics(data) == [], path.name
