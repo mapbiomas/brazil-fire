@@ -723,6 +723,22 @@ window.CATALOG_DATA = {
   }
  ],
  "demo": true,
+ "ee_steps": [
+  "M1",
+  "M3",
+  "M7",
+  "M8",
+  "M9"
+ ],
+ "invites": [
+  {
+   "email": "pessoa.exemplo@example.org",
+   "expires": "2026-12-06",
+   "role": "operator",
+   "state": "PENDING",
+   "team": "fogo-peru"
+  }
+ ],
  "roles": [
   {
    "can": [
@@ -757,7 +773,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112900",
    "state": "RUNNING",
    "step": "M0",
-   "tasks": 12
+   "tasks": 12,
+   "worker": "colab_personal"
   },
   {
    "campaign": "bolivia.monitor_01",
@@ -765,7 +782,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112901",
    "state": "QUEUED",
    "step": "M3",
-   "tasks": 4
+   "tasks": 4,
+   "worker": "earth_engine"
   },
   {
    "campaign": "brazil.collection_06",
@@ -773,7 +791,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112902",
    "state": "FAILED",
    "step": "M6",
-   "tasks": 30
+   "tasks": 30,
+   "worker": "cloud_run_job"
   },
   {
    "campaign": "brazil.monitor_01",
@@ -781,7 +800,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112903",
    "state": "RUNNING",
    "step": "M9",
-   "tasks": 8
+   "tasks": 8,
+   "worker": "earth_engine"
   },
   {
    "campaign": "chile.collection_02",
@@ -789,7 +809,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112904",
    "state": "RUNNING",
    "step": "M2",
-   "tasks": 16
+   "tasks": 16,
+   "worker": "colab_enterprise"
   },
   {
    "campaign": "chile.monitor_01",
@@ -797,7 +818,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112905",
    "state": "QUEUED",
    "step": "M5",
-   "tasks": 2
+   "tasks": 2,
+   "worker": "cloud_run_job"
   },
   {
    "campaign": "colombia.collection_02",
@@ -805,7 +827,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112906",
    "state": "FAILED",
    "step": "M8",
-   "tasks": 24
+   "tasks": 24,
+   "worker": "earth_engine"
   },
   {
    "campaign": "colombia.monitor_01",
@@ -813,7 +836,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112907",
    "state": "RUNNING",
    "step": "M1",
-   "tasks": 6
+   "tasks": 6,
+   "worker": "earth_engine"
   },
   {
    "campaign": "ecuador.collection_02",
@@ -821,7 +845,8 @@ window.CATALOG_DATA = {
    "id": "run-2026112908",
    "state": "RUNNING",
    "step": "M4",
-   "tasks": 10
+   "tasks": 10,
+   "worker": "cloud_run_job"
   }
  ],
  "steps": [
@@ -926,5 +951,11 @@ window.CATALOG_DATA = {
   "fogo-peru",
   "fogo-venezuela"
  ],
- "version": "version_06"
+ "version": "version_06",
+ "workers": [
+  "colab_personal",
+  "colab_enterprise",
+  "cloud_run_job",
+  "earth_engine"
+ ]
 };

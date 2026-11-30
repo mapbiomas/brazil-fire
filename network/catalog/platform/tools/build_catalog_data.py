@@ -35,6 +35,9 @@ STEPS = [
     ("M8", "colab", {"pt": "Estatísticas", "en": "Statistics", "es": "Estadísticas"}),
     ("M9", "colab", {"pt": "Promover", "en": "Promote", "es": "Promover"}),
 ]
+# Where a run can run (see API.md, "Where a run runs"). Earth Engine steps run server side.
+WORKERS = ("colab_personal", "colab_enterprise", "cloud_run_job", "earth_engine")
+EE_STEPS = {"M1", "M3", "M7", "M8", "M9"}
 STATES = ("SUCCEEDED", "RUNNING", "QUEUED", "PENDING", "FAILED", "CANCELLED")
 
 
@@ -90,7 +93,9 @@ def build(version_dir):
     runs = []
     for i, c in enumerate(campaigns[:9]):
         step = next((j for j, s in enumerate(c["states"]) if s != "SUCCEEDED"), len(STEPS) - 1)
-        runs.append({"id": f"run-{2026_11_29_00 + i}", "campaign": c["id"], "step": STEPS[step][0],
+        step_id = STEPS[step][0]
+        worker = "earth_engine" if step_id in EE_STEPS else ("colab_personal", "colab_enterprise", "cloud_run_job")[i % 3]
+        runs.append({"id": f"run-{2026_11_29_00 + i}", "campaign": c["id"], "step": step_id, "worker": worker,
                      "state": c["states"][step], "tasks": [12, 4, 30, 8, 16, 2, 24, 6, 10][i],
                      "done": [12, 1, 18, 0, 9, 2, 3, 0, 10][i] if c["states"][step] != "PENDING" else 0})
     teams = sorted({c["team"] for c in campaigns})
@@ -101,7 +106,10 @@ def build(version_dir):
     ]
     return {"version": version_dir.name, "demo": True, "steps": [
         {"id": s, "runs": where, "label": label} for s, where, label in STEPS],
-        "campaigns": campaigns, "runs": runs, "teams": teams, "roles": roles}
+        "campaigns": campaigns, "runs": runs, "teams": teams, "roles": roles,
+        "workers": list(WORKERS), "ee_steps": sorted(EE_STEPS),
+        "invites": [{"email": "pessoa.exemplo@example.org", "team": "fogo-peru", "role": "operator",
+                     "state": "PENDING", "expires": "2026-12-06"}]}
 
 
 def render(data):

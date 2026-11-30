@@ -50,6 +50,49 @@ notebooks.
 
 Group names are a proposal; the real groups are set with the MapBiomas admins.
 
+## Invites and sign-in
+
+1. A coordinator enters an e-mail, a team and a role. The API stores an `invite`
+   (`PENDING`, expires in 7 days, single-use token) and sends a link by e-mail.
+2. The person opens the link and signs in with Google (Firebase Auth / Identity
+   Platform). Everyone already needs a Google account for Earth Engine and Colab, so
+   Google sign-in is the default; e-mail and password stays possible as an exception.
+3. Accepting the invite creates a `membership` (person, team, role) and adds the person
+   to the team's Google Group. The group is what grants the bucket and the Earth Engine
+   assets, so nobody shares folders one by one. Adding members to a group through the API
+   needs a Workspace admin grant for the platform's service account.
+4. Removing a membership removes the person from the group.
+
+```
+POST /teams/{team}/invites      {email, role}            (coordinator)
+GET  /teams/{team}/invites      ?state=PENDING
+POST /invites/{token}/accept    (signed-in person)
+DELETE /teams/{team}/members/{email}
+```
+
+## Where a run runs (workers)
+
+The platform is the control panel; processing happens in a pluggable worker. The package
+is the same in every worker, so a step does not change when the worker changes.
+
+| Worker | Who pays | Starts by | Good for |
+|---|---|---|---|
+| `colab_personal` | the person's free Colab quota | the person, with "Open in Colab"; cell 0 asks `/me/runs` for its pending run | tests, small teams, steps someone watches |
+| `colab_enterprise` | the MapBiomas Fire Cloud project | the API (Vertex AI notebook execution job), on demand or on a schedule | scheduled runs, nobody babysitting |
+| `cloud_run_job` | the Cloud project | the API, container image of the package | stable monthly routine (M2, M5, M6) |
+| `earth_engine` | Earth Engine project quota | the API or any worker | M1, M7-M9 exports (already server side) |
+
+```
+POST /campaigns/{id}/runs   {step, params, worker, dry_run}
+GET  /me/runs               ?worker=colab_personal&state=QUEUED   (what cell 0 picks up)
+POST /runs/{id}/progress    {done, total, state, log}             (sent by the worker)
+```
+
+Free Colab limits: runtimes stop after some hours or when idle, and GPUs are not
+guaranteed, so `colab_personal` runs must be resumable (the pipeline already skips what
+exists in GCS). Paid workers need a billing owner on the project and a cost estimate
+from a typical month of M5 before they are turned on.
+
 ## Clients
 
 - **Python:** `from fire_catalog.platform import Client` (planned), used by the notebooks

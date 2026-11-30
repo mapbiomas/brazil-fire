@@ -119,6 +119,12 @@ tr:last-child td { border-bottom: 0; }
 .progress { width: 110px; height: 6px; background: var(--sel); border-radius: 6px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
 .progress span { display: block; height: 100%; background: var(--accent); }
 .cli { background: var(--sel); border-radius: 8px; padding: 10px 12px; font-family: var(--f-mono); font-size: 12px; white-space: pre; overflow-x: auto; }
+.form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.form input, .form select, .runsel { background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 6px 9px; color: var(--ink); min-width: 0; }
+.form input[type="email"] { width: 240px; max-width: 100%; }
+.hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; max-width: 65ch; }
+.msg-ok { color: var(--green-ink); } .msg-bad { color: var(--danger); }
 .empty { padding: 24px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
 
 @media (max-width: 760px) {
@@ -177,6 +183,17 @@ const T = {
     role_viewer: "Leitura", role_operator: "Operador", role_coordinator: "Coordenação",
     can_read: "ver", can_run: "rodar passos", can_promote: "promover (M9)", can_manage: "gerir campanha",
     teams_list: "Equipes encontradas nas campanhas",
+    w_colab_personal: "Colab pessoal (gratuito)", w_colab_enterprise: "Colab Enterprise", w_cloud_run_job: "Cloud Run (job)", w_earth_engine: "Earth Engine",
+    where_run: "Onde rodar", th_worker: "Onde roda", schedule: "Agendar {s} (exemplo)",
+    note_colab_personal: "Usa a cota gratuita do seu Colab. Abra o notebook: a célula 0 pega sozinha a execução pendente da sua conta.",
+    note_colab_enterprise: "Roda no projeto Google Cloud da MapBiomas Fogo, iniciado pela plataforma, sem ninguém clicar. Tem custo de máquina.",
+    note_cloud_run_job: "Roda o pacote como contêiner, para rotina estável. Tem custo de máquina, sem notebook.",
+    note_earth_engine: "Este passo já roda nos servidores do Earth Engine. Qualquer worker só dispara as tarefas.",
+    note_example: "Exemplo: nada é agendado até a API existir.",
+    invite_title: "Convidar pessoa", email: "E-mail", role: "Papel", invite_btn: "Criar convite",
+    invite_note: "Exemplo: nenhum e-mail é enviado. Na plataforma, a pessoa recebe um link de uso único, entra com Google e passa a fazer parte do grupo da equipe.",
+    invites: "Convites pendentes", th_email: "E-mail", th_team: "Equipe", th_expires: "Vence em",
+    invite_bad: "Escreva um e-mail válido, como nome@instituicao.org.", invite_added: "Convite criado para {e} (exemplo, nada foi enviado).",
     SUCCEEDED: "pronto", RUNNING: "rodando", QUEUED: "na fila", PENDING: "pendente", FAILED: "erro", CANCELLED: "cancelado"
   },
   en: {
@@ -199,6 +216,17 @@ const T = {
     role_viewer: "Viewer", role_operator: "Operator", role_coordinator: "Coordinator",
     can_read: "view", can_run: "run steps", can_promote: "promote (M9)", can_manage: "manage campaign",
     teams_list: "Teams found in the campaigns",
+    w_colab_personal: "Personal Colab (free)", w_colab_enterprise: "Colab Enterprise", w_cloud_run_job: "Cloud Run (job)", w_earth_engine: "Earth Engine",
+    where_run: "Where to run", th_worker: "Runs on", schedule: "Schedule {s} (example)",
+    note_colab_personal: "Uses your free Colab quota. Open the notebook: cell 0 picks up your account's pending run by itself.",
+    note_colab_enterprise: "Runs in the MapBiomas Fire Google Cloud project, started by the platform with nobody clicking. Costs machine time.",
+    note_cloud_run_job: "Runs the package as a container, for stable routine. Costs machine time, no notebook.",
+    note_earth_engine: "This step already runs on Earth Engine servers. Any worker only starts the tasks.",
+    note_example: "Example: nothing is scheduled until the API exists.",
+    invite_title: "Invite a person", email: "E-mail", role: "Role", invite_btn: "Create invite",
+    invite_note: "Example: no e-mail is sent. On the platform, the person gets a single-use link, signs in with Google and joins the team's group.",
+    invites: "Pending invites", th_email: "E-mail", th_team: "Team", th_expires: "Expires",
+    invite_bad: "Write a valid e-mail, like name@institution.org.", invite_added: "Invite created for {e} (example, nothing was sent).",
     SUCCEEDED: "done", RUNNING: "running", QUEUED: "queued", PENDING: "pending", FAILED: "failed", CANCELLED: "cancelled"
   },
   es: {
@@ -221,12 +249,24 @@ const T = {
     role_viewer: "Lectura", role_operator: "Operador", role_coordinator: "Coordinación",
     can_read: "ver", can_run: "ejecutar pasos", can_promote: "promover (M9)", can_manage: "gestionar campaña",
     teams_list: "Equipos encontrados en las campañas",
+    w_colab_personal: "Colab personal (gratuito)", w_colab_enterprise: "Colab Enterprise", w_cloud_run_job: "Cloud Run (job)", w_earth_engine: "Earth Engine",
+    where_run: "Dónde ejecutar", th_worker: "Se ejecuta en", schedule: "Programar {s} (ejemplo)",
+    note_colab_personal: "Usa la cuota gratuita de tu Colab. Abre el notebook: la celda 0 toma sola la ejecución pendiente de tu cuenta.",
+    note_colab_enterprise: "Se ejecuta en el proyecto Google Cloud de MapBiomas Fuego, iniciado por la plataforma, sin que nadie haga clic. Tiene costo de máquina.",
+    note_cloud_run_job: "Ejecuta el paquete como contenedor, para rutina estable. Tiene costo de máquina, sin notebook.",
+    note_earth_engine: "Este paso ya se ejecuta en los servidores de Earth Engine. Cualquier worker solo lanza las tareas.",
+    note_example: "Ejemplo: nada se programa hasta que exista la API.",
+    invite_title: "Invitar persona", email: "Correo", role: "Rol", invite_btn: "Crear invitación",
+    invite_note: "Ejemplo: no se envía ningún correo. En la plataforma, la persona recibe un enlace de un solo uso, entra con Google y pasa al grupo del equipo.",
+    invites: "Invitaciones pendientes", th_email: "Correo", th_team: "Equipo", th_expires: "Vence",
+    invite_bad: "Escribe un correo válido, como nombre@institucion.org.", invite_added: "Invitación creada para {e} (ejemplo, no se envió nada).",
     SUCCEEDED: "listo", RUNNING: "ejecutando", QUEUED: "en cola", PENDING: "pendiente", FAILED: "error", CANCELLED: "cancelado"
   }
 };
 const D = window.CATALOG_DATA || { campaigns: [], runs: [], teams: [], roles: [], steps: [], version: "?" };
 const MY_TEAMS = ["fogo-brazil", "fogo-peru"]; // example of the signed-in person's groups
-let lang = "pt", source = "all", query = "";
+let lang = "pt", source = "all", query = "", worker = "colab_personal", inviteMsg = null;
+const invites = (D.invites || []).slice();
 try { lang = localStorage.getItem("fc-lang") || "pt"; } catch (e) {}
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -264,7 +304,13 @@ function campaignView(c) {
   return `<div><a href="#campanhas">${t("back")}</a></div>
     <div class="bar" style="justify-content:space-between"><div><h1>${esc(country(c.country))} · ${esc(c.campaign)}</h1>
       <p class="lead">${t("step_now")}: <b>${D.steps[i].id} · ${esc(D.steps[i].label[lang])}</b> ${chip(c.states[i])}</p></div>
-      ${c.colab_url ? `<a class="btn main" href="${esc(c.colab_url)}" target="_blank" rel="noopener">${esc(t("open_colab", { n: c.notebook }))}</a>` : ""}</div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+        <label class="mono" for="worker" style="font-size:12px;color:var(--muted)">${t("where_run")}</label>
+        <div class="bar"><select id="worker" class="runsel">${D.workers.filter(w => w !== "earth_engine").map(w => `<option value="${w}" ${w === worker ? "selected" : ""}>${esc(t("w_" + w))}</option>`).join("")}</select>
+        ${worker === "colab_personal" && c.colab_url
+          ? `<a class="btn main" href="${esc(c.colab_url)}" target="_blank" rel="noopener">${esc(t("open_colab", { n: c.notebook }))}</a>`
+          : `<button type="button" class="btn main" disabled title="${esc(t("note_example"))}">${esc(t("schedule", { s: D.steps[i].id }))}</button>`}</div></div></div>
+    <p class="hint">${esc(t("note_" + (D.ee_steps.includes(D.steps[i].id) ? "earth_engine" : worker)))}${worker === "colab_personal" ? "" : " " + esc(t("note_example"))}</p>
     <div class="cols">
       <section class="card"><h2>${t("flow")}</h2><ol class="steps">${steps}</ol></section>
       <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
@@ -279,11 +325,11 @@ function campaignView(c) {
 }
 
 function runsView() {
-  const rows = D.runs.map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="mono">${esc(r.campaign)}</td><td class="mono">${esc(r.step)}</td>
+  const rows = D.runs.map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="mono">${esc(r.campaign)}</td><td class="mono">${esc(r.step)}</td><td>${esc(t("w_" + r.worker))}</td>
     <td>${chip(r.state)}</td><td><span class="progress"><span style="width:${Math.round(100 * r.done / r.tasks)}%"></span></span>${r.done} ${t("of")} ${r.tasks}</td></tr>`).join("");
   const sample = D.runs[0] || { campaign: "peru.monitor_01" };
   return `<div><h1>${t("runs_title")}</h1><p class="lead">${t("runs_lead")}</p></div>
-    <div class="card scroll"><table><thead><tr><th>${t("th_run")}</th><th>${t("th_campaign")}</th><th>${t("th_step")}</th><th>${t("th_state")}</th><th>${t("th_progress")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="card scroll"><table><thead><tr><th>${t("th_run")}</th><th>${t("th_campaign")}</th><th>${t("th_step")}</th><th>${t("th_worker")}</th><th>${t("th_state")}</th><th>${t("th_progress")}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <section class="card"><h2>${t("cli")}</h2><div class="cli">$ fire-catalog runs list --campaign ${esc(sample.campaign)} --state RUNNING
 $ fire-catalog run start --campaign ${esc(sample.campaign)} --step M7 --stage ft01 --dry-run</div></section>`;
 }
@@ -293,6 +339,19 @@ function teamsView() {
     <td>${r.can.map(k => t("can_" + k)).join(", ")}</td></tr>`).join("");
   return `<div><h1>${t("teams_title")}</h1><p class="lead">${t("teams_lead")}</p></div>
     <div class="card scroll"><table><thead><tr><th>${t("th_role")}</th><th>${t("th_group")}</th><th>${t("th_can")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <section class="card"><h2>${t("invite_title")}</h2>
+      <form id="invite" class="form" novalidate>
+        <label for="inv-email">${t("email")}<input id="inv-email" type="email" placeholder="nome@instituicao.org" autocomplete="off"></label>
+        <label for="inv-team">${t("team")}<select id="inv-team">${D.teams.map(x => `<option>${esc(x)}</option>`).join("")}</select></label>
+        <label for="inv-role">${t("role")}<select id="inv-role">${D.roles.map(r => `<option value="${r.role}">${esc(t("role_" + r.role))}</option>`).join("")}</select></label>
+        <button type="submit" class="btn main">${t("invite_btn")}</button>
+      </form>
+      ${inviteMsg ? `<p class="hint ${inviteMsg.ok ? "msg-ok" : "msg-bad"}" role="status">${esc(inviteMsg.text)}</p>` : ""}
+      <p class="hint">${t("invite_note")}</p>
+      <h2 style="margin-top:14px">${t("invites")}</h2>
+      <div class="scroll"><table><thead><tr><th>${t("th_email")}</th><th>${t("th_team")}</th><th>${t("th_role")}</th><th>${t("th_state")}</th><th>${t("th_expires")}</th></tr></thead>
+      <tbody>${invites.map(v => `<tr><td class="mono">${esc(v.email)}</td><td class="mono">${esc(v.team)}</td><td>${esc(t("role_" + v.role))}</td><td>${chip(v.state)}</td><td>${esc(v.expires)}</td></tr>`).join("")}</tbody></table></div>
+    </section>
     <section class="card"><h2>${t("teams_list")}</h2><div class="bar">${D.teams.map(x => `<code>${esc(x)}</code>`).join("")}</div></section>`;
 }
 
@@ -310,9 +369,20 @@ function render() {
   const q = $("#q");
   if (q) q.addEventListener("input", e => { query = e.target.value; const pos = e.target.selectionStart; render(); const n = $("#q"); n.focus(); n.setSelectionRange(pos, pos); });
   document.querySelectorAll("[data-src]").forEach(b => b.addEventListener("click", () => { source = b.dataset.src; render(); }));
+  const ws = $("#worker");
+  if (ws) ws.addEventListener("change", e => { worker = e.target.value; render(); });
+  const form = $("#invite");
+  if (form) form.addEventListener("submit", e => {
+    e.preventDefault();
+    const email = $("#inv-email").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { inviteMsg = { ok: false, text: t("invite_bad") }; render(); return; }
+    const d = new Date(); d.setDate(d.getDate() + 7);
+    invites.unshift({ email, team: $("#inv-team").value, role: $("#inv-role").value, state: "PENDING", expires: d.toISOString().slice(0, 10) });
+    inviteMsg = { ok: true, text: t("invite_added", { e: email }) }; render();
+  });
 }
 $("#lang").addEventListener("change", e => { lang = e.target.value; try { localStorage.setItem("fc-lang", lang); } catch (err) {} render(); });
-window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => { inviteMsg = null; render(); window.scrollTo(0, 0); });
 render();
 </script>
 <!-- wrapper -->
