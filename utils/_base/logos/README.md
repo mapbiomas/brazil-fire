@@ -8,8 +8,9 @@
 | `Monitor_PT.png` | Monitor do Fogo | Portuguese |
 | `Monitor_EN.png` | Fire Monitor | English |
 | `Monitor_ES.png` | Monitor de Fuego | Spanish |
+| `IPAM_Amazonia.png` | IPAM Amazônia (square, green background, 300 × 300) | Portuguese (used in every language) |
 
-`MapBiomas_*` are the general MapBiomas Fire logos (collections, documents); `Monitor_*` are for the Fire Monitor. This folder is the single source; tools that must open standalone (static HTML) keep a copy next to the file.
+`MapBiomas_*` are the general MapBiomas Fire logos (collections, documents); `Monitor_*` are for the Fire Monitor; `IPAM_Amazonia.png` is the IPAM logo (provided by the team, 2026-11-30). This folder is the single source; tools that must open standalone (static HTML) keep a copy next to the file.
 
 ## Usage rules
 
