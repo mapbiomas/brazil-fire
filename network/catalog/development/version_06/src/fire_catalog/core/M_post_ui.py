@@ -20,7 +20,7 @@ def active_campaign():
     from M_campaigns import get_campaign
     campaign_id = CONFIG.get("campaign_id")
     if not campaign_id:
-        raise RuntimeError("Run cell 0 (Connect and configure) first.")
+        raise RuntimeError("Run cell 0 (Install, then Connect) first.")
     return get_campaign(campaign_id)
 
 

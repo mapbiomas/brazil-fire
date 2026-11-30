@@ -32,7 +32,7 @@ What is code and what is configuration:
 |---|---|---|
 | Module | M0-M9 code, interfaces, theme, pt/en/es texts, defaults, GEE scripts | package `mapbiomas-fire-catalog` (`src/fire_catalog`) |
 | Campaign | region, sensors, periodicity, regions asset, GEE/GCS roots, M7 filters | `network/catalog/campaigns/*.json` (a copy ships in the package for offline use) |
-| Session | Earth Engine project, language, `CAMPAIGN_FOLDER`, test branch | cell 0 form and "Advanced settings" |
+| Session | Earth Engine project, language, `CAMPAIGN_FOLDER`, test branch | "0 · Install" (version, test branch) and "0 · Connect" (campaign, language, project; Advanced: folder, bucket, registry) |
 
 Access is given by the catalog's Google Group, never by keys in notebooks or slides:
 see [`network/catalog/ACCESS.md`](../../ACCESS.md).
@@ -48,10 +48,12 @@ see [`network/catalog/ACCESS.md`](../../ACCESS.md).
 - **Cell 0 is a form.** Campaign, language and Earth Engine project are Colab
   form fields; every path comes from the campaign file through
   `fire_catalog.start.build_options` (same values the version_04 notebooks wrote
-  by hand, checked in `tests/test_start.py`). The cell installs the package
+  by hand, checked in `tests/test_start.py`). The install cell installs the package
   instead of cloning the repository, installs GDAL only when it is missing, and
   shows a status card instead of a traceback when Earth Engine refuses the project.
-- **Advanced settings** (optional cell): package version, test branch, bucket.
+- **Cell 0 in two.** "0 · Install" (package version, test branch; once per session) and
+  "0 · Connect" (campaign, language, Earth Engine project; under Advanced the campaign
+  folder, bucket and campaign registry). Signing in runs in the cell, not from a button.
 - **Notebooks are generated.** `tools/build_notebooks.py` writes the whole
   library from `fire_catalog/library.py`. Run it after changing a cell
   (`--check` fails when a notebook is out of date). `tools/sync_campaigns.py`

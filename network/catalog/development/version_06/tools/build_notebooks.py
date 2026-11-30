@@ -3,9 +3,10 @@
 Every notebook in ``notebooks/`` is generated here from ``fire_catalog.library``:
 
 - a title cell (what the notebook does, previous and next notebook);
-- the "Advanced settings" form (package version, test branch, bucket, registry);
-- cell 0, a Colab form (campaign, language, Earth Engine project) that installs
-  ``mapbiomas-fire-catalog`` and calls ``fire_catalog.start.start``;
+- "0 · Install", a Colab form (package version, test branch) that installs
+  ``mapbiomas-fire-catalog``;
+- "0 · Connect", a Colab form (campaign, language, Earth Engine project; under Advanced
+  the campaign folder, bucket and registry) that calls ``fire_catalog.start.start``;
 - the cells of its step, which read the years and periodicity from the campaign.
 
 The campaign list of the form comes from the shared registry
@@ -91,7 +92,7 @@ def intro_cell(name):
 
 ## How to use
 
-1. Run **0 · Connect and configure** (▶) after choosing the campaign. Authorize Earth Engine when Colab asks.
+1. Run **0 · Install** once, then **0 · Connect** (▶) after choosing the campaign. Authorize Earth Engine when Colab asks.
 2. Run the cells below from top to bottom. Each step reads what the previous one saved in GCS and GEE.
 
 This notebook is the same for every campaign (country, state, biome): the campaign comes from the
@@ -100,47 +101,19 @@ Re-running is safe: what already exists is skipped.
 """)
 
 
-ADVANCED_MD = """## ⚙️ Advanced settings
+M0_MD = """## [M0] — Install and connect
 
-Change only if someone asks you to. If you change them, run the cell below **before** cell 0.
-"""
-
-ADVANCED = """#@title Advanced settings (optional)
-#@markdown Package version from PyPI (empty = latest stable), or a GitHub branch to test:
-VERSION = ''  #@param {type:"string"}
-TEST_BRANCH = ''  #@param {type:"string"}
-#@markdown Google Cloud Storage bucket of the catalog:
-GCS_BUCKET = 'mapbiomas-fire'  #@param {type:"string"}
-#@markdown Campaign registry (empty = network/catalog/campaigns on GitHub). Also github@<branch>, gs://bucket/prefix or a URL; several separated by commas:
-CAMPAIGNS_SOURCE = ''  #@param {type:"string"}
-"""
-
-M0_MD = """## [M0] — Connect and configure
-
-Pick the campaign, the language and the Earth Engine project, then run (▶). The cell installs the catalog package, fills every path from the campaign file and connects to Earth Engine and GCS.
+Two cells. **0 · Install** puts the catalog package in this Colab (run it once per session; the version and test branch are there, change them only if someone asks). **0 · Connect** picks the campaign, the language and the Earth Engine project, fills every path from the campaign file and signs in to Earth Engine and GCS in the cell itself.
 """
 
 
-def m0_cell(campaign, choices):
-    language = LANGUAGE_LABELS[COUNTRY_LANGUAGE.get(campaign["country"], "es")]
-    options = ", ".join(f'"{c}"' for c in choices)
-    languages = ", ".join(f'"{label}"' for label in LANGUAGE_LABELS.values())
-    return form("m0", f"""#@title 0 · Connect and configure
-#@markdown Campaign (country and product) to run. A campaign that is not in the list can be typed:
-CAMPAIGN = '{campaign['id']}'  #@param [{options}] {{allow-input: true}}
-#@markdown Campaign folder (empty = the campaign's own, e.g. MONITOR_01). Type MONITOR_DEV to test without touching the official folder:
-CAMPAIGN_FOLDER = ''  #@param {{type:"string"}}
-#@markdown Language of the interface:
-LANGUAGE = '{language}'  #@param [{languages}]
-#@markdown Earth Engine project that runs the tasks (your account needs access to it):
-GEE_PROJECT = 'mapbiomas-fire-485203'  #@param {{type:"string"}}
+def install_cell():
+    return form("m0_install", f"""#@title 0 · Install the catalog package
+#@markdown Run once per Colab session. Change only if someone asks: a PyPI version (empty = latest stable) or a GitHub branch to test.
+VERSION = ''  #@param {{type:"string"}}
+TEST_BRANCH = ''  #@param {{type:"string"}}
 
 import re, subprocess, sys
-VERSION = globals().get('VERSION', '')  # set in "Advanced settings", if someone asked
-TEST_BRANCH = globals().get('TEST_BRANCH', '')
-GCS_BUCKET = globals().get('GCS_BUCKET', 'mapbiomas-fire')
-CAMPAIGNS_SOURCE = globals().get('CAMPAIGNS_SOURCE', '') or (f'github@{{TEST_BRANCH.strip()}}' if TEST_BRANCH.strip() else '')
-
 FROM_GITHUB = 'git+https://github.com/mapbiomas/brazil-fire.git@{{}}#subdirectory={REPO_SUBDIR}'
 def pip_install(package):
     # install quietly; return the last lines of pip's error when it fails
@@ -164,14 +137,42 @@ for package in candidates:
 else:
     raise RuntimeError(
         'Could not install the catalog package.\\n\\n' + '\\n\\n'.join(errors) + '\\n\\n'
-        'If this version is not on PyPI or on main yet, fill TEST_BRANCH in "Advanced settings" '
-        '(the branch of this notebook, e.g. catalog/version-05), run that cell, then run this one again.')
+        'If this version is not on PyPI or on main yet, fill TEST_BRANCH above '
+        '(the branch of this notebook, e.g. catalog/version-06) and run this cell again.')
 for name in [m for m in sys.modules if m.split('.')[0] == 'fire_catalog' or re.match(r'M\\d*_', m)]:
     del sys.modules[name]  # use the version just installed without restarting Colab
 
 import fire_catalog
-from fire_catalog.start import start
-print('MapBiomas Fire Catalog', fire_catalog.__version__)
+print('✓ MapBiomas Fire Catalog', fire_catalog.__version__, '· next: 0 · Connect')
+""")
+
+
+def m0_cell(campaign, choices):
+    language = LANGUAGE_LABELS[COUNTRY_LANGUAGE.get(campaign["country"], "es")]
+    options = ", ".join(f'"{c}"' for c in choices)
+    languages = ", ".join(f'"{label}"' for label in LANGUAGE_LABELS.values())
+    return form("m0", f"""#@title 0 · Connect (campaign, language, Earth Engine)
+#@markdown Campaign (country and product) to run. A campaign that is not in the list can be typed:
+CAMPAIGN = '{campaign['id']}'  #@param [{options}] {{allow-input: true}}
+#@markdown Language of the interface:
+LANGUAGE = '{language}'  #@param [{languages}]
+#@markdown Earth Engine project that runs the tasks (your account needs access to it):
+GEE_PROJECT = 'mapbiomas-fire-485203'  #@param {{type:"string"}}
+#@markdown ---
+#@markdown **Advanced** (change only if someone asks). Campaign folder: empty = the campaign's own (e.g. MONITOR_01); MONITOR_DEV tests without touching the official folder.
+CAMPAIGN_FOLDER = ''  #@param {{type:"string"}}
+#@markdown Google Cloud Storage bucket of the catalog:
+GCS_BUCKET = 'mapbiomas-fire'  #@param {{type:"string"}}
+#@markdown Campaign registry (empty = network/catalog/campaigns on GitHub, or the test branch of 0 · Install). Also github@<branch>, gs://bucket/prefix or a URL; several separated by commas:
+CAMPAIGNS_SOURCE = ''  #@param {{type:"string"}}
+
+try:
+    from fire_catalog.start import start
+except ImportError:
+    raise RuntimeError('Run "0 · Install the catalog package" first, then this cell.') from None
+TEST_BRANCH = globals().get('TEST_BRANCH', '')  # from 0 · Install
+CAMPAIGNS_SOURCE = CAMPAIGNS_SOURCE.strip() or (f'github@{{TEST_BRANCH.strip()}}' if TEST_BRANCH.strip() else '')
+# Signing in runs here, in the cell (not from a button), so Colab can show its prompt.
 session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET,
                 campaign_folder=CAMPAIGN_FOLDER, campaigns_source=CAMPAIGNS_SOURCE)
 """)
@@ -362,8 +363,8 @@ def step_cells(name):
 
 
 def build(name, campaign, choices):
-    cells = [intro_cell(name), markdown("advanced_md", ADVANCED_MD), form("advanced", ADVANCED),
-             markdown("m0_md", M0_MD), m0_cell(campaign, choices)] + step_cells(name)
+    cells = [intro_cell(name), markdown("m0_md", M0_MD), install_cell(),
+             m0_cell(campaign, choices)] + step_cells(name)
     return {
         "cells": cells,
         "metadata": {"colab": {"provenance": [], "toc_visible": True},

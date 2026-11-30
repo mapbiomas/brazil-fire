@@ -45,20 +45,26 @@ class LibraryNotebooksTest(unittest.TestCase):
         forms = set()
         for path in self.notebooks():
             with self.subTest(notebook=path.name):
-                m0 = code_cells(path)["m0"]
-                self.assertTrue(m0.startswith("#@title 0 · Connect and configure"))
+                cells = code_cells(path)
+                install, m0 = cells["m0_install"], cells["m0"]
+                self.assertNotIn("advanced", cells)
+                self.assertTrue(install.startswith("#@title 0 · Install the catalog package"))
+                self.assertIn("'mapbiomas-fire-catalog'", install)
+                self.assertIn("#subdirectory=network/catalog/development/version_06", install)
+                self.assertTrue(m0.startswith("#@title 0 · Connect"))
                 self.assertIn("{allow-input: true}", m0)
-                self.assertIn("'mapbiomas-fire-catalog'", m0)
-                self.assertIn("#subdirectory=network/catalog/development/version_06", m0)
+                self.assertIn("CAMPAIGN_FOLDER = ''", m0)
                 self.assertIn("campaigns_source=CAMPAIGNS_SOURCE", m0)
+                self.assertIn('Run "0 · Install the catalog package" first', m0)
+                self.assertNotIn("pip", m0)
                 self.assertNotIn("set_global_opts(", m0)
-                forms.add(m0)
+                forms.add(install + m0)
         self.assertEqual(len(forms), 1)
 
     def test_step_cells_take_years_from_the_campaign(self):
         for path in self.notebooks():
             for cell_id, source in code_cells(path).items():
-                if cell_id in ("m0", "advanced"):
+                if cell_id in ("m0", "m0_install"):
                     continue
                 with self.subTest(notebook=path.name, cell=cell_id):
                     self.assertNotIn("years=[", source)
