@@ -47,4 +47,4 @@ Land-tenure classes: Assentamento, Terra Indígena, Unidade de Conservação, FP
 
 ## 🕒 Version history
 
-- **v1.0.0 (2026-12-01)** – first version: origin points, tables, fishnet and page; preliminary run for Pará, October 2026.
+- **v1.0.0 (2026-12-01)** – first version: origin points, tables, fishnet and page; preliminary run for Pará, September 2026 (last month available in the trajectory product).
