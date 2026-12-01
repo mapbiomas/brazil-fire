@@ -33,7 +33,17 @@ Each file is converted independently; a failure is reported and the others conti
 
 ## Google Colab (Earth Engine assets, one `.fgb` per year)
 
-`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year in a **private** Cloud Storage bucket (nothing is made public). Earth Engine assets cannot store `.fgb` files, so the output is a bucket folder. Each asset is exported to a temporary shapefile in the bucket, converted, uploaded and the temporary files are deleted. Set the asset folder, project and bucket in the "Settings" cell; the account needs read access to the assets and write access to the bucket. The last section of the notebook explains how to read the private files (GeoPandas, QGIS, sharing, signed URLs).
+`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year in the `data-share/` folder of the `mapbiomas-fire` bucket. Earth Engine assets cannot store `.fgb` files, so the output is a bucket folder. Each asset is exported to a temporary shapefile (`tmp_shp_export/`, private), converted, uploaded and the temporary files are deleted. Set the asset folder, project and bucket in the "Settings" cell; the account needs read access to the assets and write access to the bucket.
+
+### Making only `data-share/` public
+
+The bucket stays restricted; only the `data-share/` folder is readable by anyone (so the MapBiomas Fogo QGIS plugin can open the files by URL). One-time setup by someone with the `Storage Admin` role (requires uniform bucket-level access and an organization policy that allows `allUsers`):
+
+```bash
+gcloud storage buckets add-iam-policy-binding gs://mapbiomas-fire   --member=allUsers --role=roles/storage.objectViewer   --condition='expression=resource.name.startsWith("projects/_/buckets/mapbiomas-fire/objects/data-share/"),title=public_data_share'
+```
+
+Public URL pattern: `https://storage.googleapis.com/mapbiomas-fire/data-share/mapbiomas_fire_collection51_annual_burned_v1_FGB/annual_burned-brazil_burned_area_<year>.fgb`
 
 ## Notes
 
