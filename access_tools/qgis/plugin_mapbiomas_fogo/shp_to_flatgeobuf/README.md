@@ -31,6 +31,10 @@ python access_tools/qgis/plugin_mapbiomas_fogo/shp_to_flatgeobuf/shp_to_flatgeob
 
 Each file is converted independently; a failure is reported and the others continue. The exit code is `1` if any file failed.
 
+## Google Colab (Earth Engine assets, one `.fgb` per year)
+
+`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year in a Cloud Storage bucket. Earth Engine assets cannot store `.fgb` files, so the output goes to a bucket. Set the asset folder, bucket and prefixes in the "Settings" cell; the account needs read access to the assets and write access to the bucket.
+
 ## Notes
 
 - Attribute names longer than 10 characters are already truncated in the source shapefile; the conversion does not restore them.
