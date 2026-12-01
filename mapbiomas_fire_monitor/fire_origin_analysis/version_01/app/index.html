@@ -61,11 +61,11 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 td:first-child{background:#fff}
 tr:hover td{background:#FDF1EF}
 .btn{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:8px;font:600 12px Montserrat,sans-serif;cursor:pointer}
-.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px}
 .mapbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .mapbox h3{font-size:13px;margin:0;padding:9px 12px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
 .mapbox h3 small{font-weight:600;color:var(--muted)}
-.mapbox .m{height:300px;background:#EEF0F0}
+.mapbox .m{height:380px;background:#EEF0F0}
 .scale{display:flex;align-items:center;gap:0;font-size:11px;margin:4px 0}
 .scale span{display:inline-block;padding:3px 7px;min-width:44px;text-align:center}
 .note{font-size:12px;color:var(--muted);line-height:1.5}
@@ -217,12 +217,13 @@ function periodMonths(p){if(p==='all')return[1,2,3,4,5,6,7,8,9,10,11,12];return 
 function periodLabel(p){const M=MONTHS[LANG];if(p==='all')return t('all_year');if(p==='10-11')return t('octnov');return M[+p-1];}
 function classNames(dim){return dim==='l'?D.meta.lulc:D.meta.tenure;}
 function classColor(dim,c){return dim==='l'?LULC_COLORS[c]:TENURE_COLORS[c];}
-function classOrder(dim){return Object.keys(classNames(dim)).map(Number).filter(c=>dim!=='l'||c!==0).concat(dim==='l'?[0]:[]);}
+let PRESENT={l:new Set(),t:new Set()};
+function classOrder(dim){return Object.keys(classNames(dim)).map(Number).filter(c=>dim!=='l'||c!==0).concat(dim==='l'?[0]:[]).filter(c=>PRESENT[dim].has(c));}
 
 // index state_month: key uf|y|m|dim -> {cls:n}
 let IDX_UF={},IDX_MU={};
 function buildIndex(){
-  for(const[uf,y,m,dim,c,n] of D.state_month){const k=`${uf}|${y}|${m}|${dim}`;(IDX_UF[k]??={})[c]=(IDX_UF[k][c]||0)+n;
+  for(const[uf,y,m,dim,c,n] of D.state_month){if(n>0)PRESENT[dim].add(+c);const k=`${uf}|${y}|${m}|${dim}`;(IDX_UF[k]??={})[c]=(IDX_UF[k][c]||0)+n;
     const kb=`BR|${y}|${m}|${dim}`;(IDX_UF[kb]??={})[c]=(IDX_UF[kb][c]||0)+n;}
   for(const[mu,y,m,dim,c,n] of D.muni_month){(IDX_MU[`${mu}|${y}`]??=[]).push([m,dim,c,n]);}
 }
@@ -270,13 +271,12 @@ function renderQ(){
     data:mAvail.map(m=>(sumUF(q.terr,y,[m],dim)[c]||0))}));
   C1=chart('q-c1',C1,mAvail.map(m=>M[m-1]),ds1);
   // chart 2: yearly series for the period
-  const ys2=ys.filter(v=>hasPeriod(v,months));
+  const ys2=ys.filter(v=>months.some(m=>hasMonth(v,m)));
   document.getElementById('q-c2-t').textContent=t('c2',{p:pl});document.getElementById('q-c2-s').textContent=t('c2s');
   const ds2=cls.map(c=>({label:names[c],backgroundColor:classColor(dim,c),borderColor:'#fff',borderWidth:{top:2},
     data:ys2.map(v=>(sumUF(q.terr,v,months,dim)[c]||0))}));
   C2=chart('q-c2',C2,ys2.map(String),ds2);
   // table
-  const head=[q.terr==='BR'?t('name_uf'):t('name_mu')].concat(cls.map(c=>names[c]),[t('total'),'Δ '+(y-1)]);
   TBL_ROWS=[];
   if(q.terr==='BR'){
     for(const uf of Object.keys(UF_NAMES)){const o=sumUF(uf,y,months,dim),s=tot(o);if(!s)continue;
@@ -293,15 +293,20 @@ function renderQ(){
     document.getElementById('q-tbl-t').textContent=t('tbl_mu',{uf:UF_NAMES[q.terr]||q.terr,p:pl,y});
   }
   document.getElementById('q-tbl-s').textContent=t('tbl_s');
-  TBL_SORT={i:head.length-2,d:-1};drawTable(head);
+  const keepCols=cls.map((c,j)=>TBL_ROWS.some(r=>r[j+1]>0));
+  TBL_ROWS=TBL_ROWS.map(r=>[r[0]].concat(r.slice(1,cls.length+1).filter((_,j)=>keepCols[j]),r.slice(cls.length+1)));
+  let head=[q.terr==='BR'?t('name_uf'):t('name_mu')].concat(cls.filter((_,j)=>keepCols[j]).map(c=>names[c]),[t('total'),'Δ '+(y-1)]);
+  if(!prevOk){head=head.slice(0,-1);TBL_ROWS=TBL_ROWS.map(r=>r.slice(0,-1));}
+  prevOkT=prevOk;TBL_SORT={i:head.length-(prevOk?2:1),d:-1};drawTable(head);
 }
+let prevOkT=true;
 function drawTable(head){
   const {i,d}=TBL_SORT;const rows=[...TBL_ROWS].sort((a,b)=>{const x=a[i],y=b[i];if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y):x-y)*d;});
   const el=document.getElementById('q-tbl');
   el.innerHTML=`<thead><tr>${head.map((h,j)=>`<th data-i="${j}">${h}${j===i?(d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
-   rows.map(r=>`<tr>${r.map((v,j)=>`<td>${j===0?v:j===r.length-1?(v==null?'—':`<span class="${v>0?'up':'dn'}">${v>0?'+':''}${v.toFixed(0)}%</span>`):(v?fmt(v):'<span style="color:#bbb">0</span>')}</td>`).join('')}</tr>`).join('')+'</tbody>';
+   rows.map(r=>`<tr>${r.map((v,j)=>`<td>${j===0?v:(prevOkT&&j===r.length-1)?(v==null?'—':`<span class="${v>0?'up':'dn'}">${v>0?'+':''}${v.toFixed(0)}%</span>`):(v?fmt(v):'<span style="color:#bbb">0</span>')}</td>`).join('')}</tr>`).join('')+'</tbody>';
   el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const j=+th.dataset.i;TBL_SORT=TBL_SORT.i===j?{i:j,d:-TBL_SORT.d}:{i:j,d:j===0?1:-1};drawTable(head);});
-  document.getElementById('q-csv').onclick=()=>{const lines=[head].concat(rows.map(r=>r.map((v,j)=>j===r.length-1?(v==null?'':v.toFixed(1)):v)));
+  document.getElementById('q-csv').onclick=()=>{const lines=[head].concat(rows.map(r=>r.map((v,j)=>(prevOkT&&j===r.length-1)?(v==null?'':v.toFixed(1)):v)));
     const csv=lines.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));
     a.download=`origem_fogo_${S.q.terr}_${S.q.dim==='l'?'cobertura':'fundiario'}_${S.q.year}_${S.q.period}.csv`;a.click();};
@@ -318,7 +323,18 @@ function chart(id,old,labels,datasets){
 }
 
 // ---------------------------------------------------------------- Mapas
-let MAPS=[],TENURE_OVL=null;
+// Draws ~5 km cells on canvas tiles; a cell is never smaller than 1 px, so the
+// whole state reads at low zoom.
+const HALF=Math.PI*6378137;
+const FishnetLayer=L.GridLayer.extend({
+  createTile(coords){const sz=this.getTileSize(),c=document.createElement('canvas');c.width=sz.x;c.height=sz.y;
+    const ctx=c.getContext('2d'),k=sz.x*Math.pow(2,coords.z)/(2*HALF),ox=coords.x*sz.x,oy=coords.y*sz.y,cm=this.options.cm;
+    for(const v of this.options.list){
+      const x=(v.ix*cm+HALF)*k-ox,yy=(HALF-(v.iy+1)*cm)*k-oy,w=Math.max(2,cm*k);
+      if(x+w<0||yy+w<0||x>sz.x||yy>sz.y)continue;ctx.fillStyle=v.col;ctx.fillRect(Math.floor(x),Math.floor(yy),Math.ceil(w),Math.ceil(w));}
+    return c;}
+});
+let MAPS=[],TENURE_OVL=null,OUTLINE=null;
 function mapPanels(){const m=S.m;
   if(m.dim==='t')return classOrder('t').map(c=>({name:D.meta.tenure[c],cls:[c],color:TENURE_COLORS[c]}));
   if(m.grp==='g')return Object.entries(D.meta.lulc_groups).map(([g,cs])=>({name:g,cls:cs,color:GROUP_COLORS[g]}));
@@ -333,9 +349,9 @@ function renderM(){
   // scale + note
   const sc=document.getElementById('m-scale');
   if(mode==='n'){sc.innerHTML=`<b style="margin-right:8px">${t('sc_n')}</b>`+SEQ.map((c,i)=>{const a=SEQ_BINS[i],b=SEQ_BINS[i+1];return`<span style="background:${c};color:${i>2?'#fff':'#1F1F1F'}">${b?(b-1===a?a:a+'–'+(b-1)):'≥'+a}</span>`;}).join('');}
-  else{const lab=['≥6','3–5','1–2'];sc.innerHTML=`<b style="margin-right:8px">${t('sc_d')}</b>`+
-    DIV_NEG.map((c,i)=>`<span style="background:${c};color:${i<2?'#fff':'#1F1F1F'}">−${lab[i].replace('≥','')}</span>`).join('')+
-    `<span style="background:${DIV_ZERO}">0</span>`+DIV_POS.map((c,i)=>`<span style="background:${c};color:${i>0?'#fff':'#1F1F1F'}">+${lab[2-i].replace('≥','')}</span>`).join('');}
+  else{const lab=['6','3–5','1–2'];sc.innerHTML=`<b style="margin-right:8px">${t('sc_d')}</b>`+
+    DIV_NEG.map((c,i)=>`<span style="background:${c};color:${i<2?'#fff':'#1F1F1F'}">${i===0?'≤ −6':'−'+lab[i]}</span>`).join('')+
+    `<span style="background:${DIV_ZERO}">0</span>`+DIV_POS.map((c,i)=>`<span style="background:${c};color:${i>0?'#fff':'#1F1F1F'}">${i===2?'≥ +6':'+'+lab[2-i]}</span>`).join('');}
   document.getElementById('m-note').textContent=noRef?t('m_nohist'):mode==='n'?t('m_note_n'):mode==='p'?t('m_note_p',{y:y-1}):t('m_note_a',{a:hist[0],b:hist.at(-1)});
   // maps
   const box=document.getElementById('maps');const panels=mapPanels();
@@ -343,15 +359,18 @@ function renderM(){
   MAPS.forEach(mp=>mp.remove());MAPS=[];box.innerHTML='';
   const cells=FN.cells,cm=FN.cell_m,P=L.CRS.EPSG3857;
   const ll=(x,yy)=>P.unproject(L.point(x,yy));
+  let x0=1e12,x1=-1e12,y0=1e12,y1=-1e12;for(const[ix,iy] of cells){x0=Math.min(x0,ix);x1=Math.max(x1,ix+1);y0=Math.min(y0,iy);y1=Math.max(y1,iy+1);}
+  const fullB=cells.length?L.latLngBounds(ll(x0*cm,y0*cm),ll(x1*cm,y1*cm)):L.latLngBounds([-10,-59],[3,-46]);
   panels.forEach((pn,idx)=>{
     const div=document.createElement('div');div.className='mapbox';
     let total=0;
     div.innerHTML=`<h3><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${pn.color};margin-right:6px"></i>${pn.name}</span><small></small></h3><div class="m"></div>`;
     box.appendChild(div);
     const map=L.map(div.querySelector('.m'),{preferCanvas:true,zoomSnap:.25,attributionControl:idx===0});
+    if(keep)map.setView(keep.c,keep.z,{animate:false});else map.fitBounds(fullB,{animate:false});
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
     if(m.ten==='1'&&D.meta.tenure_overlay){const o=D.meta.tenure_overlay;L.imageOverlay(o.png,o.bounds,{opacity:.45}).addTo(map);}
-    const rend=L.canvas({padding:.3});
+    const vals=new Map();
     for(const[ix,iy,per] of cells){
       const n=cellCount(per,y,months,dim,pn.cls);total+=n;
       let col,info;
@@ -359,16 +378,20 @@ function renderM(){
       else{if(noRef)continue;const ref=mode==='p'?cellCount(per,y-1,months,dim,pn.cls):hist.reduce((a,v)=>a+cellCount(per,v,months,dim,pn.cls),0)/hist.length;
         if(!n&&!ref)continue;const d=n-ref;col=divColor(d);
         info=`${t('now')}: <b>${n}</b><br>${mode==='p'?t('prev'):t('mean')}: ${mode==='p'?ref:ref.toFixed(1)}<br>${t('diff')}: <b>${d>0?'+':''}${mode==='p'?d:d.toFixed(1)}</b>`;}
-      const r=L.rectangle([ll(ix*cm,iy*cm),ll((ix+1)*cm,(iy+1)*cm)],{renderer:rend,stroke:false,fillColor:col,fillOpacity:.9});
-      r.on('mousemove',e=>showTip(e.originalEvent,`<b>${pn.name}</b><br>${info}`));r.on('mouseout',hideTip);r.addTo(map);
+      vals.set(ix+','+iy,{ix,iy,col,info});
     }
+    const list=[...vals.values()];
+    new FishnetLayer({list,cm}).addTo(map);
+    if(OUTLINE){map.createPane('lines');map.getPane('lines').style.zIndex=450;map.getPane('lines').style.pointerEvents='none';
+      L.geoJSON(OUTLINE.muni,{pane:'lines',interactive:false,style:{color:'#B9B4AE',weight:.5,fill:false}}).addTo(map);
+      L.geoJSON(OUTLINE.state,{pane:'lines',interactive:false,style:{color:'#5E5852',weight:1.2,fill:false}}).addTo(map);}
+    map.on('mousemove',e=>{const pt=L.CRS.EPSG3857.project(e.latlng);const v=vals.get(Math.floor(pt.x/cm)+','+Math.floor(pt.y/cm));
+      if(v)showTip(e.originalEvent,`<b>${pn.name}</b><br>${v.info}`);else hideTip();});
+    map.on('mouseout',hideTip);
     div.querySelector('small').textContent=fmt(total)+' '+t('fires');
     MAPS.push(map);
   });
   // initial view: extent of the cells; then keep maps in sync
-  if(keep)MAPS.forEach(mp=>mp.setView(keep.c,keep.z,{animate:false}));
-  else{let x0=1e12,x1=-1e12,y0=1e12,y1=-1e12;for(const[ix,iy] of cells){x0=Math.min(x0,ix);x1=Math.max(x1,ix+1);y0=Math.min(y0,iy);y1=Math.max(y1,iy+1);}
-    const b=cells.length?L.latLngBounds(ll(x0*cm,y0*cm),ll(x1*cm,y1*cm)):L.latLngBounds([-10,-59],[3,-46]);MAPS.forEach(mp=>mp.fitBounds(b,{animate:false}));}
   let syncing=false;MAPS.forEach(a=>a.on('move',()=>{if(syncing)return;syncing=true;MAPS.forEach(b=>{if(b!==a)b.setView(a.getCenter(),a.getZoom(),{animate:false});});syncing=false;}));
 }
 
@@ -401,7 +424,10 @@ function setTab(k){tab=k;document.querySelectorAll('.tabs button').forEach(b=>b.
   history.replaceState(null,'',location.pathname+location.search+(k==='m'?'#mapas':k==='a'?'#metodo':''));
   if(k==='m'){renderM();}}
 function fillFilters(){
-  const ys=yearsAvail(),last=ys.at(-1);S.q.year??=String(last);S.m.year??=String(last);
+  const ys=yearsAvail(),last=ys.at(-1);
+  if(S.q.year==null){S.q.year=String(last);S.m.year=String(last);
+    const ufs=[...new Set(D.state_month.map(r=>r[0]))];if(ufs.length===1&&UF_NAMES[ufs[0]])S.q.terr=ufs[0];
+    if(!hasPeriod(last,[10,11])){const lm=+D.meta.months.at(-1).slice(5);S.m.period=String(lm);}}
   opts(document.getElementById('q-terr'),[['BR',t('brasil')]].concat(Object.keys(UF_NAMES).map(u=>[u,UF_NAMES[u]])),S.q.terr);
   opts(document.getElementById('q-year'),ys.map(v=>[v,v]),S.q.year);
   opts(document.getElementById('q-period'),periodOptions(),S.q.period);
@@ -412,9 +438,10 @@ function fillFilters(){
 async function boot(){
   D=await (await fetch('data/origin_data.json')).json();
   const uf=(D.meta.fishnet.ufs||['PA'])[0];FN=await (await fetch(`data/fishnet_${uf}.json`)).json();
-  document.getElementById('demo').hidden=!D.meta.demo;
+  try{const r=await fetch(`data/outline_${uf}.json`);if(r.ok)OUTLINE=await r.json();}catch(e){}
+  const dm=document.getElementById('demo');dm.hidden=!(D.meta.demo||D.meta.note);if(D.meta.note){dm.removeAttribute('data-t');dm.textContent=D.meta.note;}
   document.getElementById('m-ten-wrap').hidden=!D.meta.tenure_overlay;
-  buildIndex();applyLang();fillFilters();
+  buildIndex();applyLang();if(D.meta.note)document.getElementById('demo').textContent=D.meta.note;fillFilters();
   seg('q-dim','dim',S.q,renderQ);seg('m-dim','dim',S.m,renderM);seg('m-grp','grp',S.m,renderM);seg('m-mode','mode',S.m,renderM);
   document.getElementById('q-terr').onchange=e=>{S.q.terr=e.target.value;renderQ();};
   document.getElementById('q-year').onchange=e=>{S.q.year=e.target.value;renderQ();};

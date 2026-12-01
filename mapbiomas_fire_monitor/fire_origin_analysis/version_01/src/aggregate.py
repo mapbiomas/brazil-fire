@@ -159,7 +159,7 @@ def write_csv_tables(df, out_dir, munis=None):
                            ('municipio', by_muni, ['muni', 'year', 'month'])):
         for dim, tag in (('l', 'cobertura_1_1'), ('t', 'fundiario_7_classes')):
             w = (t[t['dim'] == dim].pivot_table(index=keys, columns='cls', values='n', fill_value=0)
-                 .rename(columns=names[dim]))
+                 .astype(int).rename(columns=names[dim]))
             w['Total'] = w.sum(axis=1)
             w = w.reset_index()
             if label == 'municipio' and munis is not None:
