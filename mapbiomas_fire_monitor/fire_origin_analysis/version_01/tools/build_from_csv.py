@@ -44,6 +44,8 @@ TENURE_REMAP = {
 
 def read(path):
     df = pd.read_csv(path)
+    if 'hex_id' in df.columns or 'ix' in df.columns:
+        return df
     if 'year' not in df.columns or 'month' not in df.columns:
         m = re.search(r'(\d{4})_(\d{2})', Path(path).name)
         df['year'], df['month'] = int(m.group(1)), int(m.group(2))
@@ -58,14 +60,22 @@ def read(path):
 
 
 FISHNETS = {'PA': 5000.0, 'DF': 5000.0}   # cell size (m) per state (5 km everywhere, Wallace 2026-12-01)
+# Hex grid users/wallacesilva/vetor/sul_america_hex_grid_005km: ~4.41 km2 per hexagon,
+# 2 257 m between opposite sides (used to draw the hexagons on the page).
+HEX_WIDTH_M = 2257.0
 
 
 def main(paths, out=HERE / 'app' / 'data', munis_csv=None, note=None, overlays=None):
-    df = aggregate.load_points(read(p) for p in paths)
+    frames = [read(p) for p in paths]
+    grid = any('hex_id' in f.columns or 'ix' in f.columns for f in frames)
+    df = aggregate.load_grid(frames) if grid else aggregate.load_points(frames)
+    fishnets = FISHNETS
+    if grid and any('hex_id' in f.columns for f in frames):
+        fishnets = {uf: HEX_WIDTH_M for uf in sorted(df['uf'].unique()) if uf != '--'}
     munis = None
     if munis_csv and Path(munis_csv).exists():
         munis = pd.read_csv(munis_csv).to_dict('records')
-    aggregate.write_page_data(df, out, munis=munis, demo=False, fishnet_ufs=FISHNETS, overlays=overlays)
+    aggregate.write_page_data(df, out, munis=munis, demo=False, fishnet_ufs=fishnets, overlays=overlays)
     if note:
         import json
         f = Path(out) / 'origin_data.json'
