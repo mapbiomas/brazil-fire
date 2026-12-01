@@ -31,19 +31,13 @@ python access_tools/qgis/plugin_mapbiomas_fogo/shp_to_flatgeobuf/shp_to_flatgeob
 
 Each file is converted independently; a failure is reported and the others continue. The exit code is `1` if any file failed.
 
-## Google Colab (Earth Engine assets, one `.fgb` per year)
+## Google Colab (Earth Engine assets -> public GitHub Release)
 
-`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year in the `data-share/` folder of the `mapbiomas-fire` bucket. Earth Engine assets cannot store `.fgb` files, so the output is a bucket folder. Each asset is exported to a temporary shapefile (`tmp_shp_export/`, private), converted, uploaded and the temporary files are deleted. Set the asset folder, project and bucket in the "Settings" cell; the account needs read access to the assets and write access to the bucket.
+`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year and publishes each one as an asset of a GitHub Release (`fire-col5-1-annual-burned-fgb`) of this repository, so anyone can open it by URL (for example in the MapBiomas Fogo QGIS plugin):
 
-### Making only `data-share/` public
+`https://github.com/mapbiomas/brazil-fire/releases/download/fire-col5-1-annual-burned-fgb/annual_burned-brazil_burned_area_<year>.fgb`
 
-The bucket stays restricted; only the `data-share/` folder is readable by anyone (so the MapBiomas Fogo QGIS plugin can open the files by URL). One-time setup by someone with the `Storage Admin` role (requires uniform bucket-level access and an organization policy that allows `allUsers`):
-
-```bash
-gcloud storage buckets add-iam-policy-binding gs://mapbiomas-fire   --member=allUsers --role=roles/storage.objectViewer   --condition='expression=resource.name.startsWith("projects/_/buckets/mapbiomas-fire/objects/data-share/"),title=public_data_share'
-```
-
-Public URL pattern: `https://storage.googleapis.com/mapbiomas-fire/data-share/mapbiomas_fire_collection51_annual_burned_v1_FGB/annual_burned-brazil_burned_area_<year>.fgb`
+Earth Engine assets cannot store `.fgb` files and the MapBiomas storage buckets are not public, so releases are used. Each asset is exported to a temporary shapefile in your Google Drive, converted (a copy of the `.fgb` stays in your Drive), uploaded to the release, and the temporary files are deleted. Limits: 2 GiB per file. Requirements: read access to the assets and a GitHub token with write access to this repository, stored as the Colab secret `GITHUB_TOKEN` (never paste it in the notebook). The notebook runs `YEARS = [1985]` by default; test the URL in QGIS before publishing all years.
 
 ## Notes
 
