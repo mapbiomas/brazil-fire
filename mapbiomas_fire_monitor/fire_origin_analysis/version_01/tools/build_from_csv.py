@@ -57,12 +57,15 @@ def read(path):
     return df
 
 
-def main(paths, out=HERE / 'app' / 'data', munis_csv=None, note=None):
+FISHNETS = {'PA': 5000.0, 'DF': 1000.0}   # cell size (m) per state
+
+
+def main(paths, out=HERE / 'app' / 'data', munis_csv=None, note=None, overlays=None):
     df = aggregate.load_points(read(p) for p in paths)
     munis = None
     if munis_csv and Path(munis_csv).exists():
         munis = pd.read_csv(munis_csv).to_dict('records')
-    aggregate.write_page_data(df, out, munis=munis, demo=False)
+    aggregate.write_page_data(df, out, munis=munis, demo=False, fishnet_ufs=FISHNETS, overlays=overlays)
     if note:
         import json
         f = Path(out) / 'origin_data.json'
@@ -75,4 +78,7 @@ def main(paths, out=HERE / 'app' / 'data', munis_csv=None, note=None):
 
 if __name__ == '__main__':
     import os
-    main(sys.argv[1:], munis_csv=HERE / 'data_raw' / 'municipios.csv', note=os.environ.get('PAGE_NOTE'))
+    import json as _json
+    ov = os.environ.get('TENURE_OVERLAYS')   # JSON: {"PA": {"png": "data/tenure_PA.png", "bounds": [[s, w], [n, e]]}}
+    main(sys.argv[1:], munis_csv=HERE / 'data_raw' / 'municipios.csv', note=os.environ.get('PAGE_NOTE'),
+         overlays=_json.loads(ov) if ov else None)

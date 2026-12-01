@@ -96,23 +96,28 @@ def tables(df):
     return by_state, by_muni
 
 
-def fishnet(df, uf='PA'):
+def fishnet(df, uf='PA', cell_m=CELL_M):
     """Cells of one state: {(ix, iy): {'YYYY_MM': {'l': {cls: n}, 't': {cls: n}}}}."""
     sub = df[df['uf'] == uf]
     cells = {}
     for r in sub.itertuples(index=False):
         x, y = mercator(r.lon, r.lat)
-        key = (int(math.floor(x / CELL_M)), int(math.floor(y / CELL_M)))
+        key = (int(math.floor(x / cell_m)), int(math.floor(y / cell_m)))
         per = cells.setdefault(key, {}).setdefault(f'{r.year}_{r.month:02d}', {'l': {}, 't': {}})
         per['l'][r.lulc11] = per['l'].get(r.lulc11, 0) + 1
         per['t'][r.tenure] = per['t'].get(r.tenure, 0) + 1
     return cells
 
 
-def write_page_data(df, out_dir, munis=None, fishnet_ufs=('PA',), demo=False, source=None):
+def write_page_data(df, out_dir, munis=None, fishnet_ufs=None, demo=False, source=None, overlays=None):
     """Write origin_data.json and fishnet_<uf>.json for the page."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    if fishnet_ufs is None:
+        fishnet_ufs = {'PA': CELL_M}
+    elif not isinstance(fishnet_ufs, dict):
+        fishnet_ufs = {uf: CELL_M for uf in fishnet_ufs}
+    fishnet_ufs = {uf: c for uf, c in fishnet_ufs.items() if (df['uf'] == uf).any()}
     by_state, by_muni = tables(df)
     months = sorted({(int(y), int(m)) for y, m in df[['year', 'month']].itertuples(index=False)})
 
@@ -128,7 +133,8 @@ def write_page_data(df, out_dir, munis=None, fishnet_ufs=('PA',), demo=False, so
             'source': source or 'projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_monitor_trajetory_v1',
             'months': [f'{y}_{m:02d}' for y, m in months],
             'lulc': LULC_11_NAMES, 'tenure': TENURE_NAMES, 'lulc_groups': LULC_GROUPS,
-            'fishnet': {'cell_m': CELL_M, 'crs': 'EPSG:3857', 'ufs': list(fishnet_ufs)},
+            'fishnet': {'crs': 'EPSG:3857', 'ufs': list(fishnet_ufs), 'cell_m': fishnet_ufs},
+            'tenure_overlays': overlays or {},
             'n_fires': int(len(df)),
         },
         # rows: [uf, year, month, dim, cls, n]
@@ -140,11 +146,11 @@ def write_page_data(df, out_dir, munis=None, fishnet_ufs=('PA',), demo=False, so
     (out / 'origin_data.json').write_text(
         json.dumps(data, ensure_ascii=False, separators=(',', ':'), default=int), encoding='utf-8')
 
-    for uf in fishnet_ufs:
-        cells = fishnet(df, uf)
+    for uf, cell_m in fishnet_ufs.items():
+        cells = fishnet(df, uf, cell_m)
         rows = [[ix, iy, per] for (ix, iy), per in sorted(cells.items())]
         (out / f'fishnet_{uf}.json').write_text(
-            json.dumps({'uf': uf, 'cell_m': CELL_M, 'cells': rows}, separators=(',', ':'), default=int),
+            json.dumps({'uf': uf, 'cell_m': cell_m, 'cells': rows}, separators=(',', ':'), default=int),
             encoding='utf-8')
     return out
 

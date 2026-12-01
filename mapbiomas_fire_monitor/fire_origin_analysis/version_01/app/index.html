@@ -136,6 +136,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
       <div class="seg" id="m-dim"><button data-v="l" class="on" data-t="dim_l">Cobertura 1.1</button><button data-v="t" data-t="dim_t">Fundiário</button></div></label>
     <label><span data-t="f_lgrp">Classes</span>
       <div class="seg" id="m-grp"><button data-v="g" class="on" data-t="grp_g">Agrupadas</button><button data-v="c" data-t="grp_c">Todas</button></div></label>
+    <label><span data-t="f_uf">Estado</span><select id="m-uf"></select></label>
     <label><span data-t="f_year">Ano</span><select id="m-year"></select></label>
     <label><span data-t="f_period">Período</span><select id="m-period"></select></label>
     <label><span data-t="f_show">Mostrar</span>
@@ -181,7 +182,7 @@ pt:{title1:'Origem',title2:'do fogo',tab_q:'Quantitativos',tab_m:'Mapas (fishnet
  c1:'Por mês em {y}',c1s:'Número de fogos com origem em cada classe',c2:'Série anual · {p}',c2s:'Mesmo período em cada ano',
  tbl_uf:'Por estado · {p} de {y}',tbl_mu:'Por município · {uf} · {p} de {y}',tbl_s:'Clique no cabeçalho para ordenar',
  total:'Total',name_uf:'Estado',name_mu:'Município',fires:'fogos',
- sc_n:'Fogos originados por célula de ~5 km',sc_d:'Diferença de fogos originados na célula: menos ← igual → mais',
+ f_uf:'Estado',sc_n:'Fogos originados por célula de ~{km} km',sc_d:'Diferença de fogos originados na célula: menos ← igual → mais',
  m_note_n:'Cada célula mostra o número de fogos (eventos) cuja origem caiu nela, na classe do mapa.',
  m_note_p:'Comparação com o mesmo período de {y}. Vermelho = mais fogos originados que no ano anterior; azul = menos.',
  m_note_a:'Comparação com a média do mesmo período em {a}–{b}. Vermelho = acima da média; azul = abaixo.',
@@ -197,7 +198,7 @@ en:{title1:'Fire',title2:'origin',tab_q:'Figures',tab_m:'Maps (fishnet)',tab_a:'
  c1:'By month in {y}',c1s:'Number of fires that started in each class',c2:'Yearly series · {p}',c2s:'Same period in each year',
  tbl_uf:'By state · {p} {y}',tbl_mu:'By municipality · {uf} · {p} {y}',tbl_s:'Click a header to sort',
  total:'Total',name_uf:'State',name_mu:'Municipality',fires:'fires',
- sc_n:'Fires originated per ~5 km cell',sc_d:'Difference in fires originated in the cell: fewer ← same → more',
+ f_uf:'State',sc_n:'Fires originated per ~{km} km cell',sc_d:'Difference in fires originated in the cell: fewer ← same → more',
  m_note_n:'Each cell shows the number of fires (events) whose origin fell in it, in the class of the map.',
  m_note_p:'Compared with the same period of {y}. Red = more fires started than the year before; blue = fewer.',
  m_note_a:'Compared with the mean of the same period in {a}–{b}. Red = above the mean; blue = below.',
@@ -213,7 +214,7 @@ es:{title1:'Origen',title2:'del fuego',tab_q:'Cifras',tab_m:'Mapas (fishnet)',ta
  c1:'Por mes en {y}',c1s:'Número de fuegos que se originaron en cada clase',c2:'Serie anual · {p}',c2s:'Mismo período en cada año',
  tbl_uf:'Por estado · {p} de {y}',tbl_mu:'Por municipio · {uf} · {p} de {y}',tbl_s:'Clic en el encabezado para ordenar',
  total:'Total',name_uf:'Estado',name_mu:'Municipio',fires:'fuegos',
- sc_n:'Fuegos originados por celda de ~5 km',sc_d:'Diferencia de fuegos originados en la celda: menos ← igual → más',
+ f_uf:'Estado',sc_n:'Fuegos originados por celda de ~{km} km',sc_d:'Diferencia de fuegos originados en la celda: menos ← igual → más',
  m_note_n:'Cada celda muestra el número de fuegos (eventos) cuyo origen cayó en ella, en la clase del mapa.',
  m_note_p:'Comparación con el mismo período de {y}. Rojo = más fuegos originados que el año anterior; azul = menos.',
  m_note_a:'Comparación con el promedio del mismo período en {a}–{b}. Rojo = sobre el promedio; azul = debajo.',
@@ -226,7 +227,7 @@ const pct=(a,b)=>b>0?((a-b)/b*100):null;
 
 // ---------------------------------------------------------------- state
 let D=null,FN=null;
-const S={q:{dim:'l',terr:'BR',year:null,period:'all'},m:{dim:'l',grp:'g',year:null,period:'10-11',mode:'n',ten:'0'}};
+const S={q:{dim:'l',terr:'BR',year:null,period:'all'},m:{uf:null,dim:'l',grp:'g',year:null,period:'10-11',mode:'n',ten:'0'}};
 let tab=location.hash==='#mapas'?'m':location.hash==='#metodo'?'a':'q';
 
 function periodMonths(p){if(p==='all')return[1,2,3,4,5,6,7,8,9,10,11,12];return p.split('-').map(Number);}
@@ -379,13 +380,21 @@ function mapPanels(){const m=S.m;
 function cellCount(per,y,months,dim,cls){let s=0;for(const mo of months){const r=per[`${y}_${String(mo).padStart(2,'0')}`];if(!r)continue;const o=r[dim];for(const c of cls)s+=o[c]||0;}return s;}
 function seqColor(n){let k=-1;for(let i=0;i<SEQ_BINS.length;i++)if(n>=SEQ_BINS[i])k=i;return k<0?null:SEQ[k];}
 function divColor(d){if(Math.abs(d)<0.5)return DIV_ZERO;const a=Math.abs(d);let k=0;for(let i=0;i<DIV_BINS.length;i++)if(a>=DIV_BINS[i])k=i;return d>0?DIV_POS[k]:DIV_NEG[DIV_NEG.length-1-k];}
+const FN_CACHE={};
+async function loadUF(uf){
+  if(!FN_CACHE[uf]){const fn=await (await fetch(`data/fishnet_${uf}.json`)).json();let ol=null;
+    try{const r=await fetch(`data/outline_${uf}.json`);if(r.ok)ol=await r.json();}catch(e){}
+    FN_CACHE[uf]={fn,ol};}
+  FN=FN_CACHE[uf].fn;OUTLINE=FN_CACHE[uf].ol;
+  document.getElementById('m-ten-wrap').hidden=!((D.meta.tenure_overlays||{})[uf]);
+}
 function renderM(){
   const m=S.m,y=+m.year,months=periodMonths(m.period),dim=m.dim,ys=yearsAvail();
   const hist=ys.filter(v=>v<y&&hasPeriod(v,months));const prevOk=hist.includes(y-1);
   const mode=m.mode;const noRef=(mode==='p'&&!prevOk)||(mode==='a'&&!hist.length);
   // scale + note
   const sc=document.getElementById('m-scale');
-  if(mode==='n'){sc.innerHTML=`<b style="margin-right:8px">${t('sc_n')}</b>`+SEQ.map((c,i)=>{const a=SEQ_BINS[i],b=SEQ_BINS[i+1];return`<span style="background:${c};color:${i>2?'#fff':'#1F1F1F'}">${b?(b-1===a?a:a+'–'+(b-1)):'≥'+a}</span>`;}).join('');}
+  if(mode==='n'){sc.innerHTML=`<b style="margin-right:8px">${t('sc_n',{km:(FN.cell_m/1000).toLocaleString(LANG==='en'?'en-US':'pt-BR')})}</b>`+SEQ.map((c,i)=>{const a=SEQ_BINS[i],b=SEQ_BINS[i+1];return`<span style="background:${c};color:${i>2?'#fff':'#1F1F1F'}">${b?(b-1===a?a:a+'–'+(b-1)):'≥'+a}</span>`;}).join('');}
   else{const lab=['6','3–5','1–2'];sc.innerHTML=`<b style="margin-right:8px">${t('sc_d')}</b>`+
     DIV_NEG.map((c,i)=>`<span style="background:${c};color:${i<2?'#fff':'#1F1F1F'}">${i===0?'≤ −6':'−'+lab[i]}</span>`).join('')+
     `<span style="background:${DIV_ZERO}">0</span>`+DIV_POS.map((c,i)=>`<span style="background:${c};color:${i>0?'#fff':'#1F1F1F'}">${i===2?'≥ +6':'+'+lab[2-i]}</span>`).join('');}
@@ -397,7 +406,7 @@ function renderM(){
   const cells=FN.cells,cm=FN.cell_m,P=L.CRS.EPSG3857;
   const ll=(x,yy)=>P.unproject(L.point(x,yy));
   let x0=1e12,x1=-1e12,y0=1e12,y1=-1e12;for(const[ix,iy] of cells){x0=Math.min(x0,ix);x1=Math.max(x1,ix+1);y0=Math.min(y0,iy);y1=Math.max(y1,iy+1);}
-  const fullB=cells.length?L.latLngBounds(ll(x0*cm,y0*cm),ll(x1*cm,y1*cm)):L.latLngBounds([-10,-59],[3,-46]);
+  const fullB=OUTLINE?L.geoJSON(OUTLINE.state).getBounds():cells.length?L.latLngBounds(ll(x0*cm,y0*cm),ll(x1*cm,y1*cm)):L.latLngBounds([-10,-59],[3,-46]);
   panels.forEach((pn,idx)=>{
     const div=document.createElement('div');div.className='mapbox';
     let total=0;
@@ -406,7 +415,8 @@ function renderM(){
     const map=L.map(div.querySelector('.m'),{preferCanvas:true,zoomSnap:.25,attributionControl:idx===0});
     if(keep)map.setView(keep.c,keep.z,{animate:false});else map.fitBounds(fullB,{animate:false});
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
-    if(m.ten==='1'&&D.meta.tenure_overlay){const o=D.meta.tenure_overlay;L.imageOverlay(o.png,o.bounds,{opacity:.45}).addTo(map);}
+    const ov=(D.meta.tenure_overlays||{})[m.uf];
+    if(m.ten==='1'&&ov){const o=ov;L.imageOverlay(o.png,o.bounds,{opacity:.45}).addTo(map);}
     const vals=new Map();
     for(const[ix,iy,per] of cells){
       const n=cellCount(per,y,months,dim,pn.cls);total+=n;
@@ -439,7 +449,7 @@ function renderAbout(){
   <p>Cada fogo é um <b>evento</b> do produto de trajetória do Monitor do Fogo: focos de calor agrupados no espaço e no tempo (ST-DBSCAN) e cruzados com as cicatrizes mensais. Dentro de cada evento, os pixels com tempo relativo igual a zero (<code>fire_origin_point = 1</code>) são o ponto de origem.</p>
   <p><b>1 fogo = 1 <code>fire_cluster_id</code> com pixel de origem no mês.</b> O fogo entra na classe de cobertura (MapBiomas Coleção 11, legenda nível 1.1) e na categoria fundiária do seu pixel de origem. Se um evento tem mais de uma mancha de origem, vale a maior. Áreas queimadas sem trajetória estimada não têm origem e ficam de fora.</p>
   <h2>Fishnets</h2>
-  <p>Células quadradas de 5 km em Web Mercator (no Pará o lado real fica entre 4,92 e 5,00 km). O valor da célula é o número de fogos cuja origem caiu nela. "vs ano anterior" compara com o mesmo período do ano anterior; "vs média" compara com a média do mesmo período em todos os anos anteriores disponíveis.</p>
+  <p>Células quadradas em Web Mercator: 5 km no Pará (lado real entre 4,92 e 5,00 km) e 1 km no Distrito Federal, que é pequeno demais para 5 km. O valor da célula é o número de fogos cuja origem caiu nela. "vs ano anterior" compara com o mesmo período do ano anterior; "vs média" compara com a média do mesmo período em todos os anos anteriores disponíveis.</p>
   <h2>Categorias fundiárias (7 classes)</h2>
   <p>Assentamento, Terra Indígena, Unidade de Conservação, FPND (florestas públicas não destinadas), outras terras públicas, imóveis rurais e outros. Onde categorias se sobrepõem, vale a ordem de prioridade da base fundiária.</p>
   <h2>Dados</h2>
@@ -468,16 +478,16 @@ function fillFilters(){
   opts(document.getElementById('q-terr'),[['BR',t('brasil')]].concat(Object.keys(UF_NAMES).map(u=>[u,UF_NAMES[u]])),S.q.terr);
   opts(document.getElementById('q-year'),ys.map(v=>[v,v]),S.q.year);
   opts(document.getElementById('q-period'),periodOptions(),S.q.period);
+  opts(document.getElementById('m-uf'),(D.meta.fishnet.ufs||[]).map(u=>[u,UF_NAMES[u]||u]),S.m.uf);
   opts(document.getElementById('m-year'),ys.map(v=>[v,v]),S.m.year);
   opts(document.getElementById('m-period'),periodOptions().filter(o=>o[0]!=='all'),S.m.period);
   document.getElementById('m-ten').value=S.m.ten;
 }
 async function boot(){
   D=await (await fetch('data/origin_data.json')).json();
-  const uf=(D.meta.fishnet.ufs||['PA'])[0];FN=await (await fetch(`data/fishnet_${uf}.json`)).json();
-  try{const r=await fetch(`data/outline_${uf}.json`);if(r.ok)OUTLINE=await r.json();}catch(e){}
+  S.m.uf=(D.meta.fishnet.ufs||['PA'])[0];await loadUF(S.m.uf);
   const dm=document.getElementById('demo');dm.hidden=!(D.meta.demo||D.meta.note);if(D.meta.note){dm.removeAttribute('data-t');dm.textContent=D.meta.note;}
-  document.getElementById('m-ten-wrap').hidden=!D.meta.tenure_overlay;
+  document.getElementById('m-uf').onchange=async e=>{S.m.uf=e.target.value;await loadUF(S.m.uf);MAPS.forEach(mp=>mp.remove());MAPS=[];renderM();};
   buildIndex();applyLang();if(D.meta.note)document.getElementById('demo').textContent=D.meta.note;fillFilters();
   seg('q-dim','dim',S.q,renderQ);seg('m-dim','dim',S.m,renderM);seg('m-grp','grp',S.m,renderM);seg('m-mode','mode',S.m,renderM);
   document.getElementById('q-terr').onchange=e=>{S.q.terr=e.target.value;renderQ();};
