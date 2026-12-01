@@ -57,6 +57,15 @@ def mercator(lon, lat):
     return x, y
 
 
+def load_grid(frames):
+    """Rows of origin_grid.py (ix, iy, muni, lulc11, tenure, n, year, month): already counts."""
+    df = pd.concat(list(frames), ignore_index=True)
+    for c in ('ix', 'iy', 'muni', 'lulc11', 'tenure', 'n', 'year', 'month'):
+        df[c] = pd.to_numeric(df[c], errors='coerce').fillna(0).astype(int)
+    df['uf'] = (df['muni'] // 100000).map(UF_BY_CODE).fillna('--')
+    return df[df['n'] > 0].reset_index(drop=True)
+
+
 def load_points(frames):
     """Concatenate monthly tables and keep one row per fire (cluster x month).
 
@@ -75,15 +84,16 @@ def load_points(frames):
     df = (df.sort_values('pixels', ascending=False)
             .drop_duplicates(['year', 'month', 'fire_cluster_id']))
     df['uf'] = (df['muni'] // 100000).map(UF_BY_CODE).fillna('--')
+    df['n'] = 1
     return df.reset_index(drop=True)
 
 
 def _long(df, keys):
     """Counts by keys x dimension ('l' land cover, 't' tenure) x class."""
-    a = df.groupby(keys + ['lulc11']).size().reset_index(name='n')
+    a = df.groupby(keys + ['lulc11'])['n'].sum().reset_index()
     a.insert(len(keys), 'dim', 'l')
     a = a.rename(columns={'lulc11': 'cls'})
-    b = df.groupby(keys + ['tenure']).size().reset_index(name='n')
+    b = df.groupby(keys + ['tenure'])['n'].sum().reset_index()
     b.insert(len(keys), 'dim', 't')
     b = b.rename(columns={'tenure': 'cls'})
     return pd.concat([a, b], ignore_index=True)
@@ -100,12 +110,16 @@ def fishnet(df, uf='PA', cell_m=CELL_M):
     """Cells of one state: {(ix, iy): {'YYYY_MM': {'l': {cls: n}, 't': {cls: n}}}}."""
     sub = df[df['uf'] == uf]
     cells = {}
+    grid = 'ix' in sub.columns and 'lon' not in sub.columns
     for r in sub.itertuples(index=False):
-        x, y = mercator(r.lon, r.lat)
-        key = (int(math.floor(x / cell_m)), int(math.floor(y / cell_m)))
+        if grid:
+            key = (int(r.ix), int(r.iy))
+        else:
+            x, y = mercator(r.lon, r.lat)
+            key = (int(math.floor(x / cell_m)), int(math.floor(y / cell_m)))
         per = cells.setdefault(key, {}).setdefault(f'{r.year}_{r.month:02d}', {'l': {}, 't': {}})
-        per['l'][r.lulc11] = per['l'].get(r.lulc11, 0) + 1
-        per['t'][r.tenure] = per['t'].get(r.tenure, 0) + 1
+        per['l'][r.lulc11] = per['l'].get(r.lulc11, 0) + r.n
+        per['t'][r.tenure] = per['t'].get(r.tenure, 0) + r.n
     return cells
 
 
@@ -135,7 +149,7 @@ def write_page_data(df, out_dir, munis=None, fishnet_ufs=None, demo=False, sourc
             'lulc': LULC_11_NAMES, 'tenure': TENURE_NAMES, 'lulc_groups': LULC_GROUPS,
             'fishnet': {'crs': 'EPSG:3857', 'ufs': list(fishnet_ufs), 'cell_m': fishnet_ufs},
             'tenure_overlays': overlays or {},
-            'n_fires': int(len(df)),
+            'n_fires': int(df['n'].sum()),
         },
         # rows: [uf, year, month, dim, cls, n]
         'state_month': by_state.values.tolist(),
