@@ -264,7 +264,7 @@ pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8
       <div class="mkey" id="map-key"></div>
       <div id="worldmap"></div>
       <div class="chips" id="map-list"></div>
-      <div class="btns"><span class="lab" id="t-mapLabels"></span><div class="seg" role="group" id="map-labels"></div><span class="lab" id="t-mapRes"></span><div class="seg" role="group" id="map-res"></div><button class="btn" id="map-dl-png" type="button">PNG</button><button class="btn" id="map-dl-jpg" type="button">JPEG</button></div>
+      <div class="btns"><span class="lab" id="t-mapLabels"></span><div class="seg" role="group" id="map-labels"></div><span class="lab" id="t-mapRes"></span><div class="seg" role="group" id="map-res"></div><button class="btn" id="map-dl-png" type="button">PNG</button></div>
     </section>
     <aside class="panel" id="map-detail" aria-live="polite"></aside>
   </div>
@@ -854,7 +854,7 @@ async function hiresShapes(){
   try{HI_FEATS=HI_FEATS||await loadFeatures("50m");return toShapes(HI_FEATS,WORLD.proj)}
   catch(e){return WORLD.shapes}
 }
-// Mapa para baixar (PNG/JPEG): cores fixas do tema claro; título e legenda em cima, como na tela
+// Mapa para baixar (PNG): cores fixas do tema claro; título e legenda em cima, como na tela
 function mapSVG(fontCss="",SH=null){
   SH=SH||(WORLD&&WORLD.shapes);
   if(!WORLD)return null;
@@ -1176,8 +1176,8 @@ document.addEventListener("click",e=>{
   else if(b.dataset.rm){ED.classes.splice(+b.dataset.rm,1);ED.dirty=true;renderEditor()}
   else switch(b.id){
     case"map-mon-tg":S.monShow=!S.monShow;store.set("monShow",S.monShow);renderMap();break;
-    case"map-dl-png":case"map-dl-jpg":{const jpg=b.id==="map-dl-jpg";if(!WORLD)break;
-      toast(t("map_preparing"));Promise.all([fontCSS(),hiresShapes()]).then(([f,sh])=>svgToPng(mapSVG(f,sh),jpg?"image/jpeg":"image/png",S.mapRes/WORLD.W)).then(bl=>save(mapFile()+(jpg?".jpg":".png"),bl)).catch(()=>toast(t("noDl")));break}
+    case"map-dl-png":{if(!WORLD)break;
+      toast(t("map_preparing"));Promise.all([fontCSS(),hiresShapes()]).then(([f,sh])=>svgToPng(mapSVG(f,sh),"image/png",S.mapRes/WORLD.W)).then(bl=>save(mapFile()+".png",bl)).catch(()=>toast(t("noDl")));break}
     case"ov-toggle":S.ov=!S.ov;store.set("overview",S.ov);renderAll();if(S.ov)$("v-cadastro").scrollIntoView({behavior:"smooth",block:"start"});break;
     case"map-colls-tg":S.mapColls=!S.mapColls;store.set("mapColls",S.mapColls);renderMap();break;
     case"btn-copyhex":copy(items().items.map(o=>o.hex).join("\n"));break;
