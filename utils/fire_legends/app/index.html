@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}body #map-proj{width:auto;max-width:100%;margin-right:12px}
-</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Legendas MapBiomas Fogo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,7 +264,7 @@ pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8
       <div class="mkey" id="map-key"></div>
       <div id="worldmap"></div>
       <div class="chips" id="map-list"></div>
-      <div class="btns"><label class="lab" id="t-mapProj" for="map-proj"></label><select id="map-proj"></select><span class="lab" id="t-mapLabels"></span><div class="seg" role="group" id="map-labels"></div><button class="btn" id="map-dl-png" type="button">PNG</button><button class="btn" id="map-dl-jpg" type="button">JPEG</button></div>
+      <div class="btns"><span class="lab" id="t-mapLabels"></span><div class="seg" role="group" id="map-labels"></div><span class="lab" id="t-mapRes"></span><div class="seg" role="group" id="map-res"></div><button class="btn" id="map-dl-png" type="button">PNG</button><button class="btn" id="map-dl-jpg" type="button">JPEG</button></div>
     </section>
     <aside class="panel" id="map-detail" aria-live="polite"></aside>
   </div>
@@ -300,7 +299,7 @@ const T = {
     map_title:"Países do MapBiomas Fogo",map_published:"Coleção publicada",map_upcoming:"A publicar",map_pilot:"Coleção em preparação",
     map_loading:"Carregando o mapa…",map_fail:"Não foi possível carregar o mapa. Use a lista abaixo.",
     map_pick:"Clique em um país no mapa ou na lista para ver as coleções.",map_nocoll:"Ainda sem coleção publicada.",map_nodetail:"Coleção publicada. Detalhes ainda não cadastrados.",
-    map_modeAll:"Coleções anuais",map_labels:"Rótulos no arquivo",map_proj:"Projeção",map_eqarea:"áreas iguais",map_projNote:"Projeção {p} · escala válida no Equador",map_preparing:"Preparando o mapa em alta resolução…",map_lab_abbr:"Sigla",map_lab_name:"Nome",map_lab_none:"Nenhum",map_titleMon:"Monitor do Fogo por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor a publicar",
+    map_modeAll:"Coleções anuais",map_labels:"Rótulos no arquivo",map_res:"Resolução",map_projNote:"Projeção Plate Carrée · escala válida no Equador",map_preparing:"Preparando o mapa em alta resolução…",map_lab_abbr:"Sigla",map_lab_name:"Nome",map_lab_none:"Nenhum",map_titleMon:"Monitor do Fogo por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor a publicar",
     map_sumMon:"{a} países com Monitor do Fogo publicado · {b} a publicar",map_monSoon:"Monitor do Fogo previsto para este país.",
     map_showColls:"Detalhar coleções",map_monitor:"Monitor do Fogo",map_collShort:"Col. {c}",
     map_coll:"Coleção {c}",map_regd:"{n} de {m} legendas cadastradas",map_open:"Ver legendas",
@@ -347,7 +346,7 @@ const T = {
     map_title:"Países de MapBiomas Fuego",map_published:"Colección publicada",map_upcoming:"Por publicar",map_pilot:"Colección en preparación",
     map_loading:"Cargando el mapa…",map_fail:"No fue posible cargar el mapa. Use la lista de abajo.",
     map_pick:"Haga clic en un país en el mapa o en la lista para ver las colecciones.",map_nocoll:"Aún sin colección publicada.",map_nodetail:"Colección publicada. Detalles aún no registrados.",
-    map_modeAll:"Colecciones anuales",map_labels:"Etiquetas en el archivo",map_proj:"Proyección",map_eqarea:"áreas iguales",map_projNote:"Proyección {p} · escala válida en el Ecuador",map_preparing:"Preparando el mapa en alta resolución…",map_lab_abbr:"Sigla",map_lab_name:"Nombre",map_lab_none:"Ninguna",map_titleMon:"Monitor del Fuego por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor por publicar",
+    map_modeAll:"Colecciones anuales",map_labels:"Etiquetas en el archivo",map_res:"Resolución",map_projNote:"Proyección Plate Carrée · escala válida en el Ecuador",map_preparing:"Preparando el mapa en alta resolución…",map_lab_abbr:"Sigla",map_lab_name:"Nombre",map_lab_none:"Ninguna",map_titleMon:"Monitor del Fuego por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor por publicar",
     map_sumMon:"{a} países con Monitor del Fuego publicado · {b} por publicar",map_monSoon:"Monitor del Fuego previsto para este país.",
     map_showColls:"Detallar colecciones",map_monitor:"Monitor del Fuego",map_collShort:"Col. {c}",
     map_coll:"Colección {c}",map_regd:"{n} de {m} leyendas registradas",map_open:"Ver leyendas",
@@ -394,7 +393,7 @@ const T = {
     map_title:"MapBiomas Fire countries",map_published:"Collection published",map_upcoming:"To be published",map_pilot:"Collection in preparation",
     map_loading:"Loading the map…",map_fail:"The map could not be loaded. Use the list below.",
     map_pick:"Click a country on the map or in the list to see its collections.",map_nocoll:"No collection published yet.",map_nodetail:"Collection published. Details not registered yet.",
-    map_modeAll:"Annual collections",map_labels:"Labels in the file",map_proj:"Projection",map_eqarea:"equal-area",map_projNote:"{p} projection · scale valid at the Equator",map_preparing:"Preparing the high-resolution map…",map_lab_abbr:"Code",map_lab_name:"Name",map_lab_none:"None",map_titleMon:"Fire Monitor by country",map_mon_published:"Monitor published",map_mon_upcoming:"Monitor to be published",
+    map_modeAll:"Annual collections",map_labels:"Labels in the file",map_res:"Resolution",map_projNote:"Plate Carrée projection · scale valid at the Equator",map_preparing:"Preparing the high-resolution map…",map_lab_abbr:"Code",map_lab_name:"Name",map_lab_none:"None",map_titleMon:"Fire Monitor by country",map_mon_published:"Monitor published",map_mon_upcoming:"Monitor to be published",
     map_sumMon:"{a} countries with the Fire Monitor published · {b} to be published",map_monSoon:"Fire Monitor planned for this country.",
     map_showColls:"Show collections",map_monitor:"Fire Monitor",map_collShort:"Coll. {c}",
     map_coll:"Collection {c}",map_regd:"{n} of {m} legends registered",map_open:"See legends",
@@ -739,10 +738,9 @@ S.mapColls = store.get("mapColls",false);
 S.mapMode = store.get("mapMode","all")==="monitor"?"monitor":"all";
 S.mapLabels = ["abbr","name","none"].includes(store.get("mapLabels","abbr"))?store.get("mapLabels","abbr"):"abbr";
 S.monShow = store.get("monShow",true)!==false;
-// projeções disponíveis: [nome, função do d3, mantém áreas?]
-const PROJS = {robinson:["Robinson","geoRobinson"],equalEarth:["Equal Earth","geoEqualEarth",true],naturalEarth:["Natural Earth","geoNaturalEarth1"],
-  mollweide:["Mollweide","geoMollweide",true],mercator:["Mercator","geoMercator"],plateCarree:["Plate Carrée","geoEquirectangular"]};
-S.mapProj = PROJS[store.get("mapProj","robinson")]?store.get("mapProj","robinson"):"robinson";
+// largura (em pixels) do mapa baixado
+const MAP_RES = [2000,5000,8000];
+S.mapRes = MAP_RES.includes(store.get("mapRes",5000))?store.get("mapRes",5000):5000;
 let FEATS = null, HI_FEATS = null;
 const ctryName = c=>c["name_"+S.lang]||c.country;
 const collLabel = p=>p.id==="Monitor"?SUBS.fire_monitor.name[S.lang]:t("map_coll",{c:p.id});
@@ -767,9 +765,9 @@ async function loadFeatures(res){
   });
 }
 const toShapes = (feats,proj)=>{const path=d3.geoPath(proj);return feats.map(f=>({id:f.id,d:path(f),c:proj(d3.geoCentroid(f))})).filter(f=>f.d)};
-// centrado em 12°E, recortado entre 57°S e 80°N (como o mapa de divulgação do MapBiomas Fogo)
+// projeção Plate Carrée centrada em 12°E, recortada entre 57°S e 80°N (como o mapa de divulgação do MapBiomas Fogo)
 function buildWorld(){
-  const W=1000,proj=d3[PROJS[S.mapProj][1]]().rotate([-12,0])
+  const W=1000,proj=d3.geoEquirectangular().rotate([-12,0])
     .fitWidth(W,{type:"MultiPoint",coordinates:[[-167.9,0],[191.9,0],[12,80],[12,-57]]});
   const top=proj([12,80])[1],H=Math.ceil(proj([12,-57])[1]-top);
   proj.translate([proj.translate()[0],proj.translate()[1]-top]).clipExtent([[0,0],[W,H]]);
@@ -780,7 +778,6 @@ async function ensureWorld(){
   try{
     await loadScript("https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js");
     await loadScript("https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js");
-    await loadScript("https://cdn.jsdelivr.net/npm/d3-geo-projection@4.0.0/dist/d3-geo-projection.min.js");
     FEATS=await loadFeatures("110m");
     WORLD=buildWorld();
   }catch(e){WORLD=false}
@@ -796,10 +793,10 @@ function renderMap(){
   $("map-mode").innerHTML=[["all","map_modeAll"],["monitor","map_monitor"]].map(([m,k])=>`<button type="button" data-mapmode="${m}" aria-pressed="${S.mapMode===m}">${esc(t(k))}</button>`).join("");
   const tg=$("map-colls-tg");tg.hidden=mm;tg.textContent=t("map_showColls");tg.setAttribute("aria-pressed",!!S.mapColls);
   $("map-mon").hidden=mm;
-  $("t-mapProj").textContent=t("map_proj");
-  $("map-proj").innerHTML=Object.entries(PROJS).map(([k,[n,,eq]])=>`<option value="${k}"${S.mapProj===k?" selected":""}>${esc(n+(eq?` (${t("map_eqarea")})`:""))}</option>`).join("");
   $("t-mapLabels").textContent=t("map_labels");
   $("map-labels").innerHTML=["abbr","name","none"].map(m=>`<button type="button" data-maplab="${m}" aria-pressed="${S.mapLabels===m}">${esc(t("map_lab_"+m))}</button>`).join("");
+  $("t-mapRes").textContent=t("map_res");
+  $("map-res").innerHTML=MAP_RES.map(r=>`<button type="button" data-mapres="${r}" aria-pressed="${S.mapRes===r}">${r} px</button>`).join("");
   $("map-mon").innerHTML=`<button class="btn" type="button" id="map-mon-tg" aria-pressed="${S.monShow}">${esc(t("map_monitor"))}</button>`;
   $("map-key").innerHTML=(mm?MON_ST:MAP_ST).filter(s=>CTRY.some(c=>stOf(c)===s)).map(s=>`<span>${swatch(`var(--m-${s})`)}${esc(stLabel(s))}</span>`).join("")
     +(!mm&&S.monShow?`<span>${swatch(DOTS_BG)}${esc(t("map_mon_published"))}</span><span>${ring()}${esc(t("map_mon_upcoming"))}</span>`:"");
@@ -887,7 +884,7 @@ function mapSVG(fontCss="",SH=null){
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Montserrat, Helvetica, Arial, sans-serif">
 <style>${fontCss}</style>${PATTERNS}<rect width="100%" height="100%" fill="#ffffff"/>
 <text x="16" y="30" font-size="18" font-weight="700" fill="${ink}">${esc(t(mm?"map_titleMon":"map_title"))}</text>${g}
-<g transform="translate(0,${top})">${paths}${over}${labels}${north}${scale}<text x="16" y="${WORLD.H+18}" font-size="10" font-weight="500" fill="${ink}">${esc(t("map_projNote",{p:PROJS[S.mapProj][0]}))}</text></g>
+<g transform="translate(0,${top})">${paths}${over}${labels}${north}${scale}<text x="16" y="${WORLD.H+18}" font-size="10" font-weight="500" fill="${ink}">${esc(t("map_projNote"))}</text></g>
 </svg>`;
 }
 // siglas cabem dentro dos países: só os que precisam de ajuste (bolinha do Monitor no centro, países pequenos)
@@ -1162,14 +1159,11 @@ function baseName(){return `mapbiomas_fogo_${S.country}_col${String(collObj().id
 function renderAll(){renderView();renderConsult();renderMap();if(S.view==="consultar"&&S.ov){renderMatrix();renderNewColl();if(ED){const f=findByKey(ED.key);if(f)ED.c=f.c}renderEditor()}}
 function setView(v){S.view=v;try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}renderAll()}
 
-document.addEventListener("change",e=>{
-  if(e.target.id!=="map-proj")return;
-  S.mapProj=e.target.value;store.set("mapProj",S.mapProj);if(WORLD)WORLD=buildWorld();renderMap();
-});
 document.addEventListener("click",e=>{
   const mc=e.target.closest("[data-mc]");if(mc){S.mapSel=mc.dataset.mc;renderMap();return}
   const b=e.target.closest("button");if(!b)return;
     if(b.dataset.maplab){S.mapLabels=b.dataset.maplab;store.set("mapLabels",S.mapLabels);renderMap();return}
+  if(b.dataset.mapres){S.mapRes=+b.dataset.mapres;store.set("mapRes",S.mapRes);renderMap();return}
   if(b.dataset.mapmode){S.mapMode=b.dataset.mapmode;store.set("mapMode",S.mapMode);renderMap();return}
   if(b.dataset.goto){const[k,id]=b.dataset.goto.split("|");S.country=k;pickColl(id);const c=collObj();if(c&&!c.subs.includes(S.sub))S.sub=c.subs[0];setView("consultar");window.scrollTo(0,0);return}
   if(b.dataset.lang){S.lang=b.dataset.lang;store.set("lang",S.lang);renderStatic();renderAll()}
@@ -1183,7 +1177,7 @@ document.addEventListener("click",e=>{
   else switch(b.id){
     case"map-mon-tg":S.monShow=!S.monShow;store.set("monShow",S.monShow);renderMap();break;
     case"map-dl-png":case"map-dl-jpg":{const jpg=b.id==="map-dl-jpg";if(!WORLD)break;
-      toast(t("map_preparing"));Promise.all([fontCSS(),hiresShapes()]).then(([f,sh])=>svgToPng(mapSVG(f,sh),jpg?"image/jpeg":"image/png",5)).then(bl=>save(mapFile()+(jpg?".jpg":".png"),bl)).catch(()=>toast(t("noDl")));break}
+      toast(t("map_preparing"));Promise.all([fontCSS(),hiresShapes()]).then(([f,sh])=>svgToPng(mapSVG(f,sh),jpg?"image/jpeg":"image/png",S.mapRes/WORLD.W)).then(bl=>save(mapFile()+(jpg?".jpg":".png"),bl)).catch(()=>toast(t("noDl")));break}
     case"ov-toggle":S.ov=!S.ov;store.set("overview",S.ov);renderAll();if(S.ov)$("v-cadastro").scrollIntoView({behavior:"smooth",block:"start"});break;
     case"map-colls-tg":S.mapColls=!S.mapColls;store.set("mapColls",S.mapColls);renderMap();break;
     case"btn-copyhex":copy(items().items.map(o=>o.hex).join("\n"));break;
