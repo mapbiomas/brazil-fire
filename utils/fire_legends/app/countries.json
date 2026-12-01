@@ -7,7 +7,9 @@
   "name_en": "Brazil",
   "name_es": "Brasil",
   "status": "published",
-  "monitor": "published"
+  "monitor": "published",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "argentina",
@@ -17,7 +19,9 @@
   "name_en": "Argentina",
   "name_es": "Argentina",
   "status": "published",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "bolivia",
@@ -27,7 +31,9 @@
   "name_en": "Bolivia",
   "name_es": "Bolivia",
   "status": "published",
-  "monitor": "upcoming"
+  "monitor": "upcoming",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "chile",
@@ -37,7 +43,9 @@
   "name_en": "Chile",
   "name_es": "Chile",
   "status": "published",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "colombia",
@@ -47,7 +55,9 @@
   "name_en": "Colombia",
   "name_es": "Colombia",
   "status": "published",
-  "monitor": "upcoming"
+  "monitor": "upcoming",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "paraguay",
@@ -57,7 +67,9 @@
   "name_en": "Paraguay",
   "name_es": "Paraguay",
   "status": "published",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "peru",
@@ -67,7 +79,9 @@
   "name_en": "Peru",
   "name_es": "Perú",
   "status": "published",
-  "monitor": "published"
+  "monitor": "published",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "indonesia",
@@ -77,7 +91,9 @@
   "name_en": "Indonesia",
   "name_es": "Indonesia",
   "status": "published",
-  "monitor": "published"
+  "monitor": "published",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "venezuela",
@@ -87,7 +103,9 @@
   "name_en": "Venezuela",
   "name_es": "Venezuela",
   "status": "upcoming",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "1",
+  "planned_years": "2015-2025"
  },
  {
   "country": "ecuador",
@@ -97,7 +115,9 @@
   "name_en": "Ecuador",
   "name_es": "Ecuador",
   "status": "upcoming",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "1",
+  "planned_years": "2013-2025"
  },
  {
   "country": "guyana",
@@ -107,7 +127,9 @@
   "name_en": "Guyana",
   "name_es": "Guyana",
   "status": "pilot",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "suriname",
@@ -117,7 +139,9 @@
   "name_en": "Suriname",
   "name_es": "Surinam",
   "status": "pilot",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "",
+  "planned_years": ""
  },
  {
   "country": "french_guiana",
@@ -127,6 +151,8 @@
   "name_en": "French Guiana",
   "name_es": "Guayana Francesa",
   "status": "pilot",
-  "monitor": ""
+  "monitor": "",
+  "planned_collection": "",
+  "planned_years": ""
  }
 ]

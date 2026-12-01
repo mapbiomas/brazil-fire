@@ -25,7 +25,8 @@ LEGEND_COLUMNS = ["pixel_value", "name_pt", "name_en", "name_es", "hex"]
 STATUSES = {"active", "review", "pending_colors", "deprecated", "not_found"}
 HEX_RE = re.compile(r"^#[0-9a-f]{6}$")
 COUNTRIES = os.path.join(HERE, "countries.csv")
-COUNTRY_COLUMNS = ["country", "iso_n3", "iso_a2", "name_pt", "name_en", "name_es", "status", "monitor"]
+COUNTRY_COLUMNS = ["country", "iso_n3", "iso_a2", "name_pt", "name_en", "name_es", "status", "monitor",
+                   "planned_collection", "planned_years"]
 COUNTRY_STATUSES = {"published", "upcoming", "pilot"}
 MONITOR_STATUSES = {"", "published", "upcoming"}
 
@@ -152,6 +153,9 @@ def load_countries():
             errors.append(f"countries.csv line {n}: monitor must be published, upcoming or empty")
         if not all(r[k].strip() for k in ("name_pt", "name_en", "name_es")):
             errors.append(f"countries.csv line {n}: name_pt, name_en and name_es are required")
+        years = r["planned_years"]
+        if bool(r["planned_collection"]) != bool(years) or (years and not re.fullmatch(r"\d{4}-\d{4}", years)):
+            errors.append(f"countries.csv line {n}: planned_collection and planned_years (e.g. 2013-2025) go together")
     return rows, errors
 
 

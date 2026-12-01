@@ -146,6 +146,8 @@ pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8
 /* Mapa: países do MapBiomas Fogo (countries.json) + detalhe das coleções */
 .mapwrap{display:flex;flex-direction:column;gap:18px}
 #worldmap{min-height:120px}
+#timeline{overflow-x:auto}
+#timeline svg{width:100%;min-width:640px;height:auto;display:block}
 .chip .cl,.ovtg .cl{font-weight:500;color:var(--muted)}
 .ovtg{width:100%;justify-content:flex-start;padding:11px 14px;font-size:13.5px}
 #worldmap circle.mring-svg{fill:#fff;stroke:#1e2420;stroke-width:1.3;pointer-events:none}
@@ -267,6 +269,10 @@ pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8
       <div class="btns"><span class="lab" id="t-mapLabels"></span><div class="seg" role="group" id="map-labels"></div><span class="lab" id="t-mapRes"></span><div class="seg" role="group" id="map-res"></div><button class="btn" id="map-dl-png" type="button">PNG</button></div>
     </section>
     <aside class="panel" id="map-detail" aria-live="polite"></aside>
+    <section class="panel" id="map-timeline" hidden>
+      <div class="card-h"><h3 id="t-tlTitle"></h3><button class="btn" id="tl-dl-png" type="button">PNG</button></div>
+      <div id="timeline"></div>
+    </section>
   </div>
 
   <!-- ===================== CADASTRO ===================== -->
@@ -299,7 +305,7 @@ const T = {
     map_title:"Países do MapBiomas Fogo",map_published:"Coleção publicada",map_upcoming:"A publicar",map_pilot:"Coleção em preparação",
     map_loading:"Carregando o mapa…",map_fail:"Não foi possível carregar o mapa. Use a lista abaixo.",
     map_pick:"Clique em um país no mapa ou na lista para ver as coleções.",map_nocoll:"Ainda sem coleção publicada.",map_nodetail:"Coleção publicada. Detalhes ainda não cadastrados.",
-    map_modeAll:"Coleções anuais",map_labels:"Rótulos no arquivo",map_res:"Resolução",map_preparing:"Preparando o mapa em alta resolução…",map_lab_abbr:"Sigla",map_lab_name:"Nome",map_lab_none:"Nenhum",map_titleMon:"Monitor do Fogo por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor a publicar",
+    map_modeAll:"Coleções anuais",map_labels:"Rótulos no arquivo",map_res:"Resolução",tl_title:"Séries e coleções por país",map_preparing:"Preparando o mapa em alta resolução…",map_lab_abbr:"Sigla",map_lab_name:"Nome",map_lab_none:"Nenhum",map_titleMon:"Monitor do Fogo por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor a publicar",
     map_sumMon:"{a} países com Monitor do Fogo publicado · {b} a publicar",map_monSoon:"Monitor do Fogo previsto para este país.",
     map_showColls:"Detalhar coleções",map_monitor:"Monitor do Fogo",map_collShort:"Col. {c}",
     map_coll:"Coleção {c}",map_regd:"{n} de {m} legendas cadastradas",map_open:"Ver legendas",
@@ -346,7 +352,7 @@ const T = {
     map_title:"Países de MapBiomas Fuego",map_published:"Colección publicada",map_upcoming:"Por publicar",map_pilot:"Colección en preparación",
     map_loading:"Cargando el mapa…",map_fail:"No fue posible cargar el mapa. Use la lista de abajo.",
     map_pick:"Haga clic en un país en el mapa o en la lista para ver las colecciones.",map_nocoll:"Aún sin colección publicada.",map_nodetail:"Colección publicada. Detalles aún no registrados.",
-    map_modeAll:"Colecciones anuales",map_labels:"Etiquetas en el archivo",map_res:"Resolución",map_preparing:"Preparando el mapa en alta resolución…",map_lab_abbr:"Sigla",map_lab_name:"Nombre",map_lab_none:"Ninguna",map_titleMon:"Monitor del Fuego por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor por publicar",
+    map_modeAll:"Colecciones anuales",map_labels:"Etiquetas en el archivo",map_res:"Resolución",tl_title:"Series y colecciones por país",map_preparing:"Preparando el mapa en alta resolución…",map_lab_abbr:"Sigla",map_lab_name:"Nombre",map_lab_none:"Ninguna",map_titleMon:"Monitor del Fuego por país",map_mon_published:"Monitor publicado",map_mon_upcoming:"Monitor por publicar",
     map_sumMon:"{a} países con Monitor del Fuego publicado · {b} por publicar",map_monSoon:"Monitor del Fuego previsto para este país.",
     map_showColls:"Detallar colecciones",map_monitor:"Monitor del Fuego",map_collShort:"Col. {c}",
     map_coll:"Colección {c}",map_regd:"{n} de {m} leyendas registradas",map_open:"Ver leyendas",
@@ -393,9 +399,9 @@ const T = {
     map_title:"MapBiomas Fire countries",map_published:"Collection published",map_upcoming:"To be published",map_pilot:"Collection in preparation",
     map_loading:"Loading the map…",map_fail:"The map could not be loaded. Use the list below.",
     map_pick:"Click a country on the map or in the list to see its collections.",map_nocoll:"No collection published yet.",map_nodetail:"Collection published. Details not registered yet.",
-    map_modeAll:"Annual collections",map_labels:"Labels in the file",map_res:"Resolution",map_preparing:"Preparing the high-resolution map…",map_lab_abbr:"Code",map_lab_name:"Name",map_lab_none:"None",map_titleMon:"Fire Monitor by country",map_mon_published:"Monitor published",map_mon_upcoming:"Monitor to be published",
+    map_modeAll:"Annual collections",map_labels:"Labels in the file",map_res:"Resolution",tl_title:"Series and collections by country",map_preparing:"Preparing the high-resolution map…",map_lab_abbr:"Code",map_lab_name:"Name",map_lab_none:"None",map_titleMon:"Fire Monitor by country",map_mon_published:"Monitor published",map_mon_upcoming:"Monitor to be published",
     map_sumMon:"{a} countries with the Fire Monitor published · {b} to be published",map_monSoon:"Fire Monitor planned for this country.",
-    map_showColls:"Show collections",map_monitor:"Fire Monitor",map_collShort:"Coll. {c}",
+    map_showColls:"Show collections",map_monitor:"Fire Monitor",map_collShort:"Col. {c}",
     map_coll:"Collection {c}",map_regd:"{n} of {m} legends registered",map_open:"See legends",
     map_sum:"{a} countries with a published collection · {b} to be published · {c} in preparation",
     country:"Country",colls:"Collection",subprod:"Subproduct",year:"Year",start:"Start year",end:"End year",refYear:"Reference year",period:"Period",
@@ -819,6 +825,7 @@ function renderMap(){
     const ms=monOf(c.country),mk=mm||!S.monShow?"":ms==="published"?swatch(DOTS_BG,t("map_mon_published")):ms==="upcoming"?ring(t("map_mon_upcoming")):"";
     return`<button class="chip" data-mc="${esc(c.country)}" aria-pressed="${c.country===S.mapSel}">${swatch(`var(--m-${stOf(c)})`)}${esc(ctryName(c))}${cs?` <span class="cl">${esc(cs)}</span>`:""}${mk}</button>`}).join("");
   renderMapDetail();
+  renderTimeline();
 }
 function monPeriod(k){const p=PUBLISHED.find(x=>x.country===k&&x.id==="Monitor");return p?`${p.start}–${p.end}`:""}
 function collSummary(k){const ids=PUBLISHED.filter(p=>p.country===k&&p.id!=="Monitor").map(p=>p.id);
@@ -835,6 +842,38 @@ function renderMapDetail(){
   const st=stOf(c),colls=PUBLISHED.filter(p=>p.country===c.country&&(!mm||p.id==="Monitor"));
   el.innerHTML=`<div class="card-h"><h3>${esc(ctryName(c))}</h3><span class="mbadge ${st}" style="background:var(--m-${st})">${esc(stLabel(st))}</span></div>`+
     (colls.length?`<div class="mcolls">${colls.map(collCard).join("")}</div>`:`<p class="note">${t(mm?"map_monSoon":st==="published"?"map_nodetail":"map_nocoll")}</p>`);
+}
+// Linha do tempo: uma barra por país (coleção anual mais recente); países sem coleção no app usam planned_* de countries.csv
+function timelineRows(){
+  return CTRY.flatMap(c=>{
+    if(c.status!=="published"&&c.status!=="upcoming")return[];
+    const p=PUBLISHED.filter(x=>x.country===c.country&&x.id!=="Monitor").pop();
+    if(p)return[{c,id:p.id,start:p.start,end:p.end}];
+    const[start,end]=(c.planned_years||"").split("-").map(Number);
+    return c.planned_collection&&start&&end?[{c,id:c.planned_collection,start,end}]:[];
+  }).sort((a,b)=>a.start-b.start||b.end-a.end);
+}
+// file=false: gráfico da tela (cores do tema); file=true: arquivo PNG, com título, legenda e cores fixas
+function timelineSVG(file=false,fontCss=""){
+  const rows=timelineRows();if(!rows.length)return"";
+  const C={published:"#7a1712",upcoming:"#d9463f"},ink=file?"#1e2420":"var(--ink)";
+  const paint=st=>file?`fill="${C[st]}"`:`style="fill:var(--m-${st})"`,txt=file?`fill="${ink}"`:`style="fill:${ink}"`;
+  const min=Math.min(...rows.map(r=>r.start)),max=Math.max(...rows.map(r=>r.end));
+  const W=1000,x0=150,x1=W-30,X=y=>x0+(y-min)/(max-min||1)*(x1-x0);
+  const ticks=[];for(let y=min;y<max-4;y+=10)ticks.push(y);ticks.push(max);
+  const top=file?100:24,rh=36,H=top+rows.length*rh+8;
+  const grid=ticks.map(y=>`<line x1="${X(y).toFixed(1)}" x2="${X(y).toFixed(1)}" y1="${top-4}" y2="${H-6}" ${file?'stroke="#d9dcd8"':'style="stroke:var(--line)"'} stroke-dasharray="4 4"/><text x="${X(y).toFixed(1)}" y="${top-10}" text-anchor="middle" font-size="13" font-weight="700" ${txt} opacity=".6">${y}</text>`).join("");
+  const bars=rows.map((r,i)=>{const y=top+i*rh,x=X(r.start),w=X(r.end)-x;
+    return`<text x="16" y="${y+22}" font-size="15" font-weight="700" ${txt}>${esc(ctryName(r.c))}</text><rect x="${x.toFixed(1)}" y="${y+4}" width="${w.toFixed(1)}" height="28" rx="5" ${paint(r.c.status)}/><text x="${(x+12).toFixed(1)}" y="${y+23}" font-size="13" font-weight="700" fill="#ffffff">${esc(t("map_collShort",{c:r.id}))} · ${r.start}–${r.end}</text>`}).join("");
+  let head="";
+  if(file){let x=16;head=`<text x="16" y="34" font-size="23" font-weight="700" ${txt}>${esc(t("tl_title"))}</text>`
+    +["published","upcoming"].filter(s=>rows.some(r=>r.c.status===s)).map(s=>{const lab=t("map_"+s),g=`<g transform="translate(${x},48)"><rect width="17" height="17" rx="4" ${paint(s)}/><text x="25" y="14" font-size="16" font-weight="600" ${txt}>${esc(lab)}</text></g>`;x+=25+lab.length*9.2+24;return g}).join("")}
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${file?`width="${W}" height="${H}" `:""}viewBox="0 0 ${W} ${H}" font-family="Montserrat, Helvetica, Arial, sans-serif"${file?"":` role="img" aria-label="${esc(t("tl_title"))}: ${esc(rows.map(r=>`${ctryName(r.c)} ${r.start}–${r.end}`).join(", "))}"`}>
+${file?`<style>${fontCss}</style><rect width="100%" height="100%" fill="#ffffff"/>`:""}${head}${grid}${bars}</svg>`;
+}
+function renderTimeline(){
+  const svg=S.mapMode==="monitor"?"":timelineSVG();
+  $("map-timeline").hidden=!svg;$("t-tlTitle").textContent=t("tl_title");$("timeline").innerHTML=svg;
 }
 // Montserrat embutida no arquivo baixado (a imagem não acessa as fontes da página); se falhar, usa Helvetica/Arial
 let FONT_CSS = null;
@@ -1178,6 +1217,7 @@ document.addEventListener("click",e=>{
     case"map-mon-tg":S.monShow=!S.monShow;store.set("monShow",S.monShow);renderMap();break;
     case"map-dl-png":{if(!WORLD)break;
       toast(t("map_preparing"));Promise.all([fontCSS(),hiresShapes()]).then(([f,sh])=>svgToPng(mapSVG(f,sh),"image/png",S.mapRes/WORLD.W)).then(bl=>save(mapFile()+".png",bl)).catch(()=>toast(t("noDl")));break}
+    case"tl-dl-png":toast(t("map_preparing"));fontCSS().then(f=>svgToPng(timelineSVG(true,f),"image/png",S.mapRes/1000)).then(bl=>save("mapbiomas_fogo_linha_do_tempo_"+S.lang+".png",bl)).catch(()=>toast(t("noDl")));break;
     case"ov-toggle":S.ov=!S.ov;store.set("overview",S.ov);renderAll();if(S.ov)$("v-cadastro").scrollIntoView({behavior:"smooth",block:"start"});break;
     case"map-colls-tg":S.mapColls=!S.mapColls;store.set("mapColls",S.mapColls);renderMap();break;
     case"btn-copyhex":copy(items().items.map(o=>o.hex).join("\n"));break;
