@@ -842,10 +842,10 @@ async function fontCSS(){
   if(FONT_CSS!==null)return FONT_CSS;
   try{
     const css=await (await fetch("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap")).text();
-    const block=css.split("/* latin */")[1]||css,url=(block.match(/url\((https:[^)]+\.woff2)\)/)||[])[1];
-    const buf=new Uint8Array(await (await fetch(url)).arrayBuffer());let bin="";
+    const block=css.split("/* latin */")[1]||css,url=(block.match(/url\((https:[^)]+\.(?:woff2|ttf))\)/)||[])[1];
+    const res=url&&await fetch(url);if(!res||!res.ok)throw new Error("font");const buf=new Uint8Array(await res.arrayBuffer());let bin="";
     for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
-    FONT_CSS=`@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;src:url(data:font/woff2;base64,${btoa(bin)}) format('woff2')}`;
+    FONT_CSS=`@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;src:url(data:font/${url.endsWith("ttf")?"ttf":"woff2"};base64,${btoa(bin)})}`;
   }catch(e){FONT_CSS=""}
   return FONT_CSS;
 }
@@ -860,13 +860,13 @@ function mapSVG(fontCss="",SH=null){
   if(!WORLD)return null;
   const C={published:"#7a1712",upcoming:"#d9463f",pilot:"#f4b4ae",none:"#d9dcd8"},mm=S.mapMode==="monitor",ink="#1e2420";
   const byIso=new Map(CTRY.map(c=>[c.iso_n3,c])),W=WORLD.W;
-  // legenda (mesmos itens e símbolos da tela): quadradinho 14 px + texto 13 px
+  // legenda (mesmos itens e símbolos da tela): símbolo 17 px + texto 16 px
   const keys=(mm?MON_ST:MAP_ST).filter(s=>CTRY.some(c=>stOf(c)===s)).map(s=>[`<rect width="14" height="14" rx="3" fill="${C[s]}"/>`,stLabel(s)]);
   if(!mm&&S.monShow)keys.push([`<rect width="14" height="14" rx="3" fill="${C.published}"/><rect width="14" height="14" rx="3" fill="url(#mp-dots)"/>`,t("map_mon_published")],
     [`<circle cx="7" cy="7" r="4.5" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`,t("map_mon_upcoming")]);
-  let x=16,y=48;const g=keys.map(([sym,lab])=>{const w=21+lab.length*7.6+18;if(x+w>W-8){x=16;y+=22}
-    const s=`<g transform="translate(${x},${y})">${sym}<text x="21" y="11.5" font-size="13" font-weight="500" fill="${ink}">${esc(lab)}</text></g>`;x+=w;return s}).join("");
-  const top=y+28,H=top+WORLD.H+34;
+  let x=16,y=54;const g=keys.map(([sym,lab])=>{const w=25+lab.length*9.2+16;if(x+w>W-8){x=16;y+=26}
+    const s=`<g transform="translate(${x},${y})"><g transform="scale(1.22)">${sym}</g><text x="25" y="14" font-size="16" font-weight="600" fill="${ink}">${esc(lab)}</text></g>`;x+=w;return s}).join("");
+  const top=y+50,H=top+WORLD.H+44;
   const paths=SH.map(f=>{const c=byIso.get(f.id),st=c?stOf(c):"";return`<path d="${f.d}" fill="${C[st]||C.none}" stroke="#ffffff" stroke-width=".5"/>`}).join("");
   const monSh=st=>!mm&&S.monShow?SH.filter(f=>{const c=byIso.get(f.id);return c&&monOf(c.country)===st}):[];
   const over=monSh("published").map(f=>`<path d="${f.d}" fill="url(#mp-dots)"/>`).join("")
@@ -877,13 +877,13 @@ function mapSVG(fontCss="",SH=null){
     const ll=(abbr?ABBR_AT:LABEL_AT)[c.country]||LABEL_AT[c.country],sh=SH.find(f=>f.id===c.iso_n3),xy=ll?P(ll):sh&&sh.c;if(!xy)return"";
     return`<text x="${xy[0].toFixed(1)}" y="${xy[1].toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${abbr?9:9.5}" font-weight="700" fill="${ink}" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke">${esc(abbr?(c.iso_a2||c.country.slice(0,2).toUpperCase()):ctryName(c))}</text>`}).join("");
   // escala no Equador: 2.000 km; norte simples
-  const e0=P([0,0]),e1=P([10,0]),kmPx=Math.hypot(e1[0]-e0[0],e1[1]-e0[1])/1111.95,bar=2000*kmPx,sx=W-24-bar-56,sy=WORLD.H+8;
-  const scale=`<g transform="translate(${sx},${sy})" font-size="10" font-weight="500" fill="${ink}"><rect width="${(bar/2).toFixed(1)}" height="4" fill="${ink}"/><rect x="${(bar/2).toFixed(1)}" width="${(bar/2).toFixed(1)}" height="4" fill="#ffffff" stroke="${ink}" stroke-width=".8"/>
-    <text y="16" text-anchor="middle">0</text><text x="${(bar+6).toFixed(1)}" y="6" dominant-baseline="middle">2.000 km</text></g>`;
-  const north=`<g transform="translate(${W-36},80)" fill="${ink}"><path d="M0-22L8 4 0-2-8 4Z"/><text y="18" text-anchor="middle" font-size="13" font-weight="700">N</text></g>`;
+  const e0=P([0,0]),e1=P([10,0]),kmPx=Math.hypot(e1[0]-e0[0],e1[1]-e0[1])/1111.95,bar=2000*kmPx,sx=W-24-bar-76,sy=WORLD.H+12;
+  const scale=`<g transform="translate(${sx},${sy})" font-size="14" font-weight="600" fill="${ink}"><rect width="${(bar/2).toFixed(1)}" height="6" fill="${ink}"/><rect x="${(bar/2).toFixed(1)}" width="${(bar/2).toFixed(1)}" height="6" fill="#ffffff" stroke="${ink}" stroke-width="1"/>
+    <text y="22" text-anchor="middle">0</text><text x="${(bar+8).toFixed(1)}" y="4" dominant-baseline="middle">2.000 km</text></g>`;
+  const north=`<g transform="translate(${W-30},0) scale(1.15)" fill="${ink}"><path d="M0-22L8 4 0-2-8 4Z"/><text y="18" text-anchor="middle" font-size="13" font-weight="700">N</text></g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Montserrat, Helvetica, Arial, sans-serif">
 <style>${fontCss}</style>${PATTERNS}<rect width="100%" height="100%" fill="#ffffff"/>
-<text x="16" y="30" font-size="18" font-weight="700" fill="${ink}">${esc(t(mm?"map_titleMon":"map_title"))}</text>${g}
+<text x="16" y="34" font-size="23" font-weight="700" fill="${ink}">${esc(t(mm?"map_titleMon":"map_title"))}</text>${g}
 <g transform="translate(0,${top})">${paths}${over}${labels}${north}${scale}</g>
 </svg>`;
 }
