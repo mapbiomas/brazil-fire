@@ -39,7 +39,18 @@ select{font:500 13px Montserrat,sans-serif;padding:6px 8px;border:1px solid var(
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:#fff;padding:7px 12px;font:600 12px Montserrat,sans-serif;color:var(--muted);cursor:pointer}
 .seg button.on{background:var(--red);color:#fff}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.kpis{grid-template-columns:1fr}.kpi .v{font-size:24px}}
+.hbars{display:grid;grid-template-columns:minmax(0,max-content) minmax(60px,1fr) auto;gap:7px 10px;align-items:center;font-size:12.5px}
+.hbars .nm{display:flex;align-items:center;gap:6px;min-width:0}
+.hbars .nm i{flex:none;width:11px;height:11px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}
+.hbars .tr{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.hbars .tr b{display:block;height:100%;border-radius:0 4px 4px 0}
+.hbars .vl{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.hbars .vl strong{color:var(--ink);font-weight:700}
+.grid2>*{min-width:0}
+.grid2{margin-bottom:14px}.grid2>.card{margin-bottom:0}
 .kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .kpi .l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .kpi .v{font-size:30px;font-weight:800;margin-top:4px}
@@ -50,6 +61,7 @@ select{font:500 13px Montserrat,sans-serif;padding:6px 8px;border:1px solid var(
 .card .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+@media (max-width:760px){.top{gap:8px 12px}.tabs{margin-left:0;order:3;width:100%}.lang{margin-left:auto}}
 .chart{position:relative;height:300px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:6px 0 4px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15)}
@@ -101,8 +113,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}
   </div>
   <div class="kpis" id="q-kpis"></div>
   <div class="grid2">
-    <div class="card"><h2 id="q-c1-t"></h2><div class="sub" id="q-c1-s"></div><div class="legend" id="q-leg1"></div><div class="chart"><canvas id="q-c1"></canvas></div></div>
-    <div class="card"><h2 id="q-c2-t"></h2><div class="sub" id="q-c2-s"></div><div class="legend" id="q-leg2"></div><div class="chart"><canvas id="q-c2"></canvas></div></div>
+    <div class="card"><h2 id="q-c0-t"></h2><div class="sub" id="q-c0-s"></div><div class="hbars" id="q-c0"></div></div>
+    <div class="card"><h2 id="q-c3-t"></h2><div class="sub" id="q-c3-s"></div><div class="hbars" id="q-c3"></div></div>
+  </div>
+  <div class="grid2" id="q-series">
+    <div class="card" id="q-c1-card"><h2 id="q-c1-t"></h2><div class="sub" id="q-c1-s"></div><div class="legend" id="q-leg1"></div><div class="chart"><canvas id="q-c1"></canvas></div></div>
+    <div class="card" id="q-c2-card"><h2 id="q-c2-t"></h2><div class="sub" id="q-c2-s"></div><div class="legend" id="q-leg2"></div><div class="chart"><canvas id="q-c2"></canvas></div></div>
   </div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -170,7 +186,7 @@ pt:{title1:'Origem',title2:'do fogo',tab_q:'Quantitativos',tab_m:'Mapas (fishnet
  m_note_p:'Comparação com o mesmo período de {y}. Vermelho = mais fogos originados que no ano anterior; azul = menos.',
  m_note_a:'Comparação com a média do mesmo período em {a}–{b}. Vermelho = acima da média; azul = abaixo.',
  m_nohist:'Sem anos anteriores para comparar neste período.',
- cell:'Célula',now:'Agora',prev:'Ano anterior',mean:'Média',diff:'Diferença'},
+ c0:'Por classe · {p} de {y}',c0s:'Fogos originados e participação no total',c3:'Municípios com mais origens',c3s:'{p} de {y} · todas as classes',k_mun:'Municípios com origem',k_cls2:'Principal categoria fundiária',k_cls1:'Principal cobertura',cell:'Célula',now:'Agora',prev:'Ano anterior',mean:'Média',diff:'Diferença'},
 en:{title1:'Fire',title2:'origin',tab_q:'Figures',tab_m:'Maps (fishnet)',tab_a:'Method',
  demo:'Sample data: made-up numbers to review the page. Real data comes in when the GEE exports finish.',
  f_dim:'Breakdown',dim_l:'Land cover 1.1',dim_t:'Land tenure',f_terr:'Territory',f_year:'Year',f_period:'Period',
@@ -186,7 +202,7 @@ en:{title1:'Fire',title2:'origin',tab_q:'Figures',tab_m:'Maps (fishnet)',tab_a:'
  m_note_p:'Compared with the same period of {y}. Red = more fires started than the year before; blue = fewer.',
  m_note_a:'Compared with the mean of the same period in {a}–{b}. Red = above the mean; blue = below.',
  m_nohist:'No earlier years to compare for this period.',
- cell:'Cell',now:'Now',prev:'Previous year',mean:'Mean',diff:'Difference'},
+ c0:'By class · {p} {y}',c0s:'Fires originated and share of the total',c3:'Municipalities with most origins',c3s:'{p} {y} · all classes',k_mun:'Municipalities with origins',k_cls2:'Main land-tenure category',k_cls1:'Main land cover',cell:'Cell',now:'Now',prev:'Previous year',mean:'Mean',diff:'Difference'},
 es:{title1:'Origen',title2:'del fuego',tab_q:'Cifras',tab_m:'Mapas (fishnet)',tab_a:'Método',
  demo:'Datos de ejemplo: números ficticios para revisar la página. Los datos reales llegan cuando terminen las exportaciones de GEE.',
  f_dim:'Desglose',dim_l:'Cobertura 1.1',dim_t:'Tenencia',f_terr:'Territorio',f_year:'Año',f_period:'Período',
@@ -202,7 +218,7 @@ es:{title1:'Origen',title2:'del fuego',tab_q:'Cifras',tab_m:'Mapas (fishnet)',ta
  m_note_p:'Comparación con el mismo período de {y}. Rojo = más fuegos originados que el año anterior; azul = menos.',
  m_note_a:'Comparación con el promedio del mismo período en {a}–{b}. Rojo = sobre el promedio; azul = debajo.',
  m_nohist:'Sin años anteriores para comparar en este período.',
- cell:'Celda',now:'Ahora',prev:'Año anterior',mean:'Promedio',diff:'Diferencia'}};
+ c0:'Por clase · {p} de {y}',c0s:'Fuegos originados y participación en el total',c3:'Municipios con más orígenes',c3s:'{p} de {y} · todas las clases',k_mun:'Municipios con origen',k_cls2:'Principal categoría de tenencia',k_cls1:'Principal cobertura',cell:'Celda',now:'Ahora',prev:'Año anterior',mean:'Promedio',diff:'Diferencia'}};
 let LANG=(new URLSearchParams(location.search).get('lang')||'pt').slice(0,2);if(!T[LANG])LANG='pt';
 const t=(k,v={})=>(T[LANG][k]||T.pt[k]||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
 const fmt=n=>Math.round(n).toLocaleString(LANG==='en'?'en-US':'pt-BR');
@@ -258,11 +274,29 @@ function renderQ(){
   const hist=ys.filter(v=>v<y&&hasPeriod(v,months));const mean=hist.length?hist.reduce((a,v)=>a+tot(sumUF(q.terr,v,months,dim)),0)/hist.length:null;
   let top=null;for(const c of cls){if(!top||(cur[c]||0)>(cur[top]||0))top=c;}
   const dpct=(v)=>v==null?'':(()=>{const p=pct(n,v);if(p==null)return'—';const s=p>=0?'+':'';return`<span class="${p>0?'up':'dn'}">${p>0?'▲':'▼'} ${s}${p.toFixed(0)}%</span>`;})();
+  // municipalities of the territory, totals in the period
+  const muTot={};for(const code in D.muni_names){if(q.terr!=='BR'&&D.muni_names[code][1]!==q.terr)continue;
+    for(const[m,dd,c,k] of IDX_MU[`${code}|${y}`]||[]){if(dd!==dim||!months.includes(m))continue;muTot[code]=(muTot[code]||0)+k;}}
+  const muSorted=Object.entries(muTot).sort((a,b)=>b[1]-a[1]);
+  const other=dim==='l'?'t':'l',curO=sumUF(q.terr,y,months,other);let topO=null;for(const c in curO){if(topO==null||curO[c]>curO[topO])topO=c;}
+  const swatch=c=>`<i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${c};vertical-align:-1px;margin-right:6px"></i>`;
+  const kPrev=prev==null
+    ?`<div class="kpi"><div class="l">${t('k_mun')}</div><div class="v">${fmt(muSorted.length)}</div><div class="s">${muSorted[0]?D.muni_names[muSorted[0][0]][0]+' · '+fmt(muSorted[0][1])+' '+t('fires'):''}</div></div>`
+    :`<div class="kpi"><div class="l">${t('k_prev',{y:y-1})}</div><div class="v">${dpct(prev)}</div><div class="s">${fmt(prev)+' '+t('fires')}</div></div>`;
+  const kMean=mean==null
+    ?`<div class="kpi"><div class="l">${dim==='l'?t('k_cls2'):t('k_cls1')}</div><div class="v" style="font-size:20px;margin-top:10px">${topO!=null?swatch(classColor(other,topO))+classNames(other)[topO]:'—'}</div><div class="s">${topO!=null&&n?Math.round(curO[topO]/n*100)+'% · '+fmt(curO[topO])+' '+t('fires'):''}</div></div>`
+    :`<div class="kpi"><div class="l">${t('k_mean',{a:hist[0],b:hist.at(-1)})}</div><div class="v">${dpct(mean)}</div><div class="s">${fmt(mean)+' '+t('fires')}</div></div>`;
   document.getElementById('q-kpis').innerHTML=`
    <div class="kpi"><div class="l">${t('k_fires')} · ${pl} ${y}</div><div class="v">${fmt(n)}</div><div class="s">${q.terr==='BR'?t('brasil'):UF_NAMES[q.terr]||q.terr}</div></div>
-   <div class="kpi"><div class="l">${t('k_prev',{y:y-1})}</div><div class="v">${prev==null?'—':dpct(prev)}</div><div class="s">${prev==null?t('noprev'):fmt(prev)+' '+t('fires')}</div></div>
-   <div class="kpi"><div class="l">${hist.length?t('k_mean',{a:hist[0],b:hist.at(-1)}):t('k_mean',{a:'',b:''})}</div><div class="v">${mean==null?'—':dpct(mean)}</div><div class="s">${mean==null?t('nomean'):fmt(mean)+' '+t('fires')}</div></div>
-   <div class="kpi"><div class="l">${t('k_top')}</div><div class="v" style="font-size:20px;margin-top:10px"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${classColor(dim,top)};vertical-align:-1px;margin-right:6px"></i>${names[top]}</div><div class="s">${n?Math.round((cur[top]||0)/n*100)+'% · '+fmt(cur[top]||0)+' '+t('fires'):''}</div></div>`;
+   <div class="kpi"><div class="l">${t('k_top')}</div><div class="v" style="font-size:20px;margin-top:10px">${swatch(classColor(dim,top))}${names[top]}</div><div class="s">${n?Math.round((cur[top]||0)/n*100)+'% · '+fmt(cur[top]||0)+' '+t('fires'):''}</div></div>
+   ${kPrev}${kMean}`;
+  // by class (horizontal bars) and top municipalities
+  document.getElementById('q-c0-t').textContent=t('c0',{p:pl,y});document.getElementById('q-c0-s').textContent=t('c0s');
+  const byCls=cls.map(c=>[c,cur[c]||0]).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...byCls.map(r=>r[1]));
+  document.getElementById('q-c0').innerHTML=byCls.map(([c,v])=>`<div class="nm"><i style="background:${classColor(dim,c)}"></i>${names[c]}</div><div class="tr"><b style="width:${v/mx*100}%;background:${classColor(dim,c)}"></b></div><div class="vl"><strong>${fmt(v)}</strong> · ${n?(v/n*100).toFixed(0):0}%</div>`).join('');
+  document.getElementById('q-c3-t').textContent=t('c3');document.getElementById('q-c3-s').textContent=t('c3s',{p:pl,y});
+  const top10=muSorted.slice(0,10),mx3=Math.max(1,...top10.map(r=>r[1]));
+  document.getElementById('q-c3').innerHTML=top10.map(([code,v])=>`<div class="nm">${D.muni_names[code][0]}${q.terr==='BR'?' ('+D.muni_names[code][1]+')':''}</div><div class="tr"><b style="width:${v/mx3*100}%;background:var(--red)"></b></div><div class="vl"><strong>${fmt(v)}</strong></div>`).join('');
   // chart 1: months of the year
   const M=MONTHS[LANG];const mAvail=[...Array(12).keys()].map(i=>i+1).filter(m=>hasMonth(y,m));
   document.getElementById('q-c1-t').textContent=t('c1',{y});document.getElementById('q-c1-s').textContent=t('c1s');
@@ -270,12 +304,15 @@ function renderQ(){
   const ds1=cls.map(c=>({label:names[c],backgroundColor:classColor(dim,c),borderColor:'#fff',borderWidth:{top:2},borderRadius:0,
     data:mAvail.map(m=>(sumUF(q.terr,y,[m],dim)[c]||0))}));
   C1=chart('q-c1',C1,mAvail.map(m=>M[m-1]),ds1);
+  document.getElementById('q-c1-card').hidden=mAvail.length<2;
   // chart 2: yearly series for the period
   const ys2=ys.filter(v=>months.some(m=>hasMonth(v,m)));
   document.getElementById('q-c2-t').textContent=t('c2',{p:pl});document.getElementById('q-c2-s').textContent=t('c2s');
   const ds2=cls.map(c=>({label:names[c],backgroundColor:classColor(dim,c),borderColor:'#fff',borderWidth:{top:2},
     data:ys2.map(v=>(sumUF(q.terr,v,months,dim)[c]||0))}));
   C2=chart('q-c2',C2,ys2.map(String),ds2);
+  document.getElementById('q-c2-card').hidden=ys2.length<2;
+  document.getElementById('q-series').hidden=mAvail.length<2&&ys2.length<2;
   // table
   TBL_ROWS=[];
   if(q.terr==='BR'){
