@@ -1,0 +1,44 @@
+# MapBiomas Fire Monitor – Fire Trajectory and Origin (version_02, in development)
+
+## 🔗 Open in Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_02/mapbiomas_fire_origin.ipynb)
+
+Development version of the fire trajectory and origin product. It starts from [`version_01`](../version_01/) and receives improvements one step at a time, each one compared with v1 on October 2026. Everything this version writes goes to `_v2` folders and collections, so v1 data is never changed.
+
+## 🗂️ Folder structure
+
+```
+mapbiomas_fire_monitor/fire_origin/version_02/
+├── README.md
+└── mapbiomas_fire_origin.ipynb   # whole pipeline in a single Colab notebook
+```
+
+## 🗺️ Improvement plan
+
+| Step | Change | Changes the result? | Status |
+|---|---|---|---|
+| P1 | Outputs in `_v2` folders/collections; step 0 creates the collections and copies the v1 DBSCAN CSVs of the 6 months before the window; step 2.1 reads the right folder; delete cell locked | No | ✅ done |
+| P2 | Progress and timing messages in step 2 | No | ✅ done |
+| P3 | Faster step 2: cluster-ID inheritance vectorized (no per-point loop), no GeoDataFrame | No (byte-identical CSVs on a synthetic test) | ✅ done |
+| P4 | Retroactive update only for events that continued into the month; rewrite only changed files; record changed months | Yes (fix) | pending |
+| P5 | Rebuild, in steps 3, 3.1 and 4, the months changed by the retroactive update (step 4 with ±3 months; skip months without burned area) | Yes (update) | pending |
+| P6 | Rasterization keeps the lowest relative time per pixel, so the origin pixel is not overwritten | Yes (fix) | pending |
+| P7 | Faster rasterization: only blocks with hotspots; larger CSV chunks | No | pending |
+| P8 | Step 4: smaller band types, month checks in Python, pyramid policy that does not mix the fallback value 2 | Slightly (format) | pending |
+| P9 | Method: "cylinder" ST-DBSCAN (distance **and** time limits, in km), merging of events, non-repeating IDs | Yes (method) | pending – needs validation |
+
+## ▶️ How to run
+
+1. Open the notebook with the Colab badge above.
+2. Run the import, authentication and parameters cells (`VERSAO = 'v2'`).
+3. Run **step 0** once: it creates `focos-st-dbscan-output_v2`, `st_fire_origins_raster30m_v2` and `fire_monitor_trajetory_v2` in GEE and copies the v1 DBSCAN CSVs of the 6 months before the window into `02_st-dbscan-output_v2`.
+4. Run the steps in order. Steps 1, 2.1, 3.1 and 4 only **submit** GEE tasks; wait for them in the [Task Manager](https://code.earthengine.google.com/tasks).
+
+Step 1 writes to the same hotspot folder as v1 (`01_FOCOS_MENSAIS_ORIGINAL`), which is input data shared by both versions.
+
+## 🕒 Version history
+
+- **2026-12-01** – version_02 created from version_01 v1.0.2 with P1, P2 and P3.
+
+## 📚 Data sources
+
+Same as [`version_01`](../version_01/README.md#-data-sources).
