@@ -43,7 +43,7 @@ Land-tenure classes: Assentamento, Terra Indígena, Unidade de Conservação, FP
 - Origin: `projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_monitor_trajetory_v1`
 - Land cover: `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3`
 - Land tenure: `projects/ee-ipam/assets/IPAM/FUNDIARIO/Base_Fundiaria_v4_IPAM_semCAR_2026`
-- Municipalities: `projects/mapbiomas-workspace/AUXILIAR/municipios-2020`; names in `data_raw/municipios.csv` from [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT)
+- Municipalities: `projects/mapbiomas-workspace/AUXILIAR/municipios_2025`; names in `data_raw/municipios.csv` from [kelvins/municipios-brasileiros](https://github.com/kelvins/municipios-brasileiros) (MIT)
 
 ## 🕒 Version history
 

@@ -27,7 +27,7 @@ import ee
 # ---------------------------------------------------------------------------
 TRAJECTORY = 'projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_monitor_trajetory_v1'
 LULC = 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3'
-MUNICIPALITIES = 'projects/mapbiomas-workspace/AUXILIAR/municipios-2020'
+MUNICIPALITIES = 'projects/mapbiomas-workspace/AUXILIAR/municipios_2025'
 MUNI_CODE_FIELD = 'CD_MUN'      # IBGE 7-digit code; first 2 digits = state code
 
 # MapBiomas Collection 11 class -> legend level 1.1 code (see LULC_11_NAMES).
