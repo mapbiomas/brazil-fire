@@ -368,6 +368,9 @@ const FishnetLayer=L.GridLayer.extend({
   createTile(coords){const sz=this.getTileSize(),c=document.createElement('canvas');c.width=sz.x;c.height=sz.y;
     const ctx=c.getContext('2d'),k=sz.x*Math.pow(2,coords.z)/(2*HALF),ox=coords.x*sz.x,oy=coords.y*sz.y,cm=this.options.cm;
     for(const v of this.options.list){
+      if(v.hex){const r=Math.max(1.5,cm/Math.sqrt(3)*k),cx=(v.mx+HALF)*k-ox,cy=(HALF-v.my)*k-oy;
+        if(cx+r<0||cy+r<0||cx-r>sz.x||cy-r>sz.y)continue;ctx.fillStyle=v.col;ctx.beginPath();
+        for(let i=0;i<6;i++){const a=Math.PI/180*(60*i+30);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}ctx.closePath();ctx.fill();continue;}
       const x=(v.ix*cm+HALF)*k-ox,yy=(HALF-(v.iy+1)*cm)*k-oy,w=Math.max(2,cm*k);
       if(x+w<0||yy+w<0||x>sz.x||yy>sz.y)continue;ctx.fillStyle=v.col;ctx.fillRect(Math.floor(x),Math.floor(yy),Math.ceil(w),Math.ceil(w));}
     return c;}
@@ -405,7 +408,7 @@ function renderM(){
   MAPS.forEach(mp=>mp.remove());MAPS=[];box.innerHTML='';
   const cells=FN.cells,cm=FN.cell_m,P=L.CRS.EPSG3857;
   const ll=(x,yy)=>P.unproject(L.point(x,yy));
-  let x0=1e12,x1=-1e12,y0=1e12,y1=-1e12;for(const[ix,iy] of cells){x0=Math.min(x0,ix);x1=Math.max(x1,ix+1);y0=Math.min(y0,iy);y1=Math.max(y1,iy+1);}
+  let x0=1e12,x1=-1e12,y0=1e12,y1=-1e12;if(FN.kind!=='hex')for(const[ix,iy] of cells){x0=Math.min(x0,ix);x1=Math.max(x1,ix+1);y0=Math.min(y0,iy);y1=Math.max(y1,iy+1);}
   const fullB=OUTLINE?L.geoJSON(OUTLINE.state).getBounds():cells.length?L.latLngBounds(ll(x0*cm,y0*cm),ll(x1*cm,y1*cm)):L.latLngBounds([-10,-59],[3,-46]);
   panels.forEach((pn,idx)=>{
     const div=document.createElement('div');div.className='mapbox';
@@ -418,21 +421,24 @@ function renderM(){
     const ov=(D.meta.tenure_overlays||{})[m.uf];
     if(m.ten==='1'&&ov){const o=ov;L.imageOverlay(o.png,o.bounds,{opacity:.45}).addTo(map);}
     const vals=new Map();
-    for(const[ix,iy,per] of cells){
+    const HEX=FN.kind==='hex';
+    for(const row of cells){const per=row.at(-1);let ix=row[0],iy=row[1],mx=0,my=0;
+      if(HEX){const pt=L.CRS.EPSG3857.project(L.latLng(row[2],row[1]));mx=pt.x;my=pt.y;ix=String(row[0]);iy='';}
       const n=cellCount(per,y,months,dim,pn.cls);total+=n;
       let col,info;
       if(mode==='n'){if(!n)continue;col=seqColor(n);info=`${t('now')}: <b>${n}</b>`;}
       else{if(noRef)continue;const ref=mode==='p'?cellCount(per,y-1,months,dim,pn.cls):hist.reduce((a,v)=>a+cellCount(per,v,months,dim,pn.cls),0)/hist.length;
         if(!n&&!ref)continue;const d=n-ref;col=divColor(d);
         info=`${t('now')}: <b>${n}</b><br>${mode==='p'?t('prev'):t('mean')}: ${mode==='p'?ref:ref.toFixed(1)}<br>${t('diff')}: <b>${d>0?'+':''}${mode==='p'?d:d.toFixed(1)}</b>`;}
-      vals.set(ix+','+iy,{ix,iy,col,info});
+      vals.set(HEX?ix:ix+','+iy,{ix,iy,col,info,hex:HEX,mx,my});
     }
     const list=[...vals.values()];
     new FishnetLayer({list,cm}).addTo(map);
     if(OUTLINE){map.createPane('lines');map.getPane('lines').style.zIndex=450;map.getPane('lines').style.pointerEvents='none';
       L.geoJSON(OUTLINE.muni,{pane:'lines',interactive:false,style:{color:'#B9B4AE',weight:.5,fill:false}}).addTo(map);
       L.geoJSON(OUTLINE.state,{pane:'lines',interactive:false,style:{color:'#5E5852',weight:1.2,fill:false}}).addTo(map);}
-    map.on('mousemove',e=>{const pt=L.CRS.EPSG3857.project(e.latlng);const v=vals.get(Math.floor(pt.x/cm)+','+Math.floor(pt.y/cm));
+    const nearest=pt=>{let b=null,bd=1e18;for(const v of list){const d=(v.mx-pt.x)**2+(v.my-pt.y)**2;if(d<bd){bd=d;b=v;}}return bd<(cm*0.6)**2?b:null;};
+    map.on('mousemove',e=>{const pt=L.CRS.EPSG3857.project(e.latlng);const v=HEX?nearest(pt):vals.get(Math.floor(pt.x/cm)+','+Math.floor(pt.y/cm));
       if(v)showTip(e.originalEvent,`<b>${pn.name}</b><br>${v.info}`);else hideTip();});
     map.on('mouseout',hideTip);
     div.querySelector('small').textContent=fmt(total)+' '+t('fires');

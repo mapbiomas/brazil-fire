@@ -61,7 +61,8 @@ def load_grid(frames):
     """Rows of origin_grid.py (ix, iy, muni, lulc11, tenure, n, year, month): already counts."""
     df = pd.concat(list(frames), ignore_index=True)
     for c in ('ix', 'iy', 'muni', 'lulc11', 'tenure', 'n', 'year', 'month'):
-        df[c] = pd.to_numeric(df[c], errors='coerce').fillna(0).astype(int)
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c], errors='coerce').fillna(0).astype(int)
     df['uf'] = (df['muni'] // 100000).map(UF_BY_CODE).fillna('--')
     return df[df['n'] > 0].reset_index(drop=True)
 
@@ -111,8 +112,11 @@ def fishnet(df, uf='PA', cell_m=CELL_M):
     sub = df[df['uf'] == uf]
     cells = {}
     grid = 'ix' in sub.columns and 'lon' not in sub.columns
+    hexes = 'hex_id' in sub.columns
     for r in sub.itertuples(index=False):
-        if grid:
+        if hexes:
+            key = (str(r.hex_id), round(float(r.lon), 5), round(float(r.lat), 5))
+        elif grid:
             key = (int(r.ix), int(r.iy))
         else:
             x, y = mercator(r.lon, r.lat)
@@ -162,9 +166,10 @@ def write_page_data(df, out_dir, munis=None, fishnet_ufs=None, demo=False, sourc
 
     for uf, cell_m in fishnet_ufs.items():
         cells = fishnet(df, uf, cell_m)
-        rows = [[ix, iy, per] for (ix, iy), per in sorted(cells.items())]
+        kind = 'hex' if 'hex_id' in df.columns else 'square'
+        rows = [list(k) + [per] for k, per in sorted(cells.items(), key=lambda kv: str(kv[0]))]
         (out / f'fishnet_{uf}.json').write_text(
-            json.dumps({'uf': uf, 'cell_m': cell_m, 'cells': rows}, separators=(',', ':'), default=int),
+            json.dumps({'uf': uf, 'cell_m': cell_m, 'kind': kind, 'cells': rows}, separators=(',', ':'), default=int),
             encoding='utf-8')
     return out
 
