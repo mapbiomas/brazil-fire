@@ -33,7 +33,7 @@ Each file is converted independently; a failure is reported and the others conti
 
 ## Google Colab (Earth Engine assets, one `.fgb` per year)
 
-`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year in a Cloud Storage bucket. Earth Engine assets cannot store `.fgb` files, so the output goes to a bucket. Set the asset folder, bucket and prefixes in the "Settings" cell; the account needs read access to the assets and write access to the bucket.
+`colab_assets_to_flatgeobuf.ipynb` converts a vector asset per year (e.g. `annual_burned-brazil_burned_area_1985` ... `2025`) into one `.fgb` per year, saved in your Google Drive. Earth Engine assets cannot store `.fgb` files, so the output is a Drive folder. No Cloud Storage bucket is needed: each asset is exported to a temporary shapefile in Drive, converted and deleted. Set the asset folder, project and Drive folders in the "Settings" cell; the account only needs read access to the assets.
 
 ## Notes
 
