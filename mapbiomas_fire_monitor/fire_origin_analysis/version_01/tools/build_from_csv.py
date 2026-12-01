@@ -57,7 +57,7 @@ def read(path):
     return df
 
 
-FISHNETS = {'PA': 5000.0, 'DF': 1000.0}   # cell size (m) per state
+FISHNETS = {'PA': 5000.0, 'DF': 5000.0}   # cell size (m) per state (5 km everywhere, Wallace 2026-12-01)
 
 
 def main(paths, out=HERE / 'app' / 'data', munis_csv=None, note=None, overlays=None):
