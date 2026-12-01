@@ -118,5 +118,15 @@
   "name_es": "Surinam",
   "status": "pilot",
   "monitor": ""
+ },
+ {
+  "country": "french_guiana",
+  "iso_n3": "254",
+  "iso_a2": "GF",
+  "name_pt": "Guiana Francesa",
+  "name_en": "French Guiana",
+  "name_es": "Guayana Francesa",
+  "status": "pilot",
+  "monitor": ""
  }
 ]
