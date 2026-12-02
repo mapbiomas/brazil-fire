@@ -23,33 +23,42 @@ def run_ui(cfg):
     import ipywidgets as w
     from IPython.display import clear_output, display
 
+    from . import theme
+
     try:
         cfg.last_month = gee.latest_hotspot_month(cfg)
     except Exception:
         pass  # keep the configured last month
     years = list(range(2019, cfg.last_month[0] + 1))
     months = [(f"{n} ({i + 1:02d})", i + 1) for i, n in enumerate(MONTH_NAMES)]
-    narrow = w.Layout(width="130px")
-    y0 = w.Dropdown(options=years, value=2019, description="De", layout=narrow)
-    m0 = w.Dropdown(options=months, value=1, layout=narrow)
-    y1 = w.Dropdown(options=years, value=2019, description="até", layout=narrow)
-    m1 = w.Dropdown(options=months, value=12, layout=narrow)
-    out = w.Output()
-    status_out = w.Output()
+    year_box, month_box = w.Layout(width="110px"), w.Layout(width="140px")
+    y0 = w.Dropdown(options=years, value=2019, layout=year_box)
+    m0 = w.Dropdown(options=months, value=1, layout=month_box)
+    y1 = w.Dropdown(options=years, value=2019, layout=year_box)
+    m1 = w.Dropdown(options=months, value=12, layout=month_box)
+    header = w.HTML()
+    status_html = w.HTML()
+    detail_out = w.Output()
+    out = w.Output(layout=w.Layout(max_height="320px", overflow="auto"))
+    out.add_class("fo-log")
 
     def current():
         return cfg.with_window(y0.value, m0.value, y1.value, m1.value)
 
     def show_status(_=None, detailed=False):
-        with status_out:
+        c = current()
+        header.value = theme.header_html("Trajetória e origem do fogo",
+                                         f"{c.start_year}-{c.start_month:02d} → {c.end_year}-{c.end_month:02d} · {len(c.months())} meses · último mês com focos {cfg.last_month[0]}-{cfg.last_month[1]:02d}")
+        try:
+            df = checks.status(c, detailed=detailed)
+            status_html.value = theme.matrix_html(df)
+        except Exception as e:
+            status_html.value = f"<div style='color:#a33b2b'>Não foi possível ler o status: {e}</div>"
+            df = None
+        with detail_out:
             clear_output(wait=True)
-            c = current()
-            n = len(c.months())
-            print(f"Período: {c.start_year}-{c.start_month:02d} a {c.end_year}-{c.end_month:02d} ({n} meses) · último mês com focos: {cfg.last_month[0]}-{cfg.last_month[1]:02d}")
-            try:
-                display(checks.status(c, detailed=detailed))
-            except Exception as e:
-                print(f"Não foi possível ler o status: {e}")
+            if detailed and df is not None:
+                display(df.drop(columns=[c for c in df.columns if c[0].isdigit() or c == "changed"], errors="ignore").set_index("month"))
 
     def run_step(button, fn, label):
         with out:
@@ -71,17 +80,23 @@ def run_ui(cfg):
     buttons = []
     rows = []
     for label, tip, account, why, fn in STEPS:
-        b = w.Button(description=label, tooltip=tip, layout=w.Layout(width="150px"), button_style="")
+        b = w.Button(description=label, tooltip=tip, layout=w.Layout(width="150px"))
         b.on_click(lambda btn, fn=fn, label=label: run_step(btn, fn, label))
         buttons.append(b)
         rows.append(w.HBox([b, w.HTML(f"<span style='color:#7a6c5c;font-size:13px'>{tip}</span>"
-                                      f"<span style='color:#a89a88;font-size:11.5px;margin-left:10px' title='{why}'>💡 {account}</span>")]))
+                                      f"<span style='color:#a89a88;font-size:11.5px;margin-left:10px' title='{why}'>💡 {account}</span>")],
+                           layout=w.Layout(align_items="center", gap="8px")))
     refresh = w.Button(description="Atualizar status", icon="refresh", layout=w.Layout(width="150px"))
     detail = w.Button(description="Status detalhado", tooltip="Lê os CSVs: focos, eventos, maior evento", layout=w.Layout(width="150px"))
     refresh.on_click(show_status)
     detail.on_click(lambda _: show_status(detailed=True))
     for d in (y0, m0, y1, m1):
         d.observe(lambda _: show_status(), names="value")
+    label = lambda t: w.HTML(f"<b style='color:#7a6c5c'>{t}</b>", layout=w.Layout(width="auto"))
+    period = w.HBox([label("De"), y0, m0, label("até"), y1, m1], layout=w.Layout(align_items="center", gap="8px", margin="4px 0 10px"))
 
-    display(w.VBox([w.HTML("<h3>Trajetória e origem do fogo</h3>"), w.HBox([y0, m0, y1, m1]), *rows, w.HBox([refresh, detail]), out, status_out]))
+    root = w.VBox([theme.style_widget(), header, period, *rows, w.HBox([refresh, detail], layout=w.Layout(gap="8px", margin="10px 0 6px")),
+                   out, status_html, detail_out])
+    root.add_class("fo-root")
+    display(root)
     show_status()
