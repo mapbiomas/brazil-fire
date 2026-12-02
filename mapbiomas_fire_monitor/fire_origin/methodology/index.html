@@ -141,6 +141,11 @@
   .sio div { border-top: 2px solid var(--line); padding-top: 8px; color: var(--muted); }
   .sio b { color: var(--ink); }
   @media (max-width: 760px) { .simple { flex-direction: column; } .sarrow { transform: rotate(90deg); } .sio { grid-template-columns: 1fr; } }
+  .defgrid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 28px; align-items: start; }
+  .defgrid h3 { margin: 16px 0 6px; }
+  .formula { font-family: var(--f-mono); font-size: 15px; background: var(--sunk); border-radius: 10px; padding: 10px 14px; display: inline-block; margin: 2px 0 10px; }
+  .rulebox { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  @media (max-width: 760px) { .defgrid { grid-template-columns: minmax(0, 1fr); } }
   /* fluxo em faixas */
   .flowwrap { overflow-x: auto; }
   #flowSvg { display: block; width: 100%; min-width: 860px; height: auto; }
@@ -256,7 +261,14 @@
     <!-- 2 · evento -->
     <section class="ch" id="c2">
       <div class="num">02</div><h2 data-i18n="c2h"></h2>
-      <div class="prose"><p data-i18n="c2p"></p><p class="hint" data-i18n="c2hint"></p></div>
+      <div class="defgrid">
+        <div class="prose"><p data-i18n="c2p"></p>
+          <h3 data-i18n="ruleH"></h3><p data-i18n="ruleP"></p>
+          <p class="formula">(d / 2,2 km)² + (Δt / 48 h)² ≤ 1</p>
+          <p class="hint" data-i18n="ruleHint"></p></div>
+        <div class="rulebox"><svg id="ruleSvg" viewBox="0 0 260 200" width="100%" role="img"></svg><div class="note" id="ruleNote"></div></div>
+      </div>
+      <p class="hint" data-i18n="c2hint"></p>
       <div class="fig fig-grid">
         <div>
           <canvas id="simMap" style="aspect-ratio: 20 / 12" role="img" data-i18n-aria="simAria"></canvas>
@@ -273,10 +285,6 @@
           <div class="stats"><div><b id="stE"></b><span data-i18n="stE"></span></div><div><b id="stF"></b><span data-i18n="stF"></span></div><div><b id="stN"></b><span data-i18n="stN"></span></div></div>
           <div class="note" id="nbNote"></div>
         </div>
-      </div>
-      <div class="fig fig-grid">
-        <div class="prose"><h3 style="margin-top:0" data-i18n="ruleH"></h3><p data-i18n="ruleP"></p><p class="hint" data-i18n="ruleHint"></p></div>
-        <div><svg id="ruleSvg" viewBox="0 0 260 200" width="100%" role="img"></svg><div class="note" id="ruleNote"></div></div>
       </div>
     </section>
 
@@ -524,7 +532,7 @@ pt: {
   dIn: "Entra", dOut: "Sai", dWhere: "Onde roda", dV2: "Na v1",
   c2h: "O que é um evento de fogo",
   c2p: "Um evento de fogo é um grupo de focos próximos no espaço e no tempo: até 2,2 km e 48 h entre um foco e o seguinte. Como a ligação passa de foco em foco, um evento pode se estender bem além disso. Focos isolados são descartados.",
-  c2hint: "Focos simulados num recorte de 20 × 12 km ao longo de 10 dias. Mexa nos limites e clique em um foco para ver os vizinhos dele.",
+  c2hint: "Simulador: focos fictícios num recorte de 20 × 12 km ao longo de 10 dias. Mude os limites e clique em um foco para ver os vizinhos dele.",
   simAria: "Mapa simulado de focos coloridos por evento",
   lanesH: "Linha do tempo dos eventos", lanesHint: "Cada linha é um evento; a última linha (cinza) são os focos descartados.",
   cDist: "Distância máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cClock: "Tempo",
@@ -533,12 +541,12 @@ pt: {
   nbNone: "Clique em um foco para ver os vizinhos.",
   nbMsg: "Foco em {t} h: {n} vizinho(s) a até {d} km e {h} h. {s}",
   nbCore: "Ele forma (ou estende) um evento.", nbNoise: "Não tem vizinhos suficientes: é descartado.", nbBorder: "Entra no evento pela vizinhança de outro foco.",
-  ruleH: "Quando dois focos são “vizinhos”?",
-  ruleP: "Pense em duas perguntas: “está perto?” e “foi quase na mesma hora?”. O algoritmo não responde uma de cada vez: ele junta as duas num único orçamento. Distância e tempo gastam do mesmo bolso: quanto mais longe está o outro foco, menos diferença de horário ainda cabe, e vice-versa. Por isso, dois focos a 2 km e 40 h um do outro não são vizinhos, mesmo com cada valor dentro do seu limite (2,2 km e 48 h): somados, estouram o orçamento.",
-  ruleHint: "No desenho, a área colorida é onde um foco vizinho pode estar. O retângulo tracejado mostra o que aconteceria se cada limite valesse sozinho.",
+  ruleH: "Critério de vizinhança",
+  ruleP: "No ST-DBSCAN, distância (d) e diferença de horário (Δt) entram na mesma conta. Dois focos são vizinhos quando a soma abaixo não passa de 1. O limite de distância é 0,02° (≈ 2,2 km) e o de tempo, 48 h; um par perto dos dois limites ao mesmo tempo passa de 1 e não é vizinho.",
+  ruleHint: "No gráfico, a área colorida é a vizinhança de um foco; o tracejado mostra os dois limites aplicados separadamente; o ponto é o par de exemplo. Os controles do simulador abaixo mudam os limites.",
   ruleAxX: "distância", ruleAxY: "tempo",
-  rulePair: "Exemplo: {d} km e {h} h → {a}. Cada valor está dentro do limite, mas juntos passam do orçamento.", yes: "vizinho", no: "não vizinho",
-  c3h: "Trajetória: em que ordem o fogo se espalhou",
+  rulePair: "Exemplo: {d} km e {h} h → ({d} / {D})² + ({h} / {H})² = {v} → {a}.", yes: "vizinho", no: "não vizinho",
+  c3h: "Trajetória de propagação: o caminho que o fogo percorreu",
   c3p: "Dentro de cada evento, cada foco recebe o tempo passado desde o primeiro foco do evento (Lapsetime, em horas). Dividindo pelo maior Lapsetime do evento, chega-se ao tempo relativo R, que vai de 0 (início) a 1 (fim). Assim, eventos curtos e longos ficam na mesma escala.",
   c3o: "R = 0 marca o ponto de origem. R ≤ 0,1 marca a zona de origem: os primeiros 10% da duração do evento.",
   trajAria: "Focos de um evento coloridos pelo tempo relativo R",
@@ -701,7 +709,7 @@ en: {
   dIn: "Input", dOut: "Output", dWhere: "Runs on", dV2: "In v1",
   c2h: "What is a fire event",
   c2p: "A fire event is a group of hotspots close in space and time: up to 2.2 km and 48 h from one hotspot to the next. Because the link passes from hotspot to hotspot, an event can stretch well beyond that. Isolated hotspots are discarded.",
-  c2hint: "Simulated hotspots in a 20 × 12 km window over 10 days. Move the limits and click a hotspot to see its neighbours.",
+  c2hint: "Simulator: made-up hotspots in a 20 × 12 km window over 10 days. Change the limits and click a hotspot to see its neighbours.",
   simAria: "Simulated map of hotspots coloured by event",
   lanesH: "Event timeline", lanesHint: "Each row is an event; the last (grey) row holds the discarded hotspots.",
   cDist: "Maximum distance", cTime: "Maximum time", cMin: "Minimum hotspots", cClock: "Time",
@@ -710,12 +718,12 @@ en: {
   nbNone: "Click a hotspot to see its neighbours.",
   nbMsg: "Hotspot at {t} h: {n} neighbour(s) within {d} km and {h} h. {s}",
   nbCore: "It forms (or extends) an event.", nbNoise: "Not enough neighbours: it is discarded.", nbBorder: "It joins the event through another hotspot's neighbourhood.",
-  ruleH: "When are two hotspots “neighbours”?",
-  ruleP: "Think of two questions: “is it close?” and “was it at about the same time?”. The algorithm does not answer them one at a time: it merges both into a single budget. Distance and time are spent from the same pocket: the farther the other hotspot is, the less time difference still fits, and vice versa. So two hotspots 2 km and 40 h apart are not neighbours, even though each value is within its own limit (2.2 km and 48 h): added together, they blow the budget.",
-  ruleHint: "In the drawing, the coloured area is where a neighbouring hotspot can be. The dashed rectangle shows what would happen if each limit applied on its own.",
+  ruleH: "Neighbourhood rule",
+  ruleP: "In ST-DBSCAN, distance (d) and time difference (Δt) enter the same measure. Two hotspots are neighbours when the sum below does not exceed 1. The distance limit is 0.02° (≈ 2.2 km) and the time limit 48 h; a pair close to both limits at once exceeds 1 and is not a neighbour pair.",
+  ruleHint: "In the chart, the coloured area is a hotspot's neighbourhood; the dashed line shows the two limits applied separately; the dot is the example pair. The simulator controls below change the limits.",
   ruleAxX: "distance", ruleAxY: "time",
-  rulePair: "Example: {d} km and {h} h → {a}. Each value is within its limit, but together they exceed the budget.", yes: "neighbours", no: "not neighbours",
-  c3h: "Trajectory: the order in which the fire spread",
+  rulePair: "Example: {d} km and {h} h → ({d} / {D})² + ({h} / {H})² = {v} → {a}.", yes: "neighbours", no: "not neighbours",
+  c3h: "Spread trajectory: the path the fire travelled",
   c3p: "Within each event, each hotspot gets the time elapsed since the event's first hotspot (Lapsetime, in hours). Dividing by the event's largest Lapsetime gives the relative time R, from 0 (start) to 1 (end), so short and long events share the same scale.",
   c3o: "R = 0 marks the origin point. R ≤ 0.1 marks the origin zone: the first 10% of the event's duration.",
   trajAria: "Hotspots of one event coloured by relative time R",
@@ -878,7 +886,7 @@ es: {
   dIn: "Entra", dOut: "Sale", dWhere: "Dónde se ejecuta", dV2: "En la v1",
   c2h: "Qué es un evento de fuego",
   c2p: "Un evento de fuego es un grupo de focos cercanos en el espacio y en el tiempo: hasta 2,2 km y 48 h entre un foco y el siguiente. Como la conexión pasa de foco en foco, un evento puede extenderse mucho más allá. Los focos aislados se descartan.",
-  c2hint: "Focos simulados en un recorte de 20 × 12 km durante 10 días. Mueve los límites y haz clic en un foco para ver sus vecinos.",
+  c2hint: "Simulador: focos ficticios en un recorte de 20 × 12 km durante 10 días. Cambia los límites y haz clic en un foco para ver sus vecinos.",
   simAria: "Mapa simulado de focos coloreados por evento",
   lanesH: "Línea de tiempo de los eventos", lanesHint: "Cada fila es un evento; la última fila (gris) son los focos descartados.",
   cDist: "Distancia máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cClock: "Tiempo",
@@ -887,12 +895,12 @@ es: {
   nbNone: "Haz clic en un foco para ver sus vecinos.",
   nbMsg: "Foco a las {t} h: {n} vecino(s) a no más de {d} km y {h} h. {s}",
   nbCore: "Forma (o extiende) un evento.", nbNoise: "No tiene vecinos suficientes: se descarta.", nbBorder: "Entra en el evento por la vecindad de otro foco.",
-  ruleH: "¿Cuándo dos focos son “vecinos”?",
-  ruleP: "Piensa en dos preguntas: “¿está cerca?” y “¿fue casi a la misma hora?”. El algoritmo no responde una por una: las junta en un único presupuesto. Distancia y tiempo gastan del mismo bolsillo: cuanto más lejos está el otro foco, menos diferencia de hora cabe, y viceversa. Por eso, dos focos a 2 km y 40 h uno del otro no son vecinos, aunque cada valor esté dentro de su límite (2,2 km y 48 h): sumados, superan el presupuesto.",
-  ruleHint: "En el dibujo, el área coloreada es donde puede estar un foco vecino. El rectángulo punteado muestra lo que pasaría si cada límite valiera por separado.",
+  ruleH: "Criterio de vecindad",
+  ruleP: "En el ST-DBSCAN, la distancia (d) y la diferencia de hora (Δt) entran en la misma cuenta. Dos focos son vecinos cuando la suma de abajo no supera 1. El límite de distancia es 0,02° (≈ 2,2 km) y el de tiempo, 48 h; un par cerca de los dos límites a la vez supera 1 y no es vecino.",
+  ruleHint: "En el gráfico, el área coloreada es la vecindad de un foco; la línea punteada muestra los dos límites aplicados por separado; el punto es el par de ejemplo. Los controles del simulador de abajo cambian los límites.",
   ruleAxX: "distancia", ruleAxY: "tiempo",
-  rulePair: "Ejemplo: {d} km y {h} h → {a}. Cada valor está dentro de su límite, pero juntos superan el presupuesto.", yes: "vecinos", no: "no vecinos",
-  c3h: "Trayectoria: en qué orden se propagó el fuego",
+  rulePair: "Ejemplo: {d} km y {h} h → ({d} / {D})² + ({h} / {H})² = {v} → {a}.", yes: "vecinos", no: "no vecinos",
+  c3h: "Trayectoria de propagación: el camino que recorrió el fuego",
   c3p: "Dentro de cada evento, cada foco recibe el tiempo transcurrido desde el primer foco del evento (Lapsetime, en horas). Al dividir por el mayor Lapsetime del evento se obtiene el tiempo relativo R, que va de 0 (inicio) a 1 (fin). Así, eventos cortos y largos quedan en la misma escala.",
   c3o: "R = 0 marca el punto de origen. R ≤ 0,1 marca la zona de origen: el primer 10% de la duración del evento.",
   trajAria: "Focos de un evento coloreados por el tiempo relativo R",
@@ -1118,7 +1126,8 @@ function drawRule() {
     <text x="${X0 + SW}" y="${Y0 + 16}" font-size="11" fill="${mut}" text-anchor="end">${T("ruleAxX")} →</text>
     <text x="${X0 + 4}" y="${Y0 - SH + 2}" font-size="11" fill="${mut}">↑ ${T("ruleAxY")}</text>
     <circle cx="${px}" cy="${py}" r="6" fill="${inV1 ? acc : "none"}" stroke="${ink}" stroke-width="2"/>`;
-  $("ruleNote").textContent = tpl(T("rulePair"), { d: fmtN(pd), h: ph, a: T(inV1 ? "yes" : "no") });
+  $("ruleNote").textContent = tpl(T("rulePair"), { d: fmtN(pd), h: ph, D: fmtN(S.dist, 1), H: S.time,
+    v: fmtN((pd / S.dist) ** 2 + (ph / S.time) ** 2, 2), a: T(inV1 ? "yes" : "no") });
 }
 function updateSimText() {
   $("vDist").textContent = fmtN(S.dist, 1) + " km"; $("vTime").textContent = S.time + " h"; $("vMin").textContent = S.minPts;
