@@ -19,7 +19,7 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 | P1 | Outputs in `_v2` folders/collections; step 0 creates the collections and copies the v1 DBSCAN CSVs of the 6 months before the window; step 2.1 reads the right folder; delete cell locked | No | ✅ done |
 | P2 | Progress and timing messages in step 2 | No | ✅ done |
 | P3 | Faster step 2: cluster-ID inheritance vectorized (no per-point loop), no GeoDataFrame | No (byte-identical CSVs on a synthetic test) | ✅ done |
-| P4 | Retroactive update only for events that continued into the month; rewrite only changed files; record changed months | Yes (fix) | pending |
+| P4 | Retroactive update only for events that continued into the month; rewrite only changed files; record changed months (`_meses_alterados.json`); step 2.0 compares with v1 | Yes (fix) | ✅ done |
 | P5 | Rebuild, in steps 3, 3.1 and 4, the months changed by the retroactive update (step 4 with ±3 months; skip months without burned area) | Yes (update) | pending |
 | P6 | Rasterization keeps the lowest relative time per pixel, so the origin pixel is not overwritten | Yes (fix) | pending |
 | P7 | Faster rasterization: only blocks with hotspots; larger CSV chunks | No | pending |
@@ -38,6 +38,7 @@ Step 1 writes to the same hotspot folder as v1 (`01_FOCOS_MENSAIS_ORIGINAL`), wh
 ## 🕒 Version history
 
 - **2026-12-01** – version_02 created from version_01 v1.0.2 with P1, P2 and P3.
+- **2026-12-01** – P4. Synthetic 8-month test: v1 left 305 hotspots in 9 events with a wrong `Lapsetime` (events that started before the 6-month window were recalculated with only part of their hotspots); v2 had none.
 
 ## 📚 Data sources
 
