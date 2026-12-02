@@ -379,6 +379,7 @@
    ===================================================================== */
 const I18N = {
 pt: {
+  p10: "Nomes de pastas e arquivos em inglês, por etapa (01_hotspots, 02_events, 03_trajectory_raster); banda fire_relative_time", p11: "Etapa 2.1 mantida: refaz os meses alterados e espera a ingestão", p12: "Busca da trajetória primeiro para trás (M, M-1, M-2, M-3) e só depois para frente", p13: "Código em pacote no GitHub e notebook em formato de interface; a Etapa 4 avisa quando termina", p14: "Tempo em minutos, se os focos tiverem precisão de minuto",
   dIO: "Lê e grava", io_p2: "Lê o CSV de focos do mês e o CSV agrupado do mês anterior; grava o CSV agrupado do mês e regrava meses anteriores (retroativa).", io_p3: "Lê o CSV agrupado; monta o raster no disco do Colab (temporário) e envia o GeoTIFF ao bucket.",
   b5u: "Localizar a ignição provável.",
   b5h: "1 onde R = 0.",
@@ -424,7 +425,7 @@ pt: {
   "fMax": "maior Lapsetime = 60 h",
   "fR": "R = 18 ÷ 60 = 0,3",
   "c8h": "Bastidores: armazenamento e gargalos",
-  "c8p": "Para quem desenvolve o produto: onde cada etapa grava e lê, e onde o fluxo pode ser simplificado. A v2 usa os mesmos caminhos com o sufixo _v2.",
+  "c8p": "Para quem desenvolve o produto: onde cada etapa grava e lê, e onde o fluxo pode ser simplificado. Os caminhos abaixo são os da v2 (pasta fire_origin/v2 no bucket e fire_origin_v2 no GEE); a v1 usa nomes antigos (por exemplo, 02_st-dbscan-output_v1).",
   "c8sum": "Abrir os detalhes técnicos",
   "c8stH": "Onde cada coisa é salva",
   "sth1": "Item",
@@ -519,7 +520,7 @@ pt: {
   gridMsg: "Pixels com mais de um foco: {n}. Ponto de origem (R = 0) no raster: {o}.", kept: "preservado ✔", lost: "perdido ✘",
   c5hint: "Mesmo evento do capítulo 3, em pixels de 0,001°. O fogo costuma continuar queimando perto de onde começou, e esses focos posteriores podem cair no pixel da origem.",
   c6h: "Produto final: trajetória dentro da cicatriz",
-  c6p: "Cada mês tem a sua cicatriz de área queimada, mapeada pelo Monitor do Fogo. Para dizer em que ordem cada pixel queimou, o produto busca a trajetória nos rasters de focos. Como o fogo que deixou a cicatriz de outubro pode ter sido detectado em setembro ou em novembro (data do foco e data da imagem nem sempre coincidem), a busca vai até 3 meses antes e depois. Pixel queimado sem nenhuma trajetória recebe R = 2. Zona e ponto de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
+  c6p: "Cada mês tem a sua cicatriz de área queimada, mapeada pelo Monitor do Fogo. Para dizer em que ordem cada pixel queimou, o produto busca a trajetória nos rasters de focos. Como os focos vêm antes da cicatriz, a busca começa no próprio mês e vai para trás (M, M-1, M-2, M-3); só onde ainda não há trajetória, olha para frente (M+1, M+2, M+3). Assim, quase todo o produto de um mês fica pronto quando o mês fecha. Pixel queimado sem nenhuma trajetória recebe R = 2. Zona e ponto de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
   c6chips: "Rasters disponíveis (clique para ligar ou desligar um mês):",
   compAria: "Cicatriz de área queimada preenchida pela trajetória de cada mês",
   lgFallback: "sem trajetória (R = 2)", lgOut: "fora da cicatriz",
@@ -534,7 +535,7 @@ pt: {
   c7h: "Da v1 para a v2",
   c7p: "A v1 é a versão em produção. A v2 recebe as melhorias passo a passo, grava tudo em pastas e coleções separadas (_v2) e é comparada com a v1 em setembro a novembro de 2026.",
   pth1: "Passo", pth2: "O que muda", pth3: "Muda o resultado?", pth4: "Situação",
-  done: "feito", pending: "em validação",
+  done: "feito", pending: "pendente",
   r_no: "não", r_same: "não (idêntico)", r_fix: "sim (corrige)", r_upd: "sim (atualiza)", r_fmt: "pouco (formato)", r_method: "sim (método)",
   p1: "Saídas separadas em _v2; a Etapa 2.1 lê a pasta certa; exclusão da coleção protegida",
   p2: "Mensagens de andamento e tempo na Etapa 2",
@@ -550,6 +551,7 @@ pt: {
   themeD: "Tema escuro", themeL: "Tema claro"
 },
 en: {
+  p10: "Folder and file names in English, by step (01_hotspots, 02_events, 03_trajectory_raster); band fire_relative_time", p11: "Step 2.1 kept: rebuilds changed months and waits for the ingestion", p12: "Trajectory search goes backwards first (M, M-1, M-2, M-3), then forwards", p13: "Code as a GitHub package and a notebook in interface format; step 4 reports when it finishes", p14: "Time in minutes, if hotspots have minute precision",
   dIO: "Reads and writes", io_p2: "Reads the month's hotspot CSV and the previous month's clustered CSV; writes the month's clustered CSV and rewrites previous months (retroactive update).", io_p3: "Reads the clustered CSV; builds the raster on the Colab disk (temporary) and uploads the GeoTIFF to the bucket.",
   b5u: "Locate the likely ignition.",
   b5h: "1 where R = 0.",
@@ -595,7 +597,7 @@ en: {
   "fMax": "largest Lapsetime = 60 h",
   "fR": "R = 18 ÷ 60 = 0.3",
   "c8h": "Behind the scenes: storage and bottlenecks",
-  "c8p": "For the people who develop the product: where each step writes and reads, and where the workflow could be simpler. v2 uses the same paths with the _v2 suffix.",
+  "c8p": "For the people who develop the product: where each step writes and reads, and where the workflow could be simpler. The paths below are v2's (fire_origin/v2 in the bucket and fire_origin_v2 in GEE); v1 uses older names (for example 02_st-dbscan-output_v1).",
   "c8sum": "Open the technical details",
   "c8stH": "Where each thing is stored",
   "sth1": "Item",
@@ -690,7 +692,7 @@ en: {
   gridMsg: "Pixels with more than one hotspot: {n}. Origin point (R = 0) in the raster: {o}.", kept: "kept ✔", lost: "lost ✘",
   c5hint: "Same event as in chapter 3, in 0.001° pixels. Fire often keeps burning near where it started, and those later hotspots can fall in the origin pixel.",
   c6h: "Final product: trajectory inside the scar",
-  c6p: "Each month has its own burned-area scar, mapped by the Fire Monitor. To tell in which order each pixel burned, the product looks for the trajectory in the hotspot rasters. Since the fire that left October's scar may have been detected in September or November (hotspot date and image date do not always match), the search goes up to 3 months before and after. A burned pixel with no trajectory gets R = 2. Origin zone and point are computed at the end, from this consolidated trajectory, at 30 m.",
+  c6p: "Each month has its own burned-area scar, mapped by the Fire Monitor. To tell in which order each pixel burned, the product looks for the trajectory in the hotspot rasters. Since hotspots come before the scar, the search starts at the scar's own month and goes backwards (M, M-1, M-2, M-3); only where there is still no trajectory does it look forward (M+1, M+2, M+3). So almost all of a month's product is ready when the month closes. A burned pixel with no trajectory gets R = 2. Origin zone and point are computed at the end, from this consolidated trajectory, at 30 m.",
   c6chips: "Available rasters (click to switch a month on or off):",
   compAria: "Burned-area scar filled by each month's trajectory",
   lgFallback: "no trajectory (R = 2)", lgOut: "outside the scar",
@@ -705,7 +707,7 @@ en: {
   c7h: "From v1 to v2",
   c7p: "v1 is the production version. v2 receives the improvements step by step, writes everything to separate folders and collections (_v2) and is compared with v1 on September to November 2026.",
   pth1: "Step", pth2: "What changes", pth3: "Changes the result?", pth4: "Status",
-  done: "done", pending: "under validation",
+  done: "done", pending: "pending",
   r_no: "no", r_same: "no (identical)", r_fix: "yes (fix)", r_upd: "yes (update)", r_fmt: "slightly (format)", r_method: "yes (method)",
   p1: "Separate _v2 outputs; step 2.1 reads the right folder; collection deletion locked",
   p2: "Progress and timing messages in step 2",
@@ -721,6 +723,7 @@ en: {
   themeD: "Dark theme", themeL: "Light theme"
 },
 es: {
+  p10: "Nombres de carpetas y archivos en inglés, por etapa (01_hotspots, 02_events, 03_trajectory_raster); banda fire_relative_time", p11: "Etapa 2.1 se mantiene: rehace los meses modificados y espera la ingesta", p12: "La búsqueda de la trayectoria va primero hacia atrás (M, M-1, M-2, M-3) y después hacia adelante", p13: "Código en paquete en GitHub y notebook en formato de interfaz; la etapa 4 avisa cuando termina", p14: "Tiempo en minutos, si los focos tienen precisión de minuto",
   dIO: "Lee y escribe", io_p2: "Lee el CSV de focos del mes y el CSV agrupado del mes anterior; escribe el CSV agrupado del mes y reescribe meses anteriores (retroactiva).", io_p3: "Lee el CSV agrupado; arma el ráster en el disco de Colab (temporal) y sube el GeoTIFF al bucket.",
   b5u: "Localizar la ignición probable.",
   b5h: "1 donde R = 0.",
@@ -766,7 +769,7 @@ es: {
   "fMax": "mayor Lapsetime = 60 h",
   "fR": "R = 18 ÷ 60 = 0,3",
   "c8h": "Detrás de escena: almacenamiento y cuellos de botella",
-  "c8p": "Para quienes desarrollan el producto: dónde escribe y lee cada etapa, y dónde el flujo podría simplificarse. La v2 usa las mismas rutas con el sufijo _v2.",
+  "c8p": "Para quienes desarrollan el producto: dónde escribe y lee cada etapa, y dónde el flujo podría simplificarse. Las rutas de abajo son las de la v2 (fire_origin/v2 en el bucket y fire_origin_v2 en GEE); la v1 usa nombres antiguos (por ejemplo, 02_st-dbscan-output_v1).",
   "c8sum": "Abrir los detalles técnicos",
   "c8stH": "Dónde se guarda cada cosa",
   "sth1": "Elemento",
@@ -861,7 +864,7 @@ es: {
   gridMsg: "Píxeles con más de un foco: {n}. Punto de origen (R = 0) en el ráster: {o}.", kept: "conservado ✔", lost: "perdido ✘",
   c5hint: "El mismo evento del capítulo 3, en píxeles de 0,001°. El fuego suele seguir ardiendo cerca de donde empezó, y esos focos posteriores pueden caer en el píxel del origen.",
   c6h: "Producto final: trayectoria dentro de la cicatriz",
-  c6p: "Cada mes tiene su cicatriz de área quemada, mapeada por el Monitor del Fuego. Para saber en qué orden se quemó cada píxel, el producto busca la trayectoria en los rásteres de focos. Como el fuego que dejó la cicatriz de octubre pudo detectarse en septiembre o en noviembre (la fecha del foco y la de la imagen no siempre coinciden), la búsqueda llega hasta 3 meses antes y después. Un píxel quemado sin trayectoria recibe R = 2. La zona y el punto de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
+  c6p: "Cada mes tiene su cicatriz de área quemada, mapeada por el Monitor del Fuego. Para saber en qué orden se quemó cada píxel, el producto busca la trayectoria en los rásteres de focos. Como los focos vienen antes que la cicatriz, la búsqueda empieza en el propio mes y va hacia atrás (M, M-1, M-2, M-3); solo donde aún no hay trayectoria, mira hacia adelante (M+1, M+2, M+3). Así, casi todo el producto de un mes queda listo cuando el mes cierra. Un píxel quemado sin trayectoria recibe R = 2. La zona y el punto de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
   c6chips: "Rásteres disponibles (haz clic para activar o desactivar un mes):",
   compAria: "Cicatriz de área quemada rellenada con la trayectoria de cada mes",
   lgFallback: "sin trayectoria (R = 2)", lgOut: "fuera de la cicatriz",
@@ -876,7 +879,7 @@ es: {
   c7h: "De la v1 a la v2",
   c7p: "La v1 es la versión en producción. La v2 recibe las mejoras paso a paso, guarda todo en carpetas y colecciones separadas (_v2) y se compara con la v1 de septiembre a noviembre de 2026.",
   pth1: "Paso", pth2: "Qué cambia", pth3: "¿Cambia el resultado?", pth4: "Estado",
-  done: "hecho", pending: "en validación",
+  done: "hecho", pending: "pendiente",
   r_no: "no", r_same: "no (idéntico)", r_fix: "sí (corrige)", r_upd: "sí (actualiza)", r_fmt: "poco (formato)", r_method: "sí (método)",
   p1: "Salidas separadas en _v2; la etapa 2.1 lee la carpeta correcta; borrado de la colección protegido",
   p2: "Mensajes de avance y tiempo en la etapa 2",
@@ -894,10 +897,11 @@ es: {
 
 const STEPS = [
   ["P1", "p1", "r_no", 1], ["P2", "p2", "r_no", 1], ["P3", "p3", "r_same", 1], ["P4", "p4", "r_fix", 1], ["P5", "p5", "r_upd", 1],
-  ["P6", "p6", "r_fix", 1], ["P7", "p7", "r_same", 1], ["P8", "p8", "r_fmt", 1]
+  ["P6", "p6", "r_fix", 1], ["P7", "p7", "r_same", 1], ["P8", "p8", "r_fmt", 1],
+  ["P9", "p10", "r_no", 1], ["P10", "p11", "r_no", 1], ["P11", "p12", "r_method", 1], ["P12", "p13", "r_no", 0], ["P13", "p14", "r_no", 0]
 ];
 const BANDS = [
-  ["fire_relative_propagation_lapestime", "b1", "b1v", "Float32"], ["fire_cluster_id", "b2", "b2v", "Int32"],
+  ["fire_relative_time", "b1", "b1v", "Float32"], ["fire_cluster_id", "b2", "b2v", "Int32"],
   ["fire_time_start", "b3", "b3v", "Float64"], ["fire_origin_zone", "b4", "b4v", "UInt8"], ["fire_origin_point", "b5", "b5v", "UInt8"]
 ];
 const LOGOS = { pt: "Monitor_PT.png", en: "Monitor_EN.png", es: "Monitor_ES.png" };
@@ -1267,7 +1271,7 @@ $("stepSeg").addEventListener("click", e => { const b = e.target.closest("button
 $("collSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.coll = b.dataset.c; drawGrid(); });
 
 /* ---------- capítulo 6: produto final ---------- */
-const OFFS = [0, -1, 1, -2, 2, -3, 3];
+const OFFS = [0, -1, -2, -3, 1, 2, 3];
 // cor pela prioridade: 1º (o próprio mês) mais escuro, 7º mais claro
 const OCOL = ["#0b4f6c", "#1f6f8b", "#3a8fa8", "#5eaac0", "#86c3d4", "#b0d9e4", "#d5ecf2"];
 const MES = { pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] };
@@ -1339,16 +1343,16 @@ const ARROWS = [
 ];
 const PATHS = {
   d0: "projects/mapbiomas-fire-485203/assets/DATABASE/monthly-focus-sul-america/focus_AAAA-MM",
-  d1: "gs://mapbiomas-fire/monitor/product_fire_origin/01_FOCOS_MENSAIS_ORIGINAL/focos_AAAA_MM.csv",
-  d2: "gs://mapbiomas-fire/monitor/product_fire_origin/02_st-dbscan-output_v1/DBSCAN_AAAA_MM.csv",
-  js: "gs://mapbiomas-fire/monitor/product_fire_origin/02_st-dbscan-output_v2/_meses_alterados.json",
-  d3: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/focos-st-dbscan-output/DBSCAN_AAAA_MM",
+  d1: "gs://mapbiomas-fire/monitor/fire_origin/v2/01_hotspots/hotspots_AAAA_MM.csv",
+  d2: "gs://mapbiomas-fire/monitor/fire_origin/v2/02_events/events_AAAA_MM.csv",
+  js: "gs://mapbiomas-fire/monitor/fire_origin/v2/02_events/_changed_months.json",
+  d3: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v2/events/events_AAAA_MM",
   tmp: "/content/focos_processamento/",
-  d4: "gs://mapbiomas-fire/monitor/product_fire_origin/03_STFireOrigins-output_v1/STFIreOrigins_AAAA_MM.tif",
-  d5: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/st_fire_origins_raster30m_v1/AAAA_MM",
+  d4: "gs://mapbiomas-fire/monitor/fire_origin/v2/03_trajectory_raster/trajectory_AAAA_MM.tif",
+  d5: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v2/trajectory_raster/AAAA_MM",
   d6: "projects/mapbiomas-public/assets/brazil/fire/monitor/mapbiomas_fire_monthly_burned_v1/brazil-AAAA-M",
   bio: "projects/ee-ipam/assets/IBGE/IBGE_Biomas",
-  d7: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_monitor_trajetory_v1/AAAA_MM"
+  d7: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v2/fire_origin/AAAA_MM"
 };
 const tri = (pt, en, es) => ({ pt, en, es });
 // linhas da tabela de armazenamento: [id do caminho, onde, item, formato, quem grava, quem lê]
@@ -1357,7 +1361,7 @@ const STORE = [
   ["d1", "gcs", tri("CSV de focos", "Hotspot CSV", "CSV de focos"), "CSV", tri("Etapa 1 (tarefa GEE)", "Step 1 (GEE task)", "Etapa 1 (tarea GEE)"), tri("Etapa 2", "Step 2", "Etapa 2")],
   ["d2", "gcs", tri("CSV agrupado", "Clustered CSV", "CSV agrupado"), "CSV", tri("Etapa 2 + retroativa", "Step 2 + retroactive", "Etapa 2 + retroactiva"), tri("Etapas 2, 2.1, 3", "Steps 2, 2.1, 3", "Etapas 2, 2.1, 3")],
   ["js", "gcs", tri("Meses alterados (só v2)", "Changed months (v2 only)", "Meses modificados (solo v2)"), "JSON", tri("Etapa 2", "Step 2", "Etapa 2"), tri("Etapas 3, 3.1, 4", "Steps 3, 3.1, 4", "Etapas 3, 3.1, 4")],
-  ["d3", "gee", tri("Tabela de focos agrupados", "Clustered hotspot table", "Tabla de focos agrupados"), tri("tabela GEE", "GEE table", "tabla GEE"), tri("Etapa 2.1 (ingestão)", "Step 2.1 (ingestion)", "Etapa 2.1 (ingesta)"), tri("ninguém", "nobody", "nadie")],
+  ["d3", "gee", tri("Tabela de focos agrupados", "Clustered hotspot table", "Tabla de focos agrupados"), tri("tabela GEE", "GEE table", "tabla GEE"), tri("Etapa 2.1 (ingestão)", "Step 2.1 (ingestion)", "Etapa 2.1 (ingesta)"), tri("usuários (análises no GEE)", "users (analysis in GEE)", "usuarios (análisis en GEE)")],
   ["tmp", "colab", tri("Raster intermediário (temporário)", "Intermediate raster (temporary)", "Ráster intermedio (temporal)"), "GeoTIFF", tri("Etapa 3", "Step 3", "Etapa 3"), tri("Etapa 3 (apagado depois)", "Step 3 (then deleted)", "Etapa 3 (luego se borra)")],
   ["d4", "gcs", tri("GeoTIFF da trajetória", "Trajectory GeoTIFF", "GeoTIFF de la trayectoria"), tri("GeoTIFF 0,001°, 3 bandas Float64", "GeoTIFF 0.001°, 3 Float64 bands", "GeoTIFF 0,001°, 3 bandas Float64"), tri("Etapa 3", "Step 3", "Etapa 3"), tri("Etapa 3.1", "Step 3.1", "Etapa 3.1")],
   ["d5", "gee", tri("Raster de trajetória", "Trajectory raster", "Ráster de trayectoria"), tri("imagem GEE (coleção)", "GEE image (collection)", "imagen GEE (colección)"), tri("Etapa 3.1 (ingestão)", "Step 3.1 (ingestion)", "Etapa 3.1 (ingesta)"), tri("Etapa 4", "Step 4", "Etapa 4")],
@@ -1367,38 +1371,38 @@ const STORE = [
 ];
 // gargalos: número, onde aparece no esquema, situação, textos
 const BN = [
-  { at: ["a:d0>d1", "a:d4>d5"], st: "prop",
+  { at: ["a:d0>d1", "a:d4>d5"], st: "part",
     t: tri("Idas e voltas entre sistemas", "Round trips between systems", "Idas y vueltas entre sistemas"),
     d: tri("Os focos saem do GEE para o bucket (1), passam pelo Colab (2), voltam ao bucket, viram raster no Colab (3), voltam ao bucket e só então entram de novo no GEE (3.1). Cada passagem é uma tarefa com fila e espera.",
            "Hotspots leave GEE for the bucket (1), go through Colab (2), back to the bucket, become a raster in Colab (3), back to the bucket again and only then re-enter GEE (3.1). Every hop is a task with a queue and a wait.",
            "Los focos salen de GEE al bucket (1), pasan por Colab (2), vuelven al bucket, se convierten en ráster en Colab (3), vuelven al bucket y solo entonces entran de nuevo en GEE (3.1). Cada paso es una tarea con cola y espera."),
-    i: tri("Rasterizar direto no GEE a partir da tabela da Etapa 2.1 (pintar os focos e preencher pela distância), eliminando o GeoTIFF e a Etapa 3.1.",
-           "Rasterize directly in GEE from the step 2.1 table (paint the hotspots and fill by distance), removing the GeoTIFF and step 3.1.",
-           "Rasterizar directamente en GEE a partir de la tabla de la etapa 2.1 (pintar los focos y rellenar por distancia), eliminando el GeoTIFF y la etapa 3.1.") },
+    i: tri("Decisão do projeto: tudo continua no Colab. As esperas automáticas tiram o trabalho manual de acompanhar cada tarefa.",
+           "Project decision: everything stays in Colab. Automatic waits remove the manual work of watching each task.",
+           "Decisión del proyecto: todo sigue en Colab. Las esperas automáticas quitan el trabajo manual de seguir cada tarea.") },
   { at: ["p3"], st: "part",
     t: tri("Rasterização é a etapa mais pesada do Colab", "Rasterization is the heaviest Colab step", "La rasterización es la etapa más pesada de Colab"),
     d: tri("Na v1, o raster de 0,001° cobre a extensão de todos os focos da América do Sul (dezenas de milhares de pixels de lado, 3 bandas em Float64) e é lido e gravado bloco a bloco, inclusive onde não há focos.",
            "In v1 the 0.001° raster covers the extent of every South American hotspot (tens of thousands of pixels per side, 3 Float64 bands) and is read and written block by block, even where there are no hotspots.",
            "En la v1, el ráster de 0,001° cubre la extensión de todos los focos de América del Sur (decenas de miles de píxeles por lado, 3 bandas Float64) y se lee y escribe bloque por bloque, incluso donde no hay focos."),
-    i: tri("v2: só os blocos com focos. Próximo passo: tempo em horas (Int32) e R em Float32 no GeoTIFF, para não precisar de Float64.",
-           "v2: only blocks with hotspots. Next: time in hours (Int32) and R as Float32 in the GeoTIFF, so Float64 is not needed.",
-           "v2: solo los bloques con focos. Próximo paso: tiempo en horas (Int32) y R en Float32 en el GeoTIFF, para no necesitar Float64.") },
-  { at: ["loop"], st: "part",
+    i: tri("v2: só os blocos com focos, em toda a América do Sul. Próximo passo: tempo em minutos (se os focos tiverem precisão de minuto) e R em Float32 no GeoTIFF, para não precisar de Float64.",
+           "v2: only blocks with hotspots, across all of South America. Next: time in minutes (if hotspots have minute precision) and R as Float32 in the GeoTIFF, so Float64 is not needed.",
+           "v2: solo los bloques con focos, en toda América del Sur. Próximo paso: tiempo en minutos (si los focos tienen precisión de minuto) y R en Float32 en el GeoTIFF, para no necesitar Float64.") },
+  { at: ["loop"], st: "done",
     t: tri("A retroativa regrava muitos arquivos", "The retroactive update rewrites many files", "La retroactiva reescribe muchos archivos"),
     d: tri("Na v1, cada mês relê e regrava até 7 CSVs e recalcula eventos que não mudaram, alguns com valor errado.",
            "In v1 every month re-reads and rewrites up to 7 CSVs and recalculates events that did not change, some with a wrong value.",
            "En la v1, cada mes relee y reescribe hasta 7 CSV y recalcula eventos que no cambiaron, algunos con un valor erróneo."),
-    i: tri("v2: só os eventos que continuaram e só os arquivos que mudaram. Próximo: Parquet no lugar de CSV entre as Etapas 2 e 3 (arquivos menores e tipos preservados).",
-           "v2: only events that continued and only files that changed. Next: Parquet instead of CSV between steps 2 and 3 (smaller files, types preserved).",
-           "v2: solo los eventos que continuaron y solo los archivos que cambiaron. Próximo: Parquet en lugar de CSV entre las etapas 2 y 3 (archivos menores y tipos preservados).") },
-  { at: ["d3"], st: "prop",
-    t: tri("A Etapa 2.1 não é usada", "Step 2.1 is not used", "La etapa 2.1 no se usa"),
-    d: tri("A tabela no GEE não é lida por nenhuma etapa: só gera tarefas e ocupa espaço.",
-           "No step reads the GEE table: it only creates tasks and takes up space.",
-           "Ninguna etapa lee la tabla en GEE: solo genera tareas y ocupa espacio."),
-    i: tri("Tirar do fluxo, ou usá-la como base da rasterização no GEE (gargalo 1).",
-           "Drop it from the workflow, or use it as the base for rasterizing in GEE (bottleneck 1).",
-           "Sacarla del flujo, o usarla como base de la rasterización en GEE (cuello de botella 1).") },
+    i: tri("v2: só os eventos que continuaram e só os arquivos que mudaram. O CSV continua entre as etapas (a Etapa 2.1 precisa dele).",
+           "v2: only events that continued and only files that changed. CSV stays between steps (step 2.1 needs it).",
+           "v2: solo los eventos que continuaron y solo los archivos que cambiaron. El CSV se mantiene entre las etapas (la etapa 2.1 lo necesita).") },
+  { at: ["d3"], st: "done",
+    t: tri("A Etapa 2.1 não alimenta as etapas seguintes", "Step 2.1 does not feed the later steps", "La etapa 2.1 no alimenta las etapas siguientes"),
+    d: tri("A tabela de focos agrupados no GEE é um produto à parte (consulta e análise no GEE), mas nenhuma etapa seguinte a lê. Na v1, além disso, ela procurava os CSVs na pasta errada.",
+           "The clustered-hotspot table in GEE is a product of its own (query and analysis in GEE), but no later step reads it. In v1 it also looked for the CSVs in the wrong folder.",
+           "La tabla de focos agrupados en GEE es un producto aparte (consulta y análisis en GEE), pero ninguna etapa posterior la lee. En la v1, además, buscaba los CSV en la carpeta equivocada."),
+    i: tri("Mantida por decisão do projeto. v2: lê a pasta certa, refaz os meses alterados e espera a ingestão terminar.",
+           "Kept by project decision. v2: reads the right folder, rebuilds changed months and waits for the ingestion.",
+           "Se mantiene por decisión del proyecto. v2: lee la carpeta correcta, rehace los meses modificados y espera que termine la ingesta.") },
   { at: ["a:d5>d7"], st: "part",
     t: tri("Esperas entre tarefas do GEE", "Waiting between GEE tasks", "Esperas entre tareas de GEE"),
     d: tri("As Etapas 1, 2.1, 3.1 e 4 só enviam tarefas. Na v1 era preciso acompanhar no Task Manager antes de seguir.",
@@ -1412,9 +1416,9 @@ const BN = [
     d: tri("Um mês alterado pela retroativa muda o próprio raster e o produto final de até 3 meses antes e depois. No GEE, cada imagem precisa ser apagada e exportada de novo.",
            "A month changed by the retroactive update changes its own raster and the final product of up to 3 months before and after. In GEE each image must be deleted and exported again.",
            "Un mes modificado por la retroactiva cambia su propio ráster y el producto final de hasta 3 meses antes y después. En GEE, cada imagen debe borrarse y exportarse de nuevo."),
-    i: tri("v2 automatiza. Alternativa: consolidar sob demanda (script do GEE lendo os rasters) e exportar só os meses já fechados.",
-           "v2 automates it. Alternative: consolidate on demand (a GEE script reading the rasters) and export only months that are final.",
-           "La v2 lo automatiza. Alternativa: consolidar bajo demanda (script de GEE que lee los rásteres) y exportar solo los meses cerrados.") },
+    i: tri("v2 automatiza e olha primeiro para trás: só os pixels sem trajetória anterior dependem dos meses seguintes.",
+           "v2 automates it and searches backwards first: only pixels with no earlier trajectory depend on the following months.",
+           "La v2 lo automatiza y busca primero hacia atrás: solo los píxeles sin trayectoria anterior dependen de los meses siguientes.") },
   { at: ["d4"], st: "prop",
     t: tri("Duas resoluções", "Two resolutions", "Dos resoluciones"),
     d: tri("A trajetória é calculada a ~110 m (0,001°) e o produto é exportado a 30 m: o detalhe abaixo de ~110 m vem da cicatriz, não da trajetória.",

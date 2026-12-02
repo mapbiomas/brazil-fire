@@ -26,6 +26,11 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 | P6 | Rasterization keeps the lowest relative time per pixel, so the origin pixel is not overwritten | Yes (fix) | ✅ done |
 | P7 | Faster rasterization: only blocks with hotspots; larger CSV chunks | No | ✅ done |
 | P8 | Step 4: smaller band types, month checks in Python, pyramid policy that does not mix the fallback value 2 (time band stays in milliseconds) | Slightly (format) | ✅ done |
+| P9 | Folder/file names in English by step (`01_hotspots`, `02_events`, `03_trajectory_raster`); band `fire_relative_time` | No | ✅ done |
+| P10 | Step 2.1 kept: rebuilds changed months and waits for the ingestion | No | ✅ done |
+| P11 | Trajectory search goes backwards first (M, M-1, M-2, M-3), then forwards | Yes (method) | ✅ done |
+| P12 | Code as a package in `src/` and a notebook in interface format (like `version_05`); step 4 reports when it finishes | No | pending |
+| P13 | Time in minutes, if the hotspots have minute precision | No | pending |
 
 ## ▶️ How to run
 
@@ -51,3 +56,4 @@ The `_v2` GEE folder and collections (`focos-st-dbscan-output_v2`, `st_fire_orig
 ## 📚 Data sources
 
 Same as [`version_01`](../version_01/README.md#-data-sources).
+- **2026-12-02** – P9–P11: English names (`gs://mapbiomas-fire/monitor/fire_origin/v2/{01_hotspots,02_events,03_trajectory_raster}`, GEE `fire_origin_v2/{events,trajectory_raster,fire_origin}`), `_changed_months.json`, band `fire_relative_time`; step 2.1 rebuilds changed months and waits; trajectory search backwards first. The GEE folder and collections are created automatically by the helper cell. Hotspots must be exported again to the new folder (step 1).
