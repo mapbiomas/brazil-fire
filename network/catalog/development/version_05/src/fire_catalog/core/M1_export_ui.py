@@ -17,7 +17,7 @@ from M_lang import L as Lang
 from M_theme import TOKENS, campaign_label, module_header_html
 
 OK_INK, WARN_INK, MUTED_INK = TOKENS['green-ink'], TOKENS['warn'], TOKENS['muted']
-from M_mosaics import methods_for
+from M_mosaics import method_label, methods_for
 from M1_update_manifest import (
     add_pending_item, find_item, load_manifest, mark_item_complete,
     pending_item, save_manifest, set_item_status,
@@ -429,7 +429,8 @@ class ExportDispatcherUI(PipelineStepUI):
                 
                 method_tabs.children = method_children
                 for k, m in enumerate(methods):
-                    method_tabs.set_title(k, m.upper())
+                    # campaign order = priority: the first registered mosaic opens first
+                    method_tabs.set_title(k, f"{k + 1} · {method_label(m)}")
                 
                 method_tabs.observe(lambda change, si=i, pi=j: self._on_method_change(change, si, pi), names='selected_index')
                 period_children.append(method_tabs)

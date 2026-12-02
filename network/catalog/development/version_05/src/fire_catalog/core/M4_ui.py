@@ -9,6 +9,12 @@ from M_cache import CacheManager, _get_fs
 from M_ui_components import PipelineStepUI, cell_log, make_spinner, Layout, make_empty_state, make_select_all_none, make_search_box, make_sync_button
 from M_lang import L as Lang
 
+
+def _campaign_bands(key):
+    """Bands fixed by the campaign registry (export_bands / model_bands), if set."""
+    import M0_auth_config
+    return list((M0_auth_config.CONFIG or {}).get(key) or ())
+
 from M4_data_extractor import extract_pixels_from_gcs, list_sample_collections_gcs, list_campaigns_gcs
 from M4_algorithms_dnn import ModelTrainer, _get_tf
 from M4_analytics import view_analytics, render_diagnostic_dashboard, render_model_card_html
@@ -383,7 +389,7 @@ class ModelTrainerUI(PipelineStepUI):
             selected_period = GLOBAL_OPTS['PERIODICITY'][0]
             period_label = {'monthly': 'mensal', 'yearly': 'anual'}.get(selected_period, selected_period)
             all_combos = {
-                (sensor, mosaic, period_label): {'red', 'nir', 'swir1', 'swir2', 'nbr', 'ndvi', 'dayOfYear'}
+                (sensor, mosaic, period_label): set(_campaign_bands('bands_all') or ('blue', 'green', 'red', 'nir', 'swir1', 'swir2', 'dayOfYear'))  # what M1 exports
                 for sensor in ('sentinel2', 'landsat')
                 for mosaic in ('minnbr', 'minnbr_buffer')
             }
@@ -410,7 +416,7 @@ class ModelTrainerUI(PipelineStepUI):
             band_widgets = []
             for b in sorted_bands:
                 chk = widgets.Checkbox(value=False, indent=False, layout=L(width='18px', height='18px', margin='0'))
-                if s == 'sentinel2' and m == 'minnbr' and b in ('red', 'nir', 'swir1', 'swir2'): chk.value = True
+                if s == 'sentinel2' and m == 'minnbr' and b in (_campaign_bands('model_bands') or ('red', 'nir', 'swir1', 'swir2')): chk.value = True
                 
                 self.band_chk_map[(s, m, p, b)] = chk
                 

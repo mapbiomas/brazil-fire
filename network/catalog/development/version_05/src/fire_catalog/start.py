@@ -183,6 +183,8 @@ class Session:
         authenticate = authenticate or m0.authenticate
         print_config = print_config or m0.print_config
         set_global_opts(**self.options)
+        from M_campaigns import apply_campaign_bands, get_campaign
+        apply_campaign_bands(get_campaign(self.campaign_id), m0.CONFIG)
         try:
             authenticate()
         except Exception as exc:  # GEE refused: explain instead of a long traceback
@@ -207,8 +209,14 @@ class Session:
 
 
 def start(campaign, language="English", gee_project=None, gcs_bucket=None, mosaic_methods=None,
-          install_gdal=True, show=True):
-    """Configure the campaign, install GDAL if needed, authenticate and show a status card."""
+          install_gdal=True, show=True, campaign_folder=None):
+    """Configure the campaign, install GDAL if needed, authenticate and show a status card.
+
+    ``campaign_folder`` (e.g. ``MONITOR_DEV``) runs the same campaign under another folder.
+    """
+    if campaign_folder and str(campaign_folder).strip():
+        from M_campaigns import with_campaign_folder
+        campaign = with_campaign_folder(campaign, campaign_folder)
     options = build_options(campaign, language=language, gee_project=gee_project,
                             gcs_bucket=gcs_bucket, mosaic_methods=mosaic_methods)
     if install_gdal:

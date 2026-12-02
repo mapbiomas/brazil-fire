@@ -354,7 +354,7 @@ def export_to_gcs(mosaic_obj, name, year, month=None, period='monthly', bands=No
         folder = yearly_chunk_path(year, mosaic=m_method, sensor=s)
 
     if not bands:
-        bands = ['blue', 'green', 'red', 'nir', 'swir1', 'swir2', 'dayOfYear']
+        bands = list(CONFIG.get('bands_all') or ['blue', 'green', 'red', 'nir', 'swir1', 'swir2', 'dayOfYear'])
         
     tasks = []
     for band in bands:

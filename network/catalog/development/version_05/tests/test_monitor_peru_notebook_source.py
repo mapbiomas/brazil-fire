@@ -25,11 +25,16 @@ class NotebookSetupTest(unittest.TestCase):
     def test_cell_0_is_a_form_that_installs_the_package(self):
         for path in self.campaign_notebooks():
             with self.subTest(notebook=path.name):
-                m0 = code_cells(path)["m0"]
-                self.assertTrue(m0.startswith("#@title 0 · Connect and configure"))
+                cells = code_cells(path)
+                install, m0 = cells["m0_install"], cells["m0"]
+                self.assertTrue(install.startswith("#@title 0 · Install"))
+                self.assertIn("'mapbiomas-fire-catalog'", install)
+                self.assertIn("#subdirectory=network/catalog/development/version_05", install)
+                self.assertNotIn("pip", m0)  # installing and connecting are separate cells
+                self.assertTrue(m0.startswith("#@title 0 · Connect"))
                 self.assertIn("CAMPAIGN = '", m0)
-                self.assertIn("'mapbiomas-fire-catalog'", m0)
-                self.assertIn("#subdirectory=network/catalog/development/version_05", m0)
+                self.assertIn("GCS_BUCKET = 'mapbiomas-fire'", m0)  # advanced fields live in Connect
+                self.assertNotIn("advanced", cells)
                 self.assertIn("session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT", m0)
                 self.assertIn("GEE_PROJECT = 'mapbiomas-fire-485203'", m0)
                 self.assertNotIn("git\", \"clone", m0)

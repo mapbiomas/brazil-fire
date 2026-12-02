@@ -5,10 +5,10 @@ Each method defines its display label and which sensors/periodicities it support
 """
 
 MOSAIC_METHODS = {
-    'minnbr':         {'label': 'MINNBR',         'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
-    'minnbr_buffer':  {'label': 'MINNBR Buffer',  'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
+    'minnbr':         {'label': 'minNBR',         'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
+    'minnbr_buffer':  {'label': 'minNBR + buffer',  'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
     'median':         {'label': 'Median',         'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
-    'minndvi':        {'label': 'MINNDVI',        'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
+    'minndvi':        {'label': 'minNDVI',        'sensors': ['sentinel2', 'landsat', 'hls', 'modis'], 'periods': ['monthly', 'yearly']},
 }
 
 
