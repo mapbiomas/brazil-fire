@@ -1,5 +1,7 @@
 # MapBiomas Fire Monitor – Fire Trajectory and Origin
 
+*Trajetória e Origem do Fogo* (pt) · *Trayectoria y Origen del Fuego* (es)
+
 Monthly product that groups the hotspots detected by satellites into fire events, estimates the order in which each event spread (the spread trajectory) and delimits the likely origin of the fire. The result is placed inside the monthly burned-area scar of the Fire Monitor, at 30 m, with 5 bands: spread trajectory, event number, time, origin zone and origin point.
 
 ## 🔗 Open in Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/notebooks/fire_origin.ipynb)
