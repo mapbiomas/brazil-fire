@@ -20,7 +20,7 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 | P2 | Progress and timing messages in step 2 | No | ✅ done |
 | P3 | Faster step 2: cluster-ID inheritance vectorized (no per-point loop), no GeoDataFrame | No (byte-identical CSVs on a synthetic test) | ✅ done |
 | P4 | Retroactive update only for events that continued into the month; rewrite only changed files; record changed months (`_meses_alterados.json`); step 2.0 compares with v1 | Yes (fix) | ✅ done |
-| P5 | Rebuild, in steps 3, 3.1 and 4, the months changed by the retroactive update (step 4 with ±3 months; skip months without burned area) | Yes (update) | pending |
+| P5 | Rebuild, in steps 3, 3.1 and 4, the months changed by the retroactive update (step 4 with ±3 months; skip months whose burned area is not published yet) | Yes (update) | ✅ done |
 | P6 | Rasterization keeps the lowest relative time per pixel, so the origin pixel is not overwritten | Yes (fix) | pending |
 | P7 | Faster rasterization: only blocks with hotspots; larger CSV chunks | No | pending |
 | P8 | Step 4: smaller band types, month checks in Python, pyramid policy that does not mix the fallback value 2 | Slightly (format) | pending |
@@ -30,7 +30,7 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 
 1. Open the notebook with the Colab badge above.
 2. Run the import, authentication and parameters cells (`VERSAO = 'v2'`).
-3. Run the steps in order. Steps 1, 2.1, 3.1 and 4 only **submit** GEE tasks; wait for them in the [Task Manager](https://code.earthengine.google.com/tasks).
+3. Run the helper-functions cell after the parameters, then the steps in order. Steps 1 and 3.1 wait for their GEE tasks; steps 2.1 and 4 only submit them ([Task Manager](https://code.earthengine.google.com/tasks)).
 
 Step 1 writes to the same hotspot folder as v1 (`01_FOCOS_MENSAIS_ORIGINAL`), which is input data shared by both versions; `SOBRESCREVER_ETAPA1 = False` keeps the CSVs already exported by v1.
 
@@ -41,6 +41,7 @@ The `_v2` GEE folder and collections (`focos-st-dbscan-output_v2`, `st_fire_orig
 - **2026-12-01** – version_02 created from version_01 v1.0.2 with P1, P2 and P3.
 - **2026-12-01** – P4. Synthetic 8-month test: v1 left 305 hotspots in 9 events with a wrong `Lapsetime` (events that started before the 6-month window were recalculated with only part of their hotspots); v2 had none.
 - **2026-12-01** – Preparation cell removed (already run); step 1 defaults to not overwriting; `process_feature`, `_read_csv_optimized`, `run_st_dbscan`, `get_traj_image` and `consolidate_month` written more compactly (step 2 output byte-identical and same GEE operations on a test).
+- **2026-12-01** – P5. New helper cell (months to process, wait for GEE tasks). Steps 3 and 3.1 redo the window plus the months changed by step 2, replacing the old TIFF/image; step 3.1 waits for the ingestions; step 4 redoes every month within ±3 months of a rebuilt raster and skips months without published burned area. Tested with simulated GCS/GEE.
 
 ## 📚 Data sources
 
