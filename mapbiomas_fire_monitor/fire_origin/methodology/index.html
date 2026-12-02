@@ -1302,14 +1302,6 @@ const STORE = [
 ];
 // gargalos: número, onde aparece no esquema, situação, textos
 const BN = [
-  { at: ["a:d0>d1", "a:d4>d5"], st: "part",
-    t: tri("Idas e voltas entre sistemas", "Round trips between systems", "Idas y vueltas entre sistemas"),
-    d: tri("Os focos saem do GEE para o bucket (1), passam pelo Colab (2), voltam ao bucket, viram raster no Colab (3), voltam ao bucket e só então entram de novo no GEE (3.1). Cada passagem é uma tarefa com fila e espera.",
-           "Hotspots leave GEE for the bucket (1), go through Colab (2), back to the bucket, become a raster in Colab (3), back to the bucket again and only then re-enter GEE (3.1). Every hop is a task with a queue and a wait.",
-           "Los focos salen de GEE al bucket (1), pasan por Colab (2), vuelven al bucket, se convierten en ráster en Colab (3), vuelven al bucket y solo entonces entran de nuevo en GEE (3.1). Cada paso es una tarea con cola y espera."),
-    i: tri("Decisão do projeto: tudo continua no Colab. As esperas automáticas tiram o trabalho manual de acompanhar cada tarefa.",
-           "Project decision: everything stays in Colab. Automatic waits remove the manual work of watching each task.",
-           "Decisión del proyecto: todo sigue en Colab. Las esperas automáticas quitan el trabajo manual de seguir cada tarea.") },
   { at: ["p3"], st: "part",
     t: tri("Rasterização é a etapa mais pesada do Colab", "Rasterization is the heaviest Colab step", "La rasterización es la etapa más pesada de Colab"),
     d: tri("O raster de 0,001° cobre a extensão de todos os focos da América do Sul (dezenas de milhares de pixels de lado, 3 bandas em Float64), gravado em blocos de 2048 pixels.",
