@@ -28,7 +28,7 @@ mapbiomas_fire_monitor/fire_origin/version_01/
 │   ├── step3_raster.py               # 3    0.001° raster, fill and interpolation
 │   ├── step3_1_ingest.py             # 3.1  GeoTIFF → image in GEE
 │   ├── step4_product.py              # 4    30 m product inside the monthly scar
-│   ├── checks.py                     # status table, product statistics and map, source of the trajectory, comparison with v1
+│   ├── checks.py                     # status table, product statistics and map, source of the trajectory and the source of the trajectory
 │   └── ui.py                         # the interface
 └── tests/                            # offline tests (synthetic hotspots, no GEE/GCS)
 ```
