@@ -16,7 +16,7 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 
 | Step | Change | Changes the result? | Status |
 |---|---|---|---|
-| P1 | Outputs in `_v2` folders/collections; step 0 creates the collections and copies the v1 DBSCAN CSVs of the 6 months before the window; step 2.1 reads the right folder; delete cell locked | No | ✅ done |
+| P1 | Outputs in `_v2` folders/collections (already created, with the v1 DBSCAN CSVs of Apr–Sep 2026 copied as the test base); step 2.1 reads the right folder; delete cell locked | No | ✅ done |
 | P2 | Progress and timing messages in step 2 | No | ✅ done |
 | P3 | Faster step 2: cluster-ID inheritance vectorized (no per-point loop), no GeoDataFrame | No (byte-identical CSVs on a synthetic test) | ✅ done |
 | P4 | Retroactive update only for events that continued into the month; rewrite only changed files; record changed months (`_meses_alterados.json`); step 2.0 compares with v1 | Yes (fix) | ✅ done |
@@ -30,15 +30,17 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 
 1. Open the notebook with the Colab badge above.
 2. Run the import, authentication and parameters cells (`VERSAO = 'v2'`).
-3. Run **step 0** once: it creates `focos-st-dbscan-output_v2`, `st_fire_origins_raster30m_v2` and `fire_monitor_trajetory_v2` in GEE and copies the v1 DBSCAN CSVs of the 6 months before the window into `02_st-dbscan-output_v2`.
-4. Run the steps in order. Steps 1, 2.1, 3.1 and 4 only **submit** GEE tasks; wait for them in the [Task Manager](https://code.earthengine.google.com/tasks).
+3. Run the steps in order. Steps 1, 2.1, 3.1 and 4 only **submit** GEE tasks; wait for them in the [Task Manager](https://code.earthengine.google.com/tasks).
 
-Step 1 writes to the same hotspot folder as v1 (`01_FOCOS_MENSAIS_ORIGINAL`), which is input data shared by both versions.
+Step 1 writes to the same hotspot folder as v1 (`01_FOCOS_MENSAIS_ORIGINAL`), which is input data shared by both versions; `SOBRESCREVER_ETAPA1 = False` keeps the CSVs already exported by v1.
+
+The `_v2` GEE folder and collections (`focos-st-dbscan-output_v2`, `st_fire_origins_raster30m_v2`, `fire_monitor_trajetory_v2`) were created once on 2026-12-01 with a preparation cell that was then removed; they must exist before steps 2.1, 3.1 and 4.
 
 ## 🕒 Version history
 
 - **2026-12-01** – version_02 created from version_01 v1.0.2 with P1, P2 and P3.
 - **2026-12-01** – P4. Synthetic 8-month test: v1 left 305 hotspots in 9 events with a wrong `Lapsetime` (events that started before the 6-month window were recalculated with only part of their hotspots); v2 had none.
+- **2026-12-01** – Preparation cell removed (already run); step 1 defaults to not overwriting; `process_feature`, `_read_csv_optimized`, `run_st_dbscan`, `get_traj_image` and `consolidate_month` written more compactly (step 2 output byte-identical and same GEE operations on a test).
 
 ## 📚 Data sources
 
