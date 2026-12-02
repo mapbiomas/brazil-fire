@@ -129,6 +129,18 @@
   .strip-note { display: grid; grid-template-columns: 4fr 3fr; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
   .strip-note div { border-top: 2px solid var(--line); padding-top: 4px; }
   @media (max-width: 640px) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sbtn b { font-size: 18px; } }
+  .simple { display: flex; gap: 6px; align-items: stretch; }
+  .sstep { flex: 1 1 0; min-width: 0; background: var(--sunk); border-radius: 14px; padding: 14px 14px 12px; position: relative; display: flex; flex-direction: column; gap: 4px; }
+  .sstep svg { width: 100%; height: 64px; margin: 4px 0 2px; }
+  .sstep h3 { margin: 0; font-size: 15.5px; }
+  .sstep p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .sstep .sn { position: absolute; top: 10px; left: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
+  .sstep .more { margin-top: auto; padding-top: 6px; font-size: 12.5px; text-decoration: none; }
+  .sarrow { align-self: center; color: var(--muted); font-size: 22px; flex: none; }
+  .sio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; font-size: 13.5px; }
+  .sio div { border-top: 2px solid var(--line); padding-top: 8px; color: var(--muted); }
+  .sio b { color: var(--ink); }
+  @media (max-width: 760px) { .simple { flex-direction: column; } .sarrow { transform: rotate(90deg); } .sio { grid-template-columns: 1fr; } }
   /* fluxo em faixas */
   .flowwrap { overflow-x: auto; }
   #flowSvg { display: block; width: 100%; min-width: 860px; height: auto; }
@@ -225,24 +237,22 @@
   <nav class="toc" aria-label="Sumário"><ol>
     <li><a href="#c1" data-i18n="t1"></a></li><li><a href="#c2" data-i18n="t2"></a></li><li><a href="#c3" data-i18n="t3"></a></li>
     <li><a href="#c4" data-i18n="t4"></a></li><li><a href="#c5" data-i18n="t5"></a></li><li><a href="#c6" data-i18n="t6"></a></li>
-    <li><a href="#c7" data-i18n="t7"></a></li><li><a href="#c8" data-i18n="t8"></a></li>
+    <li><a href="#c7" data-i18n="t7f"></a></li><li><a href="#c8" data-i18n="t7"></a></li><li><a href="#c9" data-i18n="t8"></a></li>
   </ol></nav>
 
   <main>
-    <!-- 1 · fluxo -->
+    <!-- 1 · visao geral -->
     <section class="ch" id="c1">
-      <div class="num">01</div><h2 data-i18n="c1h"></h2>
-      <div class="prose"><p data-i18n="c1p"></p></div>
+      <div class="num">01</div><h2 data-i18n="s1h"></h2>
+      <div class="prose"><p data-i18n="s1p"></p></div>
       <div class="fig">
-        <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <span class="hint" data-i18n="c1hint"></span>
-          <label class="switch"><input type="checkbox" id="techChk"><span data-i18n="techToggle"></span></label>
+        <div class="simple">
+        <div class="sstep"><span class="sn">1</span><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="#d9480f"><circle cx="14" cy="14" r="4.5"/><circle cx="40" cy="48" r="4.5"/><circle cx="62" cy="20" r="4.5"/><circle cx="88" cy="50" r="4.5"/><circle cx="104" cy="16" r="4.5"/><circle cx="76" cy="30" r="4.5"/><circle cx="24" cy="34" r="4.5"/></g></svg><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>        <span class="sarrow" aria-hidden="true">→</span>        <div class="sstep"><span class="sn">2</span><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M18 36 C14 14 44 8 62 14 C86 8 106 22 100 42 C94 58 56 60 34 54 C24 52 20 46 18 36Z" fill="#fbe4d6" stroke="#d9480f" stroke-width="2" stroke-dasharray="5 4"/><g fill="#b42318"><circle cx="38" cy="30" r="4.5"/><circle cx="54" cy="40" r="4.5"/><circle cx="66" cy="26" r="4.5"/><circle cx="82" cy="38" r="4.5"/><circle cx="48" cy="22" r="4.5"/></g></svg><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p><a class="more" href="#c2" data-i18n="more"></a></div>        <span class="sarrow" aria-hidden="true">→</span>        <div class="sstep"><span class="sn">3</span><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M14 46 C34 40 44 22 62 26 C80 30 90 14 108 12" fill="none" stroke="#bdb2a3" stroke-width="2" stroke-dasharray="4 4"/><circle cx="16" cy="46" r="6" fill="#7f1d1d"/><circle cx="40" cy="36" r="5.5" fill="#b42318"/><circle cx="62" cy="26" r="5.5" fill="#d9480f"/><circle cx="84" cy="22" r="5.5" fill="#f08c28"/><circle cx="106" cy="12" r="5.5" fill="#f6b64a"/><circle cx="16" cy="46" r="9.5" fill="none" stroke="#2b2420" stroke-width="2"/></svg><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p><a class="more" href="#c3" data-i18n="more"></a></div>        <span class="sarrow" aria-hidden="true">→</span>        <div class="sstep"><span class="sn">4</span><svg viewBox="0 0 120 64" aria-hidden="true"><g><rect x="14" y="10" width="20" height="14" fill="#7f1d1d"/><rect x="36" y="10" width="20" height="14" fill="#b42318"/><rect x="58" y="10" width="20" height="14" fill="#d9480f"/><rect x="80" y="10" width="20" height="14" fill="#f08c28"/><rect x="14" y="26" width="20" height="14" fill="#b42318"/><rect x="36" y="26" width="20" height="14" fill="#d9480f"/><rect x="58" y="26" width="20" height="14" fill="#f08c28"/><rect x="80" y="26" width="20" height="14" fill="#f6b64a"/><rect x="36" y="42" width="20" height="14" fill="#f08c28"/><rect x="58" y="42" width="20" height="14" fill="#f6b64a"/><rect x="80" y="42" width="20" height="14" fill="#fad98a"/></g></svg><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p><a class="more" href="#c6" data-i18n="more"></a></div>
         </div>
-        <div class="flowwrap"><svg id="flowSvg" viewBox="0 0 1300 470" role="img" data-i18n-aria="flowAria"></svg></div>
-        <div class="detail" id="flowDetail"></div>
+        <div class="sio"><div><b data-i18n="inT"></b> <span data-i18n="inD"></span></div><div><b data-i18n="outT"></b> <span data-i18n="outD"></span></div></div>
+        <p class="hint" style="margin:14px 0 0"><span data-i18n="goDetail"></span> <a href="#c7" data-i18n="goDetailLink"></a></p>
       </div>
     </section>
-
     <!-- 2 · evento -->
     <section class="ch" id="c2">
       <div class="num">02</div><h2 data-i18n="c2h"></h2>
@@ -341,9 +351,23 @@
       <p class="hint" data-i18n="c6note"></p>
     </section>
 
-    <!-- 7 · protótipo → v1 -->
+    <!-- 7 · fluxo detalhado -->
     <section class="ch" id="c7">
-      <div class="num">07</div><h2 data-i18n="c7h"></h2>
+      <div class="num">07</div><h2 data-i18n="c1h"></h2>
+      <div class="prose"><p data-i18n="c1p"></p></div>
+      <div class="fig">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <span class="hint" data-i18n="c1hint"></span>
+          <label class="switch"><input type="checkbox" id="techChk"><span data-i18n="techToggle"></span></label>
+        </div>
+        <div class="flowwrap"><svg id="flowSvg" viewBox="0 0 1300 470" role="img" data-i18n-aria="flowAria"></svg></div>
+        <div class="detail" id="flowDetail"></div>
+      </div>
+    </section>
+
+    <!-- 8 · protótipo → v1 -->
+    <section class="ch" id="c8">
+      <div class="num">08</div><h2 data-i18n="c7h"></h2>
       <div class="prose"><p data-i18n="c7p"></p></div>
       <div class="tbl"><table>
         <thead><tr><th data-i18n="pth1"></th><th data-i18n="pth2"></th><th data-i18n="pth3"></th><th data-i18n="pth4"></th></tr></thead>
@@ -356,9 +380,9 @@
       </div>
     </section>
 
-    <!-- 8 · bastidores -->
-    <section class="ch" id="c8">
-      <div class="num">08</div><h2 data-i18n="c8h"></h2>
+    <!-- 9 · guia tecnico -->
+    <section class="ch" id="c9">
+      <div class="num">09</div><h2 data-i18n="c8h"></h2>
       <div class="prose"><p data-i18n="c8p"></p></div>
       <details class="tech" id="techDetails"><summary data-i18n="c8sum"></summary>
         <h3 data-i18n="c8stH"></h3>
@@ -388,6 +412,7 @@
    ===================================================================== */
 const I18N = {
 pt: {
+  t7f: "Fluxo detalhado", s1h: "Como funciona, em 4 passos", s1p: "Todo mês chegam os focos de calor detectados por satélite. Este produto transforma esses pontos soltos em uma história: quais focos fazem parte do mesmo fogo, em que ordem o fogo avançou e onde ele provavelmente começou.", f1t: "Focos de calor", f1d: "Satélites detectam pontos de fogo ativo, cada um com data, hora e posição.", f2t: "Eventos de fogo", f2d: "Focos próximos no espaço e no tempo são agrupados: cada grupo é um evento de fogo.", f3t: "Ordem de propagação", f3d: "Dentro de cada evento, o horário de cada foco vira um valor de 0 (início) a 1 (fim).", f4t: "Mapa do mês", f4d: "A trajetória entra na cicatriz de área queimada, a 30 m, com a zona e o ponto de origem.", more: "Saiba mais →", inT: "Entra:", inD: "focos de calor do mês e cicatriz de área queimada do Monitor do Fogo.", outT: "Sai:", outD: "um mapa mensal de 30 m com 5 bandas (trajetória, evento, hora, zona e ponto de origem).", goDetail: "Quer ver cada etapa do notebook, onde ficam os arquivos e qual conta usar? Existe um fluxo detalhado, feito para quem desenvolve o produto.", goDetailLink: "Ir para o fluxo detalhado →",
   c8acH: "Qual conta usar em cada etapa",
   acctH: "Qual conta usar em cada etapa", acctNote: "Só uma sugestão: a conta normal basta para o que é leve; a de serviços (Colab Pro) tem mais memória, mas aceita só 1 tarefa por vez no GEE; a super conta (Colab gratuito) aceita até 40 tarefas no GEE.", acth1: "Etapa", acth2: "Conta sugerida", acth3: "Por quê", acN: "conta normal", acS: "conta de serviços", acU: "super conta", wSuper: "envia uma tarefa por mês ao GEE", wServ: "muita memória e processamento no Colab; sem tarefas no GEE", wNorm: "só leitura e conferência",
   c6back: "Os meses anteriores vêm primeiro", c6fwd: "Os seguintes só completam o que falta",
@@ -415,7 +440,7 @@ pt: {
   c6mapH: "De onde vem a trajetória de cada pixel da cicatriz",
   c6main: "mês da cicatriz",
   c6ordH: "Qual mês fornece a trajetória (cicatriz de outubro de 2026)",
-  "t8": "Bastidores",
+  "t8": "Guia técnico",
   "c1p": "Os dados passam por três lugares: o Google Earth Engine (GEE), onde estão os focos, as cicatrizes e o produto final; o Cloud Storage (bucket), onde ficam os arquivos intermediários; e o Colab, onde roda o Python. As setas numeradas são as etapas do notebook.",
   "c1hint": "Clique em um bloco para ver o que ele faz.",
   "techToggle": "Visão técnica: armazenamento e gargalos",
@@ -436,7 +461,7 @@ pt: {
   "fLap": "Lapsetime = 18 h",
   "fMax": "maior Lapsetime = 60 h",
   "fR": "R = 18 ÷ 60 = 0,3",
-  "c8h": "Bastidores: armazenamento e gargalos",
+  "c8h": "Guia técnico: armazenamento, contas e gargalos",
   "c8p": "Para quem desenvolve o produto: onde cada etapa grava e lê, e onde o fluxo pode ser simplificado. Os caminhos abaixo são os da v1 (pasta fire_origin/v1 no bucket e fire_origin_v1 no GEE); o protótipo usa nomes antigos (por exemplo, 02_st-dbscan-output_v1).",
   "c8sum": "Abrir os detalhes técnicos",
   "c8stH": "Onde cada coisa é salva",
@@ -488,8 +513,8 @@ pt: {
   lede: "Como os focos de calor detectados por satélite viram eventos de fogo, como estimamos a ordem em que cada evento se espalhou e como isso se torna um mapa de 30 m com a trajetória e a origem provável do fogo.",
   n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "focos para formar um evento",
   n4: "meses de busca de trajetória para cada cicatriz",
-  t1: "O fluxo", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", t7: "Protótipo → v1",
-  c1h: "O fluxo, etapa por etapa",
+  t1: "Visão geral", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", t7: "Protótipo → v1",
+  c1h: "Fluxo detalhado (para quem desenvolve)",
   dIn: "Entra", dOut: "Sai", dWhere: "Onde roda", dV2: "Na v1",
   c2h: "O que é um evento de fogo",
   c2p: "Um evento de fogo é um grupo de focos próximos no espaço e no tempo. Dois focos são vizinhos quando estão a até 2,2 km e até 48 h um do outro. Vizinhos se encadeiam: se A é vizinho de B e B de C, os três formam um só evento, mesmo que A e C estejam longe. Um foco sem vizinhos suficientes é descartado.",
@@ -563,6 +588,7 @@ pt: {
   themeD: "Tema escuro", themeL: "Tema claro"
 },
 en: {
+  t7f: "Detailed workflow", s1h: "How it works, in 4 steps", s1p: "Every month the hotspots detected by satellites arrive. This product turns those loose points into a story: which hotspots belong to the same fire, in what order the fire advanced and where it probably started.", f1t: "Hotspots", f1d: "Satellites detect active-fire points, each with a date, a time and a position.", f2t: "Fire events", f2d: "Hotspots that are close in space and time are grouped: each group is a fire event.", f3t: "Order of spread", f3d: "Inside each event, the time of each hotspot becomes a value from 0 (start) to 1 (end).", f4t: "Map of the month", f4d: "The trajectory is placed inside the burned-area scar, at 30 m, with the origin zone and point.", more: "Learn more →", inT: "In:", inD: "the month's hotspots and the Fire Monitor burned-area scar.", outT: "Out:", outD: "a 30 m monthly map with 5 bands (trajectory, event, time, origin zone and point).", goDetail: "Want to see each notebook step, where the files are kept and which account to use? There is a detailed workflow, made for the people who develop the product.", goDetailLink: "Go to the detailed workflow →",
   c8acH: "Which account to use in each step",
   acctH: "Which account to use in each step", acctNote: "Just a suggestion: the normal account is enough for light work; the service account (Colab Pro) has more memory but accepts only 1 GEE task at a time; the super account (free Colab) accepts up to 40 GEE tasks.", acth1: "Step", acth2: "Suggested account", acth3: "Why", acN: "normal account", acS: "service account", acU: "super account", wSuper: "sends one task per month to GEE", wServ: "lots of memory and processing in Colab; no GEE tasks", wNorm: "read-only and checks",
   c6back: "Earlier months come first", c6fwd: "Later months only fill what is missing",
@@ -590,7 +616,7 @@ en: {
   c6mapH: "Where each scar pixel's trajectory comes from",
   c6main: "scar month",
   c6ordH: "Which month supplies the trajectory (October 2026 scar)",
-  "t8": "Behind the scenes",
+  "t8": "Technical guide",
   "c1p": "Data moves through three places: Google Earth Engine (GEE), which holds the hotspots, the scars and the final product; Cloud Storage (the bucket), which holds the intermediate files; and Colab, where the Python code runs. The numbered arrows are the notebook steps.",
   "c1hint": "Click a block to see what it does.",
   "techToggle": "Technical view: storage and bottlenecks",
@@ -611,7 +637,7 @@ en: {
   "fLap": "Lapsetime = 18 h",
   "fMax": "largest Lapsetime = 60 h",
   "fR": "R = 18 ÷ 60 = 0.3",
-  "c8h": "Behind the scenes: storage and bottlenecks",
+  "c8h": "Technical guide: storage, accounts and bottlenecks",
   "c8p": "For the people who develop the product: where each step writes and reads, and where the workflow could be simpler. The paths below are v1's (folder fire_origin/v1 in the bucket and fire_origin_v1 in GEE); the prototype uses older names (for example 02_st-dbscan-output_v1).",
   "c8sum": "Open the technical details",
   "c8stH": "Where each thing is stored",
@@ -663,8 +689,8 @@ en: {
   lede: "How satellite hotspots become fire events, how we estimate the order in which each event spread, and how this becomes a 30 m map of the fire's trajectory and likely origin.",
   n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "hotspots to form an event",
   n4: "months searched for the trajectory of each scar",
-  t1: "Workflow", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", t7: "Prototype → v1",
-  c1h: "The workflow, step by step",
+  t1: "Overview", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", t7: "Prototype → v1",
+  c1h: "Detailed workflow (for developers)",
   dIn: "Input", dOut: "Output", dWhere: "Runs on", dV2: "In v1",
   c2h: "What is a fire event",
   c2p: "A fire event is a group of hotspots that are close in space and time. Two hotspots are neighbours when they are at most 2.2 km and 48 h apart. Neighbours chain together: if A neighbours B and B neighbours C, the three form one event, even if A and C are far apart. A hotspot without enough neighbours is discarded.",
@@ -738,6 +764,7 @@ en: {
   themeD: "Dark theme", themeL: "Light theme"
 },
 es: {
+  t7f: "Flujo detallado", s1h: "Cómo funciona, en 4 pasos", s1p: "Cada mes llegan los focos de calor detectados por satélite. Este producto convierte esos puntos sueltos en una historia: qué focos forman parte del mismo fuego, en qué orden avanzó el fuego y dónde probablemente empezó.", f1t: "Focos de calor", f1d: "Los satélites detectan puntos de fuego activo, cada uno con fecha, hora y posición.", f2t: "Eventos de fuego", f2d: "Los focos cercanos en el espacio y en el tiempo se agrupan: cada grupo es un evento de fuego.", f3t: "Orden de propagación", f3d: "Dentro de cada evento, la hora de cada foco pasa a ser un valor de 0 (inicio) a 1 (fin).", f4t: "Mapa del mes", f4d: "La trayectoria entra en la cicatriz de área quemada, a 30 m, con la zona y el punto de origen.", more: "Saber más →", inT: "Entra:", inD: "los focos de calor del mes y la cicatriz de área quemada del Monitor del Fuego.", outT: "Sale:", outD: "un mapa mensual de 30 m con 5 bandas (trayectoria, evento, hora, zona y punto de origen).", goDetail: "¿Quieres ver cada etapa del notebook, dónde quedan los archivos y qué cuenta usar? Hay un flujo detallado, hecho para quienes desarrollan el producto.", goDetailLink: "Ir al flujo detallado →",
   c8acH: "Qué cuenta usar en cada etapa",
   acctH: "Qué cuenta usar en cada etapa", acctNote: "Solo una sugerencia: la cuenta normal basta para lo liviano; la de servicios (Colab Pro) tiene más memoria pero acepta solo 1 tarea a la vez en GEE; la súper cuenta (Colab gratuito) acepta hasta 40 tareas en GEE.", acth1: "Etapa", acth2: "Cuenta sugerida", acth3: "Por qué", acN: "cuenta normal", acS: "cuenta de servicios", acU: "súper cuenta", wSuper: "envía una tarea por mes a GEE", wServ: "mucha memoria y procesamiento en Colab; sin tareas en GEE", wNorm: "solo lectura y verificación",
   c6back: "Los meses anteriores van primero", c6fwd: "Los siguientes solo completan lo que falta",
@@ -765,7 +792,7 @@ es: {
   c6mapH: "De dónde viene la trayectoria de cada píxel de la cicatriz",
   c6main: "mes de la cicatriz",
   c6ordH: "Qué mes aporta la trayectoria (cicatriz de octubre de 2026)",
-  "t8": "Detrás de escena",
+  "t8": "Guía técnica",
   "c1p": "Los datos pasan por tres lugares: Google Earth Engine (GEE), donde están los focos, las cicatrices y el producto final; Cloud Storage (el bucket), donde quedan los archivos intermedios; y Colab, donde corre el Python. Las flechas numeradas son las etapas del notebook.",
   "c1hint": "Haz clic en un bloque para ver qué hace.",
   "techToggle": "Vista técnica: almacenamiento y cuellos de botella",
@@ -786,7 +813,7 @@ es: {
   "fLap": "Lapsetime = 18 h",
   "fMax": "mayor Lapsetime = 60 h",
   "fR": "R = 18 ÷ 60 = 0,3",
-  "c8h": "Detrás de escena: almacenamiento y cuellos de botella",
+  "c8h": "Guía técnica: almacenamiento, cuentas y cuellos de botella",
   "c8p": "Para quienes desarrollan el producto: dónde escribe y lee cada etapa, y dónde el flujo podría simplificarse. Las rutas de abajo son las de la v1 (carpeta fire_origin/v1 en el bucket y fire_origin_v1 en GEE); el prototipo usa nombres antiguos (por ejemplo, 02_st-dbscan-output_v1).",
   "c8sum": "Abrir los detalles técnicos",
   "c8stH": "Dónde se guarda cada cosa",
@@ -838,8 +865,8 @@ es: {
   lede: "Cómo los focos de calor detectados por satélite se convierten en eventos de fuego, cómo estimamos el orden en que se propagó cada evento y cómo eso se transforma en un mapa de 30 m con la trayectoria y el origen probable del fuego.",
   n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "focos para formar un evento",
   n4: "meses de búsqueda de trayectoria para cada cicatriz",
-  t1: "El flujo", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", t7: "Prototipo → v1",
-  c1h: "El flujo, etapa por etapa",
+  t1: "Visión general", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", t7: "Prototipo → v1",
+  c1h: "Flujo detallado (para quienes desarrollan)",
   dIn: "Entra", dOut: "Sale", dWhere: "Dónde se ejecuta", dV2: "En la v1",
   c2h: "Qué es un evento de fuego",
   c2p: "Un evento de fuego es un grupo de focos cercanos en el espacio y en el tiempo. Dos focos son vecinos cuando están a no más de 2,2 km y 48 h uno del otro. Los vecinos se encadenan: si A es vecino de B y B de C, los tres forman un solo evento, aunque A y C estén lejos. Un foco sin vecinos suficientes se descarta.",

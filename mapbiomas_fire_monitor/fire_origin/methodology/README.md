@@ -2,7 +2,7 @@
 
 ## 🔗 Open the page: **[mapbiomas.github.io/brazil-fire/fire_origin/](https://mapbiomas.github.io/brazil-fire/fire_origin/)**
 
-Interactive explanation (Portuguese, English, Spanish) of the fire trajectory and origin product: how hotspots become fire events (ST-DBSCAN), how the relative time R is computed, how events crossing months are updated, how hotspots become pixels, and how the monthly 30 m product is built. It also lists the changes from `version_01` to `version_02`.
+Interactive explanation (Portuguese, English, Spanish) of the fire trajectory and origin product. It opens with a 4-step overview for first-time readers; the detailed workflow (chapter 7) and the technical guide (chapter 9: storage, accounts, bottlenecks) are for the people who develop the product. It covers: how hotspots become fire events (ST-DBSCAN), how the relative time R is computed, how events crossing months are updated, how hotspots become pixels, and how the monthly 30 m product is built. It also lists the changes from `version_01` to `version_02`.
 
 ## 🗂️ Folder structure
 
