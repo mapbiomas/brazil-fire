@@ -1,59 +1,86 @@
-# MapBiomas Fire Monitor – Fire Trajectory and Origin (version_02, in development)
+# MapBiomas Fire Monitor – Fire Trajectory and Origin (version_02)
 
-## 🔗 Open in Colab: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_02/mapbiomas_fire_origin.ipynb)
+## 🔗 Open in Colab
 
-Development version of the fire trajectory and origin product. It starts from [`version_01`](../version_01/) and receives improvements one step at a time, each one compared with v1 on October 2026. Everything this version writes goes to `_v2` folders and collections, so v1 data is never changed.
+| Notebook | What it is |
+|---|---|
+| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_02/notebooks/fire_origin.ipynb) `notebooks/fire_origin.ipynb` | **Interface**: pick the year, run each step with a button and see the status of every month. The code comes from the package in `src/` |
+| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_02/mapbiomas_fire_origin.ipynb) `mapbiomas_fire_origin.ipynb` | The same pipeline as a single notebook with all the code inside (kept for reference) |
 
 📖 Methodology, explained interactively: [mapbiomas.github.io/brazil-fire/fire_origin/](https://mapbiomas.github.io/brazil-fire/fire_origin/)
+
+Development version of the fire trajectory and origin product. It starts from [`version_01`](../version_01/) and receives improvements one step at a time. Everything it writes goes to `v2` / `_v2` locations, so v1 data is never changed.
 
 ## 🗂️ Folder structure
 
 ```
 mapbiomas_fire_monitor/fire_origin/version_02/
 ├── README.md
-└── mapbiomas_fire_origin.ipynb   # whole pipeline in a single Colab notebook
+├── pyproject.toml                    # package mapbiomas-fire-origin
+├── notebooks/fire_origin.ipynb       # thin notebook: connect + interface
+├── mapbiomas_fire_origin.ipynb       # single-notebook version (all code inline)
+├── src/fire_origin/
+│   ├── config.py                     # Config: window of months, parameters and every GCS/GEE path
+│   ├── months.py  gee.py             # month arithmetic; GEE/GCS helpers, waiting for tasks, changed months
+│   ├── step1_hotspots.py             # 1    hotspots: GEE → CSV in the bucket
+│   ├── step2_events.py               # 2    ST-DBSCAN, event numbers, Lapsetime/R, retroactive update
+│   ├── step2_1_table.py              # 2.1  events as a table in GEE
+│   ├── step3_raster.py               # 3    0.001° raster, fill and interpolation
+│   ├── step3_1_ingest.py             # 3.1  GeoTIFF → image in GEE
+│   ├── step4_product.py              # 4    30 m product inside the monthly scar
+│   ├── checks.py                     # status table, product statistics and map, source of the trajectory, comparison with v1
+│   └── ui.py                         # the interface
+└── tests/                            # offline tests (synthetic hotspots, no GEE/GCS)
 ```
+
+## 📦 Where things are saved
+
+```
+gs://mapbiomas-fire/monitor/fire_origin/v2/
+├── 01_hotspots/            hotspots_YYYY_MM.csv
+├── 02_events/              events_YYYY_MM.csv, _changed_months.json
+└── 03_trajectory_raster/   trajectory_YYYY_MM.tif
+
+projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v2/
+├── events/                 tables  events_YYYY_MM        (step 2.1)
+├── trajectory_raster/      images  YYYY_MM, 0.001°       (step 3.1)
+└── fire_origin/            images  YYYY_MM, 30 m, 5 bands (step 4, the product)
+```
+
+`_changed_months.json` lists the months that step 2 wrote or changed (a continuing event also corrects the time in previous months). Steps 2.1, 3, 3.1 and 4 read it to redo only what became out of date.
+
+## ▶️ Run
+
+1. Open `notebooks/fire_origin.ipynb` with the badge above and run the connect cell.
+2. In the interface choose the year and run the steps **in order**: 1 → 2 → 2.1 → 3 → 3.1 → 4. Check the status table after each one.
+3. To reprocess the series, do one year at a time, in order (2019, 2020, …); each year continues the events of the previous one.
+
+Locally: `pip install -e ".[test]"` then `pytest -q`.
 
 ## 🗺️ Improvement plan
 
 | Step | Change | Changes the result? | Status |
 |---|---|---|---|
-| P1 | Outputs in `_v2` folders/collections (already created, with the v1 DBSCAN CSVs of Apr–Sep 2026 copied as the test base); step 2.1 reads the right folder; delete cell locked | No | ✅ done |
+| P1 | Outputs in separate `v2` locations; step 2.1 reads the right folder; delete cell locked | No | ✅ done |
 | P2 | Progress and timing messages in step 2 | No | ✅ done |
-| P3 | Faster step 2: cluster-ID inheritance vectorized (no per-point loop), no GeoDataFrame | No (byte-identical CSVs on a synthetic test) | ✅ done |
-| P4 | Retroactive update only for events that continued into the month; rewrite only changed files; record changed months (`_meses_alterados.json`); step 2.0 compares with v1 | Yes (fix) | ✅ done |
-| P5 | Rebuild, in steps 3, 3.1 and 4, the months changed by the retroactive update (step 4 with ±3 months; skip months whose burned area is not published yet) | Yes (update) | ✅ done |
+| P3 | Faster step 2: event-number inheritance without a per-point loop | No (byte-identical CSVs on a synthetic test) | ✅ done |
+| P4 | Retroactive update only for events that continued; rewrite only changed files; record changed months | Yes (fix) | ✅ done |
+| P5 | Rebuild, in steps 3, 3.1 and 4, the months changed by the retroactive update | Yes (update) | ✅ done |
 | P6 | Rasterization keeps the lowest relative time per pixel, so the origin pixel is not overwritten | Yes (fix) | ✅ done |
 | P7 | Faster rasterization: only blocks with hotspots; larger CSV chunks | No | ✅ done |
-| P8 | Step 4: smaller band types, month checks in Python, pyramid policy that does not mix the fallback value 2 (time band stays in milliseconds) | Slightly (format) | ✅ done |
-| P9 | Folder/file names in English by step (`01_hotspots`, `02_events`, `03_trajectory_raster`); band `fire_relative_time` | No | ✅ done |
+| P8 | Step 4: smaller band types, month checks in Python, pyramid by minimum | Slightly (format) | ✅ done |
+| P9 | Folder/file names in English by step; band `fire_relative_time` | No | ✅ done |
 | P10 | Step 2.1 kept: rebuilds changed months and waits for the ingestion | No | ✅ done |
 | P11 | Trajectory search goes backwards first (M, M-1, M-2, M-3), then forwards | Yes (method) | ✅ done |
-| P12 | Code as a package in `src/` and a notebook in interface format (like `version_05`); step 4 reports when it finishes | No | pending |
-| P13 | Time in minutes, if the hotspots have minute precision | No | pending |
-
-## ▶️ How to run
-
-1. Open the notebook with the Colab badge above.
-2. Run the import, authentication and parameters cells (`VERSAO = 'v2'`).
-3. Run the helper-functions cell after the parameters, then the steps in order. Steps 1 and 3.1 wait for their GEE tasks; steps 2.1 and 4 only submit them ([Task Manager](https://code.earthengine.google.com/tasks)).
-
-Step 1 writes to the same hotspot folder as v1 (`01_FOCOS_MENSAIS_ORIGINAL`), which is input data shared by both versions; `SOBRESCREVER_ETAPA1 = False` keeps the CSVs already exported by v1.
-
-The `_v2` GEE folder and collections (`focos-st-dbscan-output_v2`, `st_fire_origins_raster30m_v2`, `fire_monitor_trajetory_v2`) were created once on 2026-12-01 with a preparation cell that was then removed; they must exist before steps 2.1, 3.1 and 4.
+| P12 | Package in `src/` and a notebook in interface format (like `version_05`) | No | ✅ done (steps 1, 2.1, 3.1 and 4 wait for their GEE tasks) |
+| P13 | Time in minutes, if the hotspots have minute precision | No | pending (needs the seconds check on the hotspot CSV) |
 
 ## 🕒 Version history
 
-- **2026-12-01** – version_02 created from version_01 v1.0.2 with P1, P2 and P3.
-- **2026-12-01** – P4. Synthetic 8-month test: v1 left 305 hotspots in 9 events with a wrong `Lapsetime` (events that started before the 6-month window were recalculated with only part of their hotspots); v2 had none.
-- **2026-12-01** – Preparation cell removed (already run); step 1 defaults to not overwriting; `process_feature`, `_read_csv_optimized`, `run_st_dbscan`, `get_traj_image` and `consolidate_month` written more compactly (step 2 output byte-identical and same GEE operations on a test).
-- **2026-12-01** – P5. New helper cell (months to process, wait for GEE tasks). Steps 3 and 3.1 redo the window plus the months changed by step 2, replacing the old TIFF/image; step 3.1 waits for the ingestions; step 4 redoes every month within ±3 months of a rebuilt raster and skips months without published burned area. Tested with simulated GCS/GEE.
-- **2026-12-01** – P6 + P7 (step 3): one hotspot per pixel, the one with the lowest `R_lapsetime` (tie: earliest); only blocks with hotspots are written/filled; CSV read in 2,000,000-row chunks. Synthetic test with rasterio: identical raster when no two hotspots share a pixel; with shared pixels the old code lost 50 of 58 origin pixels, the new one none; chunk size does not change the result.
-- **2026-12-01** – P8 (step 4): band types Float32 (trajectory), Int32 (cluster), Float64 (time in ms), UInt8 (origin zone/point); months with a raster checked once in Python; trajectory pyramid by minimum.
-- **2026-12-01** – Step P9 (changing the event rule: separate distance/time limits, merging events, non-repeating IDs) removed from the plan.
-- **2026-12-01** – Full reprocessing mode (`ANO_REPROCESSAR`: one year at a time, 2019 → 2026), a check panel (`conferir()`: what exists at each step, month by month; `detalhado=True` adds hotspot/event counts and the longest event) and final-product checks (`estatisticas_produto`, `mapa_produto`).
+- **2026-12-01** – version_02 created from version_01 v1.0.2 with P1–P8 (single notebook).
+- **2026-12-02** – P9–P11: English names, step 2.1 rebuilds changed months, backward-first search.
+- **2026-12-02** – P12: package `fire_origin` (`src/`), interface notebook `notebooks/fire_origin.ipynb` and offline tests. The package's step 4 builds exactly the same GEE operations as the single notebook (checked symbolically).
 
 ## 📚 Data sources
 
 Same as [`version_01`](../version_01/README.md#-data-sources).
-- **2026-12-02** – P9–P11: English names (`gs://mapbiomas-fire/monitor/fire_origin/v2/{01_hotspots,02_events,03_trajectory_raster}`, GEE `fire_origin_v2/{events,trajectory_raster,fire_origin}`), `_changed_months.json`, band `fire_relative_time`; step 2.1 rebuilds changed months and waits; trajectory search backwards first. The GEE folder and collections are created automatically by the helper cell. Hotspots must be exported again to the new folder (step 1).

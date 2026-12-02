@@ -119,6 +119,16 @@
   .band dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
   .band dd { margin: 0; }
   .band .ty { font: 12px var(--f-mono); color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 6px 0 4px; }
+  .sbtn { border: 0; border-radius: 12px; padding: 10px 6px 8px; cursor: pointer; text-align: center; font-family: var(--f-sans); line-height: 1.2; position: relative; }
+  .sbtn b { display: block; font-size: 22px; font-weight: 800; }
+  .sbtn span { display: block; font-size: 12.5px; font-weight: 600; }
+  .sbtn em { display: block; font-size: 11.5px; font-style: normal; opacity: .85; margin-top: 2px; }
+  .sbtn[aria-pressed="false"] { opacity: .35; text-decoration: line-through; }
+  .sbtn.main { box-shadow: 0 0 0 3px var(--ink); }
+  .strip-note { display: grid; grid-template-columns: 4fr 3fr; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .strip-note div { border-top: 2px solid var(--line); padding-top: 4px; }
+  @media (max-width: 640px) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sbtn b { font-size: 18px; } }
   /* fluxo em faixas */
   .flowwrap { overflow-x: auto; }
   #flowSvg { display: block; width: 100%; min-width: 860px; height: auto; }
@@ -285,22 +295,15 @@
       <div class="num">04</div><h2 data-i18n="c4h"></h2>
       <div class="prose"><p data-i18n="c4p"></p></div>
       <div class="fig">
-        <div class="tl-ctl"><span data-i18n="c4ctl"></span>
-          <div class="seg" id="monthSeg" style="min-width:200px"><button type="button" data-v="v1">v1</button><button type="button" data-v="v2">v2</button></div></div>
+        <p class="hint" style="margin:0 0 10px" data-i18n="c4ctl"></p>
         <canvas id="monthCv" style="height: 250px" role="img" data-i18n-aria="monthAria"></canvas>
         <div class="legend">
           <span><i style="background:var(--ok)"></i><span data-i18n="lgRecalc"></span></span>
-          <span><i style="background:var(--bad)"></i><span data-i18n="lgWrong"></span></span>
           <span><i style="background:var(--muted)"></i><span data-i18n="lgKept"></span></span>
           <span><i style="background:transparent;border:2px dashed var(--accent)"></i><span data-i18n="lgFile"></span></span>
         </div>
         <p class="explain" id="monthExplain"></p>
       </div>
-      <div class="prose"><h3 data-i18n="c4exH"></h3></div>
-      <div class="tbl prose"><table>
-        <thead><tr><th data-i18n="c4th1"></th><th data-i18n="c4th2"></th><th data-i18n="c4th3"></th></tr></thead>
-        <tbody><tr><td>25/09</td><td>0</td><td>0</td></tr><tr><td>30/09</td><td>1</td><td><b>0,5</b></td></tr><tr><td>05/10</td><td>—</td><td>1</td></tr></tbody>
-      </table></div>
     </section>
 
     <!-- 5 · raster -->
@@ -313,8 +316,6 @@
         <div class="ctl">
           <div><label><span data-i18n="cStep"></span></label>
             <div class="seg" id="stepSeg" style="flex-direction:column"><button type="button" data-s="1" data-i18n="step1"></button><button type="button" data-s="2" data-i18n="step2"></button><button type="button" data-s="3" data-i18n="step3"></button></div></div>
-          <div><label><span data-i18n="cColl"></span></label>
-            <div class="seg" id="collSeg" style="flex-direction:column"><button type="button" data-c="v1" data-i18n="collV1"></button><button type="button" data-c="v2" data-i18n="collV2"></button></div></div>
           <div class="note" id="gridNote"></div>
           <p class="hint" style="margin:0" data-i18n="c5hint"></p>
         </div>
@@ -327,9 +328,10 @@
       <div class="prose"><p data-i18n="c6p"></p></div>
       <div class="fig">
         <h3 style="margin:0 0 4px;font-size:15px" data-i18n="c6ordH"></h3>
-        <svg id="orderSvg" viewBox="0 0 760 150" width="100%" role="img" data-i18n-aria="c6ordH" style="display:block;max-width:820px"></svg>
+        <div class="strip" id="strip"></div>
+        <div class="strip-note"><div data-i18n="c6back"></div><div data-i18n="c6fwd"></div></div>
+        <p class="hint" data-i18n="c6chips"></p>
         <h3 style="margin:16px 0 6px;font-size:15px" data-i18n="c6mapH"></h3>
-        <div class="row" style="margin-bottom:10px"><span class="hint" data-i18n="c6chips"></span><div class="chips" id="chips"></div></div>
         <canvas id="compCv" style="aspect-ratio: 18 / 8" role="img" data-i18n-aria="compAria"></canvas>
         <div class="legend" id="compLegend"></div>
       </div>
@@ -379,6 +381,7 @@
    ===================================================================== */
 const I18N = {
 pt: {
+  c6back: "Os meses anteriores vêm primeiro", c6fwd: "Os seguintes só completam o que falta",
   p10: "Nomes de pastas e arquivos em inglês, por etapa (01_hotspots, 02_events, 03_trajectory_raster); banda fire_relative_time", p11: "Etapa 2.1 mantida: refaz os meses alterados e espera a ingestão", p12: "Busca da trajetória primeiro para trás (M, M-1, M-2, M-3) e só depois para frente", p13: "Código em pacote no GitHub e notebook em formato de interface; a Etapa 4 avisa quando termina", p14: "Tempo em minutos, se os focos tiverem precisão de minuto",
   dIO: "Lê e grava", io_p2: "Lê o CSV de focos do mês e o CSV agrupado do mês anterior; grava o CSV agrupado do mês e regrava meses anteriores (retroativa).", io_p3: "Lê o CSV agrupado; monta o raster no disco do Colab (temporário) e envia o GeoTIFF ao bucket.",
   b5u: "Localizar a ignição provável.",
@@ -402,7 +405,7 @@ pt: {
   bWhat: "O que é",
   c6mapH: "De onde vem a trajetória de cada pixel da cicatriz",
   c6main: "mês da cicatriz",
-  c6ordH: "Ordem de busca para a cicatriz de outubro de 2026",
+  c6ordH: "Qual mês fornece a trajetória (cicatriz de outubro de 2026)",
   "t8": "Bastidores",
   "c1p": "Os dados passam por três lugares: o Google Earth Engine (GEE), onde estão os focos, as cicatrizes e o produto final; o Cloud Storage (bucket), onde ficam os arquivos intermediários; e o Colab, onde roda o Python. As setas numeradas são as etapas do notebook.",
   "c1hint": "Clique em um bloco para ver o que ele faz.",
@@ -490,11 +493,11 @@ pt: {
   nbNone: "Clique em um foco para ver os vizinhos.",
   nbMsg: "Foco em {t} h: {n} vizinho(s) a até {d} km e {h} h. {s}",
   nbCore: "Ele forma (ou estende) um evento.", nbNoise: "Não tem vizinhos suficientes: é descartado.", nbBorder: "Entra no evento pela vizinhança de outro foco.",
-  ruleH: "Como distância e tempo se combinam",
-  ruleP: "Distância e tempo entram numa única conta: o tempo é convertido para a escala da distância (48 h ≡ 2,2 km) e os dois são combinados como os lados de um triângulo. Por isso, a vizinhança de um foco é um quarto de elipse, e não um retângulo: um par perto dos dois limites ao mesmo tempo não é vizinho, embora cada valor esteja dentro do seu limite.",
-  ruleHint: "Área colorida: vizinhança de um foco. Retângulo tracejado: os dois limites considerados sozinhos.",
+  ruleH: "Quando dois focos são “vizinhos”?",
+  ruleP: "Pense em duas perguntas: “está perto?” e “foi quase na mesma hora?”. O algoritmo não responde uma de cada vez: ele junta as duas num único orçamento. Distância e tempo gastam do mesmo bolso: quanto mais longe está o outro foco, menos diferença de horário ainda cabe, e vice-versa. Por isso, dois focos a 2 km e 40 h um do outro não são vizinhos, mesmo com cada valor dentro do seu limite (2,2 km e 48 h): somados, estouram o orçamento.",
+  ruleHint: "No desenho, a área colorida é onde um foco vizinho pode estar. O retângulo tracejado mostra o que aconteceria se cada limite valesse sozinho.",
   ruleAxX: "distância", ruleAxY: "tempo",
-  rulePair: "Par de exemplo: {d} km e {h} h → {a}: cada valor está dentro do limite, mas a conta combinada passa do limite.", yes: "vizinho", no: "não vizinho",
+  rulePair: "Exemplo: {d} km e {h} h → {a}. Cada valor está dentro do limite, mas juntos passam do orçamento.", yes: "vizinho", no: "não vizinho",
   c3h: "Trajetória: em que ordem o fogo se espalhou",
   c3p: "Dentro de cada evento, cada foco recebe o tempo passado desde o primeiro foco do evento (Lapsetime, em horas). Dividindo pelo maior Lapsetime do evento, chega-se ao tempo relativo R, que vai de 0 (início) a 1 (fim). Assim, eventos curtos e longos ficam na mesma escala.",
   c3o: "R = 0 marca o ponto de origem. R ≤ 0,1 marca a zona de origem: os primeiros 10% da duração do evento.",
@@ -503,13 +506,13 @@ pt: {
   cEvent: "Evento", st3a: "focos", st3b: "duração", st3c: "na zona de origem",
   evOpt: "Evento {i} · {n} focos",
   c3hint: "O evento vem do simulador acima: clique em um foco de outro evento lá para trocar. O gráfico mostra R de cada foco ao longo do tempo.",
-  c4h: "Eventos que atravessam a virada do mês",
+  c4h: "Eventos que continuam ao longo dos meses",
   c4p: "O processamento é mensal, mas o fogo não respeita o calendário. Ao processar um mês, os focos do mês anterior entram junto: se um evento continua, os focos novos herdam o mesmo número de evento, e o tempo do evento inteiro é recalculado nos meses anteriores (até 6 meses para trás).",
-  c4ctl: "Ao processar outubro, com a regra:",
+  c4ctl: "Ao processar outubro:",
   monthAria: "Linha do tempo de março a outubro com cinco eventos",
   lgRecalc: "calculado ou recalculado (correto)", lgWrong: "recalculado com valor errado", lgKept: "mantido como estava", lgFile: "arquivo do mês regravado",
   m4v1: "A v1 trata como continuação todos os eventos que têm focos em setembro e recalcula os arquivos de abril a setembro inteiros. Os eventos A e B começaram em março, fora da janela de 6 meses: são recalculados sem os focos de março, o primeiro foco de abril vira o “início” e o tempo fica errado.",
-  m4v2: "A v2 recalcula só o evento C, o único com focos em setembro e em outubro, usando todos os focos dele, e regrava só os arquivos de setembro e outubro. Os outros eventos ficam como estavam. No teste com dados sintéticos, a v1 deixou 305 focos com tempo errado; a v2, nenhum.",
+  m4v2: "Ao processar outubro, só o evento C (o único com focos em setembro e em outubro) é recalculado, usando todos os focos dele, e só os arquivos de setembro e outubro são regravados. Os eventos A, B, D e E ficam como estavam.",
   c4exH: "Exemplo: o evento C, de 25/09 a 05/10",
   c4th1: "Foco", c4th2: "R ao processar setembro", c4th3: "R depois de processar outubro",
   c5h: "Do ponto ao pixel",
@@ -521,7 +524,7 @@ pt: {
   c5hint: "Mesmo evento do capítulo 3, em pixels de 0,001°. O fogo costuma continuar queimando perto de onde começou, e esses focos posteriores podem cair no pixel da origem.",
   c6h: "Produto final: trajetória dentro da cicatriz",
   c6p: "Cada mês tem a sua cicatriz de área queimada, mapeada pelo Monitor do Fogo. Para dizer em que ordem cada pixel queimou, o produto busca a trajetória nos rasters de focos. Como os focos vêm antes da cicatriz, a busca começa no próprio mês e vai para trás (M, M-1, M-2, M-3); só onde ainda não há trajetória, olha para frente (M+1, M+2, M+3). Assim, quase todo o produto de um mês fica pronto quando o mês fecha. Pixel queimado sem nenhuma trajetória recebe R = 2. Zona e ponto de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
-  c6chips: "Rasters disponíveis (clique para ligar ou desligar um mês):",
+  c6chips: "Clique num mês para ligar ou desligar: o número é a ordem de busca e o percentual, quanto da cicatriz recebe a trajetória daquele mês.",
   compAria: "Cicatriz de área queimada preenchida pela trajetória de cada mês",
   lgFallback: "sem trajetória (R = 2)", lgOut: "fora da cicatriz",
   c6bH: "As 5 bandas de cada mês",
@@ -551,6 +554,7 @@ pt: {
   themeD: "Tema escuro", themeL: "Tema claro"
 },
 en: {
+  c6back: "Earlier months come first", c6fwd: "Later months only fill what is missing",
   p10: "Folder and file names in English, by step (01_hotspots, 02_events, 03_trajectory_raster); band fire_relative_time", p11: "Step 2.1 kept: rebuilds changed months and waits for the ingestion", p12: "Trajectory search goes backwards first (M, M-1, M-2, M-3), then forwards", p13: "Code as a GitHub package and a notebook in interface format; step 4 reports when it finishes", p14: "Time in minutes, if hotspots have minute precision",
   dIO: "Reads and writes", io_p2: "Reads the month's hotspot CSV and the previous month's clustered CSV; writes the month's clustered CSV and rewrites previous months (retroactive update).", io_p3: "Reads the clustered CSV; builds the raster on the Colab disk (temporary) and uploads the GeoTIFF to the bucket.",
   b5u: "Locate the likely ignition.",
@@ -574,7 +578,7 @@ en: {
   bWhat: "What",
   c6mapH: "Where each scar pixel's trajectory comes from",
   c6main: "scar month",
-  c6ordH: "Search order for the October 2026 scar",
+  c6ordH: "Which month supplies the trajectory (October 2026 scar)",
   "t8": "Behind the scenes",
   "c1p": "Data moves through three places: Google Earth Engine (GEE), which holds the hotspots, the scars and the final product; Cloud Storage (the bucket), which holds the intermediate files; and Colab, where the Python code runs. The numbered arrows are the notebook steps.",
   "c1hint": "Click a block to see what it does.",
@@ -662,11 +666,11 @@ en: {
   nbNone: "Click a hotspot to see its neighbours.",
   nbMsg: "Hotspot at {t} h: {n} neighbour(s) within {d} km and {h} h. {s}",
   nbCore: "It forms (or extends) an event.", nbNoise: "Not enough neighbours: it is discarded.", nbBorder: "It joins the event through another hotspot's neighbourhood.",
-  ruleH: "How distance and time are combined",
-  ruleP: "Distance and time enter a single measure: time is converted to the distance scale (48 h ≡ 2.2 km) and both are combined like the sides of a triangle. So a hotspot's neighbourhood is a quarter ellipse, not a rectangle: a pair close to both limits at once is not a neighbour pair, even though each value is within its own limit.",
-  ruleHint: "Coloured area: a hotspot's neighbourhood. Dashed rectangle: the two limits taken on their own.",
+  ruleH: "When are two hotspots “neighbours”?",
+  ruleP: "Think of two questions: “is it close?” and “was it at about the same time?”. The algorithm does not answer them one at a time: it merges both into a single budget. Distance and time are spent from the same pocket: the farther the other hotspot is, the less time difference still fits, and vice versa. So two hotspots 2 km and 40 h apart are not neighbours, even though each value is within its own limit (2.2 km and 48 h): added together, they blow the budget.",
+  ruleHint: "In the drawing, the coloured area is where a neighbouring hotspot can be. The dashed rectangle shows what would happen if each limit applied on its own.",
   ruleAxX: "distance", ruleAxY: "time",
-  rulePair: "Example pair: {d} km and {h} h → {a}: each value is within its limit, but the combined measure exceeds it.", yes: "neighbours", no: "not neighbours",
+  rulePair: "Example: {d} km and {h} h → {a}. Each value is within its limit, but together they exceed the budget.", yes: "neighbours", no: "not neighbours",
   c3h: "Trajectory: the order in which the fire spread",
   c3p: "Within each event, each hotspot gets the time elapsed since the event's first hotspot (Lapsetime, in hours). Dividing by the event's largest Lapsetime gives the relative time R, from 0 (start) to 1 (end), so short and long events share the same scale.",
   c3o: "R = 0 marks the origin point. R ≤ 0.1 marks the origin zone: the first 10% of the event's duration.",
@@ -675,13 +679,13 @@ en: {
   cEvent: "Event", st3a: "hotspots", st3b: "duration", st3c: "in the origin zone",
   evOpt: "Event {i} · {n} hotspots",
   c3hint: "The event comes from the simulator above: click a hotspot of another event there to switch. The chart shows each hotspot's R over time.",
-  c4h: "Events that cross the turn of the month",
+  c4h: "Events that continue across months",
   c4p: "Processing is monthly, but fire ignores the calendar. When a month is processed, the previous month's hotspots come along: if an event continues, the new hotspots inherit the same event number, and the time of the whole event is recalculated in the previous months (up to 6 months back).",
-  c4ctl: "When processing October, with the rule:",
+  c4ctl: "When processing October:",
   monthAria: "Timeline from March to October with five events",
   lgRecalc: "calculated or recalculated (correct)", lgWrong: "recalculated with a wrong value", lgKept: "kept as it was", lgFile: "month file rewritten",
   m4v1: "v1 treats every event with hotspots in September as continuing and recalculates the whole April–September files. Events A and B started in March, outside the 6-month window: they are recalculated without their March hotspots, the first April hotspot becomes the “start” and the time is wrong.",
-  m4v2: "v2 recalculates only event C, the only one with hotspots in both September and October, using all of its hotspots, and rewrites only the September and October files. The other events are left as they were. On a synthetic test, v1 left 305 hotspots with a wrong time; v2 none.",
+  m4v2: "When processing October, only event C (the only one with hotspots in both September and October) is recalculated, using all of its hotspots, and only the September and October files are rewritten. Events A, B, D and E stay as they were.",
   c4exH: "Example: event C, from 25 Sep to 5 Oct",
   c4th1: "Hotspot", c4th2: "R when September was processed", c4th3: "R after processing October",
   c5h: "From point to pixel",
@@ -693,7 +697,7 @@ en: {
   c5hint: "Same event as in chapter 3, in 0.001° pixels. Fire often keeps burning near where it started, and those later hotspots can fall in the origin pixel.",
   c6h: "Final product: trajectory inside the scar",
   c6p: "Each month has its own burned-area scar, mapped by the Fire Monitor. To tell in which order each pixel burned, the product looks for the trajectory in the hotspot rasters. Since hotspots come before the scar, the search starts at the scar's own month and goes backwards (M, M-1, M-2, M-3); only where there is still no trajectory does it look forward (M+1, M+2, M+3). So almost all of a month's product is ready when the month closes. A burned pixel with no trajectory gets R = 2. Origin zone and point are computed at the end, from this consolidated trajectory, at 30 m.",
-  c6chips: "Available rasters (click to switch a month on or off):",
+  c6chips: "Click a month to switch it on or off: the number is the search order and the percentage is how much of the scar gets that month's trajectory.",
   compAria: "Burned-area scar filled by each month's trajectory",
   lgFallback: "no trajectory (R = 2)", lgOut: "outside the scar",
   c6bH: "The 5 bands of each month",
@@ -723,6 +727,7 @@ en: {
   themeD: "Dark theme", themeL: "Light theme"
 },
 es: {
+  c6back: "Los meses anteriores van primero", c6fwd: "Los siguientes solo completan lo que falta",
   p10: "Nombres de carpetas y archivos en inglés, por etapa (01_hotspots, 02_events, 03_trajectory_raster); banda fire_relative_time", p11: "Etapa 2.1 se mantiene: rehace los meses modificados y espera la ingesta", p12: "La búsqueda de la trayectoria va primero hacia atrás (M, M-1, M-2, M-3) y después hacia adelante", p13: "Código en paquete en GitHub y notebook en formato de interfaz; la etapa 4 avisa cuando termina", p14: "Tiempo en minutos, si los focos tienen precisión de minuto",
   dIO: "Lee y escribe", io_p2: "Lee el CSV de focos del mes y el CSV agrupado del mes anterior; escribe el CSV agrupado del mes y reescribe meses anteriores (retroactiva).", io_p3: "Lee el CSV agrupado; arma el ráster en el disco de Colab (temporal) y sube el GeoTIFF al bucket.",
   b5u: "Localizar la ignición probable.",
@@ -746,7 +751,7 @@ es: {
   bWhat: "Qué es",
   c6mapH: "De dónde viene la trayectoria de cada píxel de la cicatriz",
   c6main: "mes de la cicatriz",
-  c6ordH: "Orden de búsqueda para la cicatriz de octubre de 2026",
+  c6ordH: "Qué mes aporta la trayectoria (cicatriz de octubre de 2026)",
   "t8": "Detrás de escena",
   "c1p": "Los datos pasan por tres lugares: Google Earth Engine (GEE), donde están los focos, las cicatrices y el producto final; Cloud Storage (el bucket), donde quedan los archivos intermedios; y Colab, donde corre el Python. Las flechas numeradas son las etapas del notebook.",
   "c1hint": "Haz clic en un bloque para ver qué hace.",
@@ -834,11 +839,11 @@ es: {
   nbNone: "Haz clic en un foco para ver sus vecinos.",
   nbMsg: "Foco a las {t} h: {n} vecino(s) a no más de {d} km y {h} h. {s}",
   nbCore: "Forma (o extiende) un evento.", nbNoise: "No tiene vecinos suficientes: se descarta.", nbBorder: "Entra en el evento por la vecindad de otro foco.",
-  ruleH: "Cómo se combinan distancia y tiempo",
-  ruleP: "Distancia y tiempo entran en una única cuenta: el tiempo se convierte a la escala de la distancia (48 h ≡ 2,2 km) y ambos se combinan como los lados de un triángulo. Por eso, la vecindad de un foco es un cuarto de elipse y no un rectángulo: un par cerca de los dos límites a la vez no es vecino, aunque cada valor esté dentro de su límite.",
-  ruleHint: "Área coloreada: vecindad de un foco. Rectángulo punteado: los dos límites considerados por separado.",
+  ruleH: "¿Cuándo dos focos son “vecinos”?",
+  ruleP: "Piensa en dos preguntas: “¿está cerca?” y “¿fue casi a la misma hora?”. El algoritmo no responde una por una: las junta en un único presupuesto. Distancia y tiempo gastan del mismo bolsillo: cuanto más lejos está el otro foco, menos diferencia de hora cabe, y viceversa. Por eso, dos focos a 2 km y 40 h uno del otro no son vecinos, aunque cada valor esté dentro de su límite (2,2 km y 48 h): sumados, superan el presupuesto.",
+  ruleHint: "En el dibujo, el área coloreada es donde puede estar un foco vecino. El rectángulo punteado muestra lo que pasaría si cada límite valiera por separado.",
   ruleAxX: "distancia", ruleAxY: "tiempo",
-  rulePair: "Par de ejemplo: {d} km y {h} h → {a}: cada valor está dentro de su límite, pero la cuenta combinada lo supera.", yes: "vecinos", no: "no vecinos",
+  rulePair: "Ejemplo: {d} km y {h} h → {a}. Cada valor está dentro de su límite, pero juntos superan el presupuesto.", yes: "vecinos", no: "no vecinos",
   c3h: "Trayectoria: en qué orden se propagó el fuego",
   c3p: "Dentro de cada evento, cada foco recibe el tiempo transcurrido desde el primer foco del evento (Lapsetime, en horas). Al dividir por el mayor Lapsetime del evento se obtiene el tiempo relativo R, que va de 0 (inicio) a 1 (fin). Así, eventos cortos y largos quedan en la misma escala.",
   c3o: "R = 0 marca el punto de origen. R ≤ 0,1 marca la zona de origen: el primer 10% de la duración del evento.",
@@ -847,13 +852,13 @@ es: {
   cEvent: "Evento", st3a: "focos", st3b: "duración", st3c: "en la zona de origen",
   evOpt: "Evento {i} · {n} focos",
   c3hint: "El evento viene del simulador de arriba: haz clic allí en un foco de otro evento para cambiarlo. El gráfico muestra la R de cada foco a lo largo del tiempo.",
-  c4h: "Eventos que cruzan el cambio de mes",
+  c4h: "Eventos que continúan a lo largo de los meses",
   c4p: "El procesamiento es mensual, pero el fuego no respeta el calendario. Al procesar un mes, los focos del mes anterior entran también: si un evento continúa, los focos nuevos heredan el mismo número de evento y el tiempo de todo el evento se recalcula en los meses anteriores (hasta 6 meses atrás).",
-  c4ctl: "Al procesar octubre, con la regla:",
+  c4ctl: "Al procesar octubre:",
   monthAria: "Línea de tiempo de marzo a octubre con cinco eventos",
   lgRecalc: "calculado o recalculado (correcto)", lgWrong: "recalculado con valor erróneo", lgKept: "se mantiene igual", lgFile: "archivo del mes reescrito",
   m4v1: "La v1 trata como continuación todos los eventos con focos en septiembre y recalcula completos los archivos de abril a septiembre. Los eventos A y B empezaron en marzo, fuera de la ventana de 6 meses: se recalculan sin los focos de marzo, el primer foco de abril pasa a ser el “inicio” y el tiempo queda erróneo.",
-  m4v2: "La v2 recalcula solo el evento C, el único con focos en septiembre y en octubre, usando todos sus focos, y reescribe solo los archivos de septiembre y octubre. Los demás eventos quedan como estaban. En la prueba con datos sintéticos, la v1 dejó 305 focos con tiempo erróneo; la v2, ninguno.",
+  m4v2: "Al procesar octubre, solo el evento C (el único con focos en septiembre y en octubre) se recalcula, usando todos sus focos, y solo se reescriben los archivos de septiembre y octubre. Los eventos A, B, D y E quedan como estaban.",
   c4exH: "Ejemplo: el evento C, del 25/09 al 05/10",
   c4th1: "Foco", c4th2: "R al procesar septiembre", c4th3: "R después de procesar octubre",
   c5h: "Del punto al píxel",
@@ -865,7 +870,7 @@ es: {
   c5hint: "El mismo evento del capítulo 3, en píxeles de 0,001°. El fuego suele seguir ardiendo cerca de donde empezó, y esos focos posteriores pueden caer en el píxel del origen.",
   c6h: "Producto final: trayectoria dentro de la cicatriz",
   c6p: "Cada mes tiene su cicatriz de área quemada, mapeada por el Monitor del Fuego. Para saber en qué orden se quemó cada píxel, el producto busca la trayectoria en los rásteres de focos. Como los focos vienen antes que la cicatriz, la búsqueda empieza en el propio mes y va hacia atrás (M, M-1, M-2, M-3); solo donde aún no hay trayectoria, mira hacia adelante (M+1, M+2, M+3). Así, casi todo el producto de un mes queda listo cuando el mes cierra. Un píxel quemado sin trayectoria recibe R = 2. La zona y el punto de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
-  c6chips: "Rásteres disponibles (haz clic para activar o desactivar un mes):",
+  c6chips: "Haz clic en un mes para activarlo o desactivarlo: el número es el orden de búsqueda y el porcentaje, cuánto de la cicatriz recibe la trayectoria de ese mes.",
   compAria: "Cicatriz de área quemada rellenada con la trayectoria de cada mes",
   lgFallback: "sin trayectoria (R = 2)", lgOut: "fuera de la cicatriz",
   c6bH: "Las 5 bandas de cada mes",
@@ -898,7 +903,7 @@ es: {
 const STEPS = [
   ["P1", "p1", "r_no", 1], ["P2", "p2", "r_no", 1], ["P3", "p3", "r_same", 1], ["P4", "p4", "r_fix", 1], ["P5", "p5", "r_upd", 1],
   ["P6", "p6", "r_fix", 1], ["P7", "p7", "r_same", 1], ["P8", "p8", "r_fmt", 1],
-  ["P9", "p10", "r_no", 1], ["P10", "p11", "r_no", 1], ["P11", "p12", "r_method", 1], ["P12", "p13", "r_no", 0], ["P13", "p14", "r_no", 0]
+  ["P9", "p10", "r_no", 1], ["P10", "p11", "r_no", 1], ["P11", "p12", "r_method", 1], ["P12", "p13", "r_no", 1], ["P13", "p14", "r_no", 0]
 ];
 const BANDS = [
   ["fire_relative_time", "b1", "b1v", "Float32"], ["fire_cluster_id", "b2", "b2v", "Int32"],
@@ -1191,9 +1196,7 @@ function drawMonths() {
     ctx.fillStyle = css("--ink"); ctx.font = "600 12px " + css("--f-sans"); ctx.fillText(e.k, 6, y + 4);
   });
   $("monthExplain").textContent = T(S4.v === "v1" ? "m4v1" : "m4v2");
-  document.querySelectorAll("#monthSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S4.v));
 }
-$("monthSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S4.v = b.dataset.v; drawMonths(); });
 
 /* ---------- capítulo 5: do ponto ao pixel ---------- */
 const S5 = { step: 3, coll: "v2" };
@@ -1265,38 +1268,18 @@ function drawGrid() {
   ctx.beginPath(); ctx.arc(ox + (R.oc + .5) * s, oy + (R.or + .5) * s, Math.max(8, s * 1.6), 0, 2 * Math.PI); ctx.strokeStyle = R.originKept ? css("--ink") : css("--bad"); ctx.lineWidth = 2.2; ctx.stroke();
   $("gridNote").textContent = tpl(T("gridMsg"), { n: R.collisions, o: T(R.originKept ? "kept" : "lost") });
   document.querySelectorAll("#stepSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === S5.step));
-  document.querySelectorAll("#collSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === S5.coll));
 }
 $("stepSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.step = +b.dataset.s; drawGrid(); });
-$("collSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.coll = b.dataset.c; drawGrid(); });
 
 /* ---------- capítulo 6: produto final ---------- */
 const OFFS = [0, -1, -2, -3, 1, 2, 3];
 // cor pela prioridade: 1º (o próprio mês) mais escuro, 7º mais claro
-const OCOL = ["#0b4f6c", "#1f6f8b", "#3a8fa8", "#5eaac0", "#86c3d4", "#b0d9e4", "#d5ecf2"];
+const OCOL = ["#7f1d1d", "#b42318", "#d9480f", "#e8590c", "#f08c28", "#f6b64a", "#fad98a"];
+const DARKTXT = k => k >= 4;  // texto escuro sobre os tons claros
 const MES = { pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] };
 const BASE_M = 9; // outubro (0 = janeiro)
 const mName = o => { const m = (BASE_M + o + 12) % 12, y = BASE_M + o > 11 ? 2027 : 2026; return `${MES[lang][m]}/${String(y).slice(2)}`; };
 const ordinal = k => lang === "en" ? ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"][k] : (k + 1) + "º";
-function drawOrder() {
-  const W = 760, n = 7, bw = 92, gap = (W - 20 - n * bw) / (n - 1), y = 30, acc = css("--accent"), mut = css("--muted"), ink = css("--ink"), sur = css("--surface"), line = css("--line");
-  let h = `<defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${acc}"/></marker></defs>`;
-  const cx = o => 10 + (o + 3) * (bw + gap) + bw / 2;
-  // setas na ordem de busca, por baixo
-  OFFS.slice(1).forEach((o, k) => {
-    const a = OFFS[k], x1 = cx(a), x2 = cx(o), yy = y + 56 + 10 * (k % 2), mx = (x1 + x2) / 2, up = 26 + 7 * k;
-    h += `<path d="M${x1},${y + 46} Q${mx},${y + 46 + up} ${x2},${y + 46}" fill="none" stroke="${acc}" stroke-width="1.6" opacity="${1 - k * .1}" marker-end="url(#oa)"/>`;
-  });
-  [-3, -2, -1, 0, 1, 2, 3].forEach(o => {
-    const k = OFFS.indexOf(o), x = cx(o) - bw / 2, main = o === 0;
-    h += `<rect x="${x}" y="${y}" width="${bw}" height="44" rx="10" fill="${OCOL[k]}" stroke="${main ? ink : line}" stroke-width="${main ? 2.5 : 1}"/>
-      <text x="${cx(o)}" y="${y + 27}" text-anchor="middle" font-size="15" font-weight="800" fill="${k < 3 ? "#fff" : "#0b2f3f"}" style="font-family:var(--f-sans)">${mName(o)}</text>
-      <circle cx="${x + bw - 4}" cy="${y - 2}" r="12" fill="${sur}" stroke="${acc}" stroke-width="1.5"/>
-      <text x="${x + bw - 4}" y="${y + 2}" text-anchor="middle" font-size="11" font-weight="800" fill="${acc}" style="font-family:var(--f-sans)">${ordinal(k)}</text>`;
-  });
-  h += `<text x="${cx(0)}" y="${y - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="${ink}" style="font-family:var(--f-sans)">${T("c6main")}</text>`;
-  $("orderSvg").innerHTML = h;
-}
 const ON = Object.fromEntries(OFFS.map(o => [o, true]));
 const COMP = (() => { // cicatriz e cobertura de cada mês numa grade 90×40
   const r = rng(21), nx = 90, ny = 40, scar = new Uint8Array(nx * ny), cov = {};
@@ -1320,11 +1303,14 @@ function drawComp() {
     ctx.fillRect(ox + x * s, oy + y * s, Math.ceil(s), Math.ceil(s));
   }
   const pct = v => fmtN(100 * v / tot) + "%";
-  $("compLegend").innerHTML = OFFS.map((o, k) => `<span><i style="background:${OCOL[k]}"></i>${mName(o)} (${ordinal(k)}) · ${pct(count[o])}</span>`).join("")
-    + `<span><i style="background:var(--fallback)"></i>${T("lgFallback")} · ${pct(fb)}</span><span><i style="background:var(--grid)"></i>${T("lgOut")}</span>`;
-  $("chips").innerHTML = [-3, -2, -1, 0, 1, 2, 3].map(o => { const k = OFFS.indexOf(o); return `<button type="button" class="chip" data-o="${o}" aria-pressed="${ON[o]}"><i style="background:${OCOL[k]}"></i>${mName(o)}</button>`; }).join("");
+  $("compLegend").innerHTML = `<span><i style="background:var(--fallback)"></i>${T("lgFallback")} · ${pct(fb)}</span><span><i style="background:var(--grid)"></i>${T("lgOut")}</span>`;
+  $("strip").innerHTML = [-3, -2, -1, 0, 1, 2, 3].map(o => {
+    const k = OFFS.indexOf(o);
+    return `<button type="button" class="sbtn${o === 0 ? " main" : ""}" data-o="${o}" aria-pressed="${ON[o]}" style="background:${OCOL[k]};color:${DARKTXT(k) ? "#3b2a12" : "#fff"}">
+      <b>${k + 1}</b><span>${mName(o)}</span><em>${pct(count[o])}</em></button>`;
+  }).join("");
 }
-$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ON[b.dataset.o] = !ON[b.dataset.o]; drawComp(); });
+$("strip").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ON[b.dataset.o] = !ON[b.dataset.o]; drawComp(); });
 
 /* =====================================================================
    Fluxo em faixas (GEE, bucket, Colab) e visão técnica
@@ -1403,14 +1389,14 @@ const BN = [
     i: tri("Mantida por decisão do projeto. v2: lê a pasta certa, refaz os meses alterados e espera a ingestão terminar.",
            "Kept by project decision. v2: reads the right folder, rebuilds changed months and waits for the ingestion.",
            "Se mantiene por decisión del proyecto. v2: lee la carpeta correcta, rehace los meses modificados y espera que termine la ingesta.") },
-  { at: ["a:d5>d7"], st: "part",
+  { at: ["a:d5>d7"], st: "done",
     t: tri("Esperas entre tarefas do GEE", "Waiting between GEE tasks", "Esperas entre tareas de GEE"),
     d: tri("As Etapas 1, 2.1, 3.1 e 4 só enviam tarefas. Na v1 era preciso acompanhar no Task Manager antes de seguir.",
            "Steps 1, 2.1, 3.1 and 4 only submit tasks. In v1 you had to watch the Task Manager before moving on.",
            "Las etapas 1, 2.1, 3.1 y 4 solo envían tareas. En la v1 había que seguirlas en el Task Manager antes de continuar."),
-    i: tri("v2: as Etapas 1 e 3.1 esperam sozinhas. Falta a Etapa 4 avisar quando terminar.",
-           "v2: steps 1 and 3.1 wait on their own. Step 4 still needs to report when it finishes.",
-           "v2: las etapas 1 y 3.1 esperan solas. Falta que la etapa 4 avise al terminar.") },
+    i: tri("v2: as Etapas 1, 2.1, 3.1 e 4 esperam as tarefas terminarem e avisam ✅ ou ❌ no próprio notebook.",
+           "v2: steps 1, 2.1, 3.1 and 4 wait for their tasks and report ✅ or ❌ in the notebook itself.",
+           "v2: las etapas 1, 2.1, 3.1 y 4 esperan que terminen sus tareas y avisan ✅ o ❌ en el propio notebook.") },
   { at: ["d7"], st: "part",
     t: tri("Efeito cascata no produto final", "Cascade into the final product", "Efecto cascada en el producto final"),
     d: tri("Um mês alterado pela retroativa muda o próprio raster e o produto final de até 3 meses antes e depois. No GEE, cada imagem precisa ser apagada e exportada de novo.",
@@ -1548,7 +1534,7 @@ function renderStatic() {
   $("themeBtn").textContent = th ? "☀" : "☾"; $("themeBtn").title = $("themeBtn").ariaLabel = th ? L.themeL : L.themeD;
   history.replaceState(null, "", `${location.pathname}?lang=${lang}${location.hash}`);
 }
-function drawAll() { drawHero(); drawFlow(); drawOrder(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
+function drawAll() { drawHero(); drawFlow(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
 document.querySelector(".pill").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; renderStatic(); drawAll(); });
 $("themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

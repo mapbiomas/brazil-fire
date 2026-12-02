@@ -1,0 +1,74 @@
+"""Small helpers shared by the steps: Earth Engine assets and tasks, GCS access, list of changed months."""
+import json
+import time
+
+import ee
+import gcsfs
+
+GREEN, YELLOW, RED, BLUE, RESET = "\033[1;32m", "\033[1;33m", "\033[1;31m", "\033[1;34m", "\033[0m"
+
+
+def gcs():
+    """GCS file system with the Colab credentials."""
+    return gcsfs.GCSFileSystem(token="google_default")
+
+
+def asset_exists(path):
+    try:
+        ee.data.getAsset(path)
+        return True
+    except ee.EEException:
+        return False
+
+
+def list_children(parent):
+    """Names (last path part) of the assets inside a folder or collection."""
+    return {a["name"].split("/")[-1] for a in ee.data.listAssets({"parent": parent}).get("assets", [])}
+
+
+def wait_tasks(tasks, poll_seconds=120):
+    """Wait for GEE tasks ({name: task id}); returns the names that failed."""
+    pending, failed = dict(tasks), []
+    while pending:
+        time.sleep(poll_seconds)
+        status = {s["id"]: s for s in ee.data.getTaskStatus(list(pending.values()))}
+        for name, tid in list(pending.items()):
+            st = status.get(tid, {})
+            if st.get("state") in ("COMPLETED", "SUCCEEDED"):
+                print(f"{GREEN}✅ {name}: done{RESET}")
+                del pending[name]
+            elif st.get("state") in ("FAILED", "CANCELLED", "CANCELED"):
+                print(f"{RED}❌ {name}: {st.get('state')} – {st.get('error_message', '')}{RESET}")
+                failed.append(name)
+                del pending[name]
+        if pending:
+            print(f"   … running: {', '.join(pending)}")
+    return failed
+
+
+def prepare_gee(cfg):
+    """Create the version folder and the output collections in GEE if they do not exist yet."""
+    for path, kind in ((cfg.gee_root, "FOLDER"), (cfg.gee_events_folder, "FOLDER"),
+                       (cfg.gee_raster_collection, "IMAGE_COLLECTION"), (cfg.gee_product_collection, "IMAGE_COLLECTION")):
+        if not asset_exists(path):
+            ee.data.createAsset({"type": kind}, path)
+            print(f"🆕 Created ({kind}): {path}")
+
+
+def read_changed_months(cfg):
+    """Months written or changed by the last run of step 2 (_changed_months.json)."""
+    fs = gcs()
+    if not fs.exists(cfg.gcs_changed_months):
+        return set()
+    with fs.open(cfg.gcs_changed_months, "r") as f:
+        return {tuple(m) for m in json.load(f)}
+
+
+def write_changed_months(cfg, months):
+    with gcs().open(cfg.gcs_changed_months, "w") as f:
+        json.dump([list(m) for m in sorted(months)], f)
+
+
+def months_to_redo(cfg):
+    """Window plus the months changed by step 2, in order."""
+    return sorted(set(cfg.months()) | read_changed_months(cfg))
