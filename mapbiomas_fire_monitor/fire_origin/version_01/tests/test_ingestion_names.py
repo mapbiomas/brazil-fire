@@ -21,6 +21,8 @@ def test_table_ingestion_manifest_uses_full_name(monkeypatch):
     monkeypatch.setattr(gee, "gcs", lambda: types.SimpleNamespace(exists=lambda p: True))
     monkeypatch.setattr(gee, "read_changed_months", lambda cfg: set())
     monkeypatch.setattr(gee, "asset_exists", lambda p: False)
+    monkeypatch.setattr(gee, "asset_time", lambda p: None)
+    monkeypatch.setattr(gee, "gcs_time", lambda fs, p: None)
     monkeypatch.setattr(step2_1_table.time, "sleep", lambda s: None)
     step2_1_table.run(Config(start_year=2019, start_month=1, end_year=2019, end_month=1), wait=False)
     assert sent[0]["name"] == LEGACY + "/events/events_2019_01"

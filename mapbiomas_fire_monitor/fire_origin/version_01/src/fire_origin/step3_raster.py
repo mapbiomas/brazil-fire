@@ -187,7 +187,7 @@ def run(cfg):
         if not fs.exists(csv):
             print(f"{gee.RED}❌ {ym(year, month)}: CSV not found ({csv}).{gee.RESET}")
             continue
-        if fs.exists(dest) and ((year, month) not in changed or gee.up_to_date(gee.gcs_time(fs, dest), gee.gcs_time(fs, csv))):
+        if gee.up_to_date(gee.gcs_time(fs, dest), gee.gcs_time(fs, csv)):
             print(f"{gee.YELLOW}⏭️ {ym(year, month)}: TIFF already up to date (newer than the CSV).{gee.RESET}")
             continue
         t0 = time.time()

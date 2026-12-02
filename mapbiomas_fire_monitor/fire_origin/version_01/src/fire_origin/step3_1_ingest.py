@@ -28,12 +28,13 @@ def run(cfg, wait=True):
             if bands != len(GEE_BANDS):
                 print(f"⚠️ {name}: expected {len(GEE_BANDS)} bands, found {bands}. Skipping.")
                 continue
-            if gee.asset_exists(asset):
-                if (y, m) not in changed or gee.up_to_date(gee.asset_time(asset), gee.gcs_time(fs, tif)):
-                    print(f"⏭️ {asset_name}: already in GEE and up to date.")
-                    continue
+            done = gee.asset_time(asset)
+            if gee.up_to_date(done, gee.gcs_time(fs, tif)):
+                print(f"⏭️ {asset_name}: already in GEE and up to date.")
+                continue
+            if done is not None:
                 ee.data.deleteAsset(asset)
-                print(f"♻️ {asset_name}: old image deleted (month changed by step 2)")
+                print(f"♻️ {asset_name}: old image deleted (the GeoTIFF is newer)")
             manifest = {
                 "name": gee.full_asset_name(asset),
                 "tilesets": [{"id": "tileset_1", "sources": [{"uris": [tif]}]}],

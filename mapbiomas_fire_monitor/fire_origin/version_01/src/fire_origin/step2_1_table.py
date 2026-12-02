@@ -18,12 +18,13 @@ def run(cfg, wait=True):
         if not fs.exists(csv):
             print(f"⚠️ CSV not found: {name}")
             continue
-        if gee.asset_exists(asset):
-            if (y, m) not in changed or gee.up_to_date(gee.asset_time(asset), gee.gcs_time(fs, csv)):
-                print(f"⏭️ {name}: already in GEE and up to date.")
-                continue
+        done = gee.asset_time(asset)
+        if gee.up_to_date(done, gee.gcs_time(fs, csv)):
+            print(f"⏭️ {name}: already in GEE and up to date.")
+            continue
+        if done is not None:
             ee.data.deleteAsset(asset)
-            print(f"♻️ {name}: old table deleted (month changed by step 2)")
+            print(f"♻️ {name}: old table deleted (the CSV is newer)")
         manifest = {"name": gee.full_asset_name(asset), "sources": [{"uris": [csv], "crs": "EPSG:4326"}]}
         tasks[name] = ee.data.startTableIngestion(None, manifest)["id"]
         print(f"🚀 {name} | task {tasks[name]}")
