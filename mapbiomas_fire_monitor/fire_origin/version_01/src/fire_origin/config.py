@@ -14,7 +14,7 @@ class Config:
     last_month: tuple = (2026, 11)          # last month with hotspots available
 
     # --- version and projects
-    version: str = "v2"
+    version: str = "v1"
     bucket: str = "mapbiomas-fire"
     gee_project: str = "mapbiomas-fire-485203"
 

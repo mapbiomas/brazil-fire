@@ -16,9 +16,9 @@ def test_month_range():
 
 def test_config_paths_and_year_window():
     c = Config()
-    assert c.gcs_events == "gs://mapbiomas-fire/monitor/fire_origin/v2/02_events"
+    assert c.gcs_events == "gs://mapbiomas-fire/monitor/fire_origin/v1/02_events"
     assert c.gcs_raster.endswith("/03_trajectory_raster")
-    assert c.gee_product_collection == "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v2/fire_origin"
+    assert c.gee_product_collection == "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1/fire_origin"
     assert c.gcs_changed_months.endswith("02_events/_changed_months.json")
     assert c.for_year(2019).months()[0] == (2019, 1) and len(c.for_year(2019).months()) == 12
     assert c.for_year(2026).months()[-1] == (2026, 11)          # last month with hotspots
