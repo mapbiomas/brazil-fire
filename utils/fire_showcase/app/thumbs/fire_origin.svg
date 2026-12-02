@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <rect width="640" height="400" fill="#f7f3ec"/>
+  <g fill="none" stroke="#e3d9c9"><path d="M0 100H640M0 200H640M0 300H640M160 0V400M320 0V400M480 0V400"/></g>
+  <g opacity=".22"><circle cx="230" cy="215" r="150" fill="#f08c28"/><circle cx="230" cy="215" r="80" fill="#d6481e"/></g>
+  <g>
+    <circle cx="230" cy="215" r="11" fill="#5c0f0a"/><circle cx="252" cy="198" r="9" fill="#a01e10"/><circle cx="212" cy="236" r="9" fill="#a01e10"/>
+    <circle cx="275" cy="226" r="9" fill="#d6481e"/><circle cx="258" cy="168" r="9" fill="#d6481e"/><circle cx="196" cy="186" r="9" fill="#d6481e"/>
+    <circle cx="305" cy="196" r="9" fill="#f08c28"/><circle cx="290" cy="262" r="9" fill="#f08c28"/><circle cx="238" cy="282" r="9" fill="#f08c28"/>
+    <circle cx="330" cy="236" r="9" fill="#f4b04a"/><circle cx="318" cy="150" r="9" fill="#f4b04a"/><circle cx="170" cy="252" r="9" fill="#f4b04a"/>
+    <circle cx="362" cy="198" r="9" fill="#f8d66e"/><circle cx="350" cy="290" r="9" fill="#f8d66e"/><circle cx="290" cy="118" r="9" fill="#f8d66e"/>
+  </g>
+  <circle cx="230" cy="215" r="22" fill="none" stroke="#2b2420" stroke-width="4"/>
+  <g transform="translate(440 120)">
+    <rect width="150" height="16" rx="8" fill="url(#g)"/>
+    <defs><linearGradient id="g"><stop offset="0" stop-color="#5c0f0a"/><stop offset=".35" stop-color="#d6481e"/><stop offset=".65" stop-color="#f08c28"/><stop offset="1" stop-color="#f8d66e"/></linearGradient></defs>
+    <g fill="#6f6458" font-family="Georgia, serif" font-size="22"><text y="52">R = 0</text><text x="150" y="52" text-anchor="end">1</text></g>
+    <g fill="#2b2420" font-family="Georgia, serif" font-size="30" font-weight="700"><text y="140">origem</text><text y="176" fill="#c2410c">→ trajetória</text></g>
+  </g>
+</svg>

@@ -4,6 +4,8 @@
 
 Development version of the fire trajectory and origin product. It starts from [`version_01`](../version_01/) and receives improvements one step at a time, each one compared with v1 on October 2026. Everything this version writes goes to `_v2` folders and collections, so v1 data is never changed.
 
+📖 Methodology, explained interactively: [mapbiomas.github.io/brazil-fire/fire_origin/](https://mapbiomas.github.io/brazil-fire/fire_origin/)
+
 ## 🗂️ Folder structure
 
 ```

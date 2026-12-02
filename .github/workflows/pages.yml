@@ -43,6 +43,8 @@ jobs:
           python3 utils/fire_repo_map/build_repo_map.py
           mkdir -p _site/repo_map
           cp -r utils/fire_repo_map/app/. _site/repo_map/
+          mkdir -p _site/fire_origin
+          cp -r mapbiomas_fire_monitor/fire_origin/methodology/. _site/fire_origin/
           mkdir -p _site/global_analises
           cp global_analises/index.html _site/global_analises/
           cp -r global_analises/data _site/global_analises/

@@ -6,6 +6,8 @@ Monthly product that groups active-fire detections (hotspots) into fire events w
 
 > This folder holds the notebook **as it was used to produce the `_v1` assets** (outputs cleared, code unchanged). Improvements will be added in small, separate commits and listed under [Version history](#-version-history).
 
+📖 Methodology, explained interactively: [mapbiomas.github.io/brazil-fire/fire_origin/](https://mapbiomas.github.io/brazil-fire/fire_origin/)
+
 ## 🗂️ Folder structure
 
 ```

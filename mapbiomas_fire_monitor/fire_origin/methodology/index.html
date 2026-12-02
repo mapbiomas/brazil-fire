@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajetória e origem do fogo · Metodologia</title>
+<meta name="description" content="Como focos de calor viram eventos de fogo, trajetória e origem provável: metodologia interativa do Monitor do Fogo (MapBiomas).">
+<script>
+  /* tema antes de desenhar: escolha salva (mesma chave das outras páginas) ou preferência do sistema */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("mbfire-theme"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f7f3ec; --surface: #fffdf8; --sunk: #f1ebe0; --ink: #2b2420; --muted: #6f6458; --line: #e3d9c9;
+    --accent: #c2410c; --accent-soft: #fbe4d6; --ok: #3f7d4e; --ok-soft: #dcefe0; --bad: #b42318; --bad-soft: #fbe1dd;
+    --grid: #ece4d6; --noise: #b9ae9f; --fallback: #a8a29e;
+    --f-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --f-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #1d1916; --surface: #27211d; --sunk: #221d19; --ink: #f1e9df; --muted: #b3a796; --line: #3d352e;
+    --accent: #f08a5d; --accent-soft: #46291c; --ok: #8fcf9d; --ok-soft: #22382a; --bad: #ff8a7a; --bad-soft: #4a2420;
+    --grid: #302924; --noise: #75695c; --fallback: #78716c;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-sans); }
+  a { color: var(--accent); }
+  button, select, input { font: inherit; color: inherit; }
+
+  /* topo */
+  .bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar-in { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; }
+  .bar img { height: 30px; width: auto; }
+  :root[data-theme="dark"] .bar img { filter: brightness(0) invert(.92); }
+  .bar .sp { flex: 1; }
+  .pill { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--surface); }
+  .pill button { border: 0; background: none; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted); }
+  .pill button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .icon { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; width: 32px; height: 30px; cursor: pointer; }
+  .repo { font: 13px var(--f-mono); color: var(--muted); text-decoration: none; }
+  .repo:hover { color: var(--ink); }
+  @media (max-width: 560px) { .repo { display: none; } .bar img { height: 24px; } .bar-in { gap: 8px; } }
+
+  /* hero */
+  .hero { max-width: 1180px; margin: 0 auto; padding: 56px 16px 28px; }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; align-items: center; }
+  #heroCv { aspect-ratio: 1 / 1; background: transparent; }
+  @media (max-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1fr); } #heroCv { display: none; } }
+  .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font: 700 clamp(34px, 5.2vw, 58px)/1.05 var(--f-serif); margin: 10px 0 16px; max-width: 16ch; letter-spacing: -.01em; }
+  .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 62ch; margin: 0; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 32px; }
+  .nums div { background: var(--surface); padding: 16px 18px; }
+  .nums b { display: block; font: 700 30px/1.1 var(--f-serif); color: var(--accent); }
+  .nums span { font-size: 13px; color: var(--muted); }
+
+  /* layout com sumário */
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 80px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; }
+  nav.toc { position: sticky; top: 72px; align-self: start; padding-top: 34px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+  nav.toc li { counter-increment: c; }
+  nav.toc a { display: flex; gap: 10px; padding: 6px 0; color: var(--muted); text-decoration: none; font-size: 14px; border-left: 2px solid var(--line); padding-left: 12px; }
+  nav.toc a::before { content: counter(c); font: 600 12px var(--f-mono); color: var(--muted); min-width: 1ch; padding-top: 2px; }
+  nav.toc a.on { color: var(--ink); border-left-color: var(--accent); }
+  @media (max-width: 980px) { .wrap { grid-template-columns: minmax(0, 1fr); } nav.toc { display: none; } }
+
+  section.ch { padding-top: 34px; scroll-margin-top: 64px; }
+  section.ch + section.ch { border-top: 1px solid var(--line); margin-top: 48px; }
+  .num { font: 600 13px var(--f-mono); color: var(--accent); }
+  h2 { font: 700 clamp(26px, 3vw, 36px)/1.15 var(--f-serif); margin: 6px 0 12px; }
+  h3 { font-size: 17px; margin: 28px 0 8px; }
+  .prose { max-width: 70ch; }
+  .prose p { margin: 0 0 12px; }
+  .hint { font-size: 14px; color: var(--muted); }
+  code, .mono { font-family: var(--f-mono); font-size: .9em; }
+
+  /* figuras */
+  .fig { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 18px; }
+  .fig-grid { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; }
+  @media (max-width: 760px) { .fig-grid { grid-template-columns: minmax(0, 1fr); } }
+  canvas { display: block; width: 100%; border-radius: 10px; background: var(--sunk); touch-action: manipulation; }
+  .ctl { display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+  .ctl label { display: flex; justify-content: space-between; color: var(--muted); }
+  .ctl label b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .seg button { flex: 1; border: 0; background: var(--surface); padding: 7px 8px; font-size: 13px; cursor: pointer; color: var(--muted); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+  .btn:hover { border-color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stats div { background: var(--sunk); border-radius: 10px; padding: 8px 10px; }
+  .stats b { display: block; font: 700 22px/1.1 var(--f-serif); }
+  .stats span { font-size: 12px; color: var(--muted); }
+  .note { font-size: 14px; background: var(--sunk); border-radius: 10px; padding: 10px 12px; min-height: 44px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 10px; align-items: center; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .ramp { display: inline-block; width: 120px; height: 10px; border-radius: 99px; vertical-align: middle; margin: 0 6px; }
+
+  /* fluxo */
+  .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 760px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .node { position: relative; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px; cursor: pointer; min-height: 104px; }
+  .node:hover { border-color: var(--muted); }
+  .node[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .node .n { font: 600 12px var(--f-mono); color: var(--accent); }
+  .node .t { display: block; font-weight: 650; line-height: 1.25; margin: 4px 0 8px; }
+  .node .w { font-size: 11px; padding: 2px 7px; border-radius: 99px; background: var(--sunk); color: var(--muted); }
+  .node.opt { border-style: dashed; }
+  .detail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  @media (max-width: 760px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+  .detail div { background: var(--sunk); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .detail h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .detail .v2 { background: var(--accent-soft); }
+
+  /* entre meses */
+  .tl-ctl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .explain { margin-top: 12px; font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .tbl { overflow-x: auto; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .b-ok { background: var(--ok-soft); color: var(--ok); }
+  .b-wait { background: var(--sunk); color: var(--muted); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; font-size: 13px; cursor: pointer; background: var(--surface); display: inline-flex; align-items: center; gap: 6px; }
+  .chip[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+  .chip i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .links a { text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 10px; color: var(--ink); font-size: 14px; }
+  .links a:hover { border-color: var(--accent); }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer div { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <img id="logo" src="logos/Monitor_PT.png" alt="Monitor do Fogo">
+  <span class="sp"></span>
+  <a class="repo" href="https://github.com/mapbiomas/brazil-fire/tree/main/mapbiomas_fire_monitor/fire_origin" target="_blank" rel="noopener">brazil-fire ↗</a>
+  <div class="pill" role="group" aria-label="Idioma / Language / Idioma">
+    <button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button>
+  </div>
+  <button type="button" class="icon" id="themeBtn"></button>
+</div></div>
+
+<header class="hero">
+  <div class="hero-top"><div>
+    <div class="kicker" data-i18n="kicker"></div>
+    <h1 data-i18n="h1"></h1>
+    <p class="lede" data-i18n="lede"></p>
+  </div><canvas id="heroCv" aria-hidden="true"></canvas></div>
+  <div class="nums">
+    <div><b>2,2 km</b><span data-i18n="n1"></span></div>
+    <div><b>48 h</b><span data-i18n="n2"></span></div>
+    <div><b>2</b><span data-i18n="n3"></span></div>
+    <div><b>±3</b><span data-i18n="n4"></span></div>
+    <div><b>30 m</b><span data-i18n="n5"></span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Sumário"><ol>
+    <li><a href="#c1" data-i18n="t1"></a></li><li><a href="#c2" data-i18n="t2"></a></li><li><a href="#c3" data-i18n="t3"></a></li>
+    <li><a href="#c4" data-i18n="t4"></a></li><li><a href="#c5" data-i18n="t5"></a></li><li><a href="#c6" data-i18n="t6"></a></li>
+    <li><a href="#c7" data-i18n="t7"></a></li>
+  </ol></nav>
+
+  <main>
+    <!-- 1 · fluxo -->
+    <section class="ch" id="c1">
+      <div class="num">01</div><h2 data-i18n="c1h"></h2>
+      <div class="prose"><p data-i18n="c1p"></p></div>
+      <div class="fig">
+        <div class="flow" id="flow"></div>
+        <div class="detail" id="flowDetail"></div>
+      </div>
+    </section>
+
+    <!-- 2 · evento -->
+    <section class="ch" id="c2">
+      <div class="num">02</div><h2 data-i18n="c2h"></h2>
+      <div class="prose"><p data-i18n="c2p"></p><p class="hint" data-i18n="c2hint"></p></div>
+      <div class="fig fig-grid">
+        <div>
+          <canvas id="simMap" style="aspect-ratio: 20 / 12" role="img" data-i18n-aria="simAria"></canvas>
+          <h3 style="margin:14px 0 6px;font-size:14px" data-i18n="lanesH"></h3>
+          <canvas id="simLanes" style="height: 150px"></canvas>
+          <div class="legend"><span data-i18n="lanesHint"></span></div>
+        </div>
+        <div class="ctl">
+          <div><label><span data-i18n="cDist"></span><b id="vDist"></b></label><input type="range" id="sDist" min="0.5" max="5" step="0.1" value="2.2"></div>
+          <div><label><span data-i18n="cTime"></span><b id="vTime"></b></label><input type="range" id="sTime" min="6" max="120" step="6" value="48"></div>
+          <div><label><span data-i18n="cMin"></span><b id="vMin"></b></label><input type="range" id="sMin" min="2" max="6" step="1" value="2"></div>
+          <div><label><span data-i18n="cRule"></span></label>
+            <div class="seg" id="ruleSeg"><button type="button" data-rule="v1" data-i18n="ruleV1"></button><button type="button" data-rule="v2" data-i18n="ruleV2"></button></div></div>
+          <div><label><span data-i18n="cClock"></span><b id="vClock"></b></label>
+            <div class="row"><button type="button" class="btn" id="play2"></button><input type="range" id="sClock" min="0" max="240" step="1" value="240" style="flex:1"></div></div>
+          <div class="stats"><div><b id="stE"></b><span data-i18n="stE"></span></div><div><b id="stF"></b><span data-i18n="stF"></span></div><div><b id="stN"></b><span data-i18n="stN"></span></div></div>
+          <div class="note" id="nbNote"></div>
+        </div>
+      </div>
+      <div class="fig fig-grid">
+        <div class="prose"><h3 style="margin-top:0" data-i18n="ruleH"></h3><p data-i18n="ruleP"></p><p class="hint" data-i18n="ruleHint"></p></div>
+        <div><svg id="ruleSvg" viewBox="0 0 260 200" width="100%" role="img"></svg><div class="note" id="ruleNote"></div></div>
+      </div>
+    </section>
+
+    <!-- 3 · trajetória -->
+    <section class="ch" id="c3">
+      <div class="num">03</div><h2 data-i18n="c3h"></h2>
+      <div class="prose"><p data-i18n="c3p"></p><p class="mono" style="background:var(--sunk);padding:10px 12px;border-radius:10px" data-i18n="c3f"></p><p data-i18n="c3o"></p></div>
+      <div class="fig fig-grid">
+        <div>
+          <canvas id="trajMap" style="aspect-ratio: 16 / 10" role="img" data-i18n-aria="trajAria"></canvas>
+          <div class="legend"><span data-i18n="lgStart"></span><span class="ramp" id="rampBar"></span><span data-i18n="lgEnd"></span>
+            <span><i style="border:2px solid var(--ink);border-radius:50%;width:12px;height:12px"></i><span data-i18n="lgOrigin"></span></span></div>
+        </div>
+        <div class="ctl">
+          <div><label for="evSel"><span data-i18n="cEvent"></span></label><select id="evSel" class="btn"></select></div>
+          <div><label><span data-i18n="cClock"></span><b id="vClock3"></b></label>
+            <div class="row"><button type="button" class="btn" id="play3"></button><input type="range" id="sClock3" min="0" max="1000" value="1000" style="flex:1"></div></div>
+          <div class="stats"><div><b id="st3a"></b><span data-i18n="st3a"></span></div><div><b id="st3b"></b><span data-i18n="st3b"></span></div><div><b id="st3c"></b><span data-i18n="st3c"></span></div></div>
+          <canvas id="trajChart" style="height: 130px"></canvas>
+          <p class="hint" style="margin:0" data-i18n="c3hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · entre meses -->
+    <section class="ch" id="c4">
+      <div class="num">04</div><h2 data-i18n="c4h"></h2>
+      <div class="prose"><p data-i18n="c4p"></p></div>
+      <div class="fig">
+        <div class="tl-ctl"><span data-i18n="c4ctl"></span>
+          <div class="seg" id="monthSeg" style="min-width:200px"><button type="button" data-v="v1">v1</button><button type="button" data-v="v2">v2</button></div></div>
+        <canvas id="monthCv" style="height: 250px" role="img" data-i18n-aria="monthAria"></canvas>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i><span data-i18n="lgRecalc"></span></span>
+          <span><i style="background:var(--bad)"></i><span data-i18n="lgWrong"></span></span>
+          <span><i style="background:var(--muted)"></i><span data-i18n="lgKept"></span></span>
+          <span><i style="background:transparent;border:2px dashed var(--accent)"></i><span data-i18n="lgFile"></span></span>
+        </div>
+        <p class="explain" id="monthExplain"></p>
+      </div>
+      <div class="prose"><h3 data-i18n="c4exH"></h3></div>
+      <div class="tbl prose"><table>
+        <thead><tr><th data-i18n="c4th1"></th><th data-i18n="c4th2"></th><th data-i18n="c4th3"></th></tr></thead>
+        <tbody><tr><td>25/09</td><td>0</td><td>0</td></tr><tr><td>30/09</td><td>1</td><td><b>0,5</b></td></tr><tr><td>05/10</td><td>—</td><td>1</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <!-- 5 · raster -->
+    <section class="ch" id="c5">
+      <div class="num">05</div><h2 data-i18n="c5h"></h2>
+      <div class="prose"><p data-i18n="c5p"></p></div>
+      <div class="fig fig-grid">
+        <div><canvas id="gridCv" style="aspect-ratio: 16 / 10" role="img" data-i18n-aria="gridAria"></canvas>
+          <div class="legend"><span data-i18n="lgStart"></span><span class="ramp" id="rampBar2"></span><span data-i18n="lgEnd"></span></div></div>
+        <div class="ctl">
+          <div><label><span data-i18n="cStep"></span></label>
+            <div class="seg" id="stepSeg" style="flex-direction:column"><button type="button" data-s="1" data-i18n="step1"></button><button type="button" data-s="2" data-i18n="step2"></button><button type="button" data-s="3" data-i18n="step3"></button></div></div>
+          <div><label><span data-i18n="cColl"></span></label>
+            <div class="seg" id="collSeg" style="flex-direction:column"><button type="button" data-c="v1" data-i18n="collV1"></button><button type="button" data-c="v2" data-i18n="collV2"></button></div></div>
+          <div class="note" id="gridNote"></div>
+          <p class="hint" style="margin:0" data-i18n="c5hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · produto final -->
+    <section class="ch" id="c6">
+      <div class="num">06</div><h2 data-i18n="c6h"></h2>
+      <div class="prose"><p data-i18n="c6p"></p></div>
+      <div class="fig">
+        <div class="row" style="margin-bottom:10px"><span class="hint" data-i18n="c6chips"></span><div class="chips" id="chips"></div></div>
+        <canvas id="compCv" style="aspect-ratio: 18 / 8" role="img" data-i18n-aria="compAria"></canvas>
+        <div class="legend" id="compLegend"></div>
+      </div>
+      <div class="prose"><h3 data-i18n="c6bH"></h3></div>
+      <div class="tbl"><table>
+        <thead><tr><th data-i18n="bth1"></th><th data-i18n="bth2"></th><th data-i18n="bth3"></th><th data-i18n="bth4"></th></tr></thead>
+        <tbody id="bands"></tbody>
+      </table></div>
+      <p class="hint" data-i18n="c6note"></p>
+    </section>
+
+    <!-- 7 · v1 → v2 -->
+    <section class="ch" id="c7">
+      <div class="num">07</div><h2 data-i18n="c7h"></h2>
+      <div class="prose"><p data-i18n="c7p"></p></div>
+      <div class="tbl"><table>
+        <thead><tr><th data-i18n="pth1"></th><th data-i18n="pth2"></th><th data-i18n="pth3"></th><th data-i18n="pth4"></th></tr></thead>
+        <tbody id="steps"></tbody>
+      </table></div>
+      <div class="links">
+        <a id="lkV1" target="_blank" rel="noopener" href="https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/mapbiomas_fire_origin.ipynb"></a>
+        <a id="lkV2" target="_blank" rel="noopener" href="https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_02/mapbiomas_fire_origin.ipynb"></a>
+        <a id="lkGh" target="_blank" rel="noopener" href="https://github.com/mapbiomas/brazil-fire/tree/main/mapbiomas_fire_monitor/fire_origin"></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer><div><p data-i18n="foot1"></p><p data-i18n="foot2"></p></div></footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   Textos (pt, en, es). Os números do método vêm do notebook da v1/v2.
+   ===================================================================== */
+const I18N = {
+pt: {
+  title: "Trajetória e origem do fogo · Metodologia",
+  kicker: "Monitor do Fogo · Metodologia",
+  h1: "Do foco de calor à origem do fogo",
+  lede: "Como os focos de calor detectados por satélite viram eventos de fogo, como estimamos a ordem em que cada evento se espalhou e como isso se torna um mapa de 30 m com a trajetória e a origem provável do fogo.",
+  n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "focos para formar um evento",
+  n4: "meses de busca de trajetória para cada cicatriz", n5: "resolução do produto final",
+  t1: "O fluxo", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", t7: "v1 → v2",
+  c1h: "O fluxo, etapa por etapa",
+  c1p: "O produto é gerado todo mês em um notebook do Google Colab, que alterna entre o Colab (cálculos em Python) e o Google Earth Engine (dados e imagens). Clique em uma etapa para ver o que entra, o que sai e onde ela roda.",
+  dIn: "Entra", dOut: "Sai", dWhere: "Onde roda", dV2: "Na v2",
+  c2h: "O que é um evento de fogo",
+  c2p: "Um evento de fogo é um grupo de focos próximos no espaço e no tempo. Dois focos são vizinhos quando estão a até 2,2 km e até 48 h um do outro. Vizinhos se encadeiam: se A é vizinho de B e B de C, os três formam um só evento, mesmo que A e C estejam longe. Um foco sem vizinhos suficientes é descartado.",
+  c2hint: "Focos simulados num recorte de 20 × 12 km ao longo de 10 dias. Mexa nos limites e clique em um foco para ver os vizinhos dele.",
+  simAria: "Mapa simulado de focos coloridos por evento",
+  lanesH: "Linha do tempo dos eventos", lanesHint: "Cada linha é um evento; a última linha (cinza) são os focos descartados.",
+  cDist: "Distância máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cRule: "Regra de vizinhança", cClock: "Tempo",
+  ruleV1: "v1 · conta única", ruleV2: "v2 · dois limites (proposta)",
+  play: "▶", pause: "❚❚",
+  stE: "eventos", stF: "focos em eventos", stN: "focos descartados",
+  nbNone: "Clique em um foco para ver os vizinhos.",
+  nbMsg: "Foco em {t} h: {n} vizinho(s) a até {d} km e {h} h. {s}",
+  nbCore: "Ele forma (ou estende) um evento.", nbNoise: "Não tem vizinhos suficientes: é descartado.", nbBorder: "Entra no evento pela vizinhança de outro foco.",
+  ruleH: "Distância e tempo: uma conta só ou duas?",
+  ruleP: "Na v1, distância e tempo entram numa única conta: o tempo é convertido para a escala da distância (48 h ≡ 2,2 km) e os dois são combinados como os lados de um triângulo. Por isso, um par perto dos dois limites ao mesmo tempo não é vizinho, embora cada valor esteja dentro do seu limite. A proposta para a v2 (passo P9, em validação) testa cada limite separadamente.",
+  ruleHint: "No gráfico, a área colorida é a vizinhança de um foco: quarto de elipse na v1, retângulo na v2.",
+  ruleAxX: "distância", ruleAxY: "tempo",
+  rulePair: "Par de exemplo: {d} km e {h} h → v1: {a} · v2: {b}", yes: "vizinho", no: "não vizinho",
+  c3h: "Trajetória: em que ordem o fogo se espalhou",
+  c3p: "Dentro de cada evento, cada foco recebe o tempo passado desde o primeiro foco do evento (Lapsetime, em horas). Dividindo pelo maior Lapsetime do evento, chega-se ao tempo relativo R, que vai de 0 (início) a 1 (fim). Assim, eventos curtos e longos ficam na mesma escala.",
+  c3f: "Lapsetime = horas desde o primeiro foco do evento   ·   R = Lapsetime ÷ maior Lapsetime do evento",
+  c3o: "R = 0 marca o ponto de origem. R ≤ 0,1 marca a zona de origem: os primeiros 10% da duração do evento.",
+  trajAria: "Focos de um evento coloridos pelo tempo relativo R",
+  lgStart: "início (R = 0)", lgEnd: "fim (R = 1)", lgOrigin: "ponto de origem",
+  cEvent: "Evento", st3a: "focos", st3b: "duração", st3c: "na zona de origem",
+  evOpt: "Evento {i} · {n} focos",
+  c3hint: "O evento vem do simulador acima: clique em um foco de outro evento lá para trocar. O gráfico mostra R de cada foco ao longo do tempo.",
+  c4h: "Eventos que atravessam a virada do mês",
+  c4p: "O processamento é mensal, mas o fogo não respeita o calendário. Ao processar um mês, os focos do mês anterior entram junto: se um evento continua, os focos novos herdam o mesmo número de evento, e o tempo do evento inteiro é recalculado nos meses anteriores (até 6 meses para trás).",
+  c4ctl: "Ao processar outubro, com a regra:",
+  monthAria: "Linha do tempo de março a outubro com cinco eventos",
+  lgRecalc: "calculado ou recalculado (correto)", lgWrong: "recalculado com valor errado", lgKept: "mantido como estava", lgFile: "arquivo do mês regravado",
+  m4v1: "A v1 trata como continuação todos os eventos que têm focos em setembro e recalcula os arquivos de abril a setembro inteiros. Os eventos A e B começaram em março, fora da janela de 6 meses: são recalculados sem os focos de março, o primeiro foco de abril vira o “início” e o tempo fica errado.",
+  m4v2: "A v2 recalcula só o evento C, o único com focos em setembro e em outubro, usando todos os focos dele, e regrava só os arquivos de setembro e outubro. Os outros eventos ficam como estavam. No teste com dados sintéticos, a v1 deixou 305 focos com tempo errado; a v2, nenhum.",
+  c4exH: "Exemplo: o evento C, de 25/09 a 05/10",
+  c4th1: "Foco", c4th2: "R ao processar setembro", c4th3: "R depois de processar outubro",
+  c5h: "Do ponto ao pixel",
+  c5p: "Os focos agrupados viram um raster de 0,001° (cerca de 110 m) com três bandas: R, tempo e número do evento. Em volta dos focos, os pixels vazios recebem o valor do foco mais próximo, até 15 pixels (cerca de 1,6 km). Dentro de cada evento, R é interpolado linearmente entre os focos (triângulos ligando os focos).",
+  gridAria: "Grade de pixels de 0,001 grau com os valores de R",
+  cStep: "Etapa", step1: "1 · focos nos pixels", step2: "2 · + vizinho mais próximo (até 15 px)", step3: "3 · + interpolação linear de R",
+  cColl: "Mais de um foco no mesmo pixel", collV1: "v1 · fica o último da lista", collV2: "v2 · fica o de menor R",
+  gridMsg: "Pixels com mais de um foco: {n}. Ponto de origem (R = 0) no raster: {o}.", kept: "preservado ✔", lost: "perdido ✘",
+  c5hint: "Mesmo evento do capítulo 3, em pixels de 0,001°. O fogo costuma continuar queimando perto de onde começou, e esses focos posteriores podem cair no pixel da origem.",
+  c6h: "Produto final: trajetória dentro da cicatriz",
+  c6p: "Para cada mês, o produto parte da cicatriz de área queimada do Monitor do Fogo e procura trajetória nos rasters do próprio mês e de até 3 meses antes e depois, nesta ordem de prioridade: M, M-1, M+1, M-2, M+2, M-3, M+3. Pixel queimado sem nenhuma trajetória recebe R = 2. As zonas e pontos de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
+  c6chips: "Rasters disponíveis (clique para ligar ou desligar):",
+  compAria: "Cicatriz de área queimada preenchida pela trajetória de cada mês",
+  lgFallback: "sem trajetória (R = 2)", lgOut: "fora da cicatriz",
+  c6bH: "As 5 bandas de cada mês",
+  bth1: "Banda", bth2: "O que é", bth3: "Valores", bth4: "Tipo (v2)",
+  b1: "tempo relativo R", b1v: "0 a 1; 2 = queimado sem trajetória",
+  b2: "número do evento", b2v: "0 = sem evento",
+  b3: "data e hora do foco mais próximo", b3v: "milissegundos desde 1970; 0 = sem informação",
+  b4: "zona de origem", b4v: "1 se R ≤ 0,1",
+  b5: "ponto de origem", b5v: "1 se R = 0",
+  c6note: "Na v1 as cinco bandas são gravadas em Float64. Na v2 cada banda tem o tipo mínimo necessário; o tempo continua em milissegundos.",
+  c7h: "Da v1 para a v2",
+  c7p: "A v1 é a versão em produção. A v2 recebe as melhorias passo a passo, grava tudo em pastas e coleções separadas (_v2) e é comparada com a v1 em setembro a novembro de 2026.",
+  pth1: "Passo", pth2: "O que muda", pth3: "Muda o resultado?", pth4: "Situação",
+  done: "feito", pending: "em validação",
+  r_no: "não", r_same: "não (idêntico)", r_fix: "sim (corrige)", r_upd: "sim (atualiza)", r_fmt: "pouco (formato)", r_method: "sim (método)",
+  p1: "Saídas separadas em _v2; a Etapa 2.1 lê a pasta certa; exclusão da coleção protegida",
+  p2: "Mensagens de andamento e tempo na Etapa 2",
+  p3: "Etapa 2 mais rápida: herança dos números de evento sem laço ponto a ponto",
+  p4: "Retroativa só nos eventos que continuaram no mês; só regrava o que mudou",
+  p5: "Refaz o raster e o produto final dos meses alterados; pula mês sem área queimada publicada",
+  p6: "Em cada pixel fica o foco de menor R: o ponto de origem não é apagado",
+  p7: "Rasterização só onde há focos; leitura do CSV em pedaços maiores",
+  p8: "Tipos menores por banda (tempo em ms); pirâmide da trajetória pelo mínimo",
+  p9: "Regra do evento com dois limites (km e horas), fusão de eventos e números que não se repetem",
+  lkV1: "Notebook v1 (produção) ↗", lkV2: "Notebook v2 (desenvolvimento) ↗", lkGh: "Código e documentação no GitHub ↗",
+  foot1: "Dados de entrada: focos de calor mensais da América do Sul (todos os satélites) e área queimada mensal do Monitor do Fogo, MapBiomas. Os focos das figuras são simulados, só para ilustrar o método.",
+  foot2: "Página gerada a partir de mapbiomas_fire_monitor/fire_origin/methodology no repositório mapbiomas/brazil-fire.",
+  themeD: "Tema escuro", themeL: "Tema claro",
+  flow: [
+    { n: "1", t: "Focos mensais", w: "GEE → GCS", i: "Asset mensal de focos de calor da América do Sul, todos os satélites", o: "Um CSV por mês: data e hora, coordenadas, satélite, FRP e um número para cada foco", v: "Espera a exportação terminar antes de seguir." },
+    { n: "2", t: "Eventos (ST-DBSCAN)", w: "Colab", i: "CSV do mês e focos do mês anterior", o: "CSV com o número do evento, Lapsetime e R; atualiza até 6 meses anteriores", v: "Recalcula só os eventos que continuaram e regrava só o que mudou." },
+    { n: "2.1", t: "Tabela no GEE", w: "GEE", opt: true, i: "CSV da Etapa 2", o: "Cópia dos focos agrupados como tabela; não é usada nas etapas seguintes", v: "Lê a pasta certa da versão." },
+    { n: "3", t: "Raster", w: "Colab", i: "CSV da Etapa 2", o: "GeoTIFF de 0,001° com R, tempo e evento, preenchido até 15 pixels em volta dos focos", v: "Fica o foco de menor R em cada pixel; só processa áreas com focos." },
+    { n: "3.1", t: "Ingestão", w: "GEE", i: "GeoTIFF do bucket", o: "Imagem mensal na coleção de rasters de trajetória", v: "Refaz os meses alterados e espera a ingestão terminar." },
+    { n: "4", t: "Produto final", w: "GEE", i: "Rasters de M-3 a M+3 e cicatriz mensal do Monitor do Fogo", o: "Imagem de 30 m com 5 bandas por mês, no Brasil", v: "Refaz os meses afetados, pula mês sem área queimada e usa tipos menores." }
+  ]
+},
+en: {
+  title: "Fire trajectory and origin · Methodology",
+  kicker: "Fire Monitor · Methodology",
+  h1: "From hotspot to fire origin",
+  lede: "How satellite hotspots become fire events, how we estimate the order in which each event spread, and how this becomes a 30 m map of the fire's trajectory and likely origin.",
+  n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "hotspots to form an event",
+  n4: "months searched for the trajectory of each scar", n5: "final product resolution",
+  t1: "Workflow", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", t7: "v1 → v2",
+  c1h: "The workflow, step by step",
+  c1p: "The product is generated every month in a Google Colab notebook that switches between Colab (Python computations) and Google Earth Engine (data and images). Click a step to see what goes in, what comes out and where it runs.",
+  dIn: "Input", dOut: "Output", dWhere: "Runs on", dV2: "In v2",
+  c2h: "What is a fire event",
+  c2p: "A fire event is a group of hotspots that are close in space and time. Two hotspots are neighbours when they are at most 2.2 km and 48 h apart. Neighbours chain together: if A neighbours B and B neighbours C, the three form one event, even if A and C are far apart. A hotspot without enough neighbours is discarded.",
+  c2hint: "Simulated hotspots in a 20 × 12 km window over 10 days. Move the limits and click a hotspot to see its neighbours.",
+  simAria: "Simulated map of hotspots coloured by event",
+  lanesH: "Event timeline", lanesHint: "Each row is an event; the last (grey) row holds the discarded hotspots.",
+  cDist: "Maximum distance", cTime: "Maximum time", cMin: "Minimum hotspots", cRule: "Neighbour rule", cClock: "Time",
+  ruleV1: "v1 · single measure", ruleV2: "v2 · two limits (proposal)",
+  play: "▶", pause: "❚❚",
+  stE: "events", stF: "hotspots in events", stN: "discarded hotspots",
+  nbNone: "Click a hotspot to see its neighbours.",
+  nbMsg: "Hotspot at {t} h: {n} neighbour(s) within {d} km and {h} h. {s}",
+  nbCore: "It forms (or extends) an event.", nbNoise: "Not enough neighbours: it is discarded.", nbBorder: "It joins the event through another hotspot's neighbourhood.",
+  ruleH: "Distance and time: one measure or two?",
+  ruleP: "In v1, distance and time are combined into a single measure: time is converted to the distance scale (48 h ≡ 2.2 km) and both are combined like the sides of a triangle. So a pair close to both limits at once is not a neighbour pair, even though each value is within its own limit. The proposal for v2 (step P9, under validation) tests each limit separately.",
+  ruleHint: "In the chart, the coloured area is a hotspot's neighbourhood: a quarter ellipse in v1, a rectangle in v2.",
+  ruleAxX: "distance", ruleAxY: "time",
+  rulePair: "Example pair: {d} km and {h} h → v1: {a} · v2: {b}", yes: "neighbours", no: "not neighbours",
+  c3h: "Trajectory: the order in which the fire spread",
+  c3p: "Within each event, each hotspot gets the time elapsed since the event's first hotspot (Lapsetime, in hours). Dividing by the event's largest Lapsetime gives the relative time R, from 0 (start) to 1 (end), so short and long events share the same scale.",
+  c3f: "Lapsetime = hours since the event's first hotspot   ·   R = Lapsetime ÷ largest Lapsetime of the event",
+  c3o: "R = 0 marks the origin point. R ≤ 0.1 marks the origin zone: the first 10% of the event's duration.",
+  trajAria: "Hotspots of one event coloured by relative time R",
+  lgStart: "start (R = 0)", lgEnd: "end (R = 1)", lgOrigin: "origin point",
+  cEvent: "Event", st3a: "hotspots", st3b: "duration", st3c: "in the origin zone",
+  evOpt: "Event {i} · {n} hotspots",
+  c3hint: "The event comes from the simulator above: click a hotspot of another event there to switch. The chart shows each hotspot's R over time.",
+  c4h: "Events that cross the turn of the month",
+  c4p: "Processing is monthly, but fire ignores the calendar. When a month is processed, the previous month's hotspots come along: if an event continues, the new hotspots inherit the same event number, and the time of the whole event is recalculated in the previous months (up to 6 months back).",
+  c4ctl: "When processing October, with the rule:",
+  monthAria: "Timeline from March to October with five events",
+  lgRecalc: "calculated or recalculated (correct)", lgWrong: "recalculated with a wrong value", lgKept: "kept as it was", lgFile: "month file rewritten",
+  m4v1: "v1 treats every event with hotspots in September as continuing and recalculates the whole April–September files. Events A and B started in March, outside the 6-month window: they are recalculated without their March hotspots, the first April hotspot becomes the “start” and the time is wrong.",
+  m4v2: "v2 recalculates only event C, the only one with hotspots in both September and October, using all of its hotspots, and rewrites only the September and October files. The other events are left as they were. On a synthetic test, v1 left 305 hotspots with a wrong time; v2 none.",
+  c4exH: "Example: event C, from 25 Sep to 5 Oct",
+  c4th1: "Hotspot", c4th2: "R when September was processed", c4th3: "R after processing October",
+  c5h: "From point to pixel",
+  c5p: "The clustered hotspots become a 0.001° raster (about 110 m) with three bands: R, time and event number. Around the hotspots, empty pixels take the value of the nearest hotspot, up to 15 pixels (about 1.6 km). Within each event, R is linearly interpolated between hotspots (triangles linking the hotspots).",
+  gridAria: "Grid of 0.001 degree pixels with R values",
+  cStep: "Step", step1: "1 · hotspots into pixels", step2: "2 · + nearest hotspot (up to 15 px)", step3: "3 · + linear interpolation of R",
+  cColl: "More than one hotspot in a pixel", collV1: "v1 · the last one in the list stays", collV2: "v2 · the lowest R stays",
+  gridMsg: "Pixels with more than one hotspot: {n}. Origin point (R = 0) in the raster: {o}.", kept: "kept ✔", lost: "lost ✘",
+  c5hint: "Same event as in chapter 3, in 0.001° pixels. Fire often keeps burning near where it started, and those later hotspots can fall in the origin pixel.",
+  c6h: "Final product: trajectory inside the scar",
+  c6p: "For each month, the product starts from the Fire Monitor burned-area scar and looks for a trajectory in the rasters of the same month and up to 3 months before and after, in this priority order: M, M-1, M+1, M-2, M+2, M-3, M+3. A burned pixel with no trajectory gets R = 2. Origin zones and points are computed at the end, from this consolidated trajectory, at 30 m.",
+  c6chips: "Available rasters (click to switch on or off):",
+  compAria: "Burned-area scar filled by each month's trajectory",
+  lgFallback: "no trajectory (R = 2)", lgOut: "outside the scar",
+  c6bH: "The 5 bands of each month",
+  bth1: "Band", bth2: "Meaning", bth3: "Values", bth4: "Type (v2)",
+  b1: "relative time R", b1v: "0 to 1; 2 = burned without trajectory",
+  b2: "event number", b2v: "0 = no event",
+  b3: "date and time of the nearest hotspot", b3v: "milliseconds since 1970; 0 = no information",
+  b4: "origin zone", b4v: "1 if R ≤ 0.1",
+  b5: "origin point", b5v: "1 if R = 0",
+  c6note: "In v1 all five bands are stored as Float64. In v2 each band uses the smallest type it needs; time stays in milliseconds.",
+  c7h: "From v1 to v2",
+  c7p: "v1 is the production version. v2 receives the improvements step by step, writes everything to separate folders and collections (_v2) and is compared with v1 on September to November 2026.",
+  pth1: "Step", pth2: "What changes", pth3: "Changes the result?", pth4: "Status",
+  done: "done", pending: "under validation",
+  r_no: "no", r_same: "no (identical)", r_fix: "yes (fix)", r_upd: "yes (update)", r_fmt: "slightly (format)", r_method: "yes (method)",
+  p1: "Separate _v2 outputs; step 2.1 reads the right folder; collection deletion locked",
+  p2: "Progress and timing messages in step 2",
+  p3: "Faster step 2: event-number inheritance without a per-point loop",
+  p4: "Retroactive update only for events that continued into the month; only changed files rewritten",
+  p5: "Rebuild the raster and final product of changed months; skip months without published burned area",
+  p6: "Each pixel keeps the hotspot with the lowest R: the origin point is not overwritten",
+  p7: "Rasterize only where there are hotspots; read the CSV in larger chunks",
+  p8: "Smaller band types (time in ms); trajectory pyramid by minimum",
+  p9: "Event rule with two limits (km and hours), merging of events and non-repeating numbers",
+  lkV1: "v1 notebook (production) ↗", lkV2: "v2 notebook (development) ↗", lkGh: "Code and documentation on GitHub ↗",
+  foot1: "Input data: monthly hotspots for South America (all satellites) and monthly burned area from the MapBiomas Fire Monitor. The hotspots in the figures are simulated, only to illustrate the method.",
+  foot2: "Page built from mapbiomas_fire_monitor/fire_origin/methodology in the mapbiomas/brazil-fire repository.",
+  themeD: "Dark theme", themeL: "Light theme",
+  flow: [
+    { n: "1", t: "Monthly hotspots", w: "GEE → GCS", i: "Monthly hotspot asset for South America, all satellites", o: "One CSV per month: date and time, coordinates, satellite, FRP and a number for each hotspot", v: "Waits for the export to finish before moving on." },
+    { n: "2", t: "Events (ST-DBSCAN)", w: "Colab", i: "The month's CSV and the previous month's hotspots", o: "CSV with event number, Lapsetime and R; updates up to 6 previous months", v: "Recalculates only events that continued and rewrites only what changed." },
+    { n: "2.1", t: "GEE table", w: "GEE", opt: true, i: "Step 2 CSV", o: "Copy of the clustered hotspots as a table; not used by later steps", v: "Reads the version's own folder." },
+    { n: "3", t: "Raster", w: "Colab", i: "Step 2 CSV", o: "0.001° GeoTIFF with R, time and event, filled up to 15 pixels around the hotspots", v: "Each pixel keeps the lowest R; only areas with hotspots are processed." },
+    { n: "3.1", t: "Ingestion", w: "GEE", i: "GeoTIFF from the bucket", o: "Monthly image in the trajectory raster collection", v: "Rebuilds changed months and waits for the ingestion." },
+    { n: "4", t: "Final product", w: "GEE", i: "Rasters from M-3 to M+3 and the Fire Monitor monthly scar", o: "30 m image with 5 bands per month, for Brazil", v: "Rebuilds affected months, skips months without burned area, uses smaller types." }
+  ]
+},
+es: {
+  title: "Trayectoria y origen del fuego · Metodología",
+  kicker: "Monitor del Fuego · Metodología",
+  h1: "Del foco de calor al origen del fuego",
+  lede: "Cómo los focos de calor detectados por satélite se convierten en eventos de fuego, cómo estimamos el orden en que se propagó cada evento y cómo eso se transforma en un mapa de 30 m con la trayectoria y el origen probable del fuego.",
+  n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "focos para formar un evento",
+  n4: "meses de búsqueda de trayectoria para cada cicatriz", n5: "resolución del producto final",
+  t1: "El flujo", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", t7: "v1 → v2",
+  c1h: "El flujo, etapa por etapa",
+  c1p: "El producto se genera cada mes en un notebook de Google Colab, que alterna entre Colab (cálculos en Python) y Google Earth Engine (datos e imágenes). Haz clic en una etapa para ver qué entra, qué sale y dónde se ejecuta.",
+  dIn: "Entra", dOut: "Sale", dWhere: "Dónde se ejecuta", dV2: "En la v2",
+  c2h: "Qué es un evento de fuego",
+  c2p: "Un evento de fuego es un grupo de focos cercanos en el espacio y en el tiempo. Dos focos son vecinos cuando están a no más de 2,2 km y 48 h uno del otro. Los vecinos se encadenan: si A es vecino de B y B de C, los tres forman un solo evento, aunque A y C estén lejos. Un foco sin vecinos suficientes se descarta.",
+  c2hint: "Focos simulados en un recorte de 20 × 12 km durante 10 días. Mueve los límites y haz clic en un foco para ver sus vecinos.",
+  simAria: "Mapa simulado de focos coloreados por evento",
+  lanesH: "Línea de tiempo de los eventos", lanesHint: "Cada fila es un evento; la última fila (gris) son los focos descartados.",
+  cDist: "Distancia máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cRule: "Regla de vecindad", cClock: "Tiempo",
+  ruleV1: "v1 · cuenta única", ruleV2: "v2 · dos límites (propuesta)",
+  play: "▶", pause: "❚❚",
+  stE: "eventos", stF: "focos en eventos", stN: "focos descartados",
+  nbNone: "Haz clic en un foco para ver sus vecinos.",
+  nbMsg: "Foco a las {t} h: {n} vecino(s) a no más de {d} km y {h} h. {s}",
+  nbCore: "Forma (o extiende) un evento.", nbNoise: "No tiene vecinos suficientes: se descarta.", nbBorder: "Entra en el evento por la vecindad de otro foco.",
+  ruleH: "Distancia y tiempo: ¿una cuenta o dos?",
+  ruleP: "En la v1, distancia y tiempo entran en una única cuenta: el tiempo se convierte a la escala de la distancia (48 h ≡ 2,2 km) y ambos se combinan como los lados de un triángulo. Por eso, un par cerca de los dos límites a la vez no es vecino, aunque cada valor esté dentro de su límite. La propuesta para la v2 (paso P9, en validación) evalúa cada límite por separado.",
+  ruleHint: "En el gráfico, el área coloreada es la vecindad de un foco: un cuarto de elipse en la v1, un rectángulo en la v2.",
+  ruleAxX: "distancia", ruleAxY: "tiempo",
+  rulePair: "Par de ejemplo: {d} km y {h} h → v1: {a} · v2: {b}", yes: "vecinos", no: "no vecinos",
+  c3h: "Trayectoria: en qué orden se propagó el fuego",
+  c3p: "Dentro de cada evento, cada foco recibe el tiempo transcurrido desde el primer foco del evento (Lapsetime, en horas). Al dividir por el mayor Lapsetime del evento se obtiene el tiempo relativo R, que va de 0 (inicio) a 1 (fin). Así, eventos cortos y largos quedan en la misma escala.",
+  c3f: "Lapsetime = horas desde el primer foco del evento   ·   R = Lapsetime ÷ mayor Lapsetime del evento",
+  c3o: "R = 0 marca el punto de origen. R ≤ 0,1 marca la zona de origen: el primer 10% de la duración del evento.",
+  trajAria: "Focos de un evento coloreados por el tiempo relativo R",
+  lgStart: "inicio (R = 0)", lgEnd: "fin (R = 1)", lgOrigin: "punto de origen",
+  cEvent: "Evento", st3a: "focos", st3b: "duración", st3c: "en la zona de origen",
+  evOpt: "Evento {i} · {n} focos",
+  c3hint: "El evento viene del simulador de arriba: haz clic allí en un foco de otro evento para cambiarlo. El gráfico muestra la R de cada foco a lo largo del tiempo.",
+  c4h: "Eventos que cruzan el cambio de mes",
+  c4p: "El procesamiento es mensual, pero el fuego no respeta el calendario. Al procesar un mes, los focos del mes anterior entran también: si un evento continúa, los focos nuevos heredan el mismo número de evento y el tiempo de todo el evento se recalcula en los meses anteriores (hasta 6 meses atrás).",
+  c4ctl: "Al procesar octubre, con la regla:",
+  monthAria: "Línea de tiempo de marzo a octubre con cinco eventos",
+  lgRecalc: "calculado o recalculado (correcto)", lgWrong: "recalculado con valor erróneo", lgKept: "se mantiene igual", lgFile: "archivo del mes reescrito",
+  m4v1: "La v1 trata como continuación todos los eventos con focos en septiembre y recalcula completos los archivos de abril a septiembre. Los eventos A y B empezaron en marzo, fuera de la ventana de 6 meses: se recalculan sin los focos de marzo, el primer foco de abril pasa a ser el “inicio” y el tiempo queda erróneo.",
+  m4v2: "La v2 recalcula solo el evento C, el único con focos en septiembre y en octubre, usando todos sus focos, y reescribe solo los archivos de septiembre y octubre. Los demás eventos quedan como estaban. En la prueba con datos sintéticos, la v1 dejó 305 focos con tiempo erróneo; la v2, ninguno.",
+  c4exH: "Ejemplo: el evento C, del 25/09 al 05/10",
+  c4th1: "Foco", c4th2: "R al procesar septiembre", c4th3: "R después de procesar octubre",
+  c5h: "Del punto al píxel",
+  c5p: "Los focos agrupados se convierten en un ráster de 0,001° (unos 110 m) con tres bandas: R, tiempo y número de evento. Alrededor de los focos, los píxeles vacíos reciben el valor del foco más cercano, hasta 15 píxeles (unos 1,6 km). Dentro de cada evento, R se interpola linealmente entre los focos (triángulos que unen los focos).",
+  gridAria: "Grilla de píxeles de 0,001 grados con los valores de R",
+  cStep: "Etapa", step1: "1 · focos en los píxeles", step2: "2 · + foco más cercano (hasta 15 px)", step3: "3 · + interpolación lineal de R",
+  cColl: "Más de un foco en el mismo píxel", collV1: "v1 · queda el último de la lista", collV2: "v2 · queda el de menor R",
+  gridMsg: "Píxeles con más de un foco: {n}. Punto de origen (R = 0) en el ráster: {o}.", kept: "conservado ✔", lost: "perdido ✘",
+  c5hint: "El mismo evento del capítulo 3, en píxeles de 0,001°. El fuego suele seguir ardiendo cerca de donde empezó, y esos focos posteriores pueden caer en el píxel del origen.",
+  c6h: "Producto final: trayectoria dentro de la cicatriz",
+  c6p: "Para cada mes, el producto parte de la cicatriz de área quemada del Monitor del Fuego y busca trayectoria en los rásteres del mismo mes y de hasta 3 meses antes y después, en este orden de prioridad: M, M-1, M+1, M-2, M+2, M-3, M+3. Un píxel quemado sin trayectoria recibe R = 2. Las zonas y puntos de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
+  c6chips: "Rásteres disponibles (haz clic para activar o desactivar):",
+  compAria: "Cicatriz de área quemada rellenada con la trayectoria de cada mes",
+  lgFallback: "sin trayectoria (R = 2)", lgOut: "fuera de la cicatriz",
+  c6bH: "Las 5 bandas de cada mes",
+  bth1: "Banda", bth2: "Qué es", bth3: "Valores", bth4: "Tipo (v2)",
+  b1: "tiempo relativo R", b1v: "0 a 1; 2 = quemado sin trayectoria",
+  b2: "número del evento", b2v: "0 = sin evento",
+  b3: "fecha y hora del foco más cercano", b3v: "milisegundos desde 1970; 0 = sin información",
+  b4: "zona de origen", b4v: "1 si R ≤ 0,1",
+  b5: "punto de origen", b5v: "1 si R = 0",
+  c6note: "En la v1 las cinco bandas se guardan en Float64. En la v2 cada banda usa el tipo mínimo necesario; el tiempo sigue en milisegundos.",
+  c7h: "De la v1 a la v2",
+  c7p: "La v1 es la versión en producción. La v2 recibe las mejoras paso a paso, guarda todo en carpetas y colecciones separadas (_v2) y se compara con la v1 de septiembre a noviembre de 2026.",
+  pth1: "Paso", pth2: "Qué cambia", pth3: "¿Cambia el resultado?", pth4: "Estado",
+  done: "hecho", pending: "en validación",
+  r_no: "no", r_same: "no (idéntico)", r_fix: "sí (corrige)", r_upd: "sí (actualiza)", r_fmt: "poco (formato)", r_method: "sí (método)",
+  p1: "Salidas separadas en _v2; la etapa 2.1 lee la carpeta correcta; borrado de la colección protegido",
+  p2: "Mensajes de avance y tiempo en la etapa 2",
+  p3: "Etapa 2 más rápida: herencia de números de evento sin recorrer foco por foco",
+  p4: "Actualización retroactiva solo de los eventos que continuaron en el mes; solo se reescribe lo que cambió",
+  p5: "Rehace el ráster y el producto final de los meses modificados; salta meses sin área quemada publicada",
+  p6: "En cada píxel queda el foco de menor R: el punto de origen no se borra",
+  p7: "Rasterización solo donde hay focos; lectura del CSV en bloques mayores",
+  p8: "Tipos menores por banda (tiempo en ms); pirámide de la trayectoria por el mínimo",
+  p9: "Regla del evento con dos límites (km y horas), fusión de eventos y números que no se repiten",
+  lkV1: "Notebook v1 (producción) ↗", lkV2: "Notebook v2 (desarrollo) ↗", lkGh: "Código y documentación en GitHub ↗",
+  foot1: "Datos de entrada: focos de calor mensuales de América del Sur (todos los satélites) y área quemada mensual del Monitor del Fuego, MapBiomas. Los focos de las figuras son simulados, solo para ilustrar el método.",
+  foot2: "Página generada a partir de mapbiomas_fire_monitor/fire_origin/methodology en el repositorio mapbiomas/brazil-fire.",
+  themeD: "Tema oscuro", themeL: "Tema claro",
+  flow: [
+    { n: "1", t: "Focos mensuales", w: "GEE → GCS", i: "Asset mensual de focos de calor de América del Sur, todos los satélites", o: "Un CSV por mes: fecha y hora, coordenadas, satélite, FRP y un número para cada foco", v: "Espera que termine la exportación antes de seguir." },
+    { n: "2", t: "Eventos (ST-DBSCAN)", w: "Colab", i: "CSV del mes y focos del mes anterior", o: "CSV con número de evento, Lapsetime y R; actualiza hasta 6 meses anteriores", v: "Recalcula solo los eventos que continuaron y reescribe solo lo que cambió." },
+    { n: "2.1", t: "Tabla en GEE", w: "GEE", opt: true, i: "CSV de la etapa 2", o: "Copia de los focos agrupados como tabla; no se usa en las etapas siguientes", v: "Lee la carpeta correcta de la versión." },
+    { n: "3", t: "Ráster", w: "Colab", i: "CSV de la etapa 2", o: "GeoTIFF de 0,001° con R, tiempo y evento, rellenado hasta 15 píxeles alrededor de los focos", v: "Queda el foco de menor R en cada píxel; solo procesa áreas con focos." },
+    { n: "3.1", t: "Ingesta", w: "GEE", i: "GeoTIFF del bucket", o: "Imagen mensual en la colección de rásteres de trayectoria", v: "Rehace los meses modificados y espera que termine la ingesta." },
+    { n: "4", t: "Producto final", w: "GEE", i: "Rásteres de M-3 a M+3 y cicatriz mensual del Monitor del Fuego", o: "Imagen de 30 m con 5 bandas por mes, en Brasil", v: "Rehace los meses afectados, salta meses sin área quemada y usa tipos menores." }
+  ]
+}};
+
+const STEPS = [
+  ["P1", "p1", "r_no", 1], ["P2", "p2", "r_no", 1], ["P3", "p3", "r_same", 1], ["P4", "p4", "r_fix", 1], ["P5", "p5", "r_upd", 1],
+  ["P6", "p6", "r_fix", 1], ["P7", "p7", "r_same", 1], ["P8", "p8", "r_fmt", 1], ["P9", "p9", "r_method", 0]
+];
+const BANDS = [
+  ["fire_relative_propagation_lapestime", "b1", "b1v", "Float32"], ["fire_cluster_id", "b2", "b2v", "Int32"],
+  ["fire_time_start", "b3", "b3v", "Float64"], ["fire_origin_zone", "b4", "b4v", "UInt8"], ["fire_origin_point", "b5", "b5v", "UInt8"]
+];
+const LOGOS = { pt: "Monitor_PT.png", en: "Monitor_EN.png", es: "Monitor_ES.png" };
+
+/* =====================================================================
+   Utilidades
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmtN = (x, d = 0) => x.toLocaleString(lang === "en" ? "en" : lang === "es" ? "es" : "pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const tpl = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+let lang = new URLSearchParams(location.search).get("lang") || (navigator.language || "pt").slice(0, 2);
+if (!I18N[lang]) lang = "en";
+const T = k => I18N[lang][k];
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r()); }
+
+/* rampa de fogo para R: vinho (origem) → laranja → amarelo (fim) */
+const RAMP = [[0, [92, 15, 10]], [0.12, [160, 30, 16]], [0.35, [214, 72, 30]], [0.65, [240, 140, 40]], [1, [248, 214, 110]]];
+function rColor(r) {
+  r = Math.max(0, Math.min(1, r));
+  for (let i = 1; i < RAMP.length; i++) if (r <= RAMP[i][0]) {
+    const [a, ca] = RAMP[i - 1], [b, cb] = RAMP[i], f = (r - a) / (b - a);
+    return `rgb(${ca.map((v, k) => Math.round(v + (cb[k] - v) * f)).join(",")})`;
+  }
+  return "rgb(248,214,110)";
+}
+const rampCss = "linear-gradient(90deg," + RAMP.map(([p]) => `${rColor(p)} ${p * 100}%`).join(",") + ")";
+const CAT = ["#4c78a8", "#e45756", "#54a24b", "#b279a2", "#f58518", "#72b7b2", "#9d755d", "#d4a017", "#5e60ce", "#2a9d8f"];
+
+function prep(cv) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+
+/* =====================================================================
+   Focos simulados (km e horas). Cada fogo começa num ponto e avança;
+   parte dos focos volta a cair perto da origem (o fogo continua queimando).
+   ===================================================================== */
+const AREA = { W: 20, H: 12, T: 240 };
+const FOCOS = (() => {
+  const r = rng(7), pts = [];
+  const fires = [
+    { x: 3.5, y: 3.6, t: 8, dur: 60, spd: .05, dir: .2, n: 30 }, { x: 10.5, y: 9.2, t: 30, dur: 70, spd: .045, dir: 2.8, n: 34 },
+    { x: 16.6, y: 3.8, t: 20, dur: 40, spd: .06, dir: 2.2, n: 20 }, { x: 16.4, y: 9.6, t: 130, dur: 60, spd: .05, dir: 3.4, n: 24 },
+    { x: 9.6, y: 4.0, t: 150, dur: 30, spd: .04, dir: 1, n: 12 }, { x: 3.4, y: 9.8, t: 168, dur: 50, spd: .05, dir: -.4, n: 18 }
+  ];
+  fires.forEach(f => {
+    for (let k = 0; k < f.n; k++) {
+      const u = k === 0 ? 0 : Math.pow(k / (f.n - 1), .85), t = Math.round((f.t + u * f.dur) / 3) * 3;
+      const rad = f.spd * (t - f.t), a = f.dir + gauss(r) * .8;
+      const j = k === 0 ? 0 : .14;
+      pts.push({ x: f.x + rad * Math.cos(a) + gauss(r) * j, y: f.y + rad * Math.sin(a) + gauss(r) * j, t });
+    }
+    for (const dt of [6, 15]) pts.push({ x: f.x + gauss(r) * .003, y: f.y + gauss(r) * .003, t: Math.round((f.t + dt) / 3) * 3 }); // continua queimando na origem
+  });
+  // dois pares a ~1,6 km e ~37 h: um evento só na regra de dois limites, dois na conta única
+  pts.push({ x: 12.5, y: .8, t: 60 }, { x: 12.75, y: .95, t: 63 }, { x: 14.5, y: .85, t: 100 }, { x: 14.3, y: 1.05, t: 103 });
+  // focos isolados (ruído), longe dos incêndios para não virarem a "origem" de um evento
+  const fogo = pts.slice();
+  for (let k = 0, tent = 0; k < 18 && tent < 2000; tent++) {
+    const q = { x: r() * AREA.W, y: r() * AREA.H, t: Math.round(r() * AREA.T) };
+    if (fogo.every(p => Math.hypot(p.x - q.x, p.y - q.y) > 3 || Math.abs(p.t - q.t) > 60)) { pts.push(q); k++; }
+  }
+  pts.forEach((p, i) => { p.x = Math.max(.1, Math.min(AREA.W - .1, p.x)); p.y = Math.max(.1, Math.min(AREA.H - .1, p.y)); p.i = i; });
+  return pts;
+})();
+
+/* ST-DBSCAN: vizinho pela conta única (v1) ou pelos dois limites (v2) */
+const S = { dist: 2.2, time: 48, minPts: 2, rule: "v1", clock: 240, sel: null, ev: null, playing2: false };
+const isNb = (a, b) => {
+  const d = Math.hypot(a.x - b.x, a.y - b.y), dt = Math.abs(a.t - b.t);
+  return S.rule === "v2" ? d <= S.dist && dt <= S.time : (d / S.dist) ** 2 + (dt / S.time) ** 2 <= 1;
+};
+let LABEL = [], CORE = [], EVENTS = [];
+function cluster() {
+  const n = FOCOS.length, nb = FOCOS.map(a => FOCOS.filter(b => isNb(a, b)).map(b => b.i));
+  LABEL = new Array(n).fill(-2); CORE = nb.map(l => l.length >= S.minPts);
+  let c = 0;
+  for (let i = 0; i < n; i++) {
+    if (LABEL[i] !== -2) continue;
+    if (!CORE[i]) { LABEL[i] = -1; continue; }
+    LABEL[i] = c; const q = [...nb[i]];
+    while (q.length) { const j = q.pop(); if (LABEL[j] === -1) LABEL[j] = c; if (LABEL[j] !== -2) continue; LABEL[j] = c; if (CORE[j]) q.push(...nb[j]); }
+    c++;
+  }
+  // eventos ordenados pelo início; R de cada foco
+  const groups = {};
+  FOCOS.forEach((p, i) => { if (LABEL[i] >= 0) (groups[LABEL[i]] = groups[LABEL[i]] || []).push(p); });
+  EVENTS = Object.values(groups).map(g => { const t0 = Math.min(...g.map(p => p.t)), t1 = Math.max(...g.map(p => p.t)); return { pts: g, t0, t1 }; })
+    .sort((a, b) => a.t0 - b.t0);
+  EVENTS.forEach((e, k) => { e.id = k; e.pts.forEach(p => { p.ev = k; p.R = e.t1 > e.t0 ? (p.t - e.t0) / (e.t1 - e.t0) : 0; }); });
+  FOCOS.forEach((p, i) => { if (LABEL[i] < 0) { p.ev = -1; p.R = null; } });
+  if (S.ev == null || S.ev >= EVENTS.length) S.ev = EVENTS.reduce((m, e, k) => e.pts.length > EVENTS[m].pts.length ? k : m, 0);
+  return nb;
+}
+let NB = cluster();
+const evColor = k => CAT[k % CAT.length];
+
+/* ---------- capítulo 2: mapa, linha do tempo, regra ---------- */
+function drawSim() {
+  const { ctx, w, h } = prep($("simMap")), sx = w / AREA.W;
+  ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1;
+  for (let x = 0; x <= AREA.W; x += 2) { ctx.beginPath(); ctx.moveTo(x * sx, 0); ctx.lineTo(x * sx, h); ctx.stroke(); }
+  for (let y = 0; y <= AREA.H; y += 2) { ctx.beginPath(); ctx.moveTo(0, y * sx); ctx.lineTo(w, y * sx); ctx.stroke(); }
+  // escala
+  ctx.fillStyle = css("--muted"); ctx.font = "12px " + css("--f-sans");
+  ctx.fillRect(12, h - 14, 2 * sx, 3); ctx.fillText("2 km", 12, h - 20);
+  const sel = S.sel != null ? FOCOS[S.sel] : null;
+  if (sel) {
+    ctx.beginPath(); ctx.arc(sel.x * sx, sel.y * sx, S.dist * sx, 0, 2 * Math.PI);
+    ctx.fillStyle = css("--accent-soft"); ctx.globalAlpha = .55; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = css("--accent"); ctx.stroke(); ctx.setLineDash([]);
+  }
+  FOCOS.forEach((p, i) => {
+    if (p.t > S.clock) return;
+    const x = p.x * sx, y = p.y * sx;
+    ctx.beginPath(); ctx.arc(x, y, p.ev < 0 ? 2.6 : 3.6, 0, 2 * Math.PI);
+    if (p.ev < 0) { ctx.strokeStyle = css("--noise"); ctx.lineWidth = 1.2; ctx.stroke(); }
+    else { ctx.fillStyle = evColor(p.ev); ctx.globalAlpha = sel && !NB[S.sel].includes(i) ? .35 : 1; ctx.fill(); ctx.globalAlpha = 1; }
+  });
+  if (sel) {
+    NB[S.sel].forEach(j => { const p = FOCOS[j]; if (p.t > S.clock || j === S.sel) return; ctx.beginPath(); ctx.arc(p.x * sx, p.y * sx, 6, 0, 2 * Math.PI); ctx.strokeStyle = css("--ink"); ctx.lineWidth = 1.5; ctx.stroke(); });
+    ctx.beginPath(); ctx.arc(sel.x * sx, sel.y * sx, 8, 0, 2 * Math.PI); ctx.strokeStyle = css("--accent"); ctx.lineWidth = 2.5; ctx.stroke();
+  }
+}
+function drawLanes() {
+  const { ctx, w, h } = prep($("simLanes")), pad = 8, n = EVENTS.length + 1, lh = (h - 22) / n;
+  const tx = t => pad + (w - 2 * pad) * t / AREA.T;
+  ctx.font = "11px " + css("--f-sans"); ctx.fillStyle = css("--muted");
+  for (let d = 0; d <= 10; d += 2) {
+    const x = tx(d * 24); ctx.fillStyle = css("--line"); ctx.fillRect(x, 0, 1, h - 18);
+    ctx.fillStyle = css("--muted"); ctx.textAlign = d === 10 ? "right" : "left"; ctx.fillText((d ? d + "d" : "0"), d === 10 ? x - 2 : x + 2, h - 5);
+  }
+  ctx.textAlign = "left";
+  EVENTS.forEach((e, k) => {
+    const y = 4 + k * lh + lh / 2;
+    ctx.strokeStyle = evColor(k); ctx.globalAlpha = .45; ctx.lineWidth = Math.max(2, lh * .35); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(tx(e.t0), y); ctx.lineTo(tx(e.t1), y); ctx.stroke(); ctx.globalAlpha = 1;
+    e.pts.forEach(p => { if (p.t > S.clock) return; ctx.beginPath(); ctx.arc(tx(p.t), y, 2.4, 0, 2 * Math.PI); ctx.fillStyle = evColor(k); ctx.fill(); });
+  });
+  const yN = 4 + EVENTS.length * lh + lh / 2;
+  FOCOS.forEach(p => { if (p.ev >= 0 || p.t > S.clock) return; ctx.beginPath(); ctx.arc(tx(p.t), yN, 2.2, 0, 2 * Math.PI); ctx.strokeStyle = css("--noise"); ctx.lineWidth = 1; ctx.stroke(); });
+  ctx.fillStyle = css("--accent"); ctx.fillRect(tx(S.clock) - 1, 0, 2, h - 18);
+}
+function drawRule() {
+  const svg = $("ruleSvg"), X0 = 40, Y0 = 170, SW = 200, SH = 150, ax = SW / 2, ay = SH / 2; // eixo vai até 2× o limite
+  const pd = 2, ph = 40, px = X0 + Math.min(pd / S.dist, 2) * ax, py = Y0 - Math.min(ph / S.time, 2) * ay;
+  const inV1 = (pd / S.dist) ** 2 + (ph / S.time) ** 2 <= 1, inV2 = pd <= S.dist && ph <= S.time;
+  const acc = css("--accent"), mut = css("--muted"), ink = css("--ink"), soft = css("--accent-soft");
+  const shape = S.rule === "v2"
+    ? `<rect x="${X0}" y="${Y0 - ay}" width="${ax}" height="${ay}" fill="${soft}" stroke="${acc}" stroke-width="2"/>`
+    : `<path d="M${X0},${Y0 - ay} A${ax},${ay} 0 0 1 ${X0 + ax},${Y0} L${X0},${Y0} Z" fill="${soft}" stroke="${acc}" stroke-width="2"/>`;
+  const ghost = S.rule === "v2"
+    ? `<path d="M${X0},${Y0 - ay} A${ax},${ay} 0 0 1 ${X0 + ax},${Y0}" fill="none" stroke="${mut}" stroke-dasharray="3 3"/>`
+    : `<rect x="${X0}" y="${Y0 - ay}" width="${ax}" height="${ay}" fill="none" stroke="${mut}" stroke-dasharray="3 3"/>`;
+  svg.innerHTML = `${shape}${ghost}
+    <line x1="${X0}" y1="${Y0}" x2="${X0 + SW}" y2="${Y0}" stroke="${mut}"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - SH}" stroke="${mut}"/>
+    <text x="${X0 + ax}" y="${Y0 + 16}" font-size="11" fill="${mut}" text-anchor="middle">${fmtN(S.dist, 1)} km</text>
+    <text x="${X0 - 4}" y="${Y0 - ay + 4}" font-size="11" fill="${mut}" text-anchor="end">${S.time} h</text>
+    <text x="${X0 + SW}" y="${Y0 + 16}" font-size="11" fill="${mut}" text-anchor="end">${T("ruleAxX")} →</text>
+    <text x="${X0 + 4}" y="${Y0 - SH + 2}" font-size="11" fill="${mut}">↑ ${T("ruleAxY")}</text>
+    <circle cx="${px}" cy="${py}" r="6" fill="${(S.rule === "v2" ? inV2 : inV1) ? acc : "none"}" stroke="${ink}" stroke-width="2"/>`;
+  $("ruleNote").textContent = tpl(T("rulePair"), { d: fmtN(pd), h: ph, a: T(inV1 ? "yes" : "no"), b: T(inV2 ? "yes" : "no") });
+}
+function updateSimText() {
+  $("vDist").textContent = fmtN(S.dist, 1) + " km"; $("vTime").textContent = S.time + " h"; $("vMin").textContent = S.minPts;
+  $("vClock").textContent = fmtN(S.clock / 24, 1) + " d";
+  const nIn = FOCOS.filter(p => p.ev >= 0).length;
+  $("stE").textContent = EVENTS.length; $("stF").textContent = nIn; $("stN").textContent = FOCOS.length - nIn;
+  if (S.sel == null) $("nbNote").textContent = T("nbNone");
+  else {
+    const p = FOCOS[S.sel], n = NB[S.sel].length - 1;
+    const s = CORE[S.sel] ? T("nbCore") : p.ev >= 0 ? T("nbBorder") : T("nbNoise");
+    $("nbNote").textContent = tpl(T("nbMsg"), { t: p.t, n, d: fmtN(S.dist, 1), h: S.time, s });
+  }
+  document.querySelectorAll("#ruleSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.rule === S.rule));
+  $("play2").textContent = S.playing2 ? T("pause") : T("play");
+}
+function refreshSim(recluster) {
+  if (recluster) { NB = cluster(); fillEventSelect(); }
+  updateSimText(); drawSim(); drawLanes(); drawRule();
+  if (recluster) { drawTraj(); drawGrid(); }
+}
+["sDist", "sTime", "sMin"].forEach(id => $(id).addEventListener("input", e => {
+  const v = +e.target.value; if (id === "sDist") S.dist = v; if (id === "sTime") S.time = v; if (id === "sMin") S.minPts = v; refreshSim(true);
+}));
+$("ruleSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.rule = b.dataset.rule; refreshSim(true); });
+$("sClock").addEventListener("input", e => { S.clock = +e.target.value; refreshSim(false); });
+$("simMap").addEventListener("click", e => {
+  const r = $("simMap").getBoundingClientRect(), sx = r.width / AREA.W, mx = e.clientX - r.left, my = e.clientY - r.top;
+  let best = null, bd = 12;
+  FOCOS.forEach((p, i) => { if (p.t > S.clock) return; const d = Math.hypot(p.x * sx - mx, p.y * sx - my); if (d < bd) { bd = d; best = i; } });
+  S.sel = best;
+  if (best != null && FOCOS[best].ev >= 0) { S.ev = FOCOS[best].ev; $("evSel").value = S.ev; drawTraj(); drawGrid(); }
+  refreshSim(false);
+});
+let anim2 = null;
+$("play2").addEventListener("click", () => {
+  S.playing2 = !S.playing2;
+  if (S.playing2) {
+    if (S.clock >= AREA.T) S.clock = 0;
+    const step = () => { if (!S.playing2) return; S.clock = Math.min(AREA.T, S.clock + 1.2); $("sClock").value = S.clock; refreshSim(false);
+      if (S.clock >= AREA.T) { S.playing2 = false; updateSimText(); return; } anim2 = requestAnimationFrame(step); };
+    anim2 = requestAnimationFrame(step);
+  } else cancelAnimationFrame(anim2);
+  updateSimText();
+});
+
+/* ---------- capítulo 3: trajetória ---------- */
+const S3 = { f: 1, playing: false };
+function fillEventSelect() {
+  $("evSel").innerHTML = EVENTS.map((e, k) => `<option value="${k}">${tpl(T("evOpt"), { i: k + 1, n: e.pts.length })}</option>`).join("");
+  $("evSel").value = S.ev;
+}
+function evBox(e, padKm) {
+  const xs = e.pts.map(p => p.x), ys = e.pts.map(p => p.y);
+  return { x0: Math.min(...xs) - padKm, x1: Math.max(...xs) + padKm, y0: Math.min(...ys) - padKm, y1: Math.max(...ys) + padKm };
+}
+function drawTraj() {
+  const e = EVENTS[S.ev]; if (!e) return;
+  const { ctx, w, h } = prep($("trajMap")), b = evBox(e, .6);
+  const s = Math.min(w / (b.x1 - b.x0), h / (b.y1 - b.y0)), ox = (w - s * (b.x1 - b.x0)) / 2, oy = (h - s * (b.y1 - b.y0)) / 2;
+  const P = p => [ox + (p.x - b.x0) * s, oy + (p.y - b.y0) * s];
+  const tNow = e.t0 + (e.t1 - e.t0) * S3.f;
+  const pts = [...e.pts].sort((a, c) => c.t - a.t); // mais antigos por cima
+  // zona de origem
+  pts.forEach(p => { if (p.R <= .1 && p.t <= tNow) { const [x, y] = P(p); ctx.beginPath(); ctx.arc(x, y, 13, 0, 2 * Math.PI); ctx.fillStyle = css("--accent-soft"); ctx.fill(); } });
+  pts.forEach(p => { if (p.t > tNow) return; const [x, y] = P(p); ctx.beginPath(); ctx.arc(x, y, 6, 0, 2 * Math.PI); ctx.fillStyle = rColor(p.R); ctx.fill(); ctx.strokeStyle = css("--surface"); ctx.lineWidth = 1; ctx.stroke(); });
+  const o = e.pts.find(p => p.t === e.t0), [ox0, oy0] = P(o);
+  ctx.beginPath(); ctx.arc(ox0, oy0, 10, 0, 2 * Math.PI); ctx.strokeStyle = css("--ink"); ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.fillStyle = css("--muted"); ctx.font = "12px " + css("--f-sans"); ctx.fillRect(12, h - 14, s, 3); ctx.fillText("1 km", 12, h - 20);
+  // gráfico R × tempo
+  const c = prep($("trajChart")), pad = 22, W = c.w - pad - 6, H = c.h - 26;
+  const cx = t => pad + W * (t - e.t0) / Math.max(1, e.t1 - e.t0), cy = r => 6 + H * (1 - r);
+  c.ctx.strokeStyle = css("--grid"); c.ctx.fillStyle = css("--muted"); c.ctx.font = "11px " + css("--f-sans");
+  [0, .1, 1].forEach(r => { c.ctx.beginPath(); c.ctx.moveTo(pad, cy(r)); c.ctx.lineTo(pad + W, cy(r)); c.ctx.stroke(); c.ctx.fillText(fmtN(r, r === .1 ? 1 : 0), 2, cy(r) + 4); });
+  c.ctx.fillStyle = css("--accent-soft"); c.ctx.fillRect(pad, cy(.1), W, cy(0) - cy(.1));
+  c.ctx.fillStyle = css("--muted"); c.ctx.fillText(`${e.t1 - e.t0} h`, pad + W - 26, c.h - 4); c.ctx.fillText("0 h", pad, c.h - 4);
+  e.pts.forEach(p => { if (p.t > tNow) return; c.ctx.beginPath(); c.ctx.arc(cx(p.t), cy(p.R), 3, 0, 2 * Math.PI); c.ctx.fillStyle = rColor(p.R); c.ctx.fill(); });
+  c.ctx.fillStyle = css("--accent"); c.ctx.fillRect(cx(tNow) - 1, 4, 2, H + 4);
+  $("st3a").textContent = e.pts.length; $("st3b").textContent = (e.t1 - e.t0) + " h";
+  $("st3c").textContent = e.pts.filter(p => p.R <= .1).length;
+  $("vClock3").textContent = Math.round(tNow - e.t0) + " h"; $("play3").textContent = S3.playing ? T("pause") : T("play");
+}
+$("evSel").addEventListener("change", e => { S.ev = +e.target.value; S3.f = 1; $("sClock3").value = 1000; drawTraj(); drawGrid(); });
+$("sClock3").addEventListener("input", e => { S3.f = e.target.value / 1000; drawTraj(); });
+let anim3 = null;
+$("play3").addEventListener("click", () => {
+  S3.playing = !S3.playing;
+  if (S3.playing) {
+    if (S3.f >= 1) S3.f = 0;
+    const step = () => { if (!S3.playing) return; S3.f = Math.min(1, S3.f + .006); $("sClock3").value = S3.f * 1000; drawTraj();
+      if (S3.f >= 1) { S3.playing = false; drawTraj(); return; } anim3 = requestAnimationFrame(step); };
+    anim3 = requestAnimationFrame(step);
+  } else cancelAnimationFrame(anim3);
+  drawTraj();
+});
+
+/* ---------- capítulo 4: entre meses ---------- */
+const S4 = { v: "v2" };
+const MONTHS = ["03", "04", "05", "06", "07", "08", "09", "10"];
+// eventos em dias desde 1/mar (aprox. 30,5 dias/mês)
+const MEV = [
+  { k: "A", a: 17, b: 32 }, { k: "B", a: 0, b: 207 }, { k: "C", a: 207, b: 218 }, { k: "D", a: 221, b: 233 }, { k: "E", a: 172, b: 193 }
+];
+const MLAB = { pt: ["mar", "abr", "mai", "jun", "jul", "ago", "set", "out"], en: ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"], es: ["mar", "abr", "may", "jun", "jul", "ago", "sep", "oct"] };
+function drawMonths() {
+  const { ctx, w, h } = prep($("monthCv")), padL = 34, padT = 34, W = w - padL - 10, D = 30.5 * 8, dx = d => padL + W * d / D;
+  const rows = MEV.length, rh = (h - padT - 10) / rows;
+  // estado de cada evento e arquivos regravados
+  const st = {}, files = new Set();
+  // v1: todo evento com focos em setembro vira gatilho e os arquivos de abr–set entram inteiros (A e B começaram antes da janela)
+  if (S4.v === "v1") { Object.assign(st, { A: "wrong", B: "wrong", C: "recalc", E: "recalc" }); [1, 2, 3, 4, 5, 6, 7].forEach(m => files.add(m)); }
+  else { Object.assign(st, { A: "kept", B: "kept", C: "recalc", E: "kept" }); files.add(6); files.add(7); }
+  st.D = "recalc"; // D é novo em outubro: calculado normalmente nas duas versões
+  // janela retroativa (abr–out)
+  ctx.fillStyle = css("--accent-soft"); ctx.globalAlpha = .5; ctx.fillRect(dx(30.5), padT - 6, dx(D) - dx(30.5), h - padT); ctx.globalAlpha = 1;
+  MONTHS.forEach((m, i) => {
+    const x = dx(i * 30.5);
+    ctx.fillStyle = css("--grid"); ctx.fillRect(x, padT - 6, 1, h - padT);
+    ctx.fillStyle = css("--muted"); ctx.font = "12px " + css("--f-sans"); ctx.fillText(MLAB[lang][i], x + 6, 14);
+    if (files.has(i)) { ctx.setLineDash([4, 3]); ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1.5; ctx.strokeRect(x + 2, padT - 4, dx(30.5) - dx(0) - 4, h - padT - 2); ctx.setLineDash([]); }
+  });
+  ctx.fillStyle = css("--muted"); ctx.font = "11px " + css("--f-sans"); ctx.fillText(lang === "en" ? "6-month window" : lang === "es" ? "ventana de 6 meses" : "janela de 6 meses", dx(30.5) + 6, 28);
+  MEV.forEach((e, r) => {
+    const y = padT + r * rh + rh / 2, col = { recalc: css("--ok"), wrong: css("--bad"), kept: css("--muted") }[st[e.k]];
+    ctx.strokeStyle = col; ctx.lineWidth = Math.min(14, rh * .45); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(dx(e.a), y); ctx.lineTo(Math.max(dx(e.b), dx(e.a) + 1), y); ctx.stroke();
+    ctx.fillStyle = css("--ink"); ctx.font = "600 12px " + css("--f-sans"); ctx.fillText(e.k, 6, y + 4);
+  });
+  $("monthExplain").textContent = T(S4.v === "v1" ? "m4v1" : "m4v2");
+  document.querySelectorAll("#monthSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S4.v));
+}
+$("monthSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S4.v = b.dataset.v; drawMonths(); });
+
+/* ---------- capítulo 5: do ponto ao pixel ---------- */
+const S5 = { step: 3, coll: "v2" };
+const PIX = .111, REACH = 15; // 0,001° ≈ 111 m; preenchimento até 15 pixels
+function delaunay(P) { // Bowyer–Watson; devolve triângulos [i,j,k]
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), mx = Math.min(...xs), my = Math.min(...ys), d = Math.max(Math.max(...xs) - mx, Math.max(...ys) - my) * 20 + 10;
+  const pts = P.concat([[mx - d, my - d], [mx + 2 * d, my - d], [mx - d, my + 2 * d]]), n = P.length;
+  let tris = [[n, n + 1, n + 2]];
+  const circ = ([a, b, c]) => {
+    const [ax, ay] = pts[a], [bx, by] = pts[b], [cx, cy] = pts[c], D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+    const ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / D;
+    const uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / D;
+    return [ux, uy, (ax - ux) ** 2 + (ay - uy) ** 2];
+  };
+  for (let i = 0; i < n; i++) {
+    const [px, py] = pts[i], bad = [], keep = [];
+    tris.forEach(t => { const [ux, uy, r2] = circ(t); ((px - ux) ** 2 + (py - uy) ** 2 < r2 ? bad : keep).push(t); });
+    const edges = [];
+    bad.forEach(t => [[t[0], t[1]], [t[1], t[2]], [t[2], t[0]]].forEach(([a, b]) => {
+      const k = edges.findIndex(([c, d2]) => c === b && d2 === a || c === a && d2 === b);
+      if (k >= 0) edges.splice(k, 1); else edges.push([a, b]);
+    }));
+    tris = keep.concat(edges.map(([a, b]) => [a, b, i]));
+  }
+  return tris.filter(t => t.every(v => v < n));
+}
+function rasterize(e) {
+  const b = evBox(e, (REACH + 2) * PIX), nx = Math.ceil((b.x1 - b.x0) / PIX), ny = Math.ceil((b.y1 - b.y0) / PIX);
+  // focos nos pixels (lista na ordem "do CSV": tempo, com as queimas na origem no fim de cada fogo)
+  const seeds = new Map(); let collisions = new Set();
+  e.pts.slice().sort((a, c) => a.i - c.i).forEach(p => {
+    const c = Math.floor((p.x - b.x0) / PIX), r = Math.floor((p.y - b.y0) / PIX), key = r * nx + c, cur = seeds.get(key);
+    if (cur) collisions.add(key);
+    if (!cur || S5.coll === "v1" || p.R < cur.R || (p.R === cur.R && p.t < cur.t)) seeds.set(key, { c, r, R: p.R, t: p.t });
+  });
+  const S_ = [...seeds.values()], grid = new Float32Array(nx * ny).fill(NaN), isSeed = new Uint8Array(nx * ny);
+  S_.forEach(s => { grid[s.r * nx + s.c] = s.R; isSeed[s.r * nx + s.c] = 1; });
+  if (S5.step >= 2) for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) {
+    if (isSeed[r * nx + c]) continue;
+    let best = null, bd = Infinity; S_.forEach(s => { const d = (s.c - c) ** 2 + (s.r - r) ** 2; if (d < bd) { bd = d; best = s; } });
+    if (bd <= REACH * REACH) grid[r * nx + c] = best.R;
+  }
+  if (S5.step >= 3 && S_.length >= 3) {
+    const P = S_.map(s => [s.c, s.r]), tris = delaunay(P);
+    for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) {
+      if (isNaN(grid[r * nx + c]) || isSeed[r * nx + c]) continue; // pixel com foco mantém o próprio valor
+      for (const [i, j, k] of tris) {
+        const [x1, y1] = P[i], [x2, y2] = P[j], [x3, y3] = P[k], D = (y2 - y3) * (x1 - x3) + (x3 - x2) * (y1 - y3);
+        if (!D) continue;
+        const l1 = ((y2 - y3) * (c - x3) + (x3 - x2) * (r - y3)) / D, l2 = ((y3 - y1) * (c - x3) + (x1 - x3) * (r - y3)) / D, l3 = 1 - l1 - l2;
+        if (l1 >= -1e-9 && l2 >= -1e-9 && l3 >= -1e-9) { grid[r * nx + c] = l1 * S_[i].R + l2 * S_[j].R + l3 * S_[k].R; break; }
+      }
+    }
+  }
+  const o = e.pts.find(p => p.t === e.t0), oc = Math.floor((o.x - b.x0) / PIX), or_ = Math.floor((o.y - b.y0) / PIX);
+  return { nx, ny, grid, isSeed, collisions: collisions.size, originKept: grid[or_ * nx + oc] === 0, oc, or: or_ };
+}
+function drawGrid() {
+  const e = EVENTS[S.ev]; if (!e) return;
+  const R = rasterize(e), { ctx, w, h } = prep($("gridCv")), s = Math.min(w / R.nx, h / R.ny), ox = (w - s * R.nx) / 2, oy = (h - s * R.ny) / 2;
+  for (let r = 0; r < R.ny; r++) for (let c = 0; c < R.nx; c++) {
+    const v = R.grid[r * R.nx + c]; if (isNaN(v)) continue;
+    ctx.fillStyle = rColor(v); ctx.fillRect(ox + c * s, oy + r * s, Math.ceil(s), Math.ceil(s));
+  }
+  if (s >= 4) { ctx.strokeStyle = css("--grid"); ctx.globalAlpha = .5; ctx.lineWidth = .5;
+    for (let c = 0; c <= R.nx; c++) { ctx.beginPath(); ctx.moveTo(ox + c * s, oy); ctx.lineTo(ox + c * s, oy + R.ny * s); ctx.stroke(); }
+    for (let r = 0; r <= R.ny; r++) { ctx.beginPath(); ctx.moveTo(ox, oy + r * s); ctx.lineTo(ox + R.nx * s, oy + r * s); ctx.stroke(); } ctx.globalAlpha = 1; }
+  for (let i = 0; i < R.isSeed.length; i++) if (R.isSeed[i]) { const c = i % R.nx, r = Math.floor(i / R.nx); ctx.strokeStyle = css("--ink"); ctx.lineWidth = 1; ctx.strokeRect(ox + c * s + .5, oy + r * s + .5, s - 1, s - 1); }
+  ctx.beginPath(); ctx.arc(ox + (R.oc + .5) * s, oy + (R.or + .5) * s, Math.max(8, s * 1.6), 0, 2 * Math.PI); ctx.strokeStyle = R.originKept ? css("--ink") : css("--bad"); ctx.lineWidth = 2.2; ctx.stroke();
+  $("gridNote").textContent = tpl(T("gridMsg"), { n: R.collisions, o: T(R.originKept ? "kept" : "lost") });
+  document.querySelectorAll("#stepSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === S5.step));
+  document.querySelectorAll("#collSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === S5.coll));
+}
+$("stepSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.step = +b.dataset.s; drawGrid(); });
+$("collSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.coll = b.dataset.c; drawGrid(); });
+
+/* ---------- capítulo 6: produto final ---------- */
+const OFFS = [0, -1, 1, -2, 2, -3, 3], OCOL = ["#b42318", "#e8590c", "#f59f00", "#5c940d", "#1c7ed6", "#7048e8", "#c2255c"];
+const ON = Object.fromEntries(OFFS.map(o => [o, true]));
+const COMP = (() => { // cicatriz e cobertura de cada mês numa grade 90×40
+  const r = rng(21), nx = 90, ny = 40, scar = new Uint8Array(nx * ny), cov = {};
+  const ell = [[30, 20, 22, 12], [58, 16, 18, 10], [70, 27, 12, 8]];
+  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) scar[y * nx + x] = ell.some(([cx, cy, a, b]) => ((x - cx) / a) ** 2 + ((y - cy) / b) ** 2 <= 1) ? 1 : 0;
+  const blobs = { 0: [[30, 20, 14], [60, 16, 10]], "-1": [[16, 18, 9], [44, 26, 8]], 1: [[72, 26, 8], [50, 10, 6]], "-2": [[22, 28, 7], [26, 10, 7]],
+    2: [[66, 10, 7], [78, 30, 5]], "-3": [[10, 22, 6], [40, 30, 6]], 3: [[56, 24, 6], [82, 25, 5]] };
+  OFFS.forEach(o => { const m = new Uint8Array(nx * ny);
+    blobs[o].forEach(([cx, cy, rad]) => { for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const d = Math.hypot(x - cx, (y - cy) * 1.1) + (r() - .5) * 2; if (d <= rad) m[y * nx + x] = 1; } });
+    cov[o] = m; });
+  return { nx, ny, scar, cov };
+})();
+function drawComp() {
+  const { ctx, w, h } = prep($("compCv")), { nx, ny, scar, cov } = COMP, s = Math.min(w / nx, h / ny), ox = (w - s * nx) / 2, oy = (h - s * ny) / 2;
+  const count = Object.fromEntries(OFFS.map(o => [o, 0])); let fb = 0, tot = 0;
+  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+    const i = y * nx + x;
+    if (!scar[i]) { ctx.fillStyle = css("--grid"); ctx.globalAlpha = .5; ctx.fillRect(ox + x * s, oy + y * s, Math.ceil(s), Math.ceil(s)); ctx.globalAlpha = 1; continue; }
+    tot++; const o = OFFS.find(o2 => ON[o2] && cov[o2][i]);
+    if (o === undefined) { fb++; ctx.fillStyle = css("--fallback"); } else { count[o]++; ctx.fillStyle = OCOL[OFFS.indexOf(o)]; }
+    ctx.fillRect(ox + x * s, oy + y * s, Math.ceil(s), Math.ceil(s));
+  }
+  const pct = v => fmtN(100 * v / tot) + "%";
+  $("compLegend").innerHTML = OFFS.map((o, k) => `<span><i style="background:${OCOL[k]}"></i>${k + 1} · ${o === 0 ? "M" : "M" + (o > 0 ? "+" : "") + o} · ${pct(count[o])}</span>`).join("")
+    + `<span><i style="background:var(--fallback)"></i>${T("lgFallback")} · ${pct(fb)}</span><span><i style="background:var(--grid)"></i>${T("lgOut")}</span>`;
+  $("chips").innerHTML = OFFS.map((o, k) => `<button type="button" class="chip" data-o="${o}" aria-pressed="${ON[o]}"><i style="background:${OCOL[k]}"></i>${o === 0 ? "M" : "M" + (o > 0 ? "+" : "") + o}</button>`).join("");
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ON[b.dataset.o] = !ON[b.dataset.o]; drawComp(); });
+
+/* ---------- abertura: o maior evento acendendo em loop ---------- */
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let heroF = reduz ? 1 : 0;
+function drawHero() {
+  const cv = $("heroCv"); if (!cv.clientWidth) return;
+  const e = EVENTS.reduce((m, x) => x.pts.length > m.pts.length ? x : m, EVENTS[0]);
+  const { ctx, w, h } = prep(cv), b = evBox(e, .3), s = Math.min(w / (b.x1 - b.x0), h / (b.y1 - b.y0)) * .92;
+  const ox = (w - s * (b.x1 - b.x0)) / 2, oy = (h - s * (b.y1 - b.y0)) / 2, f = Math.min(1, heroF);
+  [...e.pts].sort((a, c) => c.t - a.t).forEach(p => {
+    if (p.R > f) return;
+    const x = ox + (p.x - b.x0) * s, y = oy + (p.y - b.y0) * s, age = Math.max(0, Math.min(1, (f - p.R) * 6));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 26);
+    g.addColorStop(0, rColor(p.R)); g.addColorStop(1, "transparent");
+    ctx.globalAlpha = .35 * (1 - age) + .12; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 26, 0, 2 * Math.PI); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = rColor(p.R); ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 2 * Math.PI); ctx.fill();
+  });
+  const o = e.pts.find(p => p.t === e.t0);
+  ctx.beginPath(); ctx.arc(ox + (o.x - b.x0) * s, oy + (o.y - b.y0) * s, 11, 0, 2 * Math.PI); ctx.strokeStyle = css("--ink"); ctx.lineWidth = 2; ctx.stroke();
+}
+function heroLoop() { heroF += .004; if (heroF > 1.35) heroF = 0; drawHero(); requestAnimationFrame(heroLoop); }
+if (!reduz) requestAnimationFrame(heroLoop);
+
+/* ---------- textos, tabelas, idioma, tema ---------- */
+function renderStatic() {
+  const L = I18N[lang];
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : lang; document.title = L.title;
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = L[el.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nAria]));
+  document.querySelectorAll(".pill button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("logo").src = "logos/" + LOGOS[lang]; $("logo").alt = { pt: "Monitor do Fogo", en: "Fire Monitor", es: "Monitor del Fuego" }[lang];
+  $("lkV1").textContent = L.lkV1; $("lkV2").textContent = L.lkV2; $("lkGh").textContent = L.lkGh;
+  $("rampBar").style.background = rampCss; $("rampBar2").style.background = rampCss;
+  // fluxo
+  $("flow").innerHTML = L.flow.map((f, k) => `<button type="button" class="node${f.opt ? " opt" : ""}" data-k="${k}" aria-pressed="${k === flowSel}">
+    <span class="n">${f.n}</span><span class="t">${f.t}</span><span class="w">${f.w}</span></button>`).join("");
+  const f = L.flow[flowSel];
+  $("flowDetail").innerHTML = `<div><h4>${L.dIn}</h4>${f.i}</div><div><h4>${L.dOut}</h4>${f.o}</div><div><h4>${L.dWhere}</h4>${f.w}</div><div class="v2"><h4>${L.dV2}</h4>${f.v}</div>`;
+  $("bands").innerHTML = BANDS.map(([n, d, v, t]) => `<tr><td class="mono">${n}</td><td>${L[d]}</td><td>${L[v]}</td><td class="mono">${t}</td></tr>`).join("");
+  $("steps").innerHTML = STEPS.map(([p, d, r, ok]) => `<tr><td class="mono">${p}</td><td>${L[d]}</td><td>${L[r]}</td><td><span class="badge ${ok ? "b-ok" : "b-wait"}">${ok ? L.done : L.pending}</span></td></tr>`).join("");
+  const th = document.documentElement.dataset.theme === "dark";
+  $("themeBtn").textContent = th ? "☀" : "☾"; $("themeBtn").title = $("themeBtn").ariaLabel = th ? L.themeL : L.themeD;
+  history.replaceState(null, "", `${location.pathname}?lang=${lang}${location.hash}`);
+}
+let flowSel = 1;
+$("flow").addEventListener("click", e => { const b = e.target.closest(".node"); if (!b) return; flowSel = +b.dataset.k; renderStatic(); });
+function drawAll() { drawHero(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
+document.querySelector(".pill").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; renderStatic(); drawAll(); });
+$("themeBtn").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next; try { localStorage.setItem("mbfire-theme", next); } catch (e) {}
+  renderStatic(); drawAll();
+});
+let rz = null; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawAll, 120); });
+
+/* sumário: destaca o capítulo visível */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) document.querySelectorAll("nav.toc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section.ch").forEach(s => io.observe(s));
+
+renderStatic(); drawAll();
+</script>
+</body>
+</html>
