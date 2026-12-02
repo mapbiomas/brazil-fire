@@ -25,7 +25,7 @@ mapbiomas_fire_monitor/fire_origin/
 ## ▶️ How to run
 
 1. Open the interface notebook with the badge above and run the connect cell (authorize Earth Engine).
-2. Choose the year and run the steps **in order**: 1 → 2 → 2.1 → 3 → 3.1 → 4, checking the status table after each one.
+2. Choose the year and run the steps **in order**: 1 Hotspots → 2 Events → 2.1 Upload GEE (events) → 3 Trajectory → 3.1 Upload GEE (trajectory) → 4 Burned area of the month, checking the status table after each one.
 3. To reprocess the series, do one year at a time, in order (2019, 2020, …).
 
 A hint next to each button suggests which account to use: the *service* account (Colab Pro, one GEE task at a time) for the heavy Colab steps 2 and 3, and the *super* account (up to 40 GEE tasks) for the steps that send many tasks to GEE (1, 2.1, 3.1 and 4).

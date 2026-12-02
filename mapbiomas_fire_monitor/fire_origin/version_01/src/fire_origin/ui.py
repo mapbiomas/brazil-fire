@@ -5,13 +5,15 @@ from . import checks, gee, step1_hotspots, step2_1_table, step2_events, step3_1_
 # allows only one GEE task at a time; the "super" account has free Colab but allows up to 40 GEE tasks.
 NORMAL, SERVICE, SUPER = "conta normal", "conta de serviços (Colab Pro)", "super conta (até 40 tarefas no GEE)"
 
+NEEDS_GEE = {step1_hotspots.run, step2_1_table.run, step3_1_ingest.run, step4_product.run}  # steps 2 and 3 only use Cloud Storage
+
 STEPS = [  # (button, description, suggested account, why, function)
-    ("1 · Focos", "Exporta os focos mensais (GEE → bucket)", SUPER, "envia uma tarefa por mês ao GEE", step1_hotspots.run),
-    ("2 · Eventos", "ST-DBSCAN, número do evento, Lapsetime e R", SERVICE, "muita memória e processamento no Colab; não envia tarefas ao GEE", step2_events.run),
-    ("2.1 · Tabela", "Focos agrupados como tabela no GEE", SUPER, "envia uma ingestão por mês", step2_1_table.run),
-    ("3 · Raster", "Focos em pixels de 0,001°, preenchimento e interpolação", SERVICE, "processamento pesado no Colab; não envia tarefas ao GEE", step3_raster.run),
-    ("3.1 · Ingestão", "GeoTIFF → imagem na coleção de trajetória", SUPER, "envia uma ingestão por mês", step3_1_ingest.run),
-    ("4 · Produto", "Produto de 30 m dentro da cicatriz mensal", SUPER, "envia uma exportação por mês afetado", step4_product.run),
+    ("1 · Focos (CSV)", "Exporta os focos mensais (GEE → bucket)", SUPER, "envia uma tarefa por mês ao GEE", step1_hotspots.run),
+    ("2 · Eventos (CSV)", "ST-DBSCAN, número do evento, Lapsetime e R", SERVICE, "muita memória e processamento no Colab; só usa o Cloud Storage (não precisa de acesso ao GEE)", step2_events.run),
+    ("2.1 · Upload GEE: eventos", "Sobe os eventos como tabela no GEE", SUPER, "envia uma ingestão por mês", step2_1_table.run),
+    ("3 · Trajetória (GeoTIFF)", "Focos em pixels de 0,001°, preenchimento e interpolação", SERVICE, "processamento pesado no Colab; só usa o Cloud Storage (não precisa de acesso ao GEE)", step3_raster.run),
+    ("3.1 · Upload GEE: trajetória", "Sobe o GeoTIFF como imagem no GEE", SUPER, "envia uma ingestão por mês", step3_1_ingest.run),
+    ("4 · Área queimada do mês", "Área queimada de 30 m com a trajetória e a origem (produto final)", SUPER, "envia uma exportação por mês afetado", step4_product.run),
 ]
 
 
@@ -68,7 +70,8 @@ def run_ui(cfg):
             for b in buttons + [refresh, detail]:
                 b.disabled = True
             try:
-                gee.prepare_gee(c)
+                if fn in NEEDS_GEE:
+                    gee.prepare_gee(c)
                 fn(c)
             except Exception as e:
                 print(f"{gee.RED}❌ {type(e).__name__}: {e}{gee.RESET}")
@@ -80,7 +83,7 @@ def run_ui(cfg):
     buttons = []
     rows = []
     for label, tip, account, why, fn in STEPS:
-        b = w.Button(description=label, tooltip=tip, layout=w.Layout(width="150px"))
+        b = w.Button(description=label, tooltip=tip, layout=w.Layout(width="230px"))
         b.on_click(lambda btn, fn=fn, label=label: run_step(btn, fn, label))
         buttons.append(b)
         rows.append(w.HBox([b, w.HTML(f"<span style='color:#7a6c5c;font-size:13px'>{tip}</span>"

@@ -54,8 +54,8 @@ def header_html(title, badge):
             f"color:{t['accent-ink']};font-weight:700;font-size:12px'>{badge}</span></div>")
 
 
-COLUMNS = [("1 hotspots", "1 · Focos"), ("2 events", "2 · Eventos"), ("2.1 table", "2.1 · Tabela"),
-           ("3 TIFF", "3 · Raster"), ("3.1 raster", "3.1 · Ingestão"), ("4 product", "4 · Produto")]
+COLUMNS = [("1 hotspots", "1 · Focos"), ("2 events", "2 · Eventos"), ("2.1 table", "2.1 · Upload eventos"),
+           ("3 TIFF", "3 · Trajetória"), ("3.1 raster", "3.1 · Upload trajetória"), ("4 product", "4 · Área queimada")]
 
 
 def matrix_html(df):
@@ -69,6 +69,8 @@ def matrix_html(df):
             if v.startswith("✅"):
                 extra = v.replace("✅", "").strip()
                 cells.append(f"<td class='ok'>OK{' · ' + extra if extra else ''}</td>")
+            elif v == "?":
+                cells.append("<td class='none' title='esta conta não lê o GEE'>n/d</td>")
             elif v.startswith("⏳"):
                 cells.append("<td class='wait'>aguarda área queimada</td>")
             else:

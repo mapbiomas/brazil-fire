@@ -52,7 +52,7 @@ projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1/
 ## ▶️ Run
 
 1. Open `notebooks/fire_origin.ipynb` with the badge above and run the connect cell.
-2. In the interface choose the period (first and last month; the last month with hotspots is detected automatically) and run the steps **in order**: 1 → 2 → 2.1 → 3 → 3.1 → 4. Check the status table after each one.
+2. In the interface choose the period (first and last month; the last month with hotspots is detected automatically) and run the steps **in order**: 1 Hotspots → 2 Events → 2.1 Upload GEE (events) → 3 Trajectory → 3.1 Upload GEE (trajectory) → 4 Burned area of the month. Check the status table after each one.
 3. To reprocess the series, start in 2019 and move forward in order (one year at a time or in longer periods); each month continues the events of the previous one.
 
 Locally: `pip install -e ".[test]"` then `pytest -q`.
@@ -62,7 +62,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 | Account | Use it for |
 |---|---|
 | normal account | status and checks (light work) |
-| service account (Colab Pro, only 1 GEE task at a time) | steps **2** and **3**: lots of memory and processing in Colab, no GEE tasks |
+| service account (Colab Pro, only 1 GEE task at a time) | steps **2** and **3**: lots of memory and processing in Colab; they only use Cloud Storage, so the account does not need access to the GEE project |
 | super account (free Colab, up to 40 GEE tasks) | steps **1**, **2.1**, **3.1** and **4**: they send many tasks to GEE |
 
 ## 🗺️ Improvement plan

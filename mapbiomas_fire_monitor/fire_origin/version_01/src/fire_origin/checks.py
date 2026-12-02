@@ -6,25 +6,35 @@ from . import gee
 from .months import shift_month, ym
 
 
+def _try(fn, default=None):
+    try:
+        return fn()
+    except Exception:
+        return default
+
+
 def status(cfg, months=None, detailed=False):
-    """Table with what exists at each step. detailed=True also reads the CSVs (slower)."""
+    """Table with what exists at each step. Columns that need GEE show "?" when the account cannot read GEE.
+    detailed=True also reads the CSVs (slower)."""
     fs, opts = gee.gcs(), {"token": "google_default"}
     months = months or cfg.months()
-    rasters, products = gee.list_children(cfg.gee_raster_collection), gee.list_children(cfg.gee_product_collection)
-    tables, changed = gee.list_children(cfg.gee_events_folder), gee.read_changed_months(cfg)
+    rasters = _try(lambda: gee.list_children(cfg.gee_raster_collection))
+    products = _try(lambda: gee.list_children(cfg.gee_product_collection))
+    tables = _try(lambda: gee.list_children(cfg.gee_events_folder))
+    changed = _try(lambda: gee.read_changed_months(cfg), set())
     rows = []
     for y, m in months:
         n = ym(y, m)
         csv1, csv2 = f"{cfg.gcs_hotspots}/hotspots_{n}.csv", f"{cfg.gcs_events}/events_{n}.csv"
         tif = f"{cfg.gcs_raster}/trajectory_{n}.tif"
-        has_burned = gee.asset_exists(f"{cfg.burned_asset_col}/brazil-{y}-{m}")
+        has_burned = None if products is None else _try(lambda: gee.asset_exists(f"{cfg.burned_asset_col}/brazil-{y}-{m}"), True)
         row = {"month": n,
                "1 hotspots": "✅" if fs.exists(csv1) else "❌",
                "2 events": "✅" if fs.exists(csv2) else "❌",
-               "2.1 table": "✅" if f"events_{n}" in tables else "❌",
+               "2.1 table": "?" if tables is None else ("✅" if f"events_{n}" in tables else "❌"),
                "3 TIFF": f"✅ {fs.size(tif) / 1e6:.0f} MB" if fs.exists(tif) else "❌",
-               "3.1 raster": "✅" if n in rasters else "❌",
-               "4 product": "✅" if n in products else ("⏳" if not has_burned else "❌"),
+               "3.1 raster": "?" if rasters is None else ("✅" if n in rasters else "❌"),
+               "4 product": "?" if products is None else ("✅" if n in products else ("⏳" if not has_burned else "❌")),
                "changed": "•" if (y, m) in changed else ""}
         if detailed and fs.exists(csv1) and fs.exists(csv2):
             total = len(pd.read_csv(csv1, usecols=["latitude"], storage_options=opts))
