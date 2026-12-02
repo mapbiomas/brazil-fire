@@ -80,7 +80,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 | P9 | Folder/file names in English by step; band `fire_relative_time` | No | ✅ done |
 | P10 | Step 2.1 kept: rebuilds changed months and waits for the ingestion | No | ✅ done |
 | P11 | Trajectory search goes backwards first (M, M-1, M-2, M-3), then forwards | Yes (method) | ✅ done |
-| P12 | Package in `src/` and a notebook in interface format (like `version_05`) | No | ✅ done (steps 1, 2.1, 3.1 and 4 wait for their GEE tasks) |
+| P12 | Package in `src/` and a notebook in interface format (like `version_05`) | No | ✅ done (each GEE step has a "wait for the tasks" option: on by default in steps 1 and 3.1, whose next step needs the result; off in 2.1 and 4) |
 | P13 | Time in minutes, if the hotspots have minute precision | No | pending (needs the seconds check on the hotspot CSV) |
 
 ## 🕒 Version history

@@ -7,6 +7,10 @@ NORMAL, SERVICE, SUPER = "conta normal", "conta de serviços (Colab Pro)", "supe
 
 NEEDS_GEE = {step1_hotspots.run, step2_1_table.run, step3_1_ingest.run, step4_product.run}  # steps 2 and 3 only use Cloud Storage
 
+# steps whose next step needs their result wait for the GEE tasks by default; the others only submit them
+WAIT_DEFAULT = {step1_hotspots.run, step3_1_ingest.run}
+NEXT_NEEDS = {step1_hotspots.run: "da Etapa 2", step3_1_ingest.run: "da Etapa 4"}
+
 STEPS = [  # (button, description, suggested account, why, function)
     ("1 · Focos (CSV)", "Exporta os focos mensais (GEE → bucket)", SUPER, "envia uma tarefa por mês ao GEE", step1_hotspots.run),
     ("2 · Eventos (CSV)", "ST-DBSCAN, número do evento, Lapsetime e R", SERVICE, "muita memória e processamento no Colab; só usa o Cloud Storage (não precisa de acesso ao GEE)", step2_events.run),
@@ -90,7 +94,7 @@ def run_ui(cfg):
             if detailed and df is not None:
                 display(df.drop(columns=[c for c in df.columns if c[0].isdigit() or c == "changed"], errors="ignore").set_index("month"))
 
-    def run_step(button, fn, label, activity, out):
+    def run_step(button, fn, label, activity, out, wait_box=None):
         c = current()
         text_period = period_text(c)
         start = time.time()
@@ -103,6 +107,8 @@ def run_ui(cfg):
                                                last["i"], last["n"])
 
         lock(True)
+        wait = wait_box.value if wait_box else True
+        sent = None
         gee.PROBLEMS.clear()
         gee.PROGRESS = update
         update(f"começando ({text_period})")
@@ -113,7 +119,7 @@ def run_ui(cfg):
             try:
                 if fn in NEEDS_GEE:
                     gee.prepare_gee(c)
-                fn(c)
+                sent = fn(c, wait=wait) if wait_box else fn(c)
             except KeyboardInterrupt:
                 error = "interrompida"
             except Exception as e:
@@ -126,6 +132,10 @@ def run_ui(cfg):
         elif gee.PROBLEMS:
             activity.value = theme.banner_html("warn", f"Terminou com {len(gee.PROBLEMS)} falha(s): {label}",
                                                f"{', '.join(gee.PROBLEMS[:8])} · {took}. Veja os detalhes abaixo.")
+        elif wait_box and not wait:
+            before = f" Espere terminarem antes {NEXT_NEEDS[fn]}." if fn in NEXT_NEEDS else ""
+            activity.value = theme.banner_html("ok", f"{len(sent or {})} tarefa(s) enviada(s): {label}",
+                                               f"{text_period} · {took}. Elas continuam no Earth Engine: acompanhe em code.earthengine.google.com/tasks.{before}")
         else:
             activity.value = theme.banner_html("ok", f"Etapa terminada: {label}", f"{text_period} · {took}. Veja o resumo na primeira aba.")
         show_status()
@@ -154,11 +164,18 @@ def run_ui(cfg):
         note = w.HTML()
         period_notes.append(note)
         button = w.Button(description=f"▶ Rodar {name}", button_style="success", layout=w.Layout(width="320px"))
-        button.on_click(lambda btn, fn=fn, name=name, activity=activity, out=out: run_step(btn, fn, name, activity, out))
+        wait_box = None
+        if fn in NEEDS_GEE:
+            wait_box = w.Checkbox(value=fn in WAIT_DEFAULT, indent=False, description="Esperar as tarefas do GEE terminarem",
+                                  layout=w.Layout(width="auto", margin="6px 0 0"))
+        button.on_click(lambda btn, fn=fn, name=name, activity=activity, out=out, box=wait_box: run_step(btn, fn, name, activity, out, box))
         run_buttons.append(button)
         info = w.HTML(f"<div style='font-size:14px'>{tip}</div>"
                       f"<div style='color:#a89a88;font-size:11.5px;margin-top:2px'>💡 {account} · {why}</div>")
-        step_tabs.append(w.VBox([card(name, info, note, button), activity, card("Detalhes", out)]))
+        controls = [info, note] + ([wait_box] if wait_box else []) + [button]
+        if wait_box:
+            run_buttons.append(wait_box)  # locked while something runs, like the buttons
+        step_tabs.append(w.VBox([card(name, *controls), activity, card("Detalhes", out)]))
 
     def period_changed(_):
         if (y0.value, m0.value) > (y1.value, m1.value):  # the end follows the start (changing it calls this again)
