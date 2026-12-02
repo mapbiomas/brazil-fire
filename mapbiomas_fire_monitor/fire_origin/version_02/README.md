@@ -46,6 +46,7 @@ The `_v2` GEE folder and collections (`focos-st-dbscan-output_v2`, `st_fire_orig
 - **2026-12-01** – P6 + P7 (step 3): one hotspot per pixel, the one with the lowest `R_lapsetime` (tie: earliest); only blocks with hotspots are written/filled; CSV read in 2,000,000-row chunks. Synthetic test with rasterio: identical raster when no two hotspots share a pixel; with shared pixels the old code lost 50 of 58 origin pixels, the new one none; chunk size does not change the result.
 - **2026-12-01** – P8 (step 4): band types Float32 (trajectory), Int32 (cluster), Float64 (time in ms), UInt8 (origin zone/point); months with a raster checked once in Python; trajectory pyramid by minimum.
 - **2026-12-01** – Step P9 (changing the event rule: separate distance/time limits, merging events, non-repeating IDs) removed from the plan.
+- **2026-12-01** – Full reprocessing mode (`ANO_REPROCESSAR`: one year at a time, 2019 → 2026), a check panel (`conferir()`: what exists at each step, month by month; `detalhado=True` adds hotspot/event counts and the longest event) and final-product checks (`estatisticas_produto`, `mapa_produto`).
 
 ## 📚 Data sources
 
