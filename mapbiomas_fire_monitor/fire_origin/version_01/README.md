@@ -88,6 +88,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 - **2026-12-01** – version created from the prototype (v1.0.2) with P1–P8 (single notebook, then called version_02).
 - **2026-12-02** – P9–P11: English names, step 2.1 rebuilds changed months, backward-first search.
 - **2026-12-02** – This version became the first definitive one (`version_01`); the single notebook was kept as `prototype/` until this version was validated, then removed (Git history). P12: package `fire_origin` (`src/`), interface notebook `notebooks/fire_origin.ipynb` and offline tests. The package's step 4 builds exactly the same GEE operations as the single notebook (checked symbolically).
+- **2026-12-02** – 0.4.3: steps 2.1, 3 and 3.1 skip a month whose output is newer than its source, so a rerun after a lost connection continues where it stopped.
 
 ## 📚 Data sources
 

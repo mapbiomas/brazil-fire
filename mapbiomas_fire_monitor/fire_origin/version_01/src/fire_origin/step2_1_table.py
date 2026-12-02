@@ -19,8 +19,8 @@ def run(cfg, wait=True):
             print(f"⚠️ CSV not found: {name}")
             continue
         if gee.asset_exists(asset):
-            if (y, m) not in changed:
-                print(f"⏭️ {name}: already in GEE and unchanged.")
+            if (y, m) not in changed or gee.up_to_date(gee.asset_time(asset), gee.gcs_time(fs, csv)):
+                print(f"⏭️ {name}: already in GEE and up to date.")
                 continue
             ee.data.deleteAsset(asset)
             print(f"♻️ {name}: old table deleted (month changed by step 2)")

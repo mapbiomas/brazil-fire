@@ -1,6 +1,8 @@
 """Small helpers shared by the steps: Earth Engine assets and tasks, GCS access, list of changed months."""
 import json
+import re
 import time
+from datetime import datetime, timezone
 
 import ee
 import gcsfs
@@ -34,6 +36,37 @@ def full_asset_name(path):
     if len(parts) > 3 and parts[0] == "projects" and parts[2] == "assets":
         return path
     return f"projects/earthengine-legacy/assets/{path}"
+
+
+def _parse_time(t):
+    """UTC datetime from a datetime or an ISO text such as '2026-12-02T18:00:00.123456789Z'."""
+    if t is None:
+        return None
+    if isinstance(t, str):
+        t = datetime.fromisoformat(re.sub(r"\.\d+", "", t).replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def gcs_time(fs, path):
+    """When a bucket file was last written (UTC), or None."""
+    try:
+        info = fs.info(path)
+    except FileNotFoundError:
+        return None
+    return _parse_time(info.get("updated") or info.get("mtime"))
+
+
+def asset_time(path):
+    """When a GEE asset was last updated (UTC), or None if it does not exist."""
+    try:
+        return _parse_time(ee.data.getAsset(path).get("updateTime"))
+    except ee.EEException:
+        return None
+
+
+def up_to_date(out_time, src_time):
+    """True when the output was written after its source: a rerun can skip it (e.g. after a lost connection)."""
+    return out_time is not None and src_time is not None and out_time >= src_time
 
 
 def asset_exists(path):

@@ -183,12 +183,12 @@ def run(cfg):
         dest = f"{cfg.gcs_raster}/{name}"
         marker = " (changed by step 2)" if (year, month) in changed else ""
         print(f"\n{gee.BLUE}⏳ RASTER {ym(year, month)}{marker}{gee.RESET}")
-        if fs.exists(dest) and (year, month) not in changed:
-            print(f"{gee.YELLOW}⏭️ {ym(year, month)}: TIFF already exists and the CSV did not change.{gee.RESET}")
-            continue
         csv = f"{cfg.gcs_events}/events_{ym(year, month)}.csv"
         if not fs.exists(csv):
             print(f"{gee.RED}❌ {ym(year, month)}: CSV not found ({csv}).{gee.RESET}")
+            continue
+        if fs.exists(dest) and ((year, month) not in changed or gee.up_to_date(gee.gcs_time(fs, dest), gee.gcs_time(fs, csv))):
+            print(f"{gee.YELLOW}⏭️ {ym(year, month)}: TIFF already up to date (newer than the CSV).{gee.RESET}")
             continue
         t0 = time.time()
         local = WORKDIR / name

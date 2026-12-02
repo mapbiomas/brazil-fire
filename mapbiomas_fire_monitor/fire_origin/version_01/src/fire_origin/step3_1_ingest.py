@@ -29,8 +29,8 @@ def run(cfg, wait=True):
                 print(f"⚠️ {name}: expected {len(GEE_BANDS)} bands, found {bands}. Skipping.")
                 continue
             if gee.asset_exists(asset):
-                if (y, m) not in changed:
-                    print(f"⏭️ {asset_name}: already in GEE and unchanged.")
+                if (y, m) not in changed or gee.up_to_date(gee.asset_time(asset), gee.gcs_time(fs, tif)):
+                    print(f"⏭️ {asset_name}: already in GEE and up to date.")
                     continue
                 ee.data.deleteAsset(asset)
                 print(f"♻️ {asset_name}: old image deleted (month changed by step 2)")
