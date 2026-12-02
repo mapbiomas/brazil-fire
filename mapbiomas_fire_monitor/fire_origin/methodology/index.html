@@ -14,13 +14,16 @@
     document.documentElement.dataset.theme = t;
   })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f7f3ec; --surface: #fffdf8; --sunk: #f1ebe0; --ink: #2b2420; --muted: #6f6458; --line: #e3d9c9;
     --accent: #c2410c; --accent-soft: #fbe4d6; --ok: #3f7d4e; --ok-soft: #dcefe0; --bad: #b42318; --bad-soft: #fbe1dd;
     --grid: #ece4d6; --noise: #b9ae9f; --fallback: #a8a29e;
-    --f-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    --f-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --f-sans: "Montserrat", "Segoe UI", system-ui, sans-serif;
+    --f-serif: "Montserrat", "Segoe UI", system-ui, sans-serif;
     --f-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
     color-scheme: light;
   }
@@ -32,7 +35,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-sans); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.65 var(--f-sans); }
   a { color: var(--accent); }
   button, select, input { font: inherit; color: inherit; }
 
@@ -56,7 +59,7 @@
   #heroCv { aspect-ratio: 1 / 1; background: transparent; }
   @media (max-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1fr); } #heroCv { display: none; } }
   .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  h1 { font: 700 clamp(34px, 5.2vw, 58px)/1.05 var(--f-serif); margin: 10px 0 16px; max-width: 16ch; letter-spacing: -.01em; }
+  h1 { font: 800 clamp(32px, 4.8vw, 54px)/1.08 var(--f-serif); margin: 10px 0 16px; max-width: 17ch; letter-spacing: -.025em; }
   .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 62ch; margin: 0; }
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 32px; }
   .nums div { background: var(--surface); padding: 16px 18px; }
@@ -76,7 +79,7 @@
   section.ch { padding-top: 34px; scroll-margin-top: 64px; }
   section.ch + section.ch { border-top: 1px solid var(--line); margin-top: 48px; }
   .num { font: 600 13px var(--f-mono); color: var(--accent); }
-  h2 { font: 700 clamp(26px, 3vw, 36px)/1.15 var(--f-serif); margin: 6px 0 12px; }
+  h2 { font: 800 clamp(24px, 2.8vw, 34px)/1.18 var(--f-serif); margin: 6px 0 12px; letter-spacing: -.015em; }
   h3 { font-size: 17px; margin: 28px 0 8px; }
   .prose { max-width: 70ch; }
   .prose p { margin: 0 0 12px; }
@@ -107,7 +110,43 @@
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   .ramp { display: inline-block; width: 120px; height: 10px; border-radius: 99px; vertical-align: middle; margin: 0 6px; }
 
-  /* fluxo */
+  .bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .band { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .band .nm { font: 600 12px var(--f-mono); color: var(--muted); word-break: break-all; }
+  .band .tt { font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+  .band .sw { width: 46px; height: 14px; border-radius: 4px; flex: none; }
+  .band dl { margin: 4px 0 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 10px; font-size: 14px; }
+  .band dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
+  .band dd { margin: 0; }
+  .band .ty { font: 12px var(--f-mono); color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
+  /* fluxo em faixas */
+  .flowwrap { overflow-x: auto; }
+  #flowSvg { display: block; width: 100%; min-width: 860px; height: auto; }
+  #flowSvg .el { cursor: pointer; }
+  #flowSvg .el:focus { outline: none; }
+  #flowSvg .el:focus-visible rect.box { stroke: var(--ink); stroke-width: 2.5; }
+  #flowSvg .bnm { cursor: pointer; }
+  .fo-box { font-family: var(--f-sans); height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 6px 10px; line-height: 1.25; }
+  .fo-box b { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .fo-box span { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .switch { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; background: var(--sunk); padding: 6px 12px; border-radius: 99px; }
+  .switch input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .detail .path { font-family: var(--f-mono); font-size: 12px; word-break: break-all; }
+  details.tech { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px 16px; margin-top: 16px; }
+  details.tech summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+  .tech td.mono { font-size: 12px; word-break: break-all; }
+  ol.bn { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.bn li { background: var(--sunk); border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; scroll-margin-top: 80px; }
+  ol.bn li.hl { box-shadow: 0 0 0 3px var(--accent); }
+  ol.bn .k { grid-row: span 3; width: 30px; height: 30px; border-radius: 50%; background: var(--bad); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+  ol.bn .t { font-weight: 700; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  ol.bn .d { color: var(--muted); font-size: 14px; }
+  ol.bn .i { font-size: 14px; }
+  .b-part { background: var(--warn-soft, #f3e6c6); color: #96702a; }
+  .b-prop { background: var(--accent-soft); color: var(--accent); }
+  .lane-gee { fill: #e3ecdc; } .lane-gcs { fill: #dde7f2; } .lane-colab { fill: #f5e6d0; }
+  :root[data-theme="dark"] .lane-gee { fill: #26302a; } :root[data-theme="dark"] .lane-gcs { fill: #232b35; } :root[data-theme="dark"] .lane-colab { fill: #33291f; }
+  /* fluxo (antigo) */
   .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 760px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .node { position: relative; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px; cursor: pointer; min-height: 104px; }
@@ -175,7 +214,7 @@
   <nav class="toc" aria-label="Sumário"><ol>
     <li><a href="#c1" data-i18n="t1"></a></li><li><a href="#c2" data-i18n="t2"></a></li><li><a href="#c3" data-i18n="t3"></a></li>
     <li><a href="#c4" data-i18n="t4"></a></li><li><a href="#c5" data-i18n="t5"></a></li><li><a href="#c6" data-i18n="t6"></a></li>
-    <li><a href="#c7" data-i18n="t7"></a></li>
+    <li><a href="#c7" data-i18n="t7"></a></li><li><a href="#c8" data-i18n="t8"></a></li>
   </ol></nav>
 
   <main>
@@ -184,7 +223,11 @@
       <div class="num">01</div><h2 data-i18n="c1h"></h2>
       <div class="prose"><p data-i18n="c1p"></p></div>
       <div class="fig">
-        <div class="flow" id="flow"></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <span class="hint" data-i18n="c1hint"></span>
+          <label class="switch"><input type="checkbox" id="techChk"><span data-i18n="techToggle"></span></label>
+        </div>
+        <div class="flowwrap"><svg id="flowSvg" viewBox="0 0 1300 470" role="img" data-i18n-aria="flowAria"></svg></div>
         <div class="detail" id="flowDetail"></div>
       </div>
     </section>
@@ -204,8 +247,6 @@
           <div><label><span data-i18n="cDist"></span><b id="vDist"></b></label><input type="range" id="sDist" min="0.5" max="5" step="0.1" value="2.2"></div>
           <div><label><span data-i18n="cTime"></span><b id="vTime"></b></label><input type="range" id="sTime" min="6" max="120" step="6" value="48"></div>
           <div><label><span data-i18n="cMin"></span><b id="vMin"></b></label><input type="range" id="sMin" min="2" max="6" step="1" value="2"></div>
-          <div><label><span data-i18n="cRule"></span></label>
-            <div class="seg" id="ruleSeg"><button type="button" data-rule="v1" data-i18n="ruleV1"></button><button type="button" data-rule="v2" data-i18n="ruleV2"></button></div></div>
           <div><label><span data-i18n="cClock"></span><b id="vClock"></b></label>
             <div class="row"><button type="button" class="btn" id="play2"></button><input type="range" id="sClock" min="0" max="240" step="1" value="240" style="flex:1"></div></div>
           <div class="stats"><div><b id="stE"></b><span data-i18n="stE"></span></div><div><b id="stF"></b><span data-i18n="stF"></span></div><div><b id="stN"></b><span data-i18n="stN"></span></div></div>
@@ -221,7 +262,7 @@
     <!-- 3 · trajetória -->
     <section class="ch" id="c3">
       <div class="num">03</div><h2 data-i18n="c3h"></h2>
-      <div class="prose"><p data-i18n="c3p"></p><p class="mono" style="background:var(--sunk);padding:10px 12px;border-radius:10px" data-i18n="c3f"></p><p data-i18n="c3o"></p></div>
+      <div class="prose"><p data-i18n="c3p"></p><svg id="formulaSvg" viewBox="0 0 640 150" width="100%" role="img" data-i18n-aria="c3f" style="max-width:640px;display:block;margin:6px 0 14px"></svg><p data-i18n="c3o"></p></div>
       <div class="fig fig-grid">
         <div>
           <canvas id="trajMap" style="aspect-ratio: 16 / 10" role="img" data-i18n-aria="trajAria"></canvas>
@@ -285,15 +326,15 @@
       <div class="num">06</div><h2 data-i18n="c6h"></h2>
       <div class="prose"><p data-i18n="c6p"></p></div>
       <div class="fig">
+        <h3 style="margin:0 0 4px;font-size:15px" data-i18n="c6ordH"></h3>
+        <svg id="orderSvg" viewBox="0 0 760 150" width="100%" role="img" data-i18n-aria="c6ordH" style="display:block;max-width:820px"></svg>
+        <h3 style="margin:16px 0 6px;font-size:15px" data-i18n="c6mapH"></h3>
         <div class="row" style="margin-bottom:10px"><span class="hint" data-i18n="c6chips"></span><div class="chips" id="chips"></div></div>
         <canvas id="compCv" style="aspect-ratio: 18 / 8" role="img" data-i18n-aria="compAria"></canvas>
         <div class="legend" id="compLegend"></div>
       </div>
       <div class="prose"><h3 data-i18n="c6bH"></h3></div>
-      <div class="tbl"><table>
-        <thead><tr><th data-i18n="bth1"></th><th data-i18n="bth2"></th><th data-i18n="bth3"></th><th data-i18n="bth4"></th></tr></thead>
-        <tbody id="bands"></tbody>
-      </table></div>
+      <div class="bands" id="bands"></div>
       <p class="hint" data-i18n="c6note"></p>
     </section>
 
@@ -311,6 +352,21 @@
         <a id="lkGh" target="_blank" rel="noopener" href="https://github.com/mapbiomas/brazil-fire/tree/main/mapbiomas_fire_monitor/fire_origin"></a>
       </div>
     </section>
+
+    <!-- 8 · bastidores -->
+    <section class="ch" id="c8">
+      <div class="num">08</div><h2 data-i18n="c8h"></h2>
+      <div class="prose"><p data-i18n="c8p"></p></div>
+      <details class="tech" id="techDetails"><summary data-i18n="c8sum"></summary>
+        <h3 data-i18n="c8stH"></h3>
+        <div class="tbl"><table>
+          <thead><tr><th data-i18n="sth1"></th><th data-i18n="sth2"></th><th data-i18n="sth3"></th><th data-i18n="sth4"></th><th data-i18n="sth5"></th><th data-i18n="sth6"></th></tr></thead>
+          <tbody id="storeRows"></tbody>
+        </table></div>
+        <h3 data-i18n="c8bnH"></h3>
+        <ol class="bn" id="bnList"></ol>
+      </details>
+    </section>
   </main>
 </div>
 
@@ -323,6 +379,96 @@
    ===================================================================== */
 const I18N = {
 pt: {
+  dIO: "Lê e grava", io_p2: "Lê o CSV de focos do mês e o CSV agrupado do mês anterior; grava o CSV agrupado do mês e regrava meses anteriores (retroativa).", io_p3: "Lê o CSV agrupado; monta o raster no disco do Colab (temporário) e envia o GeoTIFF ao bucket.",
+  b5u: "Localizar a ignição provável.",
+  b5h: "1 onde R = 0.",
+  b5w: "Pixels do primeiro foco do evento.",
+  b4u: "Delimitar a região provável de ignição.",
+  b4h: "1 onde 0 ≤ R ≤ 0,1.",
+  b4w: "Área queimada nos primeiros 10% da duração do evento.",
+  b3u: "Datas absolutas: duração e velocidade do fogo, cruzar com clima.",
+  b3h: "Vem do foco mais próximo, sem interpolação.",
+  b3w: "Quando foi detectado o foco mais próximo do pixel.",
+  b2u: "Separar e contar eventos, e juntar o mesmo evento em vários meses.",
+  b2h: "Vem do foco mais próximo; o número se mantém quando o evento atravessa meses.",
+  b2w: "A que evento de fogo o pixel pertence.",
+  b1u: "Ver a direção e a ordem em que o fogo se espalhou.",
+  b1h: "R do foco mais próximo; entre focos do mesmo evento, interpolado linearmente; recortado pela cicatriz.",
+  b1w: "Em que momento do evento o fogo chegou ao pixel: 0 no início, 1 no fim.",
+  bUse: "Para quê",
+  bVal: "Valores",
+  bHow: "Como sai",
+  bWhat: "O que é",
+  c6mapH: "De onde vem a trajetória de cada pixel da cicatriz",
+  c6main: "mês da cicatriz",
+  c6ordH: "Ordem de busca para a cicatriz de outubro de 2026",
+  "t8": "Bastidores",
+  "c1p": "Os dados passam por três lugares: o Google Earth Engine (GEE), onde estão os focos, as cicatrizes e o produto final; o Cloud Storage (bucket), onde ficam os arquivos intermediários; e o Colab, onde roda o Python. As setas numeradas são as etapas do notebook.",
+  "c1hint": "Clique em um bloco para ver o que ele faz.",
+  "techToggle": "Visão técnica: armazenamento e gargalos",
+  "flowAria": "Esquema do fluxo em três faixas: Earth Engine, Cloud Storage e Colab",
+  "lnGEE": "Google Earth Engine",
+  "lnGCS": "Cloud Storage (bucket)",
+  "lnColab": "Colab (Python)",
+  "loop": "mês anterior · retroativa",
+  "dWhat": "O que faz",
+  "dPath": "Onde fica",
+  "dFmt": "Formato",
+  "dBy": "Quem grava",
+  "dTo": "Quem lê",
+  "c3f": "Linha do tempo de um evento: Lapsetime é o tempo desde o primeiro foco; R divide pelo maior Lapsetime",
+  "fFirst": "primeiro foco",
+  "fLast": "último foco",
+  "fFoco": "um foco",
+  "fLap": "Lapsetime = 18 h",
+  "fMax": "maior Lapsetime = 60 h",
+  "fR": "R = 18 ÷ 60 = 0,3",
+  "c8h": "Bastidores: armazenamento e gargalos",
+  "c8p": "Para quem desenvolve o produto: onde cada etapa grava e lê, e onde o fluxo pode ser simplificado. A v2 usa os mesmos caminhos com o sufixo _v2.",
+  "c8sum": "Abrir os detalhes técnicos",
+  "c8stH": "Onde cada coisa é salva",
+  "sth1": "Item",
+  "sth2": "Onde",
+  "sth3": "Caminho",
+  "sth4": "Formato",
+  "sth5": "Quem grava",
+  "sth6": "Quem lê",
+  "c8bnH": "Gargalos e o que dá para simplificar",
+  "stDone": "resolvido na v2",
+  "stPart": "em parte na v2",
+  "stProp": "proposta",
+  "ideaL": "Ideia:",
+  "fl": {"d0": ["Focos mensais",
+  "Asset mensal da América do Sul",
+  "Focos de calor de todos os satélites, um asset por mês.",
+  "—"], "d1": ["CSV de focos",
+  "Focos do mês em arquivo",
+  "A Etapa 1 exporta os focos do mês para o bucket, com data e hora padronizadas e um ID por foco.",
+  "Espera a exportação terminar; ID único por foco."], "p2": ["2 · ST-DBSCAN",
+  "Agrupa focos em eventos e calcula R",
+  "Junta os focos do mês com os do mês anterior, agrupa em eventos, herda o número dos eventos que continuam e calcula Lapsetime e R.",
+  "Mais rápida; retroativa só nos eventos que continuaram."], "d2": ["CSV agrupado",
+  "Evento, Lapsetime e R por foco",
+  "Um CSV por mês. A retroativa regrava os meses anteriores quando um evento continua.",
+  "Só regrava o que mudou e anota os meses alterados."], "d3": ["Tabela no GEE",
+  "Cópia em tabela (sem uso)",
+  "Etapa 2.1: o CSV agrupado vira uma tabela no GEE. Nenhuma etapa seguinte usa essa tabela.",
+  "Lê a pasta certa da versão."], "p3": ["3 · Rasterização",
+  "Focos em pixels de 0,001°",
+  "Põe os focos em pixels de 0,001°, preenche até 15 pixels em volta e interpola R dentro de cada evento.",
+  "Menor R por pixel; só processa onde há focos."], "d4": ["GeoTIFF",
+  "Raster de 3 bandas",
+  "Raster com R, tempo e número do evento, na extensão dos focos do mês.",
+  "Refaz os meses alterados."], "d5": ["Raster no GEE",
+  "Imagem mensal da trajetória",
+  "Etapa 3.1: o GeoTIFF é ingerido como imagem numa coleção do GEE.",
+  "Espera a ingestão terminar."], "d6": ["Cicatriz mensal",
+  "Área queimada do Monitor",
+  "Cicatrizes mensais de área queimada do Monitor do Fogo (entrada).",
+  "—"], "d7": ["Produto final",
+  "30 m, 5 bandas por mês",
+  "Etapa 4: trajetória dos rasters de M-3 a M+3 dentro da cicatriz do mês, com zona e ponto de origem.",
+  "Refaz os meses afetados; tipos menores."]},
   title: "Trajetória e origem do fogo · Metodologia",
   kicker: "Monitor do Fogo · Metodologia",
   h1: "Do foco de calor à origem do fogo",
@@ -331,28 +477,25 @@ pt: {
   n4: "meses de busca de trajetória para cada cicatriz",
   t1: "O fluxo", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", t7: "v1 → v2",
   c1h: "O fluxo, etapa por etapa",
-  c1p: "O produto é gerado todo mês em um notebook do Google Colab, que alterna entre o Colab (cálculos em Python) e o Google Earth Engine (dados e imagens). Clique em uma etapa para ver o que entra, o que sai e onde ela roda.",
   dIn: "Entra", dOut: "Sai", dWhere: "Onde roda", dV2: "Na v2",
   c2h: "O que é um evento de fogo",
   c2p: "Um evento de fogo é um grupo de focos próximos no espaço e no tempo. Dois focos são vizinhos quando estão a até 2,2 km e até 48 h um do outro. Vizinhos se encadeiam: se A é vizinho de B e B de C, os três formam um só evento, mesmo que A e C estejam longe. Um foco sem vizinhos suficientes é descartado.",
   c2hint: "Focos simulados num recorte de 20 × 12 km ao longo de 10 dias. Mexa nos limites e clique em um foco para ver os vizinhos dele.",
   simAria: "Mapa simulado de focos coloridos por evento",
   lanesH: "Linha do tempo dos eventos", lanesHint: "Cada linha é um evento; a última linha (cinza) são os focos descartados.",
-  cDist: "Distância máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cRule: "Regra de vizinhança", cClock: "Tempo",
-  ruleV1: "v1 · conta única", ruleV2: "v2 · dois limites (proposta)",
+  cDist: "Distância máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cClock: "Tempo",
   play: "▶", pause: "❚❚",
   stE: "eventos", stF: "focos em eventos", stN: "focos descartados",
   nbNone: "Clique em um foco para ver os vizinhos.",
   nbMsg: "Foco em {t} h: {n} vizinho(s) a até {d} km e {h} h. {s}",
   nbCore: "Ele forma (ou estende) um evento.", nbNoise: "Não tem vizinhos suficientes: é descartado.", nbBorder: "Entra no evento pela vizinhança de outro foco.",
-  ruleH: "Distância e tempo: uma conta só ou duas?",
-  ruleP: "Na v1, distância e tempo entram numa única conta: o tempo é convertido para a escala da distância (48 h ≡ 2,2 km) e os dois são combinados como os lados de um triângulo. Por isso, um par perto dos dois limites ao mesmo tempo não é vizinho, embora cada valor esteja dentro do seu limite. A proposta para a v2 (passo P9, em validação) testa cada limite separadamente.",
-  ruleHint: "No gráfico, a área colorida é a vizinhança de um foco: quarto de elipse na v1, retângulo na v2.",
+  ruleH: "Como distância e tempo se combinam",
+  ruleP: "Distância e tempo entram numa única conta: o tempo é convertido para a escala da distância (48 h ≡ 2,2 km) e os dois são combinados como os lados de um triângulo. Por isso, a vizinhança de um foco é um quarto de elipse, e não um retângulo: um par perto dos dois limites ao mesmo tempo não é vizinho, embora cada valor esteja dentro do seu limite.",
+  ruleHint: "Área colorida: vizinhança de um foco. Retângulo tracejado: os dois limites considerados sozinhos.",
   ruleAxX: "distância", ruleAxY: "tempo",
-  rulePair: "Par de exemplo: {d} km e {h} h → v1: {a} · v2: {b}", yes: "vizinho", no: "não vizinho",
+  rulePair: "Par de exemplo: {d} km e {h} h → {a}: cada valor está dentro do limite, mas a conta combinada passa do limite.", yes: "vizinho", no: "não vizinho",
   c3h: "Trajetória: em que ordem o fogo se espalhou",
   c3p: "Dentro de cada evento, cada foco recebe o tempo passado desde o primeiro foco do evento (Lapsetime, em horas). Dividindo pelo maior Lapsetime do evento, chega-se ao tempo relativo R, que vai de 0 (início) a 1 (fim). Assim, eventos curtos e longos ficam na mesma escala.",
-  c3f: "Lapsetime = horas desde o primeiro foco do evento   ·   R = Lapsetime ÷ maior Lapsetime do evento",
   c3o: "R = 0 marca o ponto de origem. R ≤ 0,1 marca a zona de origem: os primeiros 10% da duração do evento.",
   trajAria: "Focos de um evento coloridos pelo tempo relativo R",
   lgStart: "início (R = 0)", lgEnd: "fim (R = 1)", lgOrigin: "ponto de origem",
@@ -376,18 +519,18 @@ pt: {
   gridMsg: "Pixels com mais de um foco: {n}. Ponto de origem (R = 0) no raster: {o}.", kept: "preservado ✔", lost: "perdido ✘",
   c5hint: "Mesmo evento do capítulo 3, em pixels de 0,001°. O fogo costuma continuar queimando perto de onde começou, e esses focos posteriores podem cair no pixel da origem.",
   c6h: "Produto final: trajetória dentro da cicatriz",
-  c6p: "Para cada mês, o produto parte da cicatriz de área queimada do Monitor do Fogo e procura trajetória nos rasters do próprio mês e de até 3 meses antes e depois, nesta ordem de prioridade: M, M-1, M+1, M-2, M+2, M-3, M+3. Pixel queimado sem nenhuma trajetória recebe R = 2. As zonas e pontos de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
-  c6chips: "Rasters disponíveis (clique para ligar ou desligar):",
+  c6p: "Cada mês tem a sua cicatriz de área queimada, mapeada pelo Monitor do Fogo. Para dizer em que ordem cada pixel queimou, o produto busca a trajetória nos rasters de focos. Como o fogo que deixou a cicatriz de outubro pode ter sido detectado em setembro ou em novembro (data do foco e data da imagem nem sempre coincidem), a busca vai até 3 meses antes e depois. Pixel queimado sem nenhuma trajetória recebe R = 2. Zona e ponto de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
+  c6chips: "Rasters disponíveis (clique para ligar ou desligar um mês):",
   compAria: "Cicatriz de área queimada preenchida pela trajetória de cada mês",
   lgFallback: "sem trajetória (R = 2)", lgOut: "fora da cicatriz",
   c6bH: "As 5 bandas de cada mês",
   bth1: "Banda", bth2: "O que é", bth3: "Valores", bth4: "Tipo (v2)",
-  b1: "tempo relativo R", b1v: "0 a 1; 2 = queimado sem trajetória",
-  b2: "número do evento", b2v: "0 = sem evento",
-  b3: "data e hora do foco mais próximo", b3v: "milissegundos desde 1970; 0 = sem informação",
-  b4: "zona de origem", b4v: "1 se R ≤ 0,1",
-  b5: "ponto de origem", b5v: "1 se R = 0",
-  c6note: "Na v1 as cinco bandas são gravadas em Float64. Na v2 cada banda tem o tipo mínimo necessário; o tempo continua em milissegundos.",
+  b1: "Tempo relativo R", b1v: "0 a 1; 2 = pixel queimado sem trajetória nos ±3 meses.",
+  b2: "Número do evento", b2v: "Número inteiro; 0 = sem evento.",
+  b3: "Data e hora do foco", b3v: "Milissegundos desde 01/01/1970 (UTC), como o system:time_start do GEE; 0 = sem informação.",
+  b4: "Zona de origem", b4v: "1 ou 0.",
+  b5: "Ponto de origem", b5v: "1 ou 0.",
+  c6note: "Na v1 as cinco bandas são gravadas em Float64. Na v2 cada banda usa o tipo mínimo necessário; o tempo continua em milissegundos.",
   c7h: "Da v1 para a v2",
   c7p: "A v1 é a versão em produção. A v2 recebe as melhorias passo a passo, grava tudo em pastas e coleções separadas (_v2) e é comparada com a v1 em setembro a novembro de 2026.",
   pth1: "Passo", pth2: "O que muda", pth3: "Muda o resultado?", pth4: "Situação",
@@ -401,21 +544,102 @@ pt: {
   p6: "Em cada pixel fica o foco de menor R: o ponto de origem não é apagado",
   p7: "Rasterização só onde há focos; leitura do CSV em pedaços maiores",
   p8: "Tipos menores por banda (tempo em ms); pirâmide da trajetória pelo mínimo",
-  p9: "Regra do evento com dois limites (km e horas), fusão de eventos e números que não se repetem",
   lkV1: "Notebook v1 (produção) ↗", lkV2: "Notebook v2 (desenvolvimento) ↗", lkGh: "Código e documentação no GitHub ↗",
   foot1: "Dados de entrada: focos de calor mensais da América do Sul (todos os satélites) e área queimada mensal do Monitor do Fogo, MapBiomas. Os focos das figuras são simulados, só para ilustrar o método.",
   foot2: "Página gerada a partir de mapbiomas_fire_monitor/fire_origin/methodology no repositório mapbiomas/brazil-fire.",
-  themeD: "Tema escuro", themeL: "Tema claro",
-  flow: [
-    { n: "1", t: "Focos mensais", w: "GEE → GCS", i: "Asset mensal de focos de calor da América do Sul, todos os satélites", o: "Um CSV por mês: data e hora, coordenadas, satélite, FRP e um número para cada foco", v: "Espera a exportação terminar antes de seguir." },
-    { n: "2", t: "Eventos (ST-DBSCAN)", w: "Colab", i: "CSV do mês e focos do mês anterior", o: "CSV com o número do evento, Lapsetime e R; atualiza até 6 meses anteriores", v: "Recalcula só os eventos que continuaram e regrava só o que mudou." },
-    { n: "2.1", t: "Tabela no GEE", w: "GEE", opt: true, i: "CSV da Etapa 2", o: "Cópia dos focos agrupados como tabela; não é usada nas etapas seguintes", v: "Lê a pasta certa da versão." },
-    { n: "3", t: "Raster", w: "Colab", i: "CSV da Etapa 2", o: "GeoTIFF de 0,001° com R, tempo e evento, preenchido até 15 pixels em volta dos focos", v: "Fica o foco de menor R em cada pixel; só processa áreas com focos." },
-    { n: "3.1", t: "Ingestão", w: "GEE", i: "GeoTIFF do bucket", o: "Imagem mensal na coleção de rasters de trajetória", v: "Refaz os meses alterados e espera a ingestão terminar." },
-    { n: "4", t: "Produto final", w: "GEE", i: "Rasters de M-3 a M+3 e cicatriz mensal do Monitor do Fogo", o: "Imagem de 30 m com 5 bandas por mês, no Brasil", v: "Refaz os meses afetados, pula mês sem área queimada e usa tipos menores." }
-  ]
+  themeD: "Tema escuro", themeL: "Tema claro"
 },
 en: {
+  dIO: "Reads and writes", io_p2: "Reads the month's hotspot CSV and the previous month's clustered CSV; writes the month's clustered CSV and rewrites previous months (retroactive update).", io_p3: "Reads the clustered CSV; builds the raster on the Colab disk (temporary) and uploads the GeoTIFF to the bucket.",
+  b5u: "Locate the likely ignition.",
+  b5h: "1 where R = 0.",
+  b5w: "Pixels of the event's first hotspot.",
+  b4u: "Outline the likely ignition region.",
+  b4h: "1 where 0 ≤ R ≤ 0.1.",
+  b4w: "Area burned during the first 10% of the event's duration.",
+  b3u: "Absolute dates: fire duration and speed, cross with weather.",
+  b3h: "Taken from the nearest hotspot, not interpolated.",
+  b3w: "When the hotspot nearest to the pixel was detected.",
+  b2u: "Separate and count events, and join the same event across months.",
+  b2h: "Taken from the nearest hotspot; the number is kept when the event crosses months.",
+  b2w: "Which fire event the pixel belongs to.",
+  b1u: "See the direction and order in which the fire spread.",
+  b1h: "R of the nearest hotspot; between hotspots of the same event, linearly interpolated; clipped to the scar.",
+  b1w: "When, within the event, the fire reached the pixel: 0 at the start, 1 at the end.",
+  bUse: "Use",
+  bVal: "Values",
+  bHow: "How",
+  bWhat: "What",
+  c6mapH: "Where each scar pixel's trajectory comes from",
+  c6main: "scar month",
+  c6ordH: "Search order for the October 2026 scar",
+  "t8": "Behind the scenes",
+  "c1p": "Data moves through three places: Google Earth Engine (GEE), which holds the hotspots, the scars and the final product; Cloud Storage (the bucket), which holds the intermediate files; and Colab, where the Python code runs. The numbered arrows are the notebook steps.",
+  "c1hint": "Click a block to see what it does.",
+  "techToggle": "Technical view: storage and bottlenecks",
+  "flowAria": "Workflow diagram in three lanes: Earth Engine, Cloud Storage and Colab",
+  "lnGEE": "Google Earth Engine",
+  "lnGCS": "Cloud Storage (bucket)",
+  "lnColab": "Colab (Python)",
+  "loop": "previous month · retroactive update",
+  "dWhat": "What it does",
+  "dPath": "Stored at",
+  "dFmt": "Format",
+  "dBy": "Written by",
+  "dTo": "Read by",
+  "c3f": "Timeline of one event: Lapsetime is the time since the first hotspot; R divides it by the largest Lapsetime",
+  "fFirst": "first hotspot",
+  "fLast": "last hotspot",
+  "fFoco": "a hotspot",
+  "fLap": "Lapsetime = 18 h",
+  "fMax": "largest Lapsetime = 60 h",
+  "fR": "R = 18 ÷ 60 = 0.3",
+  "c8h": "Behind the scenes: storage and bottlenecks",
+  "c8p": "For the people who develop the product: where each step writes and reads, and where the workflow could be simpler. v2 uses the same paths with the _v2 suffix.",
+  "c8sum": "Open the technical details",
+  "c8stH": "Where each thing is stored",
+  "sth1": "Item",
+  "sth2": "Where",
+  "sth3": "Path",
+  "sth4": "Format",
+  "sth5": "Written by",
+  "sth6": "Read by",
+  "c8bnH": "Bottlenecks and what could be simpler",
+  "stDone": "solved in v2",
+  "stPart": "partly in v2",
+  "stProp": "proposal",
+  "ideaL": "Idea:",
+  "fl": {"d0": ["Monthly hotspots",
+  "Monthly South America asset",
+  "Hotspots from all satellites, one asset per month.",
+  "—"], "d1": ["Hotspot CSV",
+  "The month's hotspots as a file",
+  "Step 1 exports the month's hotspots to the bucket, with standardised date and time and one ID per hotspot.",
+  "Waits for the export; unique ID per hotspot."], "p2": ["2 · ST-DBSCAN",
+  "Groups hotspots into events, computes R",
+  "Joins the month's hotspots with the previous month's, groups them into events, carries over the number of continuing events and computes Lapsetime and R.",
+  "Faster; retroactive update only for continuing events."], "d2": ["Clustered CSV",
+  "Event, Lapsetime and R per hotspot",
+  "One CSV per month. The retroactive update rewrites previous months when an event continues.",
+  "Rewrites only what changed and records changed months."], "d3": ["GEE table",
+  "Table copy (unused)",
+  "Step 2.1: the clustered CSV becomes a GEE table. No later step reads it.",
+  "Reads the version's own folder."], "p3": ["3 · Rasterization",
+  "Hotspots into 0.001° pixels",
+  "Puts the hotspots into 0.001° pixels, fills up to 15 pixels around them and interpolates R within each event.",
+  "Lowest R per pixel; only areas with hotspots."], "d4": ["GeoTIFF",
+  "3-band raster",
+  "Raster with R, time and event number, over the extent of the month's hotspots.",
+  "Rebuilds changed months."], "d5": ["Raster in GEE",
+  "Monthly trajectory image",
+  "Step 3.1: the GeoTIFF is ingested as an image in a GEE collection.",
+  "Waits for the ingestion."], "d6": ["Monthly scar",
+  "Fire Monitor burned area",
+  "Monthly burned-area scars from the Fire Monitor (input).",
+  "—"], "d7": ["Final product",
+  "30 m, 5 bands per month",
+  "Step 4: trajectory from the M-3 to M+3 rasters inside the month's scar, with origin zone and point.",
+  "Rebuilds affected months; smaller types."]},
   title: "Fire trajectory and origin · Methodology",
   kicker: "Fire Monitor · Methodology",
   h1: "From hotspot to fire origin",
@@ -424,28 +648,25 @@ en: {
   n4: "months searched for the trajectory of each scar",
   t1: "Workflow", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", t7: "v1 → v2",
   c1h: "The workflow, step by step",
-  c1p: "The product is generated every month in a Google Colab notebook that switches between Colab (Python computations) and Google Earth Engine (data and images). Click a step to see what goes in, what comes out and where it runs.",
   dIn: "Input", dOut: "Output", dWhere: "Runs on", dV2: "In v2",
   c2h: "What is a fire event",
   c2p: "A fire event is a group of hotspots that are close in space and time. Two hotspots are neighbours when they are at most 2.2 km and 48 h apart. Neighbours chain together: if A neighbours B and B neighbours C, the three form one event, even if A and C are far apart. A hotspot without enough neighbours is discarded.",
   c2hint: "Simulated hotspots in a 20 × 12 km window over 10 days. Move the limits and click a hotspot to see its neighbours.",
   simAria: "Simulated map of hotspots coloured by event",
   lanesH: "Event timeline", lanesHint: "Each row is an event; the last (grey) row holds the discarded hotspots.",
-  cDist: "Maximum distance", cTime: "Maximum time", cMin: "Minimum hotspots", cRule: "Neighbour rule", cClock: "Time",
-  ruleV1: "v1 · single measure", ruleV2: "v2 · two limits (proposal)",
+  cDist: "Maximum distance", cTime: "Maximum time", cMin: "Minimum hotspots", cClock: "Time",
   play: "▶", pause: "❚❚",
   stE: "events", stF: "hotspots in events", stN: "discarded hotspots",
   nbNone: "Click a hotspot to see its neighbours.",
   nbMsg: "Hotspot at {t} h: {n} neighbour(s) within {d} km and {h} h. {s}",
   nbCore: "It forms (or extends) an event.", nbNoise: "Not enough neighbours: it is discarded.", nbBorder: "It joins the event through another hotspot's neighbourhood.",
-  ruleH: "Distance and time: one measure or two?",
-  ruleP: "In v1, distance and time are combined into a single measure: time is converted to the distance scale (48 h ≡ 2.2 km) and both are combined like the sides of a triangle. So a pair close to both limits at once is not a neighbour pair, even though each value is within its own limit. The proposal for v2 (step P9, under validation) tests each limit separately.",
-  ruleHint: "In the chart, the coloured area is a hotspot's neighbourhood: a quarter ellipse in v1, a rectangle in v2.",
+  ruleH: "How distance and time are combined",
+  ruleP: "Distance and time enter a single measure: time is converted to the distance scale (48 h ≡ 2.2 km) and both are combined like the sides of a triangle. So a hotspot's neighbourhood is a quarter ellipse, not a rectangle: a pair close to both limits at once is not a neighbour pair, even though each value is within its own limit.",
+  ruleHint: "Coloured area: a hotspot's neighbourhood. Dashed rectangle: the two limits taken on their own.",
   ruleAxX: "distance", ruleAxY: "time",
-  rulePair: "Example pair: {d} km and {h} h → v1: {a} · v2: {b}", yes: "neighbours", no: "not neighbours",
+  rulePair: "Example pair: {d} km and {h} h → {a}: each value is within its limit, but the combined measure exceeds it.", yes: "neighbours", no: "not neighbours",
   c3h: "Trajectory: the order in which the fire spread",
   c3p: "Within each event, each hotspot gets the time elapsed since the event's first hotspot (Lapsetime, in hours). Dividing by the event's largest Lapsetime gives the relative time R, from 0 (start) to 1 (end), so short and long events share the same scale.",
-  c3f: "Lapsetime = hours since the event's first hotspot   ·   R = Lapsetime ÷ largest Lapsetime of the event",
   c3o: "R = 0 marks the origin point. R ≤ 0.1 marks the origin zone: the first 10% of the event's duration.",
   trajAria: "Hotspots of one event coloured by relative time R",
   lgStart: "start (R = 0)", lgEnd: "end (R = 1)", lgOrigin: "origin point",
@@ -469,17 +690,17 @@ en: {
   gridMsg: "Pixels with more than one hotspot: {n}. Origin point (R = 0) in the raster: {o}.", kept: "kept ✔", lost: "lost ✘",
   c5hint: "Same event as in chapter 3, in 0.001° pixels. Fire often keeps burning near where it started, and those later hotspots can fall in the origin pixel.",
   c6h: "Final product: trajectory inside the scar",
-  c6p: "For each month, the product starts from the Fire Monitor burned-area scar and looks for a trajectory in the rasters of the same month and up to 3 months before and after, in this priority order: M, M-1, M+1, M-2, M+2, M-3, M+3. A burned pixel with no trajectory gets R = 2. Origin zones and points are computed at the end, from this consolidated trajectory, at 30 m.",
-  c6chips: "Available rasters (click to switch on or off):",
+  c6p: "Each month has its own burned-area scar, mapped by the Fire Monitor. To tell in which order each pixel burned, the product looks for the trajectory in the hotspot rasters. Since the fire that left October's scar may have been detected in September or November (hotspot date and image date do not always match), the search goes up to 3 months before and after. A burned pixel with no trajectory gets R = 2. Origin zone and point are computed at the end, from this consolidated trajectory, at 30 m.",
+  c6chips: "Available rasters (click to switch a month on or off):",
   compAria: "Burned-area scar filled by each month's trajectory",
   lgFallback: "no trajectory (R = 2)", lgOut: "outside the scar",
   c6bH: "The 5 bands of each month",
   bth1: "Band", bth2: "Meaning", bth3: "Values", bth4: "Type (v2)",
-  b1: "relative time R", b1v: "0 to 1; 2 = burned without trajectory",
-  b2: "event number", b2v: "0 = no event",
-  b3: "date and time of the nearest hotspot", b3v: "milliseconds since 1970; 0 = no information",
-  b4: "origin zone", b4v: "1 if R ≤ 0.1",
-  b5: "origin point", b5v: "1 if R = 0",
+  b1: "Relative time R", b1v: "0 to 1; 2 = burned pixel with no trajectory within ±3 months.",
+  b2: "Event number", b2v: "Integer; 0 = no event.",
+  b3: "Hotspot date and time", b3v: "Milliseconds since 1 Jan 1970 (UTC), like GEE's system:time_start; 0 = no information.",
+  b4: "Origin zone", b4v: "1 or 0.",
+  b5: "Origin point", b5v: "1 or 0.",
   c6note: "In v1 all five bands are stored as Float64. In v2 each band uses the smallest type it needs; time stays in milliseconds.",
   c7h: "From v1 to v2",
   c7p: "v1 is the production version. v2 receives the improvements step by step, writes everything to separate folders and collections (_v2) and is compared with v1 on September to November 2026.",
@@ -494,21 +715,102 @@ en: {
   p6: "Each pixel keeps the hotspot with the lowest R: the origin point is not overwritten",
   p7: "Rasterize only where there are hotspots; read the CSV in larger chunks",
   p8: "Smaller band types (time in ms); trajectory pyramid by minimum",
-  p9: "Event rule with two limits (km and hours), merging of events and non-repeating numbers",
   lkV1: "v1 notebook (production) ↗", lkV2: "v2 notebook (development) ↗", lkGh: "Code and documentation on GitHub ↗",
   foot1: "Input data: monthly hotspots for South America (all satellites) and monthly burned area from the MapBiomas Fire Monitor. The hotspots in the figures are simulated, only to illustrate the method.",
   foot2: "Page built from mapbiomas_fire_monitor/fire_origin/methodology in the mapbiomas/brazil-fire repository.",
-  themeD: "Dark theme", themeL: "Light theme",
-  flow: [
-    { n: "1", t: "Monthly hotspots", w: "GEE → GCS", i: "Monthly hotspot asset for South America, all satellites", o: "One CSV per month: date and time, coordinates, satellite, FRP and a number for each hotspot", v: "Waits for the export to finish before moving on." },
-    { n: "2", t: "Events (ST-DBSCAN)", w: "Colab", i: "The month's CSV and the previous month's hotspots", o: "CSV with event number, Lapsetime and R; updates up to 6 previous months", v: "Recalculates only events that continued and rewrites only what changed." },
-    { n: "2.1", t: "GEE table", w: "GEE", opt: true, i: "Step 2 CSV", o: "Copy of the clustered hotspots as a table; not used by later steps", v: "Reads the version's own folder." },
-    { n: "3", t: "Raster", w: "Colab", i: "Step 2 CSV", o: "0.001° GeoTIFF with R, time and event, filled up to 15 pixels around the hotspots", v: "Each pixel keeps the lowest R; only areas with hotspots are processed." },
-    { n: "3.1", t: "Ingestion", w: "GEE", i: "GeoTIFF from the bucket", o: "Monthly image in the trajectory raster collection", v: "Rebuilds changed months and waits for the ingestion." },
-    { n: "4", t: "Final product", w: "GEE", i: "Rasters from M-3 to M+3 and the Fire Monitor monthly scar", o: "30 m image with 5 bands per month, for Brazil", v: "Rebuilds affected months, skips months without burned area, uses smaller types." }
-  ]
+  themeD: "Dark theme", themeL: "Light theme"
 },
 es: {
+  dIO: "Lee y escribe", io_p2: "Lee el CSV de focos del mes y el CSV agrupado del mes anterior; escribe el CSV agrupado del mes y reescribe meses anteriores (retroactiva).", io_p3: "Lee el CSV agrupado; arma el ráster en el disco de Colab (temporal) y sube el GeoTIFF al bucket.",
+  b5u: "Localizar la ignición probable.",
+  b5h: "1 donde R = 0.",
+  b5w: "Píxeles del primer foco del evento.",
+  b4u: "Delimitar la región probable de ignición.",
+  b4h: "1 donde 0 ≤ R ≤ 0,1.",
+  b4w: "Área quemada en el primer 10% de la duración del evento.",
+  b3u: "Fechas absolutas: duración y velocidad del fuego, cruzar con clima.",
+  b3h: "Viene del foco más cercano, sin interpolación.",
+  b3w: "Cuándo se detectó el foco más cercano al píxel.",
+  b2u: "Separar y contar eventos, y unir el mismo evento en varios meses.",
+  b2h: "Viene del foco más cercano; el número se mantiene cuando el evento cruza meses.",
+  b2w: "A qué evento de fuego pertenece el píxel.",
+  b1u: "Ver la dirección y el orden en que se propagó el fuego.",
+  b1h: "R del foco más cercano; entre focos del mismo evento, interpolado linealmente; recortado por la cicatriz.",
+  b1w: "En qué momento del evento el fuego llegó al píxel: 0 al inicio, 1 al final.",
+  bUse: "Para qué",
+  bVal: "Valores",
+  bHow: "Cómo sale",
+  bWhat: "Qué es",
+  c6mapH: "De dónde viene la trayectoria de cada píxel de la cicatriz",
+  c6main: "mes de la cicatriz",
+  c6ordH: "Orden de búsqueda para la cicatriz de octubre de 2026",
+  "t8": "Detrás de escena",
+  "c1p": "Los datos pasan por tres lugares: Google Earth Engine (GEE), donde están los focos, las cicatrices y el producto final; Cloud Storage (el bucket), donde quedan los archivos intermedios; y Colab, donde corre el Python. Las flechas numeradas son las etapas del notebook.",
+  "c1hint": "Haz clic en un bloque para ver qué hace.",
+  "techToggle": "Vista técnica: almacenamiento y cuellos de botella",
+  "flowAria": "Esquema del flujo en tres franjas: Earth Engine, Cloud Storage y Colab",
+  "lnGEE": "Google Earth Engine",
+  "lnGCS": "Cloud Storage (bucket)",
+  "lnColab": "Colab (Python)",
+  "loop": "mes anterior · retroactiva",
+  "dWhat": "Qué hace",
+  "dPath": "Dónde queda",
+  "dFmt": "Formato",
+  "dBy": "Quién escribe",
+  "dTo": "Quién lee",
+  "c3f": "Línea de tiempo de un evento: Lapsetime es el tiempo desde el primer foco; R lo divide por el mayor Lapsetime",
+  "fFirst": "primer foco",
+  "fLast": "último foco",
+  "fFoco": "un foco",
+  "fLap": "Lapsetime = 18 h",
+  "fMax": "mayor Lapsetime = 60 h",
+  "fR": "R = 18 ÷ 60 = 0,3",
+  "c8h": "Detrás de escena: almacenamiento y cuellos de botella",
+  "c8p": "Para quienes desarrollan el producto: dónde escribe y lee cada etapa, y dónde el flujo podría simplificarse. La v2 usa las mismas rutas con el sufijo _v2.",
+  "c8sum": "Abrir los detalles técnicos",
+  "c8stH": "Dónde se guarda cada cosa",
+  "sth1": "Elemento",
+  "sth2": "Dónde",
+  "sth3": "Ruta",
+  "sth4": "Formato",
+  "sth5": "Quién escribe",
+  "sth6": "Quién lee",
+  "c8bnH": "Cuellos de botella y qué se puede simplificar",
+  "stDone": "resuelto en la v2",
+  "stPart": "en parte en la v2",
+  "stProp": "propuesta",
+  "ideaL": "Idea:",
+  "fl": {"d0": ["Focos mensuales",
+  "Asset mensual de América del Sur",
+  "Focos de calor de todos los satélites, un asset por mes.",
+  "—"], "d1": ["CSV de focos",
+  "Focos del mes en archivo",
+  "La etapa 1 exporta los focos del mes al bucket, con fecha y hora estandarizadas y un ID por foco.",
+  "Espera que termine la exportación; ID único por foco."], "p2": ["2 · ST-DBSCAN",
+  "Agrupa focos en eventos y calcula R",
+  "Une los focos del mes con los del mes anterior, los agrupa en eventos, hereda el número de los eventos que continúan y calcula Lapsetime y R.",
+  "Más rápida; retroactiva solo en los eventos que continuaron."], "d2": ["CSV agrupado",
+  "Evento, Lapsetime y R por foco",
+  "Un CSV por mes. La retroactiva reescribe los meses anteriores cuando un evento continúa.",
+  "Solo reescribe lo que cambió y anota los meses modificados."], "d3": ["Tabla en GEE",
+  "Copia en tabla (sin uso)",
+  "Etapa 2.1: el CSV agrupado se convierte en una tabla en GEE. Ninguna etapa posterior la usa.",
+  "Lee la carpeta correcta de la versión."], "p3": ["3 · Rasterización",
+  "Focos en píxeles de 0,001°",
+  "Coloca los focos en píxeles de 0,001°, rellena hasta 15 píxeles alrededor e interpola R dentro de cada evento.",
+  "Menor R por píxel; solo áreas con focos."], "d4": ["GeoTIFF",
+  "Ráster de 3 bandas",
+  "Ráster con R, tiempo y número de evento, en la extensión de los focos del mes.",
+  "Rehace los meses modificados."], "d5": ["Ráster en GEE",
+  "Imagen mensual de trayectoria",
+  "Etapa 3.1: el GeoTIFF se ingiere como imagen en una colección de GEE.",
+  "Espera que termine la ingesta."], "d6": ["Cicatriz mensual",
+  "Área quemada del Monitor",
+  "Cicatrices mensuales de área quemada del Monitor del Fuego (entrada).",
+  "—"], "d7": ["Producto final",
+  "30 m, 5 bandas por mes",
+  "Etapa 4: trayectoria de los rásteres de M-3 a M+3 dentro de la cicatriz del mes, con zona y punto de origen.",
+  "Rehace los meses afectados; tipos menores."]},
   title: "Trayectoria y origen del fuego · Metodología",
   kicker: "Monitor del Fuego · Metodología",
   h1: "Del foco de calor al origen del fuego",
@@ -517,28 +819,25 @@ es: {
   n4: "meses de búsqueda de trayectoria para cada cicatriz",
   t1: "El flujo", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", t7: "v1 → v2",
   c1h: "El flujo, etapa por etapa",
-  c1p: "El producto se genera cada mes en un notebook de Google Colab, que alterna entre Colab (cálculos en Python) y Google Earth Engine (datos e imágenes). Haz clic en una etapa para ver qué entra, qué sale y dónde se ejecuta.",
   dIn: "Entra", dOut: "Sale", dWhere: "Dónde se ejecuta", dV2: "En la v2",
   c2h: "Qué es un evento de fuego",
   c2p: "Un evento de fuego es un grupo de focos cercanos en el espacio y en el tiempo. Dos focos son vecinos cuando están a no más de 2,2 km y 48 h uno del otro. Los vecinos se encadenan: si A es vecino de B y B de C, los tres forman un solo evento, aunque A y C estén lejos. Un foco sin vecinos suficientes se descarta.",
   c2hint: "Focos simulados en un recorte de 20 × 12 km durante 10 días. Mueve los límites y haz clic en un foco para ver sus vecinos.",
   simAria: "Mapa simulado de focos coloreados por evento",
   lanesH: "Línea de tiempo de los eventos", lanesHint: "Cada fila es un evento; la última fila (gris) son los focos descartados.",
-  cDist: "Distancia máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cRule: "Regla de vecindad", cClock: "Tiempo",
-  ruleV1: "v1 · cuenta única", ruleV2: "v2 · dos límites (propuesta)",
+  cDist: "Distancia máxima", cTime: "Intervalo máximo", cMin: "Focos mínimos", cClock: "Tiempo",
   play: "▶", pause: "❚❚",
   stE: "eventos", stF: "focos en eventos", stN: "focos descartados",
   nbNone: "Haz clic en un foco para ver sus vecinos.",
   nbMsg: "Foco a las {t} h: {n} vecino(s) a no más de {d} km y {h} h. {s}",
   nbCore: "Forma (o extiende) un evento.", nbNoise: "No tiene vecinos suficientes: se descarta.", nbBorder: "Entra en el evento por la vecindad de otro foco.",
-  ruleH: "Distancia y tiempo: ¿una cuenta o dos?",
-  ruleP: "En la v1, distancia y tiempo entran en una única cuenta: el tiempo se convierte a la escala de la distancia (48 h ≡ 2,2 km) y ambos se combinan como los lados de un triángulo. Por eso, un par cerca de los dos límites a la vez no es vecino, aunque cada valor esté dentro de su límite. La propuesta para la v2 (paso P9, en validación) evalúa cada límite por separado.",
-  ruleHint: "En el gráfico, el área coloreada es la vecindad de un foco: un cuarto de elipse en la v1, un rectángulo en la v2.",
+  ruleH: "Cómo se combinan distancia y tiempo",
+  ruleP: "Distancia y tiempo entran en una única cuenta: el tiempo se convierte a la escala de la distancia (48 h ≡ 2,2 km) y ambos se combinan como los lados de un triángulo. Por eso, la vecindad de un foco es un cuarto de elipse y no un rectángulo: un par cerca de los dos límites a la vez no es vecino, aunque cada valor esté dentro de su límite.",
+  ruleHint: "Área coloreada: vecindad de un foco. Rectángulo punteado: los dos límites considerados por separado.",
   ruleAxX: "distancia", ruleAxY: "tiempo",
-  rulePair: "Par de ejemplo: {d} km y {h} h → v1: {a} · v2: {b}", yes: "vecinos", no: "no vecinos",
+  rulePair: "Par de ejemplo: {d} km y {h} h → {a}: cada valor está dentro de su límite, pero la cuenta combinada lo supera.", yes: "vecinos", no: "no vecinos",
   c3h: "Trayectoria: en qué orden se propagó el fuego",
   c3p: "Dentro de cada evento, cada foco recibe el tiempo transcurrido desde el primer foco del evento (Lapsetime, en horas). Al dividir por el mayor Lapsetime del evento se obtiene el tiempo relativo R, que va de 0 (inicio) a 1 (fin). Así, eventos cortos y largos quedan en la misma escala.",
-  c3f: "Lapsetime = horas desde el primer foco del evento   ·   R = Lapsetime ÷ mayor Lapsetime del evento",
   c3o: "R = 0 marca el punto de origen. R ≤ 0,1 marca la zona de origen: el primer 10% de la duración del evento.",
   trajAria: "Focos de un evento coloreados por el tiempo relativo R",
   lgStart: "inicio (R = 0)", lgEnd: "fin (R = 1)", lgOrigin: "punto de origen",
@@ -562,17 +861,17 @@ es: {
   gridMsg: "Píxeles con más de un foco: {n}. Punto de origen (R = 0) en el ráster: {o}.", kept: "conservado ✔", lost: "perdido ✘",
   c5hint: "El mismo evento del capítulo 3, en píxeles de 0,001°. El fuego suele seguir ardiendo cerca de donde empezó, y esos focos posteriores pueden caer en el píxel del origen.",
   c6h: "Producto final: trayectoria dentro de la cicatriz",
-  c6p: "Para cada mes, el producto parte de la cicatriz de área quemada del Monitor del Fuego y busca trayectoria en los rásteres del mismo mes y de hasta 3 meses antes y después, en este orden de prioridad: M, M-1, M+1, M-2, M+2, M-3, M+3. Un píxel quemado sin trayectoria recibe R = 2. Las zonas y puntos de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
-  c6chips: "Rásteres disponibles (haz clic para activar o desactivar):",
+  c6p: "Cada mes tiene su cicatriz de área quemada, mapeada por el Monitor del Fuego. Para saber en qué orden se quemó cada píxel, el producto busca la trayectoria en los rásteres de focos. Como el fuego que dejó la cicatriz de octubre pudo detectarse en septiembre o en noviembre (la fecha del foco y la de la imagen no siempre coinciden), la búsqueda llega hasta 3 meses antes y después. Un píxel quemado sin trayectoria recibe R = 2. La zona y el punto de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
+  c6chips: "Rásteres disponibles (haz clic para activar o desactivar un mes):",
   compAria: "Cicatriz de área quemada rellenada con la trayectoria de cada mes",
   lgFallback: "sin trayectoria (R = 2)", lgOut: "fuera de la cicatriz",
   c6bH: "Las 5 bandas de cada mes",
   bth1: "Banda", bth2: "Qué es", bth3: "Valores", bth4: "Tipo (v2)",
-  b1: "tiempo relativo R", b1v: "0 a 1; 2 = quemado sin trayectoria",
-  b2: "número del evento", b2v: "0 = sin evento",
-  b3: "fecha y hora del foco más cercano", b3v: "milisegundos desde 1970; 0 = sin información",
-  b4: "zona de origen", b4v: "1 si R ≤ 0,1",
-  b5: "punto de origen", b5v: "1 si R = 0",
+  b1: "Tiempo relativo R", b1v: "0 a 1; 2 = píxel quemado sin trayectoria en los ±3 meses.",
+  b2: "Número del evento", b2v: "Número entero; 0 = sin evento.",
+  b3: "Fecha y hora del foco", b3v: "Milisegundos desde el 01/01/1970 (UTC), como el system:time_start de GEE; 0 = sin información.",
+  b4: "Zona de origen", b4v: "1 o 0.",
+  b5: "Punto de origen", b5v: "1 o 0.",
   c6note: "En la v1 las cinco bandas se guardan en Float64. En la v2 cada banda usa el tipo mínimo necesario; el tiempo sigue en milisegundos.",
   c7h: "De la v1 a la v2",
   c7p: "La v1 es la versión en producción. La v2 recibe las mejoras paso a paso, guarda todo en carpetas y colecciones separadas (_v2) y se compara con la v1 de septiembre a noviembre de 2026.",
@@ -587,24 +886,15 @@ es: {
   p6: "En cada píxel queda el foco de menor R: el punto de origen no se borra",
   p7: "Rasterización solo donde hay focos; lectura del CSV en bloques mayores",
   p8: "Tipos menores por banda (tiempo en ms); pirámide de la trayectoria por el mínimo",
-  p9: "Regla del evento con dos límites (km y horas), fusión de eventos y números que no se repiten",
   lkV1: "Notebook v1 (producción) ↗", lkV2: "Notebook v2 (desarrollo) ↗", lkGh: "Código y documentación en GitHub ↗",
   foot1: "Datos de entrada: focos de calor mensuales de América del Sur (todos los satélites) y área quemada mensual del Monitor del Fuego, MapBiomas. Los focos de las figuras son simulados, solo para ilustrar el método.",
   foot2: "Página generada a partir de mapbiomas_fire_monitor/fire_origin/methodology en el repositorio mapbiomas/brazil-fire.",
-  themeD: "Tema oscuro", themeL: "Tema claro",
-  flow: [
-    { n: "1", t: "Focos mensuales", w: "GEE → GCS", i: "Asset mensual de focos de calor de América del Sur, todos los satélites", o: "Un CSV por mes: fecha y hora, coordenadas, satélite, FRP y un número para cada foco", v: "Espera que termine la exportación antes de seguir." },
-    { n: "2", t: "Eventos (ST-DBSCAN)", w: "Colab", i: "CSV del mes y focos del mes anterior", o: "CSV con número de evento, Lapsetime y R; actualiza hasta 6 meses anteriores", v: "Recalcula solo los eventos que continuaron y reescribe solo lo que cambió." },
-    { n: "2.1", t: "Tabla en GEE", w: "GEE", opt: true, i: "CSV de la etapa 2", o: "Copia de los focos agrupados como tabla; no se usa en las etapas siguientes", v: "Lee la carpeta correcta de la versión." },
-    { n: "3", t: "Ráster", w: "Colab", i: "CSV de la etapa 2", o: "GeoTIFF de 0,001° con R, tiempo y evento, rellenado hasta 15 píxeles alrededor de los focos", v: "Queda el foco de menor R en cada píxel; solo procesa áreas con focos." },
-    { n: "3.1", t: "Ingesta", w: "GEE", i: "GeoTIFF del bucket", o: "Imagen mensual en la colección de rásteres de trayectoria", v: "Rehace los meses modificados y espera que termine la ingesta." },
-    { n: "4", t: "Producto final", w: "GEE", i: "Rásteres de M-3 a M+3 y cicatriz mensual del Monitor del Fuego", o: "Imagen de 30 m con 5 bandas por mes, en Brasil", v: "Rehace los meses afectados, salta meses sin área quemada y usa tipos menores." }
-  ]
+  themeD: "Tema oscuro", themeL: "Tema claro"
 }};
 
 const STEPS = [
   ["P1", "p1", "r_no", 1], ["P2", "p2", "r_no", 1], ["P3", "p3", "r_same", 1], ["P4", "p4", "r_fix", 1], ["P5", "p5", "r_upd", 1],
-  ["P6", "p6", "r_fix", 1], ["P7", "p7", "r_same", 1], ["P8", "p8", "r_fmt", 1], ["P9", "p9", "r_method", 0]
+  ["P6", "p6", "r_fix", 1], ["P7", "p7", "r_same", 1], ["P8", "p8", "r_fmt", 1]
 ];
 const BANDS = [
   ["fire_relative_propagation_lapestime", "b1", "b1v", "Float32"], ["fire_cluster_id", "b2", "b2v", "Int32"],
@@ -667,7 +957,7 @@ const FOCOS = (() => {
     }
     for (const dt of [6, 15]) pts.push({ x: f.x + gauss(r) * .003, y: f.y + gauss(r) * .003, t: Math.round((f.t + dt) / 3) * 3 }); // continua queimando na origem
   });
-  // dois pares a ~1,6 km e ~37 h: um evento só na regra de dois limites, dois na conta única
+  // dois pares a ~1,6 km e ~37 h: cada valor está dentro do limite, mas a conta combinada passa de 1
   pts.push({ x: 12.5, y: .8, t: 60 }, { x: 12.75, y: .95, t: 63 }, { x: 14.5, y: .85, t: 100 }, { x: 14.3, y: 1.05, t: 103 });
   // focos isolados (ruído), longe dos incêndios para não virarem a "origem" de um evento
   const fogo = pts.slice();
@@ -683,7 +973,7 @@ const FOCOS = (() => {
 const S = { dist: 2.2, time: 48, minPts: 2, rule: "v1", clock: 240, sel: null, ev: null, playing2: false };
 const isNb = (a, b) => {
   const d = Math.hypot(a.x - b.x, a.y - b.y), dt = Math.abs(a.t - b.t);
-  return S.rule === "v2" ? d <= S.dist && dt <= S.time : (d / S.dist) ** 2 + (dt / S.time) ** 2 <= 1;
+  return (d / S.dist) ** 2 + (dt / S.time) ** 2 <= 1; // distância e tempo numa conta só (como no notebook)
 };
 let LABEL = [], CORE = [], EVENTS = [];
 function cluster() {
@@ -761,20 +1051,16 @@ function drawRule() {
   const pd = 2, ph = 40, px = X0 + Math.min(pd / S.dist, 2) * ax, py = Y0 - Math.min(ph / S.time, 2) * ay;
   const inV1 = (pd / S.dist) ** 2 + (ph / S.time) ** 2 <= 1, inV2 = pd <= S.dist && ph <= S.time;
   const acc = css("--accent"), mut = css("--muted"), ink = css("--ink"), soft = css("--accent-soft");
-  const shape = S.rule === "v2"
-    ? `<rect x="${X0}" y="${Y0 - ay}" width="${ax}" height="${ay}" fill="${soft}" stroke="${acc}" stroke-width="2"/>`
-    : `<path d="M${X0},${Y0 - ay} A${ax},${ay} 0 0 1 ${X0 + ax},${Y0} L${X0},${Y0} Z" fill="${soft}" stroke="${acc}" stroke-width="2"/>`;
-  const ghost = S.rule === "v2"
-    ? `<path d="M${X0},${Y0 - ay} A${ax},${ay} 0 0 1 ${X0 + ax},${Y0}" fill="none" stroke="${mut}" stroke-dasharray="3 3"/>`
-    : `<rect x="${X0}" y="${Y0 - ay}" width="${ax}" height="${ay}" fill="none" stroke="${mut}" stroke-dasharray="3 3"/>`;
+  const shape = `<path d="M${X0},${Y0 - ay} A${ax},${ay} 0 0 1 ${X0 + ax},${Y0} L${X0},${Y0} Z" fill="${soft}" stroke="${acc}" stroke-width="2"/>`;
+  const ghost = `<rect x="${X0}" y="${Y0 - ay}" width="${ax}" height="${ay}" fill="none" stroke="${mut}" stroke-dasharray="3 3"/>`;
   svg.innerHTML = `${shape}${ghost}
     <line x1="${X0}" y1="${Y0}" x2="${X0 + SW}" y2="${Y0}" stroke="${mut}"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y0 - SH}" stroke="${mut}"/>
     <text x="${X0 + ax}" y="${Y0 + 16}" font-size="11" fill="${mut}" text-anchor="middle">${fmtN(S.dist, 1)} km</text>
     <text x="${X0 - 4}" y="${Y0 - ay + 4}" font-size="11" fill="${mut}" text-anchor="end">${S.time} h</text>
     <text x="${X0 + SW}" y="${Y0 + 16}" font-size="11" fill="${mut}" text-anchor="end">${T("ruleAxX")} →</text>
     <text x="${X0 + 4}" y="${Y0 - SH + 2}" font-size="11" fill="${mut}">↑ ${T("ruleAxY")}</text>
-    <circle cx="${px}" cy="${py}" r="6" fill="${(S.rule === "v2" ? inV2 : inV1) ? acc : "none"}" stroke="${ink}" stroke-width="2"/>`;
-  $("ruleNote").textContent = tpl(T("rulePair"), { d: fmtN(pd), h: ph, a: T(inV1 ? "yes" : "no"), b: T(inV2 ? "yes" : "no") });
+    <circle cx="${px}" cy="${py}" r="6" fill="${inV1 ? acc : "none"}" stroke="${ink}" stroke-width="2"/>`;
+  $("ruleNote").textContent = tpl(T("rulePair"), { d: fmtN(pd), h: ph, a: T(inV1 ? "yes" : "no") });
 }
 function updateSimText() {
   $("vDist").textContent = fmtN(S.dist, 1) + " km"; $("vTime").textContent = S.time + " h"; $("vMin").textContent = S.minPts;
@@ -787,7 +1073,6 @@ function updateSimText() {
     const s = CORE[S.sel] ? T("nbCore") : p.ev >= 0 ? T("nbBorder") : T("nbNoise");
     $("nbNote").textContent = tpl(T("nbMsg"), { t: p.t, n, d: fmtN(S.dist, 1), h: S.time, s });
   }
-  document.querySelectorAll("#ruleSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.rule === S.rule));
   $("play2").textContent = S.playing2 ? T("pause") : T("play");
 }
 function refreshSim(recluster) {
@@ -798,7 +1083,6 @@ function refreshSim(recluster) {
 ["sDist", "sTime", "sMin"].forEach(id => $(id).addEventListener("input", e => {
   const v = +e.target.value; if (id === "sDist") S.dist = v; if (id === "sTime") S.time = v; if (id === "sMin") S.minPts = v; refreshSim(true);
 }));
-$("ruleSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.rule = b.dataset.rule; refreshSim(true); });
 $("sClock").addEventListener("input", e => { S.clock = +e.target.value; refreshSim(false); });
 $("simMap").addEventListener("click", e => {
   const r = $("simMap").getBoundingClientRect(), sx = r.width / AREA.W, mx = e.clientX - r.left, my = e.clientY - r.top;
@@ -983,7 +1267,32 @@ $("stepSeg").addEventListener("click", e => { const b = e.target.closest("button
 $("collSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.coll = b.dataset.c; drawGrid(); });
 
 /* ---------- capítulo 6: produto final ---------- */
-const OFFS = [0, -1, 1, -2, 2, -3, 3], OCOL = ["#b42318", "#e8590c", "#f59f00", "#5c940d", "#1c7ed6", "#7048e8", "#c2255c"];
+const OFFS = [0, -1, 1, -2, 2, -3, 3];
+// cor pela prioridade: 1º (o próprio mês) mais escuro, 7º mais claro
+const OCOL = ["#0b4f6c", "#1f6f8b", "#3a8fa8", "#5eaac0", "#86c3d4", "#b0d9e4", "#d5ecf2"];
+const MES = { pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] };
+const BASE_M = 9; // outubro (0 = janeiro)
+const mName = o => { const m = (BASE_M + o + 12) % 12, y = BASE_M + o > 11 ? 2027 : 2026; return `${MES[lang][m]}/${String(y).slice(2)}`; };
+const ordinal = k => lang === "en" ? ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"][k] : (k + 1) + "º";
+function drawOrder() {
+  const W = 760, n = 7, bw = 92, gap = (W - 20 - n * bw) / (n - 1), y = 30, acc = css("--accent"), mut = css("--muted"), ink = css("--ink"), sur = css("--surface"), line = css("--line");
+  let h = `<defs><marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${acc}"/></marker></defs>`;
+  const cx = o => 10 + (o + 3) * (bw + gap) + bw / 2;
+  // setas na ordem de busca, por baixo
+  OFFS.slice(1).forEach((o, k) => {
+    const a = OFFS[k], x1 = cx(a), x2 = cx(o), yy = y + 56 + 10 * (k % 2), mx = (x1 + x2) / 2, up = 26 + 7 * k;
+    h += `<path d="M${x1},${y + 46} Q${mx},${y + 46 + up} ${x2},${y + 46}" fill="none" stroke="${acc}" stroke-width="1.6" opacity="${1 - k * .1}" marker-end="url(#oa)"/>`;
+  });
+  [-3, -2, -1, 0, 1, 2, 3].forEach(o => {
+    const k = OFFS.indexOf(o), x = cx(o) - bw / 2, main = o === 0;
+    h += `<rect x="${x}" y="${y}" width="${bw}" height="44" rx="10" fill="${OCOL[k]}" stroke="${main ? ink : line}" stroke-width="${main ? 2.5 : 1}"/>
+      <text x="${cx(o)}" y="${y + 27}" text-anchor="middle" font-size="15" font-weight="800" fill="${k < 3 ? "#fff" : "#0b2f3f"}" style="font-family:var(--f-sans)">${mName(o)}</text>
+      <circle cx="${x + bw - 4}" cy="${y - 2}" r="12" fill="${sur}" stroke="${acc}" stroke-width="1.5"/>
+      <text x="${x + bw - 4}" y="${y + 2}" text-anchor="middle" font-size="11" font-weight="800" fill="${acc}" style="font-family:var(--f-sans)">${ordinal(k)}</text>`;
+  });
+  h += `<text x="${cx(0)}" y="${y - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="${ink}" style="font-family:var(--f-sans)">${T("c6main")}</text>`;
+  $("orderSvg").innerHTML = h;
+}
 const ON = Object.fromEntries(OFFS.map(o => [o, true]));
 const COMP = (() => { // cicatriz e cobertura de cada mês numa grade 90×40
   const r = rng(21), nx = 90, ny = 40, scar = new Uint8Array(nx * ny), cov = {};
@@ -1007,11 +1316,192 @@ function drawComp() {
     ctx.fillRect(ox + x * s, oy + y * s, Math.ceil(s), Math.ceil(s));
   }
   const pct = v => fmtN(100 * v / tot) + "%";
-  $("compLegend").innerHTML = OFFS.map((o, k) => `<span><i style="background:${OCOL[k]}"></i>${k + 1} · ${o === 0 ? "M" : "M" + (o > 0 ? "+" : "") + o} · ${pct(count[o])}</span>`).join("")
+  $("compLegend").innerHTML = OFFS.map((o, k) => `<span><i style="background:${OCOL[k]}"></i>${mName(o)} (${ordinal(k)}) · ${pct(count[o])}</span>`).join("")
     + `<span><i style="background:var(--fallback)"></i>${T("lgFallback")} · ${pct(fb)}</span><span><i style="background:var(--grid)"></i>${T("lgOut")}</span>`;
-  $("chips").innerHTML = OFFS.map((o, k) => `<button type="button" class="chip" data-o="${o}" aria-pressed="${ON[o]}"><i style="background:${OCOL[k]}"></i>${o === 0 ? "M" : "M" + (o > 0 ? "+" : "") + o}</button>`).join("");
+  $("chips").innerHTML = [-3, -2, -1, 0, 1, 2, 3].map(o => { const k = OFFS.indexOf(o); return `<button type="button" class="chip" data-o="${o}" aria-pressed="${ON[o]}"><i style="background:${OCOL[k]}"></i>${mName(o)}</button>`; }).join("");
 }
 $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ON[b.dataset.o] = !ON[b.dataset.o]; drawComp(); });
+
+/* =====================================================================
+   Fluxo em faixas (GEE, bucket, Colab) e visão técnica
+   ===================================================================== */
+const LANES = { gee: [0, 180, "lane-gee", "lnGEE"], gcs: [190, 320, "lane-gcs", "lnGCS"], colab: [330, 460, "lane-colab", "lnColab"] };
+const EL = {
+  d0: { lane: "gee", x: 115, y: 92 }, d1: { lane: "gcs", x: 290, y: 255 }, p2: { lane: "colab", x: 470, y: 395, proc: 1 },
+  d2: { lane: "gcs", x: 650, y: 255 }, d3: { lane: "gee", x: 650, y: 92, opt: 1 }, p3: { lane: "colab", x: 830, y: 395, proc: 1 },
+  d4: { lane: "gcs", x: 1010, y: 255 }, d5: { lane: "gee", x: 1010, y: 92 }, d6: { lane: "gee", x: 1200, y: 46, h: 64 }, d7: { lane: "gee", x: 1200, y: 132, h: 64 }
+};
+const BW = 160, BH = 76;
+const box = id => { const e = EL[id], h = e.h || BH; return { x: e.x - BW / 2, y: e.y - h / 2, w: BW, h, cx: e.x, cy: e.y }; };
+// setas: [de, para, rotulo, tracejada]
+const ARROWS = [
+  ["d0", "d1", "1"], ["d1", "p2", ""], ["p2", "d2", ""], ["d2", "d3", "2.1", 1], ["d2", "p3", ""], ["p3", "d4", ""], ["d4", "d5", "3.1"], ["d5", "d7", "4"], ["d6", "d7", ""]
+];
+const PATHS = {
+  d0: "projects/mapbiomas-fire-485203/assets/DATABASE/monthly-focus-sul-america/focus_AAAA-MM",
+  d1: "gs://mapbiomas-fire/monitor/product_fire_origin/01_FOCOS_MENSAIS_ORIGINAL/focos_AAAA_MM.csv",
+  d2: "gs://mapbiomas-fire/monitor/product_fire_origin/02_st-dbscan-output_v1/DBSCAN_AAAA_MM.csv",
+  js: "gs://mapbiomas-fire/monitor/product_fire_origin/02_st-dbscan-output_v2/_meses_alterados.json",
+  d3: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/focos-st-dbscan-output/DBSCAN_AAAA_MM",
+  tmp: "/content/focos_processamento/",
+  d4: "gs://mapbiomas-fire/monitor/product_fire_origin/03_STFireOrigins-output_v1/STFIreOrigins_AAAA_MM.tif",
+  d5: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/st_fire_origins_raster30m_v1/AAAA_MM",
+  d6: "projects/mapbiomas-public/assets/brazil/fire/monitor/mapbiomas_fire_monthly_burned_v1/brazil-AAAA-M",
+  bio: "projects/ee-ipam/assets/IBGE/IBGE_Biomas",
+  d7: "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_monitor_trajetory_v1/AAAA_MM"
+};
+const tri = (pt, en, es) => ({ pt, en, es });
+// linhas da tabela de armazenamento: [id do caminho, onde, item, formato, quem grava, quem lê]
+const STORE = [
+  ["d0", "gee", tri("Focos mensais (entrada)", "Monthly hotspots (input)", "Focos mensuales (entrada)"), tri("tabela GEE", "GEE table", "tabla GEE"), "—", tri("Etapa 1", "Step 1", "Etapa 1")],
+  ["d1", "gcs", tri("CSV de focos", "Hotspot CSV", "CSV de focos"), "CSV", tri("Etapa 1 (tarefa GEE)", "Step 1 (GEE task)", "Etapa 1 (tarea GEE)"), tri("Etapa 2", "Step 2", "Etapa 2")],
+  ["d2", "gcs", tri("CSV agrupado", "Clustered CSV", "CSV agrupado"), "CSV", tri("Etapa 2 + retroativa", "Step 2 + retroactive", "Etapa 2 + retroactiva"), tri("Etapas 2, 2.1, 3", "Steps 2, 2.1, 3", "Etapas 2, 2.1, 3")],
+  ["js", "gcs", tri("Meses alterados (só v2)", "Changed months (v2 only)", "Meses modificados (solo v2)"), "JSON", tri("Etapa 2", "Step 2", "Etapa 2"), tri("Etapas 3, 3.1, 4", "Steps 3, 3.1, 4", "Etapas 3, 3.1, 4")],
+  ["d3", "gee", tri("Tabela de focos agrupados", "Clustered hotspot table", "Tabla de focos agrupados"), tri("tabela GEE", "GEE table", "tabla GEE"), tri("Etapa 2.1 (ingestão)", "Step 2.1 (ingestion)", "Etapa 2.1 (ingesta)"), tri("ninguém", "nobody", "nadie")],
+  ["tmp", "colab", tri("Raster intermediário (temporário)", "Intermediate raster (temporary)", "Ráster intermedio (temporal)"), "GeoTIFF", tri("Etapa 3", "Step 3", "Etapa 3"), tri("Etapa 3 (apagado depois)", "Step 3 (then deleted)", "Etapa 3 (luego se borra)")],
+  ["d4", "gcs", tri("GeoTIFF da trajetória", "Trajectory GeoTIFF", "GeoTIFF de la trayectoria"), tri("GeoTIFF 0,001°, 3 bandas Float64", "GeoTIFF 0.001°, 3 Float64 bands", "GeoTIFF 0,001°, 3 bandas Float64"), tri("Etapa 3", "Step 3", "Etapa 3"), tri("Etapa 3.1", "Step 3.1", "Etapa 3.1")],
+  ["d5", "gee", tri("Raster de trajetória", "Trajectory raster", "Ráster de trayectoria"), tri("imagem GEE (coleção)", "GEE image (collection)", "imagen GEE (colección)"), tri("Etapa 3.1 (ingestão)", "Step 3.1 (ingestion)", "Etapa 3.1 (ingesta)"), tri("Etapa 4", "Step 4", "Etapa 4")],
+  ["d6", "gee", tri("Cicatriz mensal (entrada)", "Monthly scar (input)", "Cicatriz mensual (entrada)"), tri("imagem GEE", "GEE image", "imagen GEE"), tri("Monitor do Fogo", "Fire Monitor", "Monitor del Fuego"), tri("Etapa 4", "Step 4", "Etapa 4")],
+  ["bio", "gee", tri("Biomas IBGE (região)", "IBGE biomes (region)", "Biomas IBGE (región)"), tri("tabela GEE", "GEE table", "tabla GEE"), "—", tri("Etapa 4", "Step 4", "Etapa 4")],
+  ["d7", "gee", tri("Produto final", "Final product", "Producto final"), tri("imagem GEE 30 m, 5 bandas", "GEE image 30 m, 5 bands", "imagen GEE 30 m, 5 bandas"), tri("Etapa 4 (tarefa GEE)", "Step 4 (GEE task)", "Etapa 4 (tarea GEE)"), tri("usuários", "users", "usuarios")]
+];
+// gargalos: número, onde aparece no esquema, situação, textos
+const BN = [
+  { at: ["a:d0>d1", "a:d4>d5"], st: "prop",
+    t: tri("Idas e voltas entre sistemas", "Round trips between systems", "Idas y vueltas entre sistemas"),
+    d: tri("Os focos saem do GEE para o bucket (1), passam pelo Colab (2), voltam ao bucket, viram raster no Colab (3), voltam ao bucket e só então entram de novo no GEE (3.1). Cada passagem é uma tarefa com fila e espera.",
+           "Hotspots leave GEE for the bucket (1), go through Colab (2), back to the bucket, become a raster in Colab (3), back to the bucket again and only then re-enter GEE (3.1). Every hop is a task with a queue and a wait.",
+           "Los focos salen de GEE al bucket (1), pasan por Colab (2), vuelven al bucket, se convierten en ráster en Colab (3), vuelven al bucket y solo entonces entran de nuevo en GEE (3.1). Cada paso es una tarea con cola y espera."),
+    i: tri("Rasterizar direto no GEE a partir da tabela da Etapa 2.1 (pintar os focos e preencher pela distância), eliminando o GeoTIFF e a Etapa 3.1.",
+           "Rasterize directly in GEE from the step 2.1 table (paint the hotspots and fill by distance), removing the GeoTIFF and step 3.1.",
+           "Rasterizar directamente en GEE a partir de la tabla de la etapa 2.1 (pintar los focos y rellenar por distancia), eliminando el GeoTIFF y la etapa 3.1.") },
+  { at: ["p3"], st: "part",
+    t: tri("Rasterização é a etapa mais pesada do Colab", "Rasterization is the heaviest Colab step", "La rasterización es la etapa más pesada de Colab"),
+    d: tri("Na v1, o raster de 0,001° cobre a extensão de todos os focos da América do Sul (dezenas de milhares de pixels de lado, 3 bandas em Float64) e é lido e gravado bloco a bloco, inclusive onde não há focos.",
+           "In v1 the 0.001° raster covers the extent of every South American hotspot (tens of thousands of pixels per side, 3 Float64 bands) and is read and written block by block, even where there are no hotspots.",
+           "En la v1, el ráster de 0,001° cubre la extensión de todos los focos de América del Sur (decenas de miles de píxeles por lado, 3 bandas Float64) y se lee y escribe bloque por bloque, incluso donde no hay focos."),
+    i: tri("v2: só os blocos com focos. Próximo passo: tempo em horas (Int32) e R em Float32 no GeoTIFF, para não precisar de Float64.",
+           "v2: only blocks with hotspots. Next: time in hours (Int32) and R as Float32 in the GeoTIFF, so Float64 is not needed.",
+           "v2: solo los bloques con focos. Próximo paso: tiempo en horas (Int32) y R en Float32 en el GeoTIFF, para no necesitar Float64.") },
+  { at: ["loop"], st: "part",
+    t: tri("A retroativa regrava muitos arquivos", "The retroactive update rewrites many files", "La retroactiva reescribe muchos archivos"),
+    d: tri("Na v1, cada mês relê e regrava até 7 CSVs e recalcula eventos que não mudaram, alguns com valor errado.",
+           "In v1 every month re-reads and rewrites up to 7 CSVs and recalculates events that did not change, some with a wrong value.",
+           "En la v1, cada mes relee y reescribe hasta 7 CSV y recalcula eventos que no cambiaron, algunos con un valor erróneo."),
+    i: tri("v2: só os eventos que continuaram e só os arquivos que mudaram. Próximo: Parquet no lugar de CSV entre as Etapas 2 e 3 (arquivos menores e tipos preservados).",
+           "v2: only events that continued and only files that changed. Next: Parquet instead of CSV between steps 2 and 3 (smaller files, types preserved).",
+           "v2: solo los eventos que continuaron y solo los archivos que cambiaron. Próximo: Parquet en lugar de CSV entre las etapas 2 y 3 (archivos menores y tipos preservados).") },
+  { at: ["d3"], st: "prop",
+    t: tri("A Etapa 2.1 não é usada", "Step 2.1 is not used", "La etapa 2.1 no se usa"),
+    d: tri("A tabela no GEE não é lida por nenhuma etapa: só gera tarefas e ocupa espaço.",
+           "No step reads the GEE table: it only creates tasks and takes up space.",
+           "Ninguna etapa lee la tabla en GEE: solo genera tareas y ocupa espacio."),
+    i: tri("Tirar do fluxo, ou usá-la como base da rasterização no GEE (gargalo 1).",
+           "Drop it from the workflow, or use it as the base for rasterizing in GEE (bottleneck 1).",
+           "Sacarla del flujo, o usarla como base de la rasterización en GEE (cuello de botella 1).") },
+  { at: ["a:d5>d7"], st: "part",
+    t: tri("Esperas entre tarefas do GEE", "Waiting between GEE tasks", "Esperas entre tareas de GEE"),
+    d: tri("As Etapas 1, 2.1, 3.1 e 4 só enviam tarefas. Na v1 era preciso acompanhar no Task Manager antes de seguir.",
+           "Steps 1, 2.1, 3.1 and 4 only submit tasks. In v1 you had to watch the Task Manager before moving on.",
+           "Las etapas 1, 2.1, 3.1 y 4 solo envían tareas. En la v1 había que seguirlas en el Task Manager antes de continuar."),
+    i: tri("v2: as Etapas 1 e 3.1 esperam sozinhas. Falta a Etapa 4 avisar quando terminar.",
+           "v2: steps 1 and 3.1 wait on their own. Step 4 still needs to report when it finishes.",
+           "v2: las etapas 1 y 3.1 esperan solas. Falta que la etapa 4 avise al terminar.") },
+  { at: ["d7"], st: "part",
+    t: tri("Efeito cascata no produto final", "Cascade into the final product", "Efecto cascada en el producto final"),
+    d: tri("Um mês alterado pela retroativa muda o próprio raster e o produto final de até 3 meses antes e depois. No GEE, cada imagem precisa ser apagada e exportada de novo.",
+           "A month changed by the retroactive update changes its own raster and the final product of up to 3 months before and after. In GEE each image must be deleted and exported again.",
+           "Un mes modificado por la retroactiva cambia su propio ráster y el producto final de hasta 3 meses antes y después. En GEE, cada imagen debe borrarse y exportarse de nuevo."),
+    i: tri("v2 automatiza. Alternativa: consolidar sob demanda (script do GEE lendo os rasters) e exportar só os meses já fechados.",
+           "v2 automates it. Alternative: consolidate on demand (a GEE script reading the rasters) and export only months that are final.",
+           "La v2 lo automatiza. Alternativa: consolidar bajo demanda (script de GEE que lee los rásteres) y exportar solo los meses cerrados.") },
+  { at: ["d4"], st: "prop",
+    t: tri("Duas resoluções", "Two resolutions", "Dos resoluciones"),
+    d: tri("A trajetória é calculada a ~110 m (0,001°) e o produto é exportado a 30 m: o detalhe abaixo de ~110 m vem da cicatriz, não da trajetória.",
+           "The trajectory is computed at ~110 m (0.001°) and the product is exported at 30 m: detail finer than ~110 m comes from the scar, not from the trajectory.",
+           "La trayectoria se calcula a ~110 m (0,001°) y el producto se exporta a 30 m: el detalle menor a ~110 m viene de la cicatriz, no de la trayectoria."),
+    i: tri("Documentar essa diferença ou avaliar gerar a trajetória já na grade de 30 m.",
+           "Document this difference or consider computing the trajectory on the 30 m grid.",
+           "Documentar esta diferencia o evaluar generar la trayectoria ya en la grilla de 30 m.") }
+];
+const S1 = { sel: "p2", tech: false };
+const ym = p => lang === "en" ? p.replace(/AAAA/g, "YYYY") : p;
+function arrowPath(a, b) {
+  const A = box(a), B = box(b);
+  if (Math.abs(A.cx - B.cx) < 5) { // vertical
+    const up = B.cy < A.cy; return [`M${A.cx},${up ? A.y : A.y + A.h} L${B.cx},${up ? B.y + B.h : B.y}`, A.cx, (A.cy + B.cy) / 2];
+  }
+  const x1 = A.x + A.w, y1 = A.cy, x2 = B.x, y2 = B.cy;
+  if (a === "d0") { const tx = B.cx, ty = B.y; return [`M${x1},${y1} C${tx},${y1} ${tx},${y1} ${tx},${ty}`, tx - 2, (y1 + ty) / 2 + 8]; }
+  const mx = (x1 + x2) / 2; return [`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, mx, (y1 + y2) / 2];
+}
+function drawFlow() {
+  const L = I18N[lang], acc = css("--accent"), mut = css("--muted"), ink = css("--ink"), bad = css("--bad"), line = css("--line"), sur = css("--surface");
+  let h = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${mut}"/></marker></defs>`;
+  Object.entries(LANES).forEach(([k, [y0, y1, cls, key]]) => {
+    h += `<rect class="${cls}" x="0" y="${y0}" width="1300" height="${y1 - y0}" rx="14"/><text x="16" y="${y0 + 24}" font-size="13" font-weight="700" fill="${mut}" style="font-family:var(--f-sans);letter-spacing:.04em;text-transform:uppercase">${L[key]}</text>`;
+  });
+  const markers = {};
+  ARROWS.forEach(([a, b, lab, dash]) => {
+    const [d, lx, ly] = arrowPath(a, b);
+    h += `<path d="${d}" fill="none" stroke="${mut}" stroke-width="2" ${dash ? 'stroke-dasharray="6 5"' : ""} marker-end="url(#ah)"/>`;
+    if (lab) h += `<g><circle cx="${lx}" cy="${ly}" r="15" fill="${acc}"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="font-family:var(--f-sans)">${lab}</text></g>`;
+    markers["a:" + a + ">" + b] = [lx - 28, ly];
+  });
+  // laço mês anterior / retroativa entre o CSV agrupado e o ST-DBSCAN
+  const D2 = box("d2"), P2 = box("p2"), lx0 = D2.x + 22, ly0 = D2.y + D2.h, lx1 = P2.x + P2.w - 22, ly1 = P2.y;
+  h += `<path d="M${lx0},${ly0} C${lx0},${ly0 + 34} ${lx1},${ly1 - 34} ${lx1},${ly1}" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah)" marker-start="url(#ah)"/>`;
+  h += `<text x="${(lx0 + lx1) / 2 + 30}" y="${(ly0 + ly1) / 2 + 4}" font-size="11.5" fill="${acc}" font-weight="600" style="font-family:var(--f-sans)">${L.loop}</text>`;
+  markers.loop = [(lx0 + lx1) / 2 + 6, (ly0 + ly1) / 2 - 12];
+  Object.keys(EL).forEach(id => {
+    const b = box(id), e = EL[id], [t, sub] = L.fl[id], on = S1.sel === id;
+    h += `<g class="el" data-id="${id}" tabindex="0" role="button" aria-pressed="${on}">
+      <rect class="box" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${e.proc ? 22 : 10}" fill="${sur}" stroke="${on ? acc : e.proc ? acc : line}" stroke-width="${on ? 3 : e.proc ? 1.8 : 1.2}" ${e.opt ? 'stroke-dasharray="6 4"' : ""}/>
+      <foreignObject x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-box"><b>${t}</b><span>${sub}</span></div></foreignObject></g>`;
+    markers[id] = [b.x + b.w - 4, b.y + 4];
+  });
+  if (S1.tech) BN.forEach((g, k) => g.at.forEach(a => {
+    const [x, y] = markers[a]; h += `<g class="bnm" data-bn="${k + 1}"><circle cx="${x}" cy="${y}" r="13" fill="${bad}" stroke="${sur}" stroke-width="2.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="font-family:var(--f-sans)">${k + 1}</text></g>`;
+  }));
+  $("flowSvg").innerHTML = h;
+  // painel de detalhes
+  const [t, , desc, v2] = L.fl[S1.sel], lane = L[LANES[EL[S1.sel].lane][3]];
+  let det = `<div><h4>${L.dWhat}</h4><b>${t}</b><br>${desc}</div><div><h4>${L.dWhere}</h4>${lane}</div>`;
+  const row = STORE.find(r => r[0] === S1.sel);
+  if (S1.tech && row) det += `<div><h4>${L.dPath}</h4><span class="path">${ym(PATHS[row[0]])}</span><h4 style="margin-top:8px">${L.dFmt}</h4>${typeof row[3] === "string" ? row[3] : row[3][lang]}</div>`;
+  else if (S1.tech) det += `<div><h4>${L.dIO}</h4>${L["io_" + S1.sel]}</div>`;
+  det += `<div class="v2"><h4>${L.dV2}</h4>${v2}</div>`;
+  $("flowDetail").innerHTML = det;
+}
+function renderTech() {
+  const L = I18N[lang], val = v => typeof v === "string" ? v : v[lang];
+  $("storeRows").innerHTML = STORE.map(([k, w, item, fmt, by, to]) => `<tr><td>${item[lang]}</td><td>${L[LANES[w][3]]}</td><td class="mono">${ym(PATHS[k])}</td><td>${val(fmt)}</td><td>${val(by)}</td><td>${val(to)}</td></tr>`).join("");
+  const stl = { done: ["b-ok", L.stDone], part: ["b-part", L.stPart], prop: ["b-prop", L.stProp] };
+  $("bnList").innerHTML = BN.map((g, k) => `<li id="bn${k + 1}"><span class="k">${k + 1}</span><span class="t">${g.t[lang]} <span class="badge ${stl[g.st][0]}">${stl[g.st][1]}</span></span><span class="d">${g.d[lang]}</span><span class="i"><b>${L.ideaL}</b> ${g.i[lang]}</span></li>`).join("");
+}
+$("flowSvg").addEventListener("click", e => {
+  const m = e.target.closest(".bnm");
+  if (m) { $("techDetails").open = true; const li = $("bn" + m.dataset.bn); document.querySelectorAll("ol.bn li").forEach(x => x.classList.remove("hl")); li.classList.add("hl"); li.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  const g = e.target.closest(".el"); if (!g) return; S1.sel = g.dataset.id; drawFlow();
+});
+$("flowSvg").addEventListener("keydown", e => { const g = e.target.closest(".el"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); S1.sel = g.dataset.id; drawFlow(); } });
+$("techChk").addEventListener("change", e => { S1.tech = e.target.checked; drawFlow(); });
+
+/* fórmula de R desenhada (capítulo 3) */
+function drawFormula() {
+  const L = I18N[lang], mut = css("--muted"), ink = css("--ink"), acc = css("--accent"), X0 = 40, X1 = 600, y = 62, xf = X0 + (X1 - X0) * 18 / 60;
+  const dots = [0, 6, 12, 18, 27, 36, 45, 51, 60].map(t => `<circle cx="${X0 + (X1 - X0) * t / 60}" cy="${y}" r="${t === 18 ? 8 : 6}" fill="${rColor(t / 60)}" ${t === 18 ? `stroke="${ink}" stroke-width="2"` : ""}/>`).join("");
+  $("formulaSvg").innerHTML = `
+    <defs><linearGradient id="fg"><stop offset="0" stop-color="${rColor(0)}"/><stop offset=".35" stop-color="${rColor(.35)}"/><stop offset=".65" stop-color="${rColor(.65)}"/><stop offset="1" stop-color="${rColor(1)}"/></linearGradient></defs>
+    <rect x="${X0}" y="${y - 3}" width="${X1 - X0}" height="6" rx="3" fill="url(#fg)" opacity=".5"/>${dots}
+    <text x="${X0}" y="${y - 18}" font-size="12" fill="${mut}" text-anchor="start" style="font-family:var(--f-sans)">${L.fFirst} · R = 0</text>
+    <text x="${X1}" y="${y - 18}" font-size="12" fill="${mut}" text-anchor="end" style="font-family:var(--f-sans)">${L.fLast} · R = 1</text>
+    <path d="M${X0},${y + 18} L${X0},${y + 26} L${xf},${y + 26} L${xf},${y + 18}" fill="none" stroke="${acc}" stroke-width="2"/>
+    <text x="${(X0 + xf) / 2}" y="${y + 42}" font-size="12.5" font-weight="700" fill="${acc}" text-anchor="middle" style="font-family:var(--f-sans)">${L.fLap}</text>
+    <path d="M${X0},${y + 54} L${X0},${y + 62} L${X1},${y + 62} L${X1},${y + 54}" fill="none" stroke="${mut}" stroke-width="1.5"/>
+    <text x="${(X0 + X1) / 2}" y="${y + 78}" font-size="12.5" fill="${mut}" text-anchor="middle" style="font-family:var(--f-sans)">${L.fMax}</text>
+    <text x="${xf + 14}" y="${y - 18}" font-size="13" font-weight="800" fill="${ink}" style="font-family:var(--f-sans)">${L.fR}</text>`;
+}
 
 /* ---------- abertura: o maior evento acendendo em loop ---------- */
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1045,20 +1535,16 @@ function renderStatic() {
   $("logo").src = "logos/" + LOGOS[lang]; $("logo").alt = { pt: "Monitor do Fogo", en: "Fire Monitor", es: "Monitor del Fuego" }[lang];
   $("lkV1").textContent = L.lkV1; $("lkV2").textContent = L.lkV2; $("lkGh").textContent = L.lkGh;
   $("rampBar").style.background = rampCss; $("rampBar2").style.background = rampCss;
-  // fluxo
-  $("flow").innerHTML = L.flow.map((f, k) => `<button type="button" class="node${f.opt ? " opt" : ""}" data-k="${k}" aria-pressed="${k === flowSel}">
-    <span class="n">${f.n}</span><span class="t">${f.t}</span><span class="w">${f.w}</span></button>`).join("");
-  const f = L.flow[flowSel];
-  $("flowDetail").innerHTML = `<div><h4>${L.dIn}</h4>${f.i}</div><div><h4>${L.dOut}</h4>${f.o}</div><div><h4>${L.dWhere}</h4>${f.w}</div><div class="v2"><h4>${L.dV2}</h4>${f.v}</div>`;
-  $("bands").innerHTML = BANDS.map(([n, d, v, t]) => `<tr><td class="mono">${n}</td><td>${L[d]}</td><td>${L[v]}</td><td class="mono">${t}</td></tr>`).join("");
+  const sw = { b1: rampCss, b2: `linear-gradient(90deg,${CAT.slice(0, 5).join(",")})`, b3: `linear-gradient(90deg,${css("--sunk")},${css("--muted")})`, b4: `linear-gradient(90deg,${rColor(0)},${rColor(.1)})`, b5: rColor(0) };
+  $("bands").innerHTML = BANDS.map(([n, d, v, t, k]) => `<div class="band"><span class="nm">${n}</span><span class="tt"><span class="sw" style="background:${sw[d]}"></span>${L[d]}</span>
+    <dl><dt>${L.bWhat}</dt><dd>${L[d + "w"]}</dd><dt>${L.bHow}</dt><dd>${L[d + "h"]}</dd><dt>${L.bVal}</dt><dd>${L[v]}</dd><dt>${L.bUse}</dt><dd>${L[d + "u"]}</dd></dl>
+    <span class="ty">v1: Float64 → v2: ${t}</span></div>`).join("");
   $("steps").innerHTML = STEPS.map(([p, d, r, ok]) => `<tr><td class="mono">${p}</td><td>${L[d]}</td><td>${L[r]}</td><td><span class="badge ${ok ? "b-ok" : "b-wait"}">${ok ? L.done : L.pending}</span></td></tr>`).join("");
   const th = document.documentElement.dataset.theme === "dark";
   $("themeBtn").textContent = th ? "☀" : "☾"; $("themeBtn").title = $("themeBtn").ariaLabel = th ? L.themeL : L.themeD;
   history.replaceState(null, "", `${location.pathname}?lang=${lang}${location.hash}`);
 }
-let flowSel = 1;
-$("flow").addEventListener("click", e => { const b = e.target.closest(".node"); if (!b) return; flowSel = +b.dataset.k; renderStatic(); });
-function drawAll() { drawHero(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
+function drawAll() { drawHero(); drawFlow(); drawOrder(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
 document.querySelector(".pill").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; renderStatic(); drawAll(); });
 $("themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -1072,6 +1558,7 @@ const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecti
 document.querySelectorAll("section.ch").forEach(s => io.observe(s));
 
 renderStatic(); drawAll();
+if (document.fonts) document.fonts.ready.then(drawAll); // redesenha com a Montserrat carregada
 </script>
 </body>
 </html>

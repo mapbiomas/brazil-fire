@@ -26,7 +26,6 @@ mapbiomas_fire_monitor/fire_origin/version_02/
 | P6 | Rasterization keeps the lowest relative time per pixel, so the origin pixel is not overwritten | Yes (fix) | ✅ done |
 | P7 | Faster rasterization: only blocks with hotspots; larger CSV chunks | No | ✅ done |
 | P8 | Step 4: smaller band types, month checks in Python, pyramid policy that does not mix the fallback value 2 (time band stays in milliseconds) | Slightly (format) | ✅ done |
-| P9 | Method: "cylinder" ST-DBSCAN (distance **and** time limits, in km), merging of events, non-repeating IDs | Yes (method) | pending – needs validation |
 
 ## ▶️ How to run
 
@@ -46,6 +45,7 @@ The `_v2` GEE folder and collections (`focos-st-dbscan-output_v2`, `st_fire_orig
 - **2026-12-01** – P5. New helper cell (months to process, wait for GEE tasks). Steps 3 and 3.1 redo the window plus the months changed by step 2, replacing the old TIFF/image; step 3.1 waits for the ingestions; step 4 redoes every month within ±3 months of a rebuilt raster and skips months without published burned area. Tested with simulated GCS/GEE.
 - **2026-12-01** – P6 + P7 (step 3): one hotspot per pixel, the one with the lowest `R_lapsetime` (tie: earliest); only blocks with hotspots are written/filled; CSV read in 2,000,000-row chunks. Synthetic test with rasterio: identical raster when no two hotspots share a pixel; with shared pixels the old code lost 50 of 58 origin pixels, the new one none; chunk size does not change the result.
 - **2026-12-01** – P8 (step 4): band types Float32 (trajectory), Int32 (cluster), Float64 (time in ms), UInt8 (origin zone/point); months with a raster checked once in Python; trajectory pyramid by minimum.
+- **2026-12-01** – Step P9 (changing the event rule: separate distance/time limits, merging events, non-repeating IDs) removed from the plan.
 
 ## 📚 Data sources
 
