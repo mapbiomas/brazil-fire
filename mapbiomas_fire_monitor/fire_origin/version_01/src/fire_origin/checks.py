@@ -99,29 +99,3 @@ def trajectory_source(cfg, year, month, collection=None, scale=1000):
     df = pd.DataFrame(rows)
     print(f"🔥 Scar {year}-{month:02d}: " + " | ".join(f"{k}: {v:.1f}%" for k, v in df.groupby("group")["%"].sum().items()))
     return df
-
-
-def compare_with_prototype(cfg, months=None, prototype_base=None):
-    """Compare this version's event CSVs with the prototype's CSVs month by month (hotspots, events, changed Lapsetime/R)."""
-    fs, opts = gee.gcs(), {"token": "google_default"}
-    prototype_base = prototype_base or f"gs://{cfg.bucket}/monitor/product_fire_origin/02_st-dbscan-output_v1"
-    rows = []
-    for y, m in (months or cfg.months()):
-        p1, p2 = f"{prototype_base}/DBSCAN_{ym(y, m)}.csv", f"{cfg.gcs_events}/events_{ym(y, m)}.csv"
-        if not (fs.exists(p1) and fs.exists(p2)):
-            rows.append({"month": ym(y, m), "note": "missing in the prototype or here"})
-            continue
-
-        def load(path):
-            d = pd.read_csv(path, storage_options=opts, low_memory=False)
-            if "foco_id" not in d.columns:
-                d["foco_id"] = d["Latitude"].round(5).astype(str) + "_" + d["Longitude"].round(5).astype(str) + "_" + d["DataHora"].astype(str)
-            return d.drop_duplicates("foco_id")
-        d1, d2 = load(p1), load(p2)
-        j = d1.merge(d2, on="foco_id", suffixes=("_proto", "_v1"))
-        rows.append({"month": ym(y, m), "hotspots prototype": len(d1), "hotspots v1": len(d2),
-                     "events prototype": d1["CLUSTER_ID"].nunique(), "events v1": d2["CLUSTER_ID"].nunique(),
-                     "different event": int((j["CLUSTER_ID_proto"] != j["CLUSTER_ID_v1"]).sum()),
-                     "different Lapsetime": int((j["Lapsetime_proto"] != j["Lapsetime_v1"]).sum()),
-                     "different R": int(((j["R_lapsetime_proto"] - j["R_lapsetime_v1"]).abs() > 1e-6).sum())})
-    return pd.DataFrame(rows)
