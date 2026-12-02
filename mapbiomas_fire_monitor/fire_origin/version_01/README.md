@@ -4,7 +4,7 @@
 
 | Notebook | What it is |
 |---|---|
-| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/notebooks/fire_origin.ipynb) `notebooks/fire_origin.ipynb` | **Interface**: pick the period (first and last month), run each step with a button and see the status of every month. The code comes from the package in `src/` |
+| [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/notebooks/fire_origin.ipynb) `notebooks/fire_origin.ipynb` | **Interface**: a tab to pick the period and see the status of every month, and one tab per step with a run button, progress and log. The code comes from the package in `src/` |
 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/mapbiomas_fire_origin.ipynb) `mapbiomas_fire_origin.ipynb` | The same pipeline as a single notebook with all the code inside (kept for reference) |
 
 📖 Methodology, explained interactively: [mapbiomas.github.io/brazil-fire/fire_origin/](https://mapbiomas.github.io/brazil-fire/fire_origin/)
@@ -52,7 +52,7 @@ projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1/
 ## ▶️ Run
 
 1. Open `notebooks/fire_origin.ipynb` with the badge above and run the connect cell.
-2. In the interface choose the period (first and last month; the last month with hotspots is detected automatically) and run the steps **in order**: 1 Hotspots → 2 Events → 2.1 Upload GEE (events) → 3 Trajectory → 3.1 Upload GEE (trajectory) → 4 Burned area of the month. Check the status table after each one.
+2. In the first tab choose the period (first and last month; the last month with hotspots is detected automatically) and run the steps **in order**, each in its own tab: 1 Hotspots → 2 Events → 2.1 Upload GEE (events) → 3 Trajectory → 3.1 Upload GEE (trajectory) → 4 Burned area of the month. Check the status table after each one.
 3. To reprocess the series, start in 2019 and move forward in order (one year at a time or in longer periods); each month continues the events of the previous one.
 
 Locally: `pip install -e ".[test]"` then `pytest -q`.

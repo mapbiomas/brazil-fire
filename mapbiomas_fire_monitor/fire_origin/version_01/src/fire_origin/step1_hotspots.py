@@ -22,7 +22,8 @@ def standardize(feature, id_prefix):
 
 def run(cfg, wait=True):
     fs, tasks = gee.gcs(), {}
-    for y, m in cfg.months():
+    for i, (y, m) in enumerate(cfg.months(), 1):
+        gee.progress(f"{y}-{m:02d} · enviando tarefa", i, len(cfg.months()))
         asset = f"{cfg.gee_hotspots_asset}/focus_{y}-{m:02d}"
         prefix = f"monitor/fire_origin/{cfg.version}/01_hotspots/hotspots_{ym(y, m)}"
         if not gee.asset_exists(asset):

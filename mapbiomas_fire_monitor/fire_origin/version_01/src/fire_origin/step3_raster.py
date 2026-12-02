@@ -176,7 +176,9 @@ def run(cfg):
     fs = gee.gcs()
     WORKDIR.mkdir(parents=True, exist_ok=True)
     changed = gee.read_changed_months(cfg)
-    for year, month in gee.months_to_redo(cfg):
+    todo = gee.months_to_redo(cfg)
+    for i, (year, month) in enumerate(todo, 1):
+        gee.progress(f"{year}-{month:02d} · montando a trajetória", i, len(todo))
         name = f"trajectory_{ym(year, month)}.tif"
         dest = f"{cfg.gcs_raster}/{name}"
         marker = " (changed by step 2)" if (year, month) in changed else ""

@@ -10,7 +10,9 @@ from .months import ym
 def run(cfg, wait=True):
     fs, changed, tasks = gee.gcs(), gee.read_changed_months(cfg), {}
     print(f"📁 Destination: {cfg.gee_events_folder}")
-    for y, m in gee.months_to_redo(cfg):
+    todo = gee.months_to_redo(cfg)
+    for i, (y, m) in enumerate(todo, 1):
+        gee.progress(f"{y}-{m:02d} · subindo tabela", i, len(todo))
         name = f"events_{ym(y, m)}"
         csv, asset = f"{cfg.gcs_events}/{name}.csv", f"{cfg.gee_events_folder}/{name}"
         if not fs.exists(csv):

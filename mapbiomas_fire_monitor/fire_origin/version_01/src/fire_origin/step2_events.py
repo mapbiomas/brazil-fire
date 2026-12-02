@@ -205,12 +205,14 @@ def process_month(cfg, fs, year, month, changed):
     gc.collect()
     if len(triggers) > 0:
         print(f"🔄 Retroactive update ({len(triggers):,} events)...")
+        gee.progress(f"{year}-{month:02d} · atualizando meses anteriores")
         retroactive_update(cfg, fs, (year, month), triggers, export, changed)
 
 
 def run(cfg):
     fs, changed = gee.gcs(), set()
-    for year, month in cfg.months():
+    for i, (year, month) in enumerate(cfg.months(), 1):
+        gee.progress(f"{year}-{month:02d} · agrupando focos em eventos", i, len(cfg.months()))
         print(f"\n{'=' * 60}\n📌 ST-DBSCAN {year}-{month:02d}\n{'=' * 60}")
         process_month(cfg, fs, year, month, changed)
     gee.write_changed_months(cfg, changed)

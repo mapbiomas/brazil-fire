@@ -14,7 +14,9 @@ GEE_BANDS = ["R_lapsetime", "system_time_start", "CLUSTER_ID"]
 def run(cfg, wait=True):
     fs, changed, tasks = gee.gcs(), gee.read_changed_months(cfg), {}
     print(f"📁 Destination collection: {cfg.gee_raster_collection}")
-    for y, m in gee.months_to_redo(cfg):
+    todo = gee.months_to_redo(cfg)
+    for i, (y, m) in enumerate(todo, 1):
+        gee.progress(f"{y}-{m:02d} · subindo imagem", i, len(todo))
         name, asset_name = f"trajectory_{ym(y, m)}", ym(y, m)
         tif, asset = f"{cfg.gcs_raster}/{name}.tif", f"{cfg.gee_raster_collection}/{asset_name}"
         if not fs.exists(tif.replace("gs://", "")):
@@ -46,6 +48,7 @@ def run(cfg, wait=True):
             time.sleep(0.5)
         except Exception as e:
             print(f"❌ Error sending {name}: {e}")
+            gee.problem(name)
     if wait and tasks:
         failed = gee.wait_tasks(tasks, cfg.poll_seconds)
         print(f"\n{gee.RED}⚠️ Failed: {', '.join(failed)}. Check before step 4.{gee.RESET}" if failed

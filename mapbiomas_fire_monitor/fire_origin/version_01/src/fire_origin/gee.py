@@ -8,6 +8,20 @@ import gcsfs
 GREEN, YELLOW, RED, BLUE, RESET = "\033[1;32m", "\033[1;33m", "\033[1;31m", "\033[1;34m", "\033[0m"
 
 
+PROGRESS = None   # set by the interface: function(text, i, n) that shows what is running
+PROBLEMS = []     # names of the months/tasks that failed in the current run
+
+
+def progress(text, i=None, n=None):
+    """Tell the interface what is running now (item i of n). Does nothing outside the interface."""
+    if PROGRESS:
+        PROGRESS(text, i, n)
+
+
+def problem(name):
+    PROBLEMS.append(name)
+
+
 def gcs():
     """GCS file system with the Colab credentials."""
     return gcsfs.GCSFileSystem(token="google_default")
@@ -43,6 +57,8 @@ def wait_tasks(tasks, poll_seconds=120):
     """Wait for GEE tasks ({name: task id}); returns the names that failed."""
     pending, failed = dict(tasks), []
     while pending:
+        done = len(tasks) - len(pending)
+        progress(f"aguardando o Earth Engine ({done} de {len(tasks)} tarefas prontas; consulta a cada {max(poll_seconds // 60, 1)} min)", done + 1, len(tasks))
         time.sleep(poll_seconds)
         status = {s["id"]: s for s in ee.data.getTaskStatus(list(pending.values()))}
         for name, tid in list(pending.items()):
@@ -53,6 +69,7 @@ def wait_tasks(tasks, poll_seconds=120):
             elif st.get("state") in ("FAILED", "CANCELLED", "CANCELED"):
                 print(f"{RED}❌ {name}: {st.get('state')} – {st.get('error_message', '')}{RESET}")
                 failed.append(name)
+                problem(name)
                 del pending[name]
         if pending:
             print(f"   … running: {', '.join(pending)}")

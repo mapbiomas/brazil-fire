@@ -1,4 +1,4 @@
-"""Colab interface (in Portuguese, like the team's notebooks): pick the year, run a step with one click and see the status of every month."""
+"""Colab interface (in Portuguese, like the team's notebooks): a tab for the period and the month summary, and one tab per step."""
 from . import checks, gee, step1_hotspots, step2_1_table, step2_events, step3_1_ingest, step3_raster, step4_product
 
 # Accounts: the "normal" account is enough for light work; the "service" account has Colab Pro (more memory) but
@@ -20,8 +20,13 @@ STEPS = [  # (button, description, suggested account, why, function)
 MONTH_NAMES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
+TAB_TITLES = ["Período e resumo", "1 · Focos", "2 · Eventos", "2.1 · Upload", "3 · Trajetória", "3.1 · Upload", "4 · Área"]
+
+
 def run_ui(cfg):
-    """Show the interface. Pick the first and the last month (any period, e.g. 2019-01 to 2019-12) and run each step."""
+    """Show the interface: a tab to pick the period and see the month summary, and one tab per step."""
+    import time
+
     import ipywidgets as w
     from IPython.display import clear_output, display
 
@@ -39,67 +44,143 @@ def run_ui(cfg):
     y1 = w.Dropdown(options=years, value=2019, layout=year_box)
     m1 = w.Dropdown(options=months, value=12, layout=month_box)
     header = w.HTML()
+    sync = w.HTML()          # state of the month summary
     status_html = w.HTML()
     detail_out = w.Output()
-    out = w.Output(layout=w.Layout(max_height="320px", overflow="auto"))
-    out.add_class("fo-log")
+    run_buttons, period_notes = [], []
 
     def current():
         return cfg.with_window(y0.value, m0.value, y1.value, m1.value)
 
-    def show_status(_=None, detailed=False):
+    def period_text(c):
+        return f"{c.start_year}-{c.start_month:02d} a {c.end_year}-{c.end_month:02d} ({len(c.months())} meses)"
+
+    def set_header():
         c = current()
         header.value = theme.header_html("Trajetória e origem do fogo",
-                                         f"{c.start_year}-{c.start_month:02d} → {c.end_year}-{c.end_month:02d} · {len(c.months())} meses · último mês com focos {cfg.last_month[0]}-{cfg.last_month[1]:02d}")
+                                         f"{c.start_year}-{c.start_month:02d} → {c.end_year}-{c.end_month:02d} · último mês com focos {cfg.last_month[0]}-{cfg.last_month[1]:02d}")
+        for note in period_notes:
+            note.value = f"<div style='font-size:13px'>Vai rodar: <b>{period_text(c)}</b> <span style='color:#a89a88'>· mude o período na primeira aba</span></div>"
+
+    def lock(flag):
+        for b in run_buttons + [refresh, detail, y0, m0, y1, m1]:
+            b.disabled = flag
+
+    def show_status(_=None, detailed=False):
+        set_header()
+        c = current()
+        start = time.time()
+        gee.PROGRESS = lambda text, i=None, n=None: setattr(sync, "value", theme.banner_html(
+            "sync", "Sincronizando o status…", f"lendo {text} · {theme.elapsed(time.time() - start)}", i, n))
+        gee.progress("o bucket e o Earth Engine")
+        lock(True)
         try:
             df = checks.status(c, detailed=detailed)
-            status_html.value = theme.matrix_html(df)
+            status_html.value = theme.summary_html(df) + f"<div class='fo-scroll'>{theme.matrix_html(df)}</div>"
+            sync.value = theme.banner_html("ok", "Status atualizado", f"{len(df)} meses lidos em {theme.elapsed(time.time() - start)}")
         except Exception as e:
-            status_html.value = f"<div style='color:#a33b2b'>Não foi possível ler o status: {e}</div>"
             df = None
+            status_html.value = ""
+            sync.value = theme.banner_html("error", "Não foi possível ler o status", str(e))
+        finally:
+            gee.PROGRESS = None
+            lock(False)
         with detail_out:
             clear_output(wait=True)
             if detailed and df is not None:
                 display(df.drop(columns=[c for c in df.columns if c[0].isdigit() or c == "changed"], errors="ignore").set_index("month"))
 
-    def run_step(button, fn, label):
+    def run_step(button, fn, label, activity, out):
+        c = current()
+        text_period = period_text(c)
+        start = time.time()
+        last = {"i": None, "n": None}
+
+        def update(text, i=None, n=None):
+            if i and n:
+                last.update(i=i, n=n)
+            activity.value = theme.banner_html("run", f"Rodando: {label}", f"{text} · tempo decorrido {theme.elapsed(time.time() - start)}",
+                                               last["i"], last["n"])
+
+        lock(True)
+        gee.PROBLEMS.clear()
+        gee.PROGRESS = update
+        update(f"começando ({text_period})")
+        error = None
         with out:
             clear_output()
-            c = current()
-            print(f"▶ {label} · {c.start_year}-{c.start_month:02d} a {c.end_year}-{c.end_month:02d}")
-            for b in buttons + [refresh, detail]:
-                b.disabled = True
+            print(f"▶ {label} · {text_period}")
             try:
                 if fn in NEEDS_GEE:
                     gee.prepare_gee(c)
                 fn(c)
+            except KeyboardInterrupt:
+                error = "interrompida"
             except Exception as e:
-                print(f"{gee.RED}❌ {type(e).__name__}: {e}{gee.RESET}")
-            finally:
-                for b in buttons + [refresh, detail]:
-                    b.disabled = False
+                error = f"{type(e).__name__}: {e}"
+                print(f"{gee.RED}❌ {error}{gee.RESET}")
+        gee.PROGRESS = None
+        took = theme.elapsed(time.time() - start)
+        if error:
+            activity.value = theme.banner_html("error", f"Parou com erro: {label}", f"{error} · depois de {took}")
+        elif gee.PROBLEMS:
+            activity.value = theme.banner_html("warn", f"Terminou com {len(gee.PROBLEMS)} falha(s): {label}",
+                                               f"{', '.join(gee.PROBLEMS[:8])} · {took}. Veja os detalhes abaixo.")
+        else:
+            activity.value = theme.banner_html("ok", f"Etapa terminada: {label}", f"{text_period} · {took}. Veja o resumo na primeira aba.")
         show_status()
 
-    buttons = []
-    rows = []
-    for label, tip, account, why, fn in STEPS:
-        b = w.Button(description=label, tooltip=tip, layout=w.Layout(width="230px"))
-        b.on_click(lambda btn, fn=fn, label=label: run_step(btn, fn, label))
-        buttons.append(b)
-        rows.append(w.HBox([b, w.HTML(f"<span style='color:#7a6c5c;font-size:13px'>{tip}</span>"
-                                      f"<span style='color:#a89a88;font-size:11.5px;margin-left:10px' title='{why}'>💡 {account}</span>")],
-                           layout=w.Layout(align_items="center", gap="8px")))
-    refresh = w.Button(description="Atualizar status", icon="refresh", layout=w.Layout(width="150px"))
-    detail = w.Button(description="Status detalhado", tooltip="Lê os CSVs: focos, eventos, maior evento", layout=w.Layout(width="150px"))
+    def card(title, *children):
+        box = w.VBox([w.HTML(theme.title_html(title)), *children])
+        box.add_class("fo-card")
+        return box
+
+    # ---------------- first tab: period and summary
+    refresh = w.Button(description="Atualizar status", icon="refresh", layout=w.Layout(width="170px"))
+    detail = w.Button(description="Status detalhado", tooltip="Lê os CSVs: focos, eventos, maior evento", layout=w.Layout(width="170px"))
     refresh.on_click(show_status)
     detail.on_click(lambda _: show_status(detailed=True))
-    for d in (y0, m0, y1, m1):
-        d.observe(lambda _: show_status(), names="value")
     label = lambda t: w.HTML(f"<b style='color:#7a6c5c'>{t}</b>", layout=w.Layout(width="auto"))
-    period = w.HBox([label("De"), y0, m0, label("até"), y1, m1], layout=w.Layout(align_items="center", gap="8px", margin="4px 0 10px"))
+    period = w.HBox([label("De"), y0, m0, label("até"), y1, m1], layout=w.Layout(align_items="center", gap="8px"))
+    summary_tab = w.VBox([card("Período", period),
+                          card("Resumo dos meses", w.HBox([refresh, detail], layout=w.Layout(gap="8px", margin="0 0 8px")), sync, status_html, detail_out)])
 
-    root = w.VBox([theme.style_widget(), header, period, *rows, w.HBox([refresh, detail], layout=w.Layout(gap="8px", margin="10px 0 6px")),
-                   out, status_html, detail_out])
+    # ---------------- one tab per step
+    step_tabs = []
+    for name, tip, account, why, fn in STEPS:
+        activity = w.HTML(theme.banner_html("idle", "Pronto para rodar", "Clique no botão acima."))
+        out = w.Output(layout=w.Layout(max_height="320px", overflow="auto"))
+        out.add_class("fo-log")
+        note = w.HTML()
+        period_notes.append(note)
+        button = w.Button(description=f"▶ Rodar {name}", button_style="success", layout=w.Layout(width="320px"))
+        button.on_click(lambda btn, fn=fn, name=name, activity=activity, out=out: run_step(btn, fn, name, activity, out))
+        run_buttons.append(button)
+        info = w.HTML(f"<div style='font-size:14px'>{tip}</div>"
+                      f"<div style='color:#a89a88;font-size:11.5px;margin-top:2px'>💡 {account} · {why}</div>")
+        step_tabs.append(w.VBox([card(name, info, note, button), activity, card("Detalhes", out)]))
+
+    def period_changed(_):
+        if (y0.value, m0.value) > (y1.value, m1.value):  # the end follows the start (changing it calls this again)
+            if y0.value > y1.value:
+                y1.value, m1.value = y0.value, 12
+            else:
+                m1.value = m0.value
+            return
+        set_header()
+        status_html.value = ""
+        with detail_out:
+            clear_output()
+        sync.value = theme.banner_html("idle", "Período alterado", "Clique em “Atualizar status” para ver o resumo dos meses.")
+
+    for d in (y0, m0, y1, m1):
+        d.observe(period_changed, names="value")
+
+    tabs = w.Tab(children=[summary_tab, *step_tabs])
+    for i, title in enumerate(TAB_TITLES):
+        tabs.set_title(i, title)
+    root = w.VBox([theme.style_widget(), header, tabs])
     root.add_class("fo-root")
+    set_header()
     display(root)
     show_status()

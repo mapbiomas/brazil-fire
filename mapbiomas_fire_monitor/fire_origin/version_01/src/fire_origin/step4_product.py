@@ -60,7 +60,8 @@ def run(cfg, wait=True):
     months = months_to_build(cfg)
     print(f"📅 Months to consolidate: {', '.join(ym(*m) for m in months)}")
     tasks = {}
-    for y, m in months:
+    for i, (y, m) in enumerate(months, 1):
+        gee.progress(f"{y}-{m:02d} · enviando exportação", i, len(months))
         name = ym(y, m)
         target = f"{cfg.gee_product_collection}/{name}"
         if not gee.asset_exists(f"{cfg.burned_asset_col}/brazil-{y}-{m}"):
@@ -78,6 +79,7 @@ def run(cfg, wait=True):
             print(f"🚀 {name}: task {task.id}")
         except Exception as e:
             print(f"❌ Error exporting {name}: {e}")
+            gee.problem(name)
     if wait and tasks:
         failed = gee.wait_tasks(tasks, cfg.poll_seconds)
         print(f"\n{gee.RED}⚠️ Failed: {', '.join(failed)}{gee.RESET}" if failed else f"\n{gee.GREEN}✅ Step 4 done: {len(tasks)} months exported.{gee.RESET}")

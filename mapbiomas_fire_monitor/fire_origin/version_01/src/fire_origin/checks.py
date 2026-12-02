@@ -23,7 +23,8 @@ def status(cfg, months=None, detailed=False):
     tables = _try(lambda: gee.list_children(cfg.gee_events_folder))
     changed = _try(lambda: gee.read_changed_months(cfg), set())
     rows = []
-    for y, m in months:
+    for i, (y, m) in enumerate(months, 1):
+        gee.progress(f"{y}-{m:02d}", i, len(months))
         n = ym(y, m)
         csv1, csv2 = f"{cfg.gcs_hotspots}/hotspots_{n}.csv", f"{cfg.gcs_events}/events_{n}.csv"
         tif = f"{cfg.gcs_raster}/trajectory_{n}.tif"
