@@ -111,7 +111,7 @@ def build(version_dir):
     links = colab_links(version_dir)
     campaigns = []
     for i, (cid, c) in enumerate(sorted(load_campaigns(version_dir).items())):
-        notebook = "00_painel_campanha.ipynb"  # library notebook: the campaign is chosen in cell 0
+        notebook = "01_preparar.ipynb"  # library notebook: the campaign is chosen in cell 0
         team = f"fogo-{c.country.replace('_', '-')}"
         campaigns.append({
             "id": cid, "country": c.country, "campaign": c.campaign, "source": c.source,

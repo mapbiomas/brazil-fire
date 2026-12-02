@@ -56,5 +56,5 @@ carry permissions). Its campaign file (made in `90_nova_campanha`) points to tha
 
 ## Checking
 
-Notebook `00_painel_campanha` shows "Access ok" or names what is missing and the group to
+The campaign panel, right after cell 0 in notebooks 01 to 03, shows "Access ok" or names what is missing and the group to
 join. Cell 0 prints `[CHECK]` lines for Earth Engine and GCS.

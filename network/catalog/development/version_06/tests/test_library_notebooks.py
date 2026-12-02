@@ -27,8 +27,7 @@ class LibraryNotebooksTest(unittest.TestCase):
         return paths
 
     def test_heavy_steps_start_from_their_own_cell(self):
-        expected = {"01_imagens": ("m1", "m2"), "03_treino": ("m4",), "04_classificacao": ("m5",),
-                    "05_publicacao": ("m6",)}
+        expected = {"01_preparar": ("m1", "m2"), "02_mapear": ("m4", "m5", "m6")}
         for name, steps in expected.items():
             notebook = json.loads((NOTEBOOKS / f"{name}.ipynb").read_text(encoding="utf-8"))
             ids = [cell.get("metadata", {}).get("id") for cell in notebook["cells"]]
@@ -83,8 +82,20 @@ class LibraryNotebooksTest(unittest.TestCase):
             for other in (previous, following):
                 if other:
                     self.assertIn(other, library.NAMES)
-        self.assertEqual(library.neighbours("00_painel_campanha"), (None, "01_imagens"))
-        self.assertTrue(library.colab_url("03_treino.ipynb").endswith("/version_06/notebooks/03_treino.ipynb"))
+        self.assertEqual(library.NAMES, ("01_preparar", "02_mapear", "03_revisar_publicar", "90_nova_campanha"))
+        self.assertEqual(library.neighbours("01_preparar"), (None, "02_mapear"))
+        self.assertEqual(library.neighbours("03_revisar_publicar"), ("02_mapear", None))
+        self.assertTrue(library.colab_url("02_mapear.ipynb").endswith("/version_06/notebooks/02_mapear.ipynb"))
+
+    def test_the_panel_opens_every_pipeline_notebook(self):
+        for name in library.NAMES:
+            notebook = json.loads((NOTEBOOKS / f"{name}.ipynb").read_text(encoding="utf-8"))
+            ids = [cell.get("metadata", {}).get("id") for cell in notebook["cells"]]
+            with self.subTest(notebook=name):
+                if name.startswith("9"):
+                    self.assertNotIn("panel", ids)
+                else:
+                    self.assertEqual(ids[ids.index("m0") + 1: ids.index("m0") + 3], ["panel_md", "panel"])
 
     def test_no_notebook_points_to_an_old_version(self):
         for path in self.notebooks():

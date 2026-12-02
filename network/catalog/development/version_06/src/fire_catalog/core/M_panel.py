@@ -1,6 +1,6 @@
 """Campaign panel: what already exists for the campaign, stage by stage, and what comes next.
 
-Notebook ``00_painel_campanha`` shows this panel right after cell 0. It reads only
+Every pipeline notebook shows this panel right after cell 0. It reads only
 listings (GCS object names and Earth Engine asset ids), never pixels, so it is quick
 and safe to run any time. Each stage points to the library notebook that produces it.
 """
@@ -10,12 +10,12 @@ import M_campaigns
 
 # (key, notebook that produces it). Order = order of the pipeline.
 STAGES = (
-    ("images", "01_imagens"),
-    ("samples", "02_amostras"),
-    ("models", "03_treino"),
-    ("tiles", "04_classificacao"),
-    ("regional", "05_publicacao"),
-    ("filtered", "06_pos_processamento"),
+    ("images", "01_preparar"),
+    ("samples", "01_preparar"),
+    ("models", "02_mapear"),
+    ("tiles", "02_mapear"),
+    ("regional", "02_mapear"),
+    ("filtered", "03_revisar_publicar"),
 )
 
 TEXTS = {
@@ -25,8 +25,8 @@ TEXTS = {
         "images": "Mosaicos COG (M1–M2)", "samples": "Amostras (M3)", "models": "Modelos treinados (M4)",
         "tiles": "Tiles classificados (M5)", "regional": "Mosaicos regionais (M6)",
         "filtered": "Imagens filtradas no GEE (M7)",
-        "next": "Próximo passo: abra o notebook {notebook}.",
-        "done": "Todas as etapas têm resultados. Confira as estatísticas e a promoção em 07_estatisticas_promocao.",
+        "next": "Próximo passo: a primeira etapa sem resultado está no notebook {notebook}.",
+        "done": "Todas as etapas têm resultados. Confira as estatísticas e a promoção em 03_revisar_publicar.",
         "unknown": "não consegui ler",
         "access_ok": "Acesso ok: Earth Engine e bucket gs://{bucket}.",
         "access_gee": "Sem acesso ao Earth Engine no projeto {project}.",
@@ -39,8 +39,8 @@ TEXTS = {
         "images": "COG mosaics (M1–M2)", "samples": "Samples (M3)", "models": "Trained models (M4)",
         "tiles": "Classified tiles (M5)", "regional": "Regional mosaics (M6)",
         "filtered": "Filtered images in GEE (M7)",
-        "next": "Next step: open the notebook {notebook}.",
-        "done": "Every stage has results. Check statistics and promotion in 07_estatisticas_promocao.",
+        "next": "Next step: the first stage without results is in the notebook {notebook}.",
+        "done": "Every stage has results. Check statistics and promotion in 03_revisar_publicar.",
         "unknown": "could not read",
         "access_ok": "Access ok: Earth Engine and bucket gs://{bucket}.",
         "access_gee": "No access to Earth Engine in project {project}.",
@@ -53,8 +53,8 @@ TEXTS = {
         "images": "Mosaicos COG (M1–M2)", "samples": "Muestras (M3)", "models": "Modelos entrenados (M4)",
         "tiles": "Tiles clasificados (M5)", "regional": "Mosaicos regionales (M6)",
         "filtered": "Imágenes filtradas en GEE (M7)",
-        "next": "Próximo paso: abra el notebook {notebook}.",
-        "done": "Todas las etapas tienen resultados. Revise estadísticas y promoción en 07_estatisticas_promocao.",
+        "next": "Próximo paso: la primera etapa sin resultados está en el notebook {notebook}.",
+        "done": "Todas las etapas tienen resultados. Revise estadísticas y promoción en 03_revisar_publicar.",
         "unknown": "no pude leer",
         "access_ok": "Acceso ok: Earth Engine y bucket gs://{bucket}.",
         "access_gee": "Sin acceso a Earth Engine en el proyecto {project}.",
@@ -117,12 +117,14 @@ def stage_counts(campaign, list_files=None, ls=None, list_assets=None):
     }
 
 
+def next_stage(counts):
+    """First stage with nothing yet (None when every stage has results)."""
+    return next((key for key, _notebook in STAGES if not counts.get(key)), None)
+
+
 def next_step(counts):
     """Notebook of the first stage with nothing yet (None when every stage has results)."""
-    for key, notebook in STAGES:
-        if not counts.get(key):
-            return notebook
-    return None
+    return dict(STAGES).get(next_stage(counts))
 
 
 def access_html(lang, check, project, bucket, group):
@@ -144,6 +146,7 @@ def panel_html(counts, lang="en", notebook_url=None):
     t = TOKENS
     url = notebook_url or (lambda name: None)
     nxt = next_step(counts)
+    nxt_key = next_stage(counts)
     rows = []
     for key, notebook in STAGES:
         value = counts.get(key)
@@ -152,7 +155,7 @@ def panel_html(counts, lang="en", notebook_url=None):
         color = t["green"] if value else (t["warn"] if value is None else t["muted"])
         link = url(notebook)
         name = f"<a href='{escape(link)}' target='_blank'>{notebook}</a>" if link else notebook
-        weight = "700" if notebook == nxt else "400"
+        weight = "700" if key == nxt_key else "400"
         rows.append(
             f"<tr style='font-weight:{weight}'><td style='color:{color};padding:4px 8px'>{mark}</td>"
             f"<td style='padding:4px 8px'>{escape(_t(lang, key))}</td>"

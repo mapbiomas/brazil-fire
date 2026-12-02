@@ -12,19 +12,17 @@
 
 ## The library
 
-Start at **00** every day: it checks access and shows what exists and which notebook comes next.
+Three notebooks follow the mapping (prepare, map, review and publish) and one creates a new
+campaign. Each pipeline notebook opens with the campaign panel: it checks access and shows
+what already exists at each stage and where to continue. Heavy steps (M1, M2, M4, M5, M6)
+start from their own ▶ Run cell under the interface.
 
 | # | Notebook | Modules | What it does |
 |---|---|---|---|
-| 00 | [00_painel_campanha](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb) | M0 | Connects, checks access and shows what already exists at each stage and which notebook comes next. |
-| 01 | [01_imagens](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_imagens.ipynb) | M1 + M2 | Exports the Earth Engine mosaics to GCS and assembles the COGs. |
-| 02 | [02_amostras](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_amostras.ipynb) | M3 | GEE toolkit links to draw polygons and the inventory of the samples already saved. |
-| 03 | [03_treino](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_treino.ipynb) | M4 | Trains the network with the live panel and compares models. |
-| 04 | [04_classificacao](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/04_classificacao.ipynb) | M5 | Classifies tile by tile with the live map. |
-| 05 | [05_publicacao](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/05_publicacao.ipynb) | M6 | Regional mosaics, statistics and upload to Earth Engine. |
-| 06 | [06_pos_processamento](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/06_pos_processamento.ipynb) | M7 | ft00 (one model per region, national image) and the ft01–ft03 filters. |
-| 07 | [07_estatisticas_promocao](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/07_estatisticas_promocao.ipynb) | M8 + M9 | Burned area by filter stage and promotion of the chosen version to PRE_PUBLIC. |
-| 90 | [90_nova_campanha](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb) | — | Creates the campaign of a new region: regions, sensors, folders and filters. Validates and writes the file. |
+| 01 | [01_preparar](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_preparar.ipynb) | M1 + M2 + M3 | Exports the Earth Engine mosaics, assembles the COGs and gathers the samples drawn in the GEE toolkit. |
+| 02 | [02_mapear](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_mapear.ipynb) | M4 + M5 + M6 | Trains the network with the live panel, classifies tile by tile and publishes the regional mosaics to Earth Engine. |
+| 03 | [03_revisar_publicar](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_revisar_publicar.ipynb) | M7 + M8 + M9 | ft00–ft03 filters, burned area by stage and promotion of the chosen version to PRE_PUBLIC. |
+| 90 | [90_nova_campanha](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb) | — | Creates the campaign of a new region: regions, sensors, mosaics, folders and filters. Validates and writes the file. |
 
 What is code and what is configuration:
 

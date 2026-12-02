@@ -1,6 +1,7 @@
 """The library of Colab notebooks: one notebook per step, the same for every campaign.
 
-The campaign is chosen in cell 0 of each notebook; nothing in a notebook depends on
+Three notebooks follow the pipeline (prepare, map, review and publish) and one creates a
+new campaign. The campaign is chosen in cell 0 of each notebook; nothing in a notebook depends on
 the country or region. This list is the single source for the notebook generator
 (``tools/build_notebooks.py``), the campaign panel and the GitHub Pages index.
 """
@@ -10,50 +11,25 @@ NOTEBOOKS_PATH = "network/catalog/development/version_06/notebooks"
 
 # (name, modules, role, {lang: (title, what it does)})
 NOTEBOOKS = (
-    ("00_painel_campanha", "M0", "todos", {
-        "pt": ("Painel da campanha", "Conecta, confere o acesso e mostra o que já existe em cada etapa e qual é o próximo notebook."),
-        "en": ("Campaign panel", "Connects, checks access and shows what already exists at each stage and which notebook comes next."),
-        "es": ("Panel de la campaña", "Conecta, revisa el acceso y muestra lo que ya existe en cada etapa y cuál es el próximo notebook."),
+    ("01_preparar", "M1 + M2 + M3", "operador", {
+        "pt": ("Preparar", "Exporta os mosaicos do Earth Engine, monta os COGs e reúne as amostras desenhadas no toolkit GEE."),
+        "en": ("Prepare", "Exports the Earth Engine mosaics, assembles the COGs and gathers the samples drawn in the GEE toolkit."),
+        "es": ("Preparar", "Exporta los mosaicos de Earth Engine, arma los COG y reúne las muestras dibujadas en el toolkit GEE."),
     }),
-    ("01_imagens", "M1 + M2", "operador", {
-        "pt": ("Imagens", "Exporta os mosaicos do Earth Engine para o GCS e monta os COGs."),
-        "en": ("Images", "Exports the Earth Engine mosaics to GCS and assembles the COGs."),
-        "es": ("Imágenes", "Exporta los mosaicos de Earth Engine a GCS y arma los COG."),
+    ("02_mapear", "M4 + M5 + M6", "operador", {
+        "pt": ("Mapear", "Treina a rede com o painel ao vivo, classifica por tiles e publica os mosaicos regionais no Earth Engine."),
+        "en": ("Map", "Trains the network with the live panel, classifies tile by tile and publishes the regional mosaics to Earth Engine."),
+        "es": ("Mapear", "Entrena la red con el panel en vivo, clasifica por tiles y publica los mosaicos regionales en Earth Engine."),
     }),
-    ("02_amostras", "M3", "operador", {
-        "pt": ("Amostras", "Links do toolkit GEE para desenhar polígonos e o inventário das amostras já salvas."),
-        "en": ("Samples", "GEE toolkit links to draw polygons and the inventory of the samples already saved."),
-        "es": ("Muestras", "Enlaces del toolkit GEE para dibujar polígonos y el inventario de las muestras guardadas."),
-    }),
-    ("03_treino", "M4", "operador", {
-        "pt": ("Treino", "Treina a rede com o painel ao vivo e compara os modelos."),
-        "en": ("Training", "Trains the network with the live panel and compares models."),
-        "es": ("Entrenamiento", "Entrena la red con el panel en vivo y compara los modelos."),
-    }),
-    ("04_classificacao", "M5", "operador", {
-        "pt": ("Classificação", "Classifica por tiles com o mapa ao vivo."),
-        "en": ("Classification", "Classifies tile by tile with the live map."),
-        "es": ("Clasificación", "Clasifica por tiles con el mapa en vivo."),
-    }),
-    ("05_publicacao", "M6", "operador", {
-        "pt": ("Publicação", "Mosaicos regionais, estatísticas e envio ao Earth Engine."),
-        "en": ("Publication", "Regional mosaics, statistics and upload to Earth Engine."),
-        "es": ("Publicación", "Mosaicos regionales, estadísticas y envío a Earth Engine."),
-    }),
-    ("06_pos_processamento", "M7", "revisor", {
-        "pt": ("Pós-processamento", "ft00 (um modelo por região, imagem nacional) e os filtros ft01–ft03."),
-        "en": ("Post-processing", "ft00 (one model per region, national image) and the ft01–ft03 filters."),
-        "es": ("Posprocesamiento", "ft00 (un modelo por región, imagen nacional) y los filtros ft01–ft03."),
-    }),
-    ("07_estatisticas_promocao", "M8 + M9", "revisor", {
-        "pt": ("Estatísticas e promoção", "Área queimada por etapa de filtro e promoção da versão escolhida a PRE_PUBLIC."),
-        "en": ("Statistics and promotion", "Burned area by filter stage and promotion of the chosen version to PRE_PUBLIC."),
-        "es": ("Estadísticas y promoción", "Área quemada por etapa de filtro y promoción de la versión elegida a PRE_PUBLIC."),
+    ("03_revisar_publicar", "M7 + M8 + M9", "revisor", {
+        "pt": ("Revisar e publicar", "Filtros ft00–ft03, área queimada por etapa e promoção da versão escolhida a PRE_PUBLIC."),
+        "en": ("Review and publish", "ft00–ft03 filters, burned area by stage and promotion of the chosen version to PRE_PUBLIC."),
+        "es": ("Revisar y publicar", "Filtros ft00–ft03, área quemada por etapa y promoción de la versión elegida a PRE_PUBLIC."),
     }),
     ("90_nova_campanha", "—", "coordenador", {
-        "pt": ("Nova campanha", "Cria a campanha de uma região nova: regiões, sensores, pastas e filtros. Valida e gera o arquivo."),
-        "en": ("New campaign", "Creates the campaign of a new region: regions, sensors, folders and filters. Validates and writes the file."),
-        "es": ("Nueva campaña", "Crea la campaña de una región nueva: regiones, sensores, carpetas y filtros. Valida y genera el archivo."),
+        "pt": ("Nova campanha", "Cria a campanha de uma região nova: regiões, sensores, mosaicos, pastas e filtros. Valida e gera o arquivo."),
+        "en": ("New campaign", "Creates the campaign of a new region: regions, sensors, mosaics, folders and filters. Validates and writes the file."),
+        "es": ("Nueva campaña", "Crea la campaña de una región nueva: regiones, sensores, mosaicos, carpetas y filtros. Valida y genera el archivo."),
     }),
 )
 

@@ -83,7 +83,7 @@ def intro_cell(name):
     previous, following = library.neighbours(name)
     modules = next(n[1] for n in library.NOTEBOOKS if n[0] == name)
     nav = (f"**Before:** {link(previous)} · **Next:** {link(following)}"
-           if not name.startswith("9") else "**Library:** start again at " + link("00_painel_campanha"))
+           if not name.startswith("9") else "**Library:** then go to " + link("01_preparar"))
     return markdown("intro", f"""# MapBiomas Fire Catalog · {name[:2]} · {title}
 
 {what}
@@ -218,7 +218,12 @@ def library_table():
     return "#### The library\n\n" + "\n".join(rows) + "\n"
 
 
-PANEL = """# What exists for this campaign and which notebook comes next
+PANEL_MD = """## Campaign panel
+
+What already exists for the campaign at each stage (read from GCS and GEE listings, never pixels) and where to continue. Skip the sections whose stage is already done.
+"""
+
+PANEL = """# What exists for this campaign and where to continue
 from M_panel import run_panel
 from fire_catalog.library import colab_url
 panel = run_panel(notebook_url=colab_url)"""
@@ -343,21 +348,20 @@ def heavy(cell_id, text):
 
 
 def step_cells(name):
-    """Cells of each library notebook after cell 0."""
+    """Cells of each library notebook after cell 0 (the campaign panel opens every pipeline notebook)."""
+    panel = [markdown("panel_md", PANEL_MD), code("panel", PANEL)]
     return {
-        "00_painel_campanha": [code("panel", PANEL), markdown("library", library_table()),
-                               markdown("where", GUIDE_WHERE), markdown("good", GUIDE_GOOD)],
-        "01_imagens": [markdown("m1_md", M1_MD), *heavy("m1", M1), markdown("m2_md", M2_MD),
-                       *heavy("m2", M2)],
-        "02_amostras": [markdown("m3_md", M3_MD), code("m3", M3), code("m3_inventory", M3_INVENTORY)],
-        "03_treino": [markdown("m4_md", M4_MD), *heavy("m4", M4)],
-        "04_classificacao": [markdown("m5_md", M5_MD), *heavy("m5", M5)],
-        "05_publicacao": [markdown("m6_md", M6_MD), *heavy("m6", M6)],
-        "06_pos_processamento": [markdown("m7_md", M7_MD), code("m7", M7),
-                                 markdown("gee_md", GEE_MD), code("gee_m7", GEE_M7)],
-        "07_estatisticas_promocao": [markdown("m8_md", M8_MD), code("m8", M8),
-                                     markdown("m9_md", M9_MD), code("m9", M9),
-                                     markdown("gee_md", GEE_MD), code("gee_m8_m9", GEE_M8_M9)],
+        "01_preparar": panel + [markdown("m1_md", M1_MD), *heavy("m1", M1), markdown("m2_md", M2_MD),
+                                *heavy("m2", M2), markdown("m3_md", M3_MD), code("m3", M3),
+                                code("m3_inventory", M3_INVENTORY), markdown("library", library_table()),
+                                markdown("where", GUIDE_WHERE), markdown("good", GUIDE_GOOD)],
+        "02_mapear": panel + [markdown("m4_md", M4_MD), *heavy("m4", M4), markdown("m5_md", M5_MD),
+                              *heavy("m5", M5), markdown("m6_md", M6_MD), *heavy("m6", M6)],
+        "03_revisar_publicar": panel + [markdown("m7_md", M7_MD), code("m7", M7),
+                                        markdown("gee_m7_md", GEE_MD), code("gee_m7", GEE_M7),
+                                        markdown("m8_md", M8_MD), code("m8", M8),
+                                        markdown("m9_md", M9_MD), code("m9", M9),
+                                        markdown("gee_md", GEE_MD), code("gee_m8_m9", GEE_M8_M9)],
         "90_nova_campanha": [markdown("new_md", NEW_CAMPAIGN_MD), code("new", NEW_CAMPAIGN)],
     }[name]
 

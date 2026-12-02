@@ -1,10 +1,5 @@
 notebook,modulos,papel,titulo,colab_url
-00_painel_campanha.ipynb,M0,todos,Painel da campanha,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/00_painel_campanha.ipynb
-01_imagens.ipynb,M1 + M2,operador,Imagens,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_imagens.ipynb
-02_amostras.ipynb,M3,operador,Amostras,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_amostras.ipynb
-03_treino.ipynb,M4,operador,Treino,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_treino.ipynb
-04_classificacao.ipynb,M5,operador,Classificação,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/04_classificacao.ipynb
-05_publicacao.ipynb,M6,operador,Publicação,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/05_publicacao.ipynb
-06_pos_processamento.ipynb,M7,revisor,Pós-processamento,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/06_pos_processamento.ipynb
-07_estatisticas_promocao.ipynb,M8 + M9,revisor,Estatísticas e promoção,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/07_estatisticas_promocao.ipynb
+01_preparar.ipynb,M1 + M2 + M3,operador,Preparar,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/01_preparar.ipynb
+02_mapear.ipynb,M4 + M5 + M6,operador,Mapear,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/02_mapear.ipynb
+03_revisar_publicar.ipynb,M7 + M8 + M9,revisor,Revisar e publicar,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/03_revisar_publicar.ipynb
 90_nova_campanha.ipynb,—,coordenador,Nova campanha,https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/network/catalog/development/version_06/notebooks/90_nova_campanha.ipynb

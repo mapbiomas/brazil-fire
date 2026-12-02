@@ -29,7 +29,7 @@ def test_counts_follow_the_campaign_layout():
     ]
     counts = M_panel.stage_counts(peru, **fake_listing(files, dirs=["m1"]))
     assert counts == {"images": 1, "samples": 1, "models": 1, "tiles": 2, "regional": 0, "filtered": 0}
-    assert M_panel.next_step(counts) == "05_publicacao"
+    assert M_panel.next_step(counts) == "02_mapear" and M_panel.next_stage(counts) == "regional"
 
 
 def test_a_failing_listing_is_unknown_not_zero():
@@ -39,13 +39,13 @@ def test_a_failing_listing_is_unknown_not_zero():
     counts = M_panel.stage_counts(peru, list_files=broken, ls=broken, list_assets=broken)
     assert set(counts.values()) == {None}
     html = M_panel.panel_html(counts, "pt")
-    assert "não consegui ler" in html and "01_imagens" in html
+    assert "não consegui ler" in html and "01_preparar" in html
 
 
 def test_everything_done_points_to_statistics():
     counts = {key: 3 for key, _ in M_panel.STAGES}
     assert M_panel.next_step(counts) is None
-    assert "07_estatisticas_promocao" in M_panel.panel_html(counts, "en")
+    assert "03_revisar_publicar" in M_panel.panel_html(counts, "en")
 
 
 def test_access_note_names_the_group_when_something_fails():

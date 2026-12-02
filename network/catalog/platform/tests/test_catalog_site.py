@@ -15,7 +15,7 @@ def test_page_is_up_to_date():
 def test_page_lists_every_notebook_and_campaign():
     html = (SITE / "app" / "index.html").read_text(encoding="utf-8")
     data = json.loads(html.split("const DATA = ", 1)[1].split(";\n", 1)[0])
-    assert [n["name"] for n in data["notebooks"]][:2] == ["00_painel_campanha", "01_imagens"]
+    assert [n["name"] for n in data["notebooks"]][:2] == ["01_preparar", "02_mapear"]
     assert all(n["colab_url"].startswith("https://colab.research.google.com/github/mapbiomas/brazil-fire/")
                for n in data["notebooks"])
     registry = {p.stem for p in (SITE.parent / "campaigns").glob("*.json") if p.name != "index.json"}

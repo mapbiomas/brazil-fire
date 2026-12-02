@@ -30,7 +30,7 @@ TEXTS = {
     "pt": {
         "connected": "Pronto · {label}",
         "summary": "Sensor {sensor} · {periodicity} · mosaicos {mosaics} · Earth Engine {project} · bucket {bucket}",
-        "next": "Agora rode as células abaixo, de cima para baixo. O 00_painel_campanha mostra o que já existe e qual notebook vem depois.",
+        "next": "Agora rode as células abaixo, de cima para baixo. O painel logo abaixo mostra o que já existe e onde continuar.",
         "gee_failed": "Não foi possível conectar ao Earth Engine",
         "gee_hint": "Confira se a sua conta tem acesso ao projeto “{project}” ou escreva outro em GEE_PROJECT e rode a célula 0 de novo.",
         "gcs_warn": "O Earth Engine conectou, mas o bucket gs://{bucket} não respondeu com a conta de serviço.",
@@ -42,7 +42,7 @@ TEXTS = {
     "en": {
         "connected": "Ready · {label}",
         "summary": "Sensor {sensor} · {periodicity} · mosaics {mosaics} · Earth Engine {project} · bucket {bucket}",
-        "next": "Now run the cells below, from top to bottom. 00_painel_campanha shows what already exists and which notebook comes next.",
+        "next": "Now run the cells below, from top to bottom. The panel just below shows what already exists and where to continue.",
         "gee_failed": "Could not connect to Earth Engine",
         "gee_hint": "Check that your account can use the project “{project}”, or type another one in GEE_PROJECT and run cell 0 again.",
         "gcs_warn": "Earth Engine is connected, but gs://{bucket} did not answer with the service account.",
@@ -54,7 +54,7 @@ TEXTS = {
     "es": {
         "connected": "Listo · {label}",
         "summary": "Sensor {sensor} · {periodicity} · mosaicos {mosaics} · Earth Engine {project} · bucket {bucket}",
-        "next": "Ahora ejecute las celdas de abajo, de arriba hacia abajo. 00_painel_campanha muestra lo que ya existe y qué notebook sigue.",
+        "next": "Ahora ejecute las celdas de abajo, de arriba hacia abajo. El panel justo abajo muestra lo que ya existe y dónde continuar.",
         "gee_failed": "No fue posible conectar con Earth Engine",
         "gee_hint": "Verifique que su cuenta tenga acceso al proyecto “{project}” o escriba otro en GEE_PROJECT y ejecute la celda 0 de nuevo.",
         "gcs_warn": "Earth Engine conectó, pero gs://{bucket} no respondió con la cuenta de servicio.",
