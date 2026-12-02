@@ -149,8 +149,8 @@
   #flowSvg .el:focus-visible rect.box { stroke: var(--ink); stroke-width: 2.5; }
   #flowSvg .bnm { cursor: pointer; }
   .fo-box { font-family: var(--f-sans); height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 6px 10px; line-height: 1.25; }
-  .fo-box b { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-  .fo-box span { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .fo-box b { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+  .fo-box span { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
   .switch { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; background: var(--sunk); padding: 6px 12px; border-radius: 99px; }
   .switch input { accent-color: var(--accent); width: 16px; height: 16px; }
   .detail .path { font-family: var(--f-mono); font-size: 12px; word-break: break-all; }
@@ -361,6 +361,12 @@
           <label class="switch"><input type="checkbox" id="techChk"><span data-i18n="techToggle"></span></label>
         </div>
         <div class="flowwrap"><svg id="flowSvg" viewBox="0 0 1300 470" role="img" data-i18n-aria="flowAria"></svg></div>
+        <div class="legend">
+          <span><i style="background:var(--muted);height:3px;width:20px;border-radius:2px;vertical-align:3px"></i><span data-i18n="lgData"></span></span>
+          <span><i style="background:var(--accent);height:3px;width:20px;border-radius:2px;vertical-align:3px"></i><span data-i18n="lgTask"></span></span>
+          <span><i style="background:transparent;border:2px dashed var(--muted)"></i><span data-i18n="lgOpt"></span></span>
+          <span><i style="background:var(--bad);border-radius:50%"></i><span data-i18n="lgBn"></span></span>
+        </div>
         <div class="detail" id="flowDetail"></div>
       </div>
     </section>
@@ -412,7 +418,8 @@
    ===================================================================== */
 const I18N = {
 pt: {
-  t7f: "Fluxo detalhado", s1h: "Como funciona, em 4 passos", s1p: "Todo mês chegam os focos de calor detectados por satélite. Este produto transforma esses pontos soltos em uma história: quais focos fazem parte do mesmo fogo, em que ordem o fogo avançou e onde ele provavelmente começou.", f1t: "Focos de calor", f1d: "Satélites detectam pontos de fogo ativo, cada um com data, hora e posição.", f2t: "Eventos de fogo", f2d: "Focos próximos no espaço e no tempo são agrupados: cada grupo é um evento de fogo.", f3t: "Ordem de propagação", f3d: "Dentro de cada evento, o horário de cada foco vira um valor de 0 (início) a 1 (fim).", f4t: "Mapa do mês", f4d: "A trajetória entra na cicatriz de área queimada, a 30 m, com a zona e o ponto de origem.", more: "Saiba mais →", inT: "Entra:", inD: "focos de calor do mês e cicatriz de área queimada do Monitor do Fogo.", outT: "Sai:", outD: "um mapa mensal de 30 m com 5 bandas (trajetória, evento, hora, zona e ponto de origem).", goDetail: "Quer ver cada etapa do notebook, onde ficam os arquivos e qual conta usar? Existe um fluxo detalhado, feito para quem desenvolve o produto.", goDetailLink: "Ir para o fluxo detalhado →",
+  cap1: "exporta os focos", cap2_1: "ingere a tabela", cap3_1: "ingere o raster", cap4: "exporta o produto", lgData: "dados passam por aqui", lgTask: "tarefa no GEE", lgOpt: "etapa opcional (ninguém usa depois)", lgBn: "gargalo (visão técnica)",
+  t7f: "Fluxo detalhado", s1h: "Como funciona, em 4 passos", s1p: "Todo mês chegam os focos de calor detectados por satélite. Este produto transforma esses pontos soltos em uma história: quais focos fazem parte do mesmo fogo, em que ordem o fogo avançou e onde ele provavelmente começou.", f1t: "Focos de calor", f1d: "Satélites detectam pontos de fogo ativo, cada um com data, hora e posição.", f2t: "Eventos de fogo", f2d: "Focos próximos no espaço e no tempo são agrupados: cada grupo é um evento de fogo.", f3t: "Trajetória de propagação", f3d: "Dentro de cada evento, o horário de cada foco vira um valor de 0 (início) a 1 (fim): é a trajetória do fogo.", f4t: "Área queimada do mês", f4d: "Cada pixel da área queimada recebe a trajetória de propagação do evento de fogo e a delimitação da zona e do ponto de origem, a 30 m.", more: "Saiba mais →", inT: "Entra:", inD: "focos de calor do mês e cicatriz de área queimada do Monitor do Fogo.", outT: "Sai:", outD: "um mapa mensal de 30 m com 5 bandas: trajetória de propagação, evento, hora, zona e ponto de origem.", goDetail: "Quer ver cada etapa do notebook, onde ficam os arquivos e qual conta usar? Existe um fluxo detalhado, feito para quem desenvolve o produto.", goDetailLink: "Ir para o fluxo detalhado →",
   c8acH: "Qual conta usar em cada etapa",
   acctH: "Qual conta usar em cada etapa", acctNote: "Só uma sugestão: a conta normal basta para o que é leve; a de serviços (Colab Pro) tem mais memória, mas aceita só 1 tarefa por vez no GEE; a super conta (Colab gratuito) aceita até 40 tarefas no GEE.", acth1: "Etapa", acth2: "Conta sugerida", acth3: "Por quê", acN: "conta normal", acS: "conta de serviços", acU: "super conta", wSuper: "envia uma tarefa por mês ao GEE", wServ: "muita memória e processamento no Colab; sem tarefas no GEE", wNorm: "só leitura e conferência",
   c6back: "Os meses anteriores vêm primeiro", c6fwd: "Os seguintes só completam o que falta",
@@ -588,7 +595,8 @@ pt: {
   themeD: "Tema escuro", themeL: "Tema claro"
 },
 en: {
-  t7f: "Detailed workflow", s1h: "How it works, in 4 steps", s1p: "Every month the hotspots detected by satellites arrive. This product turns those loose points into a story: which hotspots belong to the same fire, in what order the fire advanced and where it probably started.", f1t: "Hotspots", f1d: "Satellites detect active-fire points, each with a date, a time and a position.", f2t: "Fire events", f2d: "Hotspots that are close in space and time are grouped: each group is a fire event.", f3t: "Order of spread", f3d: "Inside each event, the time of each hotspot becomes a value from 0 (start) to 1 (end).", f4t: "Map of the month", f4d: "The trajectory is placed inside the burned-area scar, at 30 m, with the origin zone and point.", more: "Learn more →", inT: "In:", inD: "the month's hotspots and the Fire Monitor burned-area scar.", outT: "Out:", outD: "a 30 m monthly map with 5 bands (trajectory, event, time, origin zone and point).", goDetail: "Want to see each notebook step, where the files are kept and which account to use? There is a detailed workflow, made for the people who develop the product.", goDetailLink: "Go to the detailed workflow →",
+  cap1: "exports the hotspots", cap2_1: "ingests the table", cap3_1: "ingests the raster", cap4: "exports the product", lgData: "data flows here", lgTask: "GEE task", lgOpt: "optional step (nothing uses it later)", lgBn: "bottleneck (technical view)",
+  t7f: "Detailed workflow", s1h: "How it works, in 4 steps", s1p: "Every month the hotspots detected by satellites arrive. This product turns those loose points into a story: which hotspots belong to the same fire, in what order the fire advanced and where it probably started.", f1t: "Hotspots", f1d: "Satellites detect active-fire points, each with a date, a time and a position.", f2t: "Fire events", f2d: "Hotspots that are close in space and time are grouped: each group is a fire event.", f3t: "Spread trajectory", f3d: "Inside each event, the time of each hotspot becomes a value from 0 (start) to 1 (end): the trajectory of the fire.", f4t: "Burned area of the month", f4d: "Each burned-area pixel receives the spread trajectory of the fire event and the delimitation of the origin zone and point, at 30 m.", more: "Learn more →", inT: "In:", inD: "the month's hotspots and the Fire Monitor burned-area scar.", outT: "Out:", outD: "a 30 m monthly map with 5 bands: spread trajectory, event, time, origin zone and point.", goDetail: "Want to see each notebook step, where the files are kept and which account to use? There is a detailed workflow, made for the people who develop the product.", goDetailLink: "Go to the detailed workflow →",
   c8acH: "Which account to use in each step",
   acctH: "Which account to use in each step", acctNote: "Just a suggestion: the normal account is enough for light work; the service account (Colab Pro) has more memory but accepts only 1 GEE task at a time; the super account (free Colab) accepts up to 40 GEE tasks.", acth1: "Step", acth2: "Suggested account", acth3: "Why", acN: "normal account", acS: "service account", acU: "super account", wSuper: "sends one task per month to GEE", wServ: "lots of memory and processing in Colab; no GEE tasks", wNorm: "read-only and checks",
   c6back: "Earlier months come first", c6fwd: "Later months only fill what is missing",
@@ -764,7 +772,8 @@ en: {
   themeD: "Dark theme", themeL: "Light theme"
 },
 es: {
-  t7f: "Flujo detallado", s1h: "Cómo funciona, en 4 pasos", s1p: "Cada mes llegan los focos de calor detectados por satélite. Este producto convierte esos puntos sueltos en una historia: qué focos forman parte del mismo fuego, en qué orden avanzó el fuego y dónde probablemente empezó.", f1t: "Focos de calor", f1d: "Los satélites detectan puntos de fuego activo, cada uno con fecha, hora y posición.", f2t: "Eventos de fuego", f2d: "Los focos cercanos en el espacio y en el tiempo se agrupan: cada grupo es un evento de fuego.", f3t: "Orden de propagación", f3d: "Dentro de cada evento, la hora de cada foco pasa a ser un valor de 0 (inicio) a 1 (fin).", f4t: "Mapa del mes", f4d: "La trayectoria entra en la cicatriz de área quemada, a 30 m, con la zona y el punto de origen.", more: "Saber más →", inT: "Entra:", inD: "los focos de calor del mes y la cicatriz de área quemada del Monitor del Fuego.", outT: "Sale:", outD: "un mapa mensual de 30 m con 5 bandas (trayectoria, evento, hora, zona y punto de origen).", goDetail: "¿Quieres ver cada etapa del notebook, dónde quedan los archivos y qué cuenta usar? Hay un flujo detallado, hecho para quienes desarrollan el producto.", goDetailLink: "Ir al flujo detallado →",
+  cap1: "exporta los focos", cap2_1: "ingiere la tabla", cap3_1: "ingiere el ráster", cap4: "exporta el producto", lgData: "los datos pasan por aquí", lgTask: "tarea en GEE", lgOpt: "etapa opcional (nadie la usa después)", lgBn: "cuello de botella (vista técnica)",
+  t7f: "Flujo detallado", s1h: "Cómo funciona, en 4 pasos", s1p: "Cada mes llegan los focos de calor detectados por satélite. Este producto convierte esos puntos sueltos en una historia: qué focos forman parte del mismo fuego, en qué orden avanzó el fuego y dónde probablemente empezó.", f1t: "Focos de calor", f1d: "Los satélites detectan puntos de fuego activo, cada uno con fecha, hora y posición.", f2t: "Eventos de fuego", f2d: "Los focos cercanos en el espacio y en el tiempo se agrupan: cada grupo es un evento de fuego.", f3t: "Trayectoria de propagación", f3d: "Dentro de cada evento, la hora de cada foco pasa a ser un valor de 0 (inicio) a 1 (fin): es la trayectoria del fuego.", f4t: "Área quemada del mes", f4d: "Cada píxel del área quemada recibe la trayectoria de propagación del evento de fuego y la delimitación de la zona y del punto de origen, a 30 m.", more: "Saber más →", inT: "Entra:", inD: "los focos de calor del mes y la cicatriz de área quemada del Monitor del Fuego.", outT: "Sale:", outD: "un mapa mensual de 30 m con 5 bandas: trayectoria de propagación, evento, hora, zona y punto de origen.", goDetail: "¿Quieres ver cada etapa del notebook, dónde quedan los archivos y qué cuenta usar? Hay un flujo detallado, hecho para quienes desarrollan el producto.", goDetailLink: "Ir al flujo detallado →",
   c8acH: "Qué cuenta usar en cada etapa",
   acctH: "Qué cuenta usar en cada etapa", acctNote: "Solo una sugerencia: la cuenta normal basta para lo liviano; la de servicios (Colab Pro) tiene más memoria pero acepta solo 1 tarea a la vez en GEE; la súper cuenta (Colab gratuito) acepta hasta 40 tareas en GEE.", acth1: "Etapa", acth2: "Cuenta sugerida", acth3: "Por qué", acN: "cuenta normal", acS: "cuenta de servicios", acU: "súper cuenta", wSuper: "envía una tarea por mes a GEE", wServ: "mucha memoria y procesamiento en Colab; sin tareas en GEE", wNorm: "solo lectura y verificación",
   c6back: "Los meses anteriores van primero", c6fwd: "Los siguientes solo completan lo que falta",
@@ -1358,11 +1367,11 @@ $("strip").addEventListener("click", e => { const b = e.target.closest("button")
    ===================================================================== */
 const LANES = { gee: [0, 180, "lane-gee", "lnGEE"], gcs: [190, 320, "lane-gcs", "lnGCS"], colab: [330, 460, "lane-colab", "lnColab"] };
 const EL = {
-  d0: { lane: "gee", x: 115, y: 92 }, d1: { lane: "gcs", x: 290, y: 255 }, p2: { lane: "colab", x: 470, y: 395, proc: 1 },
-  d2: { lane: "gcs", x: 650, y: 255 }, d3: { lane: "gee", x: 650, y: 92, opt: 1 }, p3: { lane: "colab", x: 830, y: 395, proc: 1 },
-  d4: { lane: "gcs", x: 1010, y: 255 }, d5: { lane: "gee", x: 1010, y: 92 }, d6: { lane: "gee", x: 1200, y: 46, h: 64 }, d7: { lane: "gee", x: 1200, y: 132, h: 64 }
+  d0: { lane: "gee", x: 110, y: 92 }, d1: { lane: "gcs", x: 280, y: 255 }, p2: { lane: "colab", x: 460, y: 395, proc: 1 },
+  d2: { lane: "gcs", x: 640, y: 255 }, d3: { lane: "gee", x: 640, y: 92, opt: 1 }, p3: { lane: "colab", x: 820, y: 395, proc: 1 },
+  d4: { lane: "gcs", x: 990, y: 255 }, d5: { lane: "gee", x: 990, y: 92 }, d6: { lane: "gee", x: 1200, y: 46, h: 64 }, d7: { lane: "gee", x: 1200, y: 132, h: 64 }
 };
-const BW = 160, BH = 76;
+const BW = 176, BH = 84;
 const box = id => { const e = EL[id], h = e.h || BH; return { x: e.x - BW / 2, y: e.y - h / 2, w: BW, h, cx: e.x, cy: e.y }; };
 // setas: [de, para, rotulo, tracejada]
 const ARROWS = [
@@ -1475,8 +1484,12 @@ function drawFlow() {
   const markers = {};
   ARROWS.forEach(([a, b, lab, dash]) => {
     const [d, lx, ly] = arrowPath(a, b);
-    h += `<path d="${d}" fill="none" stroke="${mut}" stroke-width="2" ${dash ? 'stroke-dasharray="6 5"' : ""} marker-end="url(#ah)"/>`;
-    if (lab) h += `<g><circle cx="${lx}" cy="${ly}" r="15" fill="${acc}"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="font-family:var(--f-sans)">${lab}</text></g>`;
+    h += `<path d="${d}" fill="none" stroke="${lab ? acc : mut}" stroke-width="${lab ? 2.4 : 2}" ${dash ? 'stroke-dasharray="6 5"' : ""} marker-end="url(#ah)"/>`;
+    if (lab) {
+      h += `<g><circle cx="${lx}" cy="${ly}" r="15" fill="${acc}"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="font-family:var(--f-sans)">${lab}</text></g>`;
+      const cp = { "1": [lx + 24, ly + 4, "start"], "2.1": [lx + 24, ly + 4, "start"], "3.1": [lx + 24, ly + 4, "start"], "4": [1290, 176, "end"] }[lab], ctext = L["cap" + lab.replace(".", "_")];
+      if (cp && ctext) h += `<text x="${cp[0]}" y="${cp[1]}" text-anchor="${cp[2]}" font-size="12.5" font-weight="600" fill="${acc}" style="font-family:var(--f-sans)">${ctext}</text>`;
+    }
     markers["a:" + a + ">" + b] = [lx - 28, ly];
   });
   // laço mês anterior / retroativa entre o CSV agrupado e o ST-DBSCAN
