@@ -60,6 +60,7 @@ To save changes made in Colab back to this repository: **File → Save a copy in
 - **v1.0.0 (2026-11-06)** – notebook added as used to produce the `_v1` assets.
 - **v1.0.1 (2026-11-06)** – rewritten overview; parameters grouped (period first) with comments explaining the ST-DBSCAN limits and what counts as a fire event; unused imports removed and `rasterio` installed. No parameter values changed.
 - **v1.0.2 (2026-11-06)** – processing window set to 2026-10 (test base). Step 1: skips months whose hotspot asset does not exist, optional `SOBRESCREVER_ETAPA1` to skip existing CSVs, waits for the export tasks to finish, and adds a unique `foco_id` (`YYYY_MM_<GEE id>`) column. Still South America and all satellites.
+- **v1.0.3 (2026-12-01)** – Step 2.1 reads the clustered CSVs from `gcs_base_path` (`02_st-dbscan-output_v1`) instead of the old `02_st-dbscan-output` folder, which made it report "CSV não encontrado".
 
 ## 📚 Data sources
 
