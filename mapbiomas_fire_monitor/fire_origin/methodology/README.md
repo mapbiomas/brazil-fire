@@ -20,5 +20,5 @@ Open `index.html` in a browser. Add `?lang=pt`, `?lang=en` or `?lang=es` to choo
 ## Notes
 
 - Published by `.github/workflows/pages.yml` (copied to `_site/fire_origin/`) and listed on the root page (`utils/fire_showcase`).
-- All figures use simulated hotspots; the method parameters (2.2 km, 48 h, 2 hotspots, 0.001° raster, 15-pixel fill, ±3 months) come from the notebooks in `../version_01` (and the earlier `../prototype`).
+- All figures use simulated hotspots; the method parameters (2.2 km, 48 h, 2 hotspots, 0.001° raster, 15-pixel fill, ±3 months) come from the notebook and package in `../version_01`.
 - Text in the three languages lives in the `I18N` object at the top of the script; Spanish and English texts should be reviewed by native speakers.

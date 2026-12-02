@@ -9,7 +9,7 @@
 
 📖 Methodology, explained interactively: [mapbiomas.github.io/brazil-fire/fire_origin/](https://mapbiomas.github.io/brazil-fire/fire_origin/)
 
-First definitive version of the fire trajectory and origin product. It starts from the [prototype](../prototype/) (a single notebook) and brings the improvements of the plan below. Everything it writes goes to `fire_origin/v1` in the bucket and `fire_origin_v1` in GEE; the prototype's data (`..._v1` names) is never changed.
+First definitive version of the fire trajectory and origin product. It started from a first single-notebook prototype (removed from the repository after this version was validated; it stays in the Git history) and brings the improvements of the plan below. Everything it writes goes to `fire_origin/v1` in the bucket and `fire_origin_v1` in GEE; the prototype's data (`..._v1` names) is never changed.
 
 ## 🗂️ Folder structure
 
@@ -87,8 +87,11 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 
 - **2026-12-01** – version created from the prototype (v1.0.2) with P1–P8 (single notebook, then called version_02).
 - **2026-12-02** – P9–P11: English names, step 2.1 rebuilds changed months, backward-first search.
-- **2026-12-02** – This version became the first definitive one (`version_01`); the single notebook moved to `prototype/`. P12: package `fire_origin` (`src/`), interface notebook `notebooks/fire_origin.ipynb` and offline tests. The package's step 4 builds exactly the same GEE operations as the single notebook (checked symbolically).
+- **2026-12-02** – This version became the first definitive one (`version_01`); the single notebook was kept as `prototype/` until this version was validated, then removed (Git history). P12: package `fire_origin` (`src/`), interface notebook `notebooks/fire_origin.ipynb` and offline tests. The package's step 4 builds exactly the same GEE operations as the single notebook (checked symbolically).
 
 ## 📚 Data sources
 
-Same as the [prototype](../prototype/README.md#-data-sources).
+- Monthly hotspots (South America): `projects/mapbiomas-fire-485203/assets/DATABASE/monthly-focus-sul-america`
+- Monthly burned area (MapBiomas Fire Monitor): `projects/mapbiomas-public/assets/brazil/fire/monitor/mapbiomas_fire_monthly_burned_v1`
+- Biomes: IBGE (`projects/ee-ipam/assets/IBGE/IBGE_Biomas`)
+- Access to the private assets and to the bucket requires MapBiomas Fire credentials.

@@ -12,14 +12,12 @@ Monthly product that groups the hotspots detected by satellites into fire events
 mapbiomas_fire_monitor/fire_origin/
 ├── README.md
 ├── version_01/     # first definitive version: package (src/), interface notebook, tests
-├── prototype/      # the single notebook that produced the first assets, kept for reference
 └── methodology/    # the interactive methodology page (GitHub Pages)
 ```
 
 | Folder | What it is | Open |
 |---|---|---|
 | [`version_01`](./version_01/) | Package `fire_origin` (one module per step), a Colab interface (pick the year, run each step with a button, see the status of every month) and offline tests. Writes to `gs://mapbiomas-fire/monitor/fire_origin/v1/` and `fire_origin_v1` in GEE | [Interface notebook](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/notebooks/fire_origin.ipynb) · [single notebook](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/mapbiomas_fire_origin.ipynb) |
-| [`prototype`](./prototype/) | The first version, a single notebook (assets named `..._v1`). Not developed further | [Notebook](https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/prototype/mapbiomas_fire_origin.ipynb) |
 | [`methodology`](./methodology/) | Static page in Portuguese, English and Spanish: overview in 4 steps, how events, trajectory and the final product are built, detailed workflow and technical guide | [Page](https://mapbiomas.github.io/brazil-fire/fire_origin/) |
 
 ## ▶️ How to run

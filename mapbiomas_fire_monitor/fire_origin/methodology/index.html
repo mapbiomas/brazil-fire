@@ -381,7 +381,6 @@
       </table></div>
       <div class="links">
         <a id="lkV1" target="_blank" rel="noopener" href="https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/notebooks/fire_origin.ipynb"></a>
-        <a id="lkV2" target="_blank" rel="noopener" href="https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/prototype/mapbiomas_fire_origin.ipynb"></a>
         <a id="lkGh" target="_blank" rel="noopener" href="https://github.com/mapbiomas/brazil-fire/tree/main/mapbiomas_fire_monitor/fire_origin"></a>
       </div>
     </section>
@@ -577,7 +576,7 @@ pt: {
   b5: "Ponto de origem", b5v: "1 ou 0.",
   c6note: "No protótipo as cinco bandas são gravadas em Float64. Na v1 cada banda usa o tipo mínimo necessário; o tempo continua em milissegundos.",
   c7h: "Do protótipo para a v1",
-  c7p: "O protótipo foi o primeiro notebook, usado para gerar os primeiros produtos. A v1 é a primeira versão definitiva: parte do protótipo, recebeu as melhorias abaixo, passo a passo, e grava tudo em pastas e coleções novas (fire_origin/v1 no bucket e fire_origin_v1 no GEE), sem alterar o que o protótipo gerou.",
+  c7p: "O protótipo foi o primeiro notebook, usado para gerar os primeiros produtos. A v1 é a primeira versão definitiva: parte do protótipo, recebeu as melhorias abaixo, passo a passo, e grava tudo em pastas e coleções novas (fire_origin/v1 no bucket e fire_origin_v1 no GEE), sem alterar o que o protótipo gerou. O notebook do protótipo foi retirado do repositório depois que a v1 foi validada; ele continua no histórico do Git.",
   pth1: "Passo", pth2: "O que muda", pth3: "Muda o resultado?", pth4: "Situação",
   done: "feito", pending: "pendente",
   r_no: "não", r_same: "não (idêntico)", r_fix: "sim (corrige)", r_upd: "sim (atualiza)", r_fmt: "pouco (formato)", r_method: "sim (método)",
@@ -589,7 +588,7 @@ pt: {
   p6: "Em cada pixel fica o foco de menor R: o ponto de origem não é apagado",
   p7: "Rasterização só onde há focos; leitura do CSV em pedaços maiores",
   p8: "Tipos menores por banda (tempo em ms); pirâmide da trajetória pelo mínimo",
-  lkV1: "Notebook v1 (interface) ↗", lkV2: "Notebook do protótipo ↗", lkGh: "Código e documentação no GitHub ↗",
+  lkV1: "Notebook v1 (interface) ↗", lkGh: "Código e documentação no GitHub ↗",
   foot1: "Dados de entrada: focos de calor mensais da América do Sul (todos os satélites) e área queimada mensal do Monitor do Fogo, MapBiomas. Os focos das figuras são simulados, só para ilustrar o método.",
   foot2: "Página gerada a partir de mapbiomas_fire_monitor/fire_origin/methodology no repositório mapbiomas/brazil-fire.",
   themeD: "Tema escuro", themeL: "Tema claro"
@@ -754,7 +753,7 @@ en: {
   b5: "Origin point", b5v: "1 or 0.",
   c6note: "In the prototype all five bands are stored as Float64. In v1 each band uses the smallest type it needs; time stays in milliseconds.",
   c7h: "From the prototype to v1",
-  c7p: "The prototype was the first notebook, used to generate the first products. v1 is the first definitive version: it starts from the prototype, received the improvements below step by step, and writes everything to new folders and collections (fire_origin/v1 in the bucket and fire_origin_v1 in GEE), without changing what the prototype generated.",
+  c7p: "The prototype was the first notebook, used to generate the first products. v1 is the first definitive version: it starts from the prototype, received the improvements below step by step, and writes everything to new folders and collections (fire_origin/v1 in the bucket and fire_origin_v1 in GEE), without changing what the prototype generated. The prototype notebook was removed from the repository once v1 was validated; it stays in the Git history.",
   pth1: "Step", pth2: "What changes", pth3: "Changes the result?", pth4: "Status",
   done: "done", pending: "pending",
   r_no: "no", r_same: "no (identical)", r_fix: "yes (fix)", r_upd: "yes (update)", r_fmt: "slightly (format)", r_method: "yes (method)",
@@ -766,7 +765,7 @@ en: {
   p6: "Each pixel keeps the hotspot with the lowest R: the origin point is not overwritten",
   p7: "Rasterize only where there are hotspots; read the CSV in larger chunks",
   p8: "Smaller band types (time in ms); trajectory pyramid by minimum",
-  lkV1: "v1 notebook (interface) ↗", lkV2: "Prototype notebook ↗", lkGh: "Code and documentation on GitHub ↗",
+  lkV1: "v1 notebook (interface) ↗", lkGh: "Code and documentation on GitHub ↗",
   foot1: "Input data: monthly hotspots for South America (all satellites) and monthly burned area from the MapBiomas Fire Monitor. The hotspots in the figures are simulated, only to illustrate the method.",
   foot2: "Page built from mapbiomas_fire_monitor/fire_origin/methodology in the mapbiomas/brazil-fire repository.",
   themeD: "Dark theme", themeL: "Light theme"
@@ -931,7 +930,7 @@ es: {
   b5: "Punto de origen", b5v: "1 o 0.",
   c6note: "En el prototipo las cinco bandas se guardan en Float64. En la v1 cada banda usa el tipo mínimo necesario; el tiempo sigue en milisegundos.",
   c7h: "Del prototipo a la v1",
-  c7p: "El prototipo fue el primer notebook, usado para generar los primeros productos. La v1 es la primera versión definitiva: parte del prototipo, recibió las mejoras de abajo paso a paso y guarda todo en carpetas y colecciones nuevas (fire_origin/v1 en el bucket y fire_origin_v1 en GEE), sin cambiar lo que generó el prototipo.",
+  c7p: "El prototipo fue el primer notebook, usado para generar los primeros productos. La v1 es la primera versión definitiva: parte del prototipo, recibió las mejoras de abajo paso a paso y guarda todo en carpetas y colecciones nuevas (fire_origin/v1 en el bucket y fire_origin_v1 en GEE), sin cambiar lo que generó el prototipo. El notebook del prototipo se retiró del repositorio una vez validada la v1; sigue en el historial de Git.",
   pth1: "Paso", pth2: "Qué cambia", pth3: "¿Cambia el resultado?", pth4: "Estado",
   done: "hecho", pending: "pendiente",
   r_no: "no", r_same: "no (idéntico)", r_fix: "sí (corrige)", r_upd: "sí (actualiza)", r_fmt: "poco (formato)", r_method: "sí (método)",
@@ -943,7 +942,7 @@ es: {
   p6: "En cada píxel queda el foco de menor R: el punto de origen no se borra",
   p7: "Rasterización solo donde hay focos; lectura del CSV en bloques mayores",
   p8: "Tipos menores por banda (tiempo en ms); pirámide de la trayectoria por el mínimo",
-  lkV1: "Notebook v1 (interfaz) ↗", lkV2: "Notebook del prototipo ↗", lkGh: "Código y documentación en GitHub ↗",
+  lkV1: "Notebook v1 (interfaz) ↗", lkGh: "Código y documentación en GitHub ↗",
   foot1: "Datos de entrada: focos de calor mensuales de América del Sur (todos los satélites) y área quemada mensual del Monitor del Fuego, MapBiomas. Los focos de las figuras son simulados, solo para ilustrar el método.",
   foot2: "Página generada a partir de mapbiomas_fire_monitor/fire_origin/methodology en el repositorio mapbiomas/brazil-fire.",
   themeD: "Tema oscuro", themeL: "Tema claro"
@@ -1584,7 +1583,7 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nAria]));
   document.querySelectorAll(".pill button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("logo").src = "logos/" + LOGOS[lang]; $("logo").alt = { pt: "Monitor do Fogo", en: "Fire Monitor", es: "Monitor del Fuego" }[lang];
-  $("lkV1").textContent = L.lkV1; $("lkV2").textContent = L.lkV2; $("lkGh").textContent = L.lkGh;
+  $("lkV1").textContent = L.lkV1; $("lkGh").textContent = L.lkGh;
   $("rampBar").style.background = rampCss; $("rampBar2").style.background = rampCss;
   const sw = { b1: rampCss, b2: `linear-gradient(90deg,${CAT.slice(0, 5).join(",")})`, b3: `linear-gradient(90deg,${css("--sunk")},${css("--muted")})`, b4: `linear-gradient(90deg,${rColor(0)},${rColor(.1)})`, b5: rColor(0) };
   $("bands").innerHTML = BANDS.map(([n, d, v, t, k]) => `<div class="band"><span class="nm">${n}</span><span class="tt"><span class="sw" style="background:${sw[d]}"></span>${L[d]}</span>
