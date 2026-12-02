@@ -35,7 +35,7 @@ def run(cfg, wait=True):
                 ee.data.deleteAsset(asset)
                 print(f"♻️ {asset_name}: old image deleted (month changed by step 2)")
             manifest = {
-                "name": asset,
+                "name": gee.full_asset_name(asset),
                 "tilesets": [{"id": "tileset_1", "sources": [{"uris": [tif]}]}],
                 "bands": [{"id": b, "tileset_id": "tileset_1", "tileset_band_index": i} for i, b in enumerate(GEE_BANDS)],
                 "start_time": datetime(y, m, 1, tzinfo=timezone.utc).isoformat().replace("+00:00", "Z"),

@@ -24,7 +24,7 @@ def run(cfg, wait=True):
                 continue
             ee.data.deleteAsset(asset)
             print(f"♻️ {name}: old table deleted (month changed by step 2)")
-        manifest = {"name": asset, "sources": [{"uris": [csv], "crs": "EPSG:4326"}]}
+        manifest = {"name": gee.full_asset_name(asset), "sources": [{"uris": [csv], "crs": "EPSG:4326"}]}
         tasks[name] = ee.data.startTableIngestion(None, manifest)["id"]
         print(f"🚀 {name} | task {tasks[name]}")
         time.sleep(0.5)

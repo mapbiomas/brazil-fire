@@ -27,6 +27,15 @@ def gcs():
     return gcsfs.GCSFileSystem(token="google_default")
 
 
+def full_asset_name(path):
+    """Full name required by ingestion manifests: legacy paths such as 'projects/mapbiomas-workspace/...' need the
+    'projects/earthengine-legacy/assets/' prefix; names of cloud projects ('projects/<id>/assets/...') are kept."""
+    parts = path.split("/")
+    if len(parts) > 3 and parts[0] == "projects" and parts[2] == "assets":
+        return path
+    return f"projects/earthengine-legacy/assets/{path}"
+
+
 def asset_exists(path):
     try:
         ee.data.getAsset(path)
