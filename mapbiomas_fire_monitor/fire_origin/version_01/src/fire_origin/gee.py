@@ -26,6 +26,19 @@ def list_children(parent):
     return {a["name"].split("/")[-1] for a in ee.data.listAssets({"parent": parent}).get("assets", [])}
 
 
+def latest_hotspot_month(cfg):
+    """Last month that has a hotspot asset in GEE (names like focus_2026-11); falls back to cfg.last_month."""
+    months = []
+    for name in list_children(cfg.gee_hotspots_asset):
+        if name.startswith("focus_"):
+            try:
+                y, m = name[len("focus_"):].split("-")
+                months.append((int(y), int(m)))
+            except ValueError:
+                pass
+    return max(months) if months else tuple(cfg.last_month)
+
+
 def wait_tasks(tasks, poll_seconds=120):
     """Wait for GEE tasks ({name: task id}); returns the names that failed."""
     pending, failed = dict(tasks), []

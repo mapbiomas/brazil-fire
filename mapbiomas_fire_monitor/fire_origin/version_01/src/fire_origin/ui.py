@@ -15,26 +15,37 @@ STEPS = [  # (button, description, suggested account, why, function)
 ]
 
 
+MONTH_NAMES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
 def run_ui(cfg):
-    """Show the interface. `cfg` is a fire_origin.Config; the year selector changes its window."""
+    """Show the interface. Pick the first and the last month (any period, e.g. 2019-01 to 2019-12) and run each step."""
     import ipywidgets as w
     from IPython.display import clear_output, display
 
+    try:
+        cfg.last_month = gee.latest_hotspot_month(cfg)
+    except Exception:
+        pass  # keep the configured last month
     years = list(range(2019, cfg.last_month[0] + 1))
-    year = w.Dropdown(options=years, value=cfg.start_year if cfg.start_year in years else years[-1], description="Ano", layout=w.Layout(width="160px"))
-    custom = w.Checkbox(value=False, description="Usar a janela de meses da configuração", indent=False)
+    months = [(f"{n} ({i + 1:02d})", i + 1) for i, n in enumerate(MONTH_NAMES)]
+    narrow = w.Layout(width="130px")
+    y0 = w.Dropdown(options=years, value=2019, description="De", layout=narrow)
+    m0 = w.Dropdown(options=months, value=1, layout=narrow)
+    y1 = w.Dropdown(options=years, value=2019, description="até", layout=narrow)
+    m1 = w.Dropdown(options=months, value=12, layout=narrow)
     out = w.Output()
     status_out = w.Output()
-    state = {"cfg": cfg}
 
     def current():
-        return state["cfg"] if custom.value else cfg.for_year(year.value)
+        return cfg.with_window(y0.value, m0.value, y1.value, m1.value)
 
     def show_status(_=None, detailed=False):
         with status_out:
             clear_output(wait=True)
             c = current()
-            print(f"Janela: {c.start_year}-{c.start_month:02d} a {c.end_year}-{c.end_month:02d}  ·  status: conta normal")
+            n = len(c.months())
+            print(f"Período: {c.start_year}-{c.start_month:02d} a {c.end_year}-{c.end_month:02d} ({n} meses) · último mês com focos: {cfg.last_month[0]}-{cfg.last_month[1]:02d}")
             try:
                 display(checks.status(c, detailed=detailed))
             except Exception as e:
@@ -69,8 +80,8 @@ def run_ui(cfg):
     detail = w.Button(description="Status detalhado", tooltip="Lê os CSVs: focos, eventos, maior evento", layout=w.Layout(width="150px"))
     refresh.on_click(show_status)
     detail.on_click(lambda _: show_status(detailed=True))
-    year.observe(lambda _: show_status(), names="value")
-    custom.observe(lambda _: show_status(), names="value")
+    for d in (y0, m0, y1, m1):
+        d.observe(lambda _: show_status(), names="value")
 
-    display(w.VBox([w.HTML("<h3>Trajetória e origem do fogo</h3>"), w.HBox([year, custom]), *rows, w.HBox([refresh, detail]), out, status_out]))
+    display(w.VBox([w.HTML("<h3>Trajetória e origem do fogo</h3>"), w.HBox([y0, m0, y1, m1]), *rows, w.HBox([refresh, detail]), out, status_out]))
     show_status()

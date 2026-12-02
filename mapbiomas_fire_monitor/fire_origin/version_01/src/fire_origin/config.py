@@ -83,6 +83,12 @@ class Config:
         """[(year, month), ...] of the window."""
         return month_range(self.start_year, self.start_month, self.end_year, self.end_month)
 
+    def with_window(self, start_year, start_month, end_year, end_month):
+        """Copy of this config with the window (start, end) given, with the end limited to last_month."""
+        end = min((end_year, end_month), tuple(self.last_month))
+        start = min((start_year, start_month), end)
+        return Config(**{**self.__dict__, "start_year": start[0], "start_month": start[1], "end_year": end[0], "end_month": end[1]})
+
     def for_year(self, year):
         """Copy of this config whose window is January to December of `year` (to last_month in the last year)."""
         last_year, last_m = self.last_month
