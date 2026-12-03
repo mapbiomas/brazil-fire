@@ -130,11 +130,12 @@ def prepare_gee(cfg):
 
 def move_legacy_assets(cfg):
     """One-time move of the images/tables created under the old folder names (events, trajectory_raster,
-    fire_origin) into the new ones. Moving keeps the data, so only what is still pending gets reprocessed.
+    fire_origin, fire_trajectory_and_origin) into the new ones. Moving keeps the data, so only what is still pending gets reprocessed.
     Order: tables, rasters, then products, so each product stays newer than the rasters it uses."""
     old = [(f"{cfg.gee_root}/events", cfg.gee_events_folder),
            (f"{cfg.gee_root}/trajectory_raster", cfg.gee_raster_collection),
-           (f"{cfg.gee_root}/fire_origin", cfg.gee_product_collection)]
+           (f"{cfg.gee_root}/fire_origin", cfg.gee_product_collection),
+           (f"{cfg.gee_root}/fire_trajectory_and_origin", cfg.gee_product_collection)]
     for src, dst in old:
         if not asset_exists(src):
             continue

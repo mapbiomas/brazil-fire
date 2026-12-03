@@ -76,7 +76,7 @@ class Config:
 
     @property
     def gee_product_collection(self):
-        return f"{self.gee_root}/fire_trajectory_and_origin"
+        return f"{self.gee_root}/burned_area_trajectory_and_origin"
 
     # ------------------------------------------------------------------ helpers
     def months(self):
