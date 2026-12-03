@@ -61,7 +61,7 @@ def run_ui(cfg):
 
     def set_header():
         c = current()
-        header.value = theme.header_html("Trajetória e origem do fogo",
+        header.value = theme.header_html("Trajetória e Origem do Fogo",
                                          f"{c.start_year}-{c.start_month:02d} → {c.end_year}-{c.end_month:02d} · último mês com focos {cfg.last_month[0]}-{cfg.last_month[1]:02d}")
         for note in period_notes:
             note.value = f"<div style='font-size:13px'>Vai rodar: <b>{period_text(c)}</b> <span style='color:#a89a88'>· mude o período na primeira aba</span></div>"

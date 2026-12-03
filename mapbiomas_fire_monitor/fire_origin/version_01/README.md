@@ -51,7 +51,7 @@ projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1/
 
 ## ▶️ Run
 
-1. Open `notebooks/fire_origin.ipynb` with the badge above and run the connect cell.
+1. Open `notebooks/fire_origin.ipynb` with the badge above and run its single cell: it connects to Earth Engine and opens the panel.
 2. In the first tab choose the period (first and last month; the last month with hotspots is detected automatically) and run the steps **in order**, each in its own tab: 1 Hotspots → 2 Events → 2.1 Upload GEE (events) → 3 Trajectory → 3.1 Upload GEE (trajectory) → 4 Burned area of the month. Check the status table after each one.
 3. To reprocess the series, start in 2019 and move forward in order (one year at a time or in longer periods); each month continues the events of the previous one.
 
