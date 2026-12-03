@@ -7,8 +7,8 @@ NORMAL, SERVICE, SUPER = "conta normal", "conta de serviços (Colab Pro)", "supe
 
 NEEDS_GEE = {step1_hotspots.run, step2_1_table.run, step3_1_ingest.run, step4_product.run}  # steps 2 and 3 only use Cloud Storage
 
-# steps whose next step needs their result wait for the GEE tasks by default; the others only submit them
-WAIT_DEFAULT = {step1_hotspots.run, step3_1_ingest.run}
+# no step waits for the GEE tasks by default; tick the box to wait
+WAIT_DEFAULT = set()
 NEXT_NEEDS = {step1_hotspots.run: "da Etapa 2", step3_1_ingest.run: "da Etapa 4"}
 
 STEPS = [  # (button, description, suggested account, why, function)

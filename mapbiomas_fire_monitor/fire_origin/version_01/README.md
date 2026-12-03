@@ -91,6 +91,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 - **2026-12-02** – 0.4.4: steps 2.1, 3 and 3.1 redo a month only when its source is newer than its output (event CSV → table and GeoTIFF; GeoTIFF → image). A rerun after a lost connection continues where it stopped, and the order of runs across accounts no longer matters for these steps.
 - **2026-12-03** – 0.4.6: every step runs only the months of the chosen period; step 4 also skips a month whose product is newer than the trajectory rasters it uses. The changed-months list is only shown in the status.
 - **2026-12-03** – 0.4.7: step 4 skips a month that has no trajectory raster yet (before, it exported the product with no trajectory). Once the raster is uploaded, step 4 redoes the month by itself.
+- **2026-12-03** – 0.4.8: the "wait for the GEE tasks" box starts unticked in every step.
 
 ## 📚 Data sources
 
