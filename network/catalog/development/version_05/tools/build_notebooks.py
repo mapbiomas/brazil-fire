@@ -256,6 +256,49 @@ def modernize(cells):
     return out
 
 
+def heading_level(cell):
+    """1-6 for a markdown cell that starts with a heading, else 0."""
+    if cell.get("cell_type") != "markdown":
+        return 0
+    match = re.match(r"(#{1,6})\s", "".join(cell.get("source", [])).lstrip())
+    return len(match.group(1)) if match else 0
+
+
+def _slug(text):
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")[:40] or "section"
+
+
+# Headings left open: the campaign title with "How to use" stays readable.
+OPEN_SECTIONS = ("intro",)
+
+
+def collapse_sections(notebook):
+    """Open the notebook in Colab with every section closed.
+
+    Colab reads ``metadata.colab.collapsed_sections``: the ids of the heading cells
+    whose section starts closed. Heading cells without an id get a stable one
+    from their title, so the list does not change between builds.
+    """
+    used = {c.get("metadata", {}).get("id") for c in notebook["cells"]} - {None}
+    collapsed = []
+    for cell in notebook["cells"]:
+        if not heading_level(cell):
+            continue
+        meta = cell.setdefault("metadata", {})
+        if not meta.get("id"):
+            title = "".join(cell["source"]).lstrip().splitlines()[0].lstrip("#")
+            base = cell_id = "sec_" + _slug(title)
+            n = 2
+            while cell_id in used:
+                cell_id, n = f"{base}_{n}", n + 1
+            meta["id"] = cell_id
+            used.add(cell_id)
+        if meta["id"] not in OPEN_SECTIONS:
+            collapsed.append(meta["id"])
+    notebook.setdefault("metadata", {}).setdefault("colab", {})["collapsed_sections"] = collapsed
+    return notebook
+
+
 def rebuild(notebook, campaign, choices):
     cells = [c for i, c in enumerate(notebook["cells"])
              if c.get("metadata", {}).get("id") not in SETUP_IDS and not is_old_setup(c, i)]
@@ -265,7 +308,7 @@ def rebuild(notebook, campaign, choices):
     for cell in notebook["cells"]:  # links in the module cells point to this version
         cell["source"] = lines("".join(cell["source"]).replace("development/version_04", "development/version_05"))
     notebook.setdefault("metadata", {}).setdefault("colab", {})["provenance"] = []
-    return notebook
+    return collapse_sections(notebook)
 
 
 def dump(notebook):
