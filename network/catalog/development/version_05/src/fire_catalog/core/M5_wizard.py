@@ -59,7 +59,10 @@ class M5Wizard:
         self.plan_card = widgets.HTML()
         self.run_out = widgets.Output()
         self.done = widgets.HTML()
-        self.wiz.set_page(0, form)
+        from M_wizard import YearRange
+        self.years = YearRange(sorted(getattr(ui, "years", []) or []),
+                               on_change=getattr(ui, "set_years", None))
+        self.wiz.set_page(0, self.years.widget, form)
         sync = getattr(ui, "btn_sync", None)
         self.wiz.set_page(1, *(w for w in (sync, self.plan_card, pending) if w is not None))
         self.wiz.set_page(2, tile_map, self.run_out)

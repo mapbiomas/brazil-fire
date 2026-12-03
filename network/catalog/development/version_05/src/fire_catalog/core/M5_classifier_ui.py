@@ -17,7 +17,8 @@ L = widgets.Layout
 
 class M5WorkplanUI:
     def __init__(self, years=None, periodicity_active=None):
-        self.years = [2025, 2026] if years is None else resolve_years(years)
+        from M_wizard import default_years
+        self.years = sorted(default_years(years), reverse=True)  # cell's years, else the campaign's
         configured_periods = [p.lower() for p in GLOBAL_OPTS.get('PERIODICITY', ['monthly'])]
         if periodicity_active and [p.lower() for p in periodicity_active] != configured_periods:
             print(f"M5 periodicity follows M0 configuration: {configured_periods}")
@@ -196,6 +197,30 @@ class M5WorkplanUI:
         container = widgets.VBox([title, grid], layout=L(margin='0 0 15px 0', padding='10px', border='1px solid #ccc', border_radius='5px', background_color=bg_color))
         return container, checkboxes
 
+    def _build_period_box(self):
+        """Period checkboxes for ``self.years`` (rebuilt when the year range changes)."""
+        import datetime
+        now = datetime.datetime.now()
+        periods = []
+        for periodicity in self.periodicity_active:
+            periods.extend(
+                period.key
+                for period in list_periods(
+                    self.years, periodicity, include_current=False, now=now
+                )
+            )
+        periods = sorted(set(periods), reverse=True)
+        box, self.chk_periods = self._create_checkbox_grid(periods, Lang.SECTION_PERIODS, bg_color='#ebf5eb', columns=4)
+        btn_all_per, btn_none_per, hbox_per = make_select_all_none(
+            on_all=lambda _: self._toggle_periods(True),
+            on_none=lambda _: self._toggle_periods(False))
+        self.w_period_box.children = (*box.children, hbox_per)
+
+    def set_years(self, years):
+        """Show the periods of ``years`` (From / to / All years bar of the M5 wizard)."""
+        self.years = resolve_years(years)
+        self._build_period_box()
+
     def _populate_dropdowns(self):
         load_error = None
         try:
@@ -268,22 +293,7 @@ class M5WorkplanUI:
                 """))
         box, self.chk_regions = self._create_checkbox_grid(regions, Lang.SECTION_REGIONS, bg_color='#fdf7e8')
         self.w_region_box.children = box.children
-        import datetime
-        now = datetime.datetime.now()
-        periods = []
-        for periodicity in self.periodicity_active:
-            periods.extend(
-                period.key
-                for period in list_periods(
-                    self.years, periodicity, include_current=False, now=now
-                )
-            )
-        periods = sorted(set(periods), reverse=True)
-        box, self.chk_periods = self._create_checkbox_grid(periods, Lang.SECTION_PERIODS, bg_color='#ebf5eb', columns=4)
-        btn_all_per, btn_none_per, hbox_per = make_select_all_none(
-            on_all=lambda _: self._toggle_periods(True),
-            on_none=lambda _: self._toggle_periods(False))
-        self.w_period_box.children = (*box.children, hbox_per)
+        self._build_period_box()
 
         # Campaign dropdown
         try:

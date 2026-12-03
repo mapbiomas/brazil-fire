@@ -121,17 +121,37 @@ class M1Wizard:
         return self.wiz.run()
 
 
+def grid_children(dispatcher):
+    """The dispatcher's tabs and footer, without its own header (the wizard has one)."""
+    return [c for c in dispatcher.main_area.children
+            if c is not None and not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
+
+
 def run_m1(years=None):
-    """M1 in one cell: choose months, check the estimate, export, see the result."""
+    """M1 in one cell: choose the period and months, check the estimate, export, see the result.
+
+    ``years`` is only the period it opens with (default: the campaign's years); the
+    From / to / All years bar above the grid changes it.
+    """
     from M1_export_ui import ExportDispatcherUI
     from M_ui_components import PipelineStepUI
-    dispatcher = ExportDispatcherUI(years=years)
+    from M_wizard import YearRange, default_years
+    dispatcher = ExportDispatcherUI(years=default_years(years))
     dispatcher._build_ui()
-    grid = [c for c in dispatcher.main_area.children if c is not None]
-    # drop the dispatcher's own header (the wizard has one)
-    grid = [c for c in grid if not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
     app = M1Wizard(dispatcher)
-    app.wiz.set_page(0, PipelineStepUI.get_status_css(), *grid, dispatcher.log_output)
+
+    def show_grid():
+        app.wiz.set_page(0, PipelineStepUI.get_status_css(), app.years.widget,
+                         *grid_children(dispatcher), dispatcher.log_output)
+
+    def change_years(chosen):
+        dispatcher.requested_years = chosen
+        dispatcher._build_ui()
+        show_grid()
+        app._observe_checks()
+
+    app.years = YearRange(dispatcher.requested_years, on_change=change_years)
+    show_grid()
     app.wiz.run_in_cell("ui_m1.run()")
     app.wiz.display()
     return app

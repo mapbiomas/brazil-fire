@@ -140,12 +140,24 @@ def run_m2(years=None):
     """M2 in one cell: choose mosaics, check the estimate, assemble the COGs, see the result."""
     from M2_mosaic_ui import MosaicAssemblerUI
     from M_ui_components import PipelineStepUI
-    assembler = MosaicAssemblerUI(years=years)
+    from M_wizard import YearRange, default_years
+    assembler = MosaicAssemblerUI(years=default_years(years))
     assembler._build_ui()
-    keep = [c for c in assembler.main_area.children
-            if c is not None and not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
     app = M2Wizard(assembler)
-    app.wiz.set_page(0, PipelineStepUI.get_status_css(), *keep)
+
+    def show_grid():
+        keep = [c for c in assembler.main_area.children
+                if c is not None and not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
+        app.wiz.set_page(0, PipelineStepUI.get_status_css(), app.years.widget, *keep)
+
+    def change_years(chosen):
+        assembler.requested_years = chosen
+        assembler._build_ui()
+        show_grid()
+        app._observe_checks()
+
+    app.years = YearRange(assembler.requested_years, on_change=change_years)
+    show_grid()
     app.wiz.run_in_cell("ui_m2.run()")
     app.wiz.display()
     return app

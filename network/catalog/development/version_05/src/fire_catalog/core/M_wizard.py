@@ -168,6 +168,110 @@ def cell_hint_html(label, call):
     return (f"<div class='fc-cellhint'>▶ {html.escape(text)}: <code>{html.escape(call)}</code></div>")
 
 
+def sensor_year_bounds(sensors=None, now=None):
+    """(first, last) year the campaign's sensors cover: Landsat 1985, Sentinel-2 2019… up to this year."""
+    import datetime
+    from M0_auth_config import GLOBAL_OPTS, get_sensor_start_year
+    if sensors is None:
+        sensors = (GLOBAL_OPTS or {}).get("SENSOR") or ["landsat"]
+    if isinstance(sensors, str):
+        sensors = [sensors]
+    try:
+        first = min(get_sensor_start_year(str(s).lower()) for s in sensors)
+    except ValueError:  # sensor without a known start year
+        first = 1985
+    return first, (now or datetime.datetime.now()).year
+
+
+def default_years(years=None, bounds=None):
+    """Years a module opens with: the ones given in the cell, else the campaign's, else the last two."""
+    first, last = bounds or sensor_year_bounds()
+    if years:
+        from M0_auth_config import resolve_years
+        return sorted(resolve_years(years))
+    try:
+        from M0_auth_config import CONFIG
+        campaign = list((CONFIG or {}).get("campaign_years") or [])
+    except Exception:
+        campaign = []
+    chosen = [y for y in campaign if first <= y <= last] or list(range(max(first, last - 1), last + 1))
+    return sorted(chosen)
+
+
+_YEARS_CSS = """
+.fc-root .fc-years { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface);
+  border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin:4px 0 8px; }
+.fc-root .fc-years .fc-years-label { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--muted);
+  text-transform:uppercase; margin-right:6px; }
+.fc-root .fc-years select { border-radius:8px !important; }
+"""
+
+
+class YearRange:
+    """'Years  From [2019] to [2026]  [All years]' — the period a module shows.
+
+    ``on_change(years)`` receives the ascending list of years each time the range changes.
+    The range is the sensor's (Landsat 1985…, Sentinel-2 2019…) up to the current year.
+    """
+
+    def __init__(self, years, on_change=None, bounds=None):
+        self.first, self.last = bounds or sensor_year_bounds()
+        years = sorted(years) or [self.last]
+        options = list(range(self.last, self.first - 1, -1))
+        layout = widgets.Layout(width="96px")
+        self.start = widgets.Dropdown(options=options, value=min(max(years[0], self.first), self.last), layout=layout)
+        self.end = widgets.Dropdown(options=options, value=min(max(years[-1], self.first), self.last), layout=layout)
+        self.all = widgets.Button(description=getattr(L, "W_YEARS_ALL", "All years"), layout=widgets.Layout(width="auto"))
+        self.info = widgets.HTML()
+        self._on_change = on_change
+        self._busy = False
+        self.start.observe(lambda _c: self._changed("start"), names="value")
+        self.end.observe(lambda _c: self._changed("end"), names="value")
+        self.all.on_click(lambda _b: self.set_range(self.first, self.last))
+        label = lambda text: widgets.HTML(f"<b>{html.escape(text)}</b>")
+        self.widget = widgets.HBox([
+            widgets.HTML(f"<style>{_YEARS_CSS}</style><span class='fc-years-label'>"
+                         f"{html.escape(getattr(L, 'W_YEARS', 'Years'))}</span>"),
+            label(getattr(L, "W_YEARS_FROM", "From")), self.start,
+            label(getattr(L, "W_YEARS_TO", "to")), self.end, self.all, self.info])
+        self.widget.add_class("fc-years")
+        self._show_info()
+
+    @property
+    def years(self):
+        return list(range(self.start.value, self.end.value + 1))
+
+    def set_range(self, start, end):
+        self._busy = True
+        try:
+            self.start.value, self.end.value = start, end
+        finally:
+            self._busy = False
+        self._changed(None)
+
+    def _changed(self, which):
+        if self._busy:
+            return
+        if self.start.value > self.end.value:  # keep From <= To, moving the other end
+            self._busy = True
+            try:
+                if which == "start":
+                    self.end.value = self.start.value
+                else:
+                    self.start.value = self.end.value
+            finally:
+                self._busy = False
+        self._show_info()
+        if self._on_change:
+            self._on_change(self.years)
+
+    def _show_info(self):
+        n = len(self.years)
+        text = getattr(L, "W_YEARS_COUNT", "{n} year(s) · sensor range {first}–{last}")
+        self.info.value = (f"<span style='font-size:12px;color:{TOKENS['muted']}'>"
+                           f"{html.escape(text.format(n=n, first=self.first, last=self.last))}</span>")
+
+
 class Wizard:
     """Header, step bar, live summary, one page per step and Back / Next / main action."""
 

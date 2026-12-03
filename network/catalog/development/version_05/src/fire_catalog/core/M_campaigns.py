@@ -229,9 +229,13 @@ def campaign_gee_paths(campaign):
 
 
 def apply_campaign_bands(campaign, config):
-    """Write the registered bands into CONFIG: M1/M2 export ``bands_all``, M4/M5 default to ``model_bands``."""
+    """Write the registered bands into CONFIG: M1/M2 export ``bands_all``, M4/M5 default to ``model_bands``.
+
+    Also stores the campaign years (``campaign_years``), the period M1/M2/M5 open with.
+    """
     if config is None:
         return config
+    config['campaign_years'] = campaign.years
     config['bands_all'] = list(campaign.export_bands)
     config['export_bands'] = list(campaign.export_bands)
     config['model_bands'] = list(campaign.model_bands)

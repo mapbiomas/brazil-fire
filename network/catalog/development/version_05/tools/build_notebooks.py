@@ -165,15 +165,16 @@ def _years_arg(source, default="[]"):
 
 
 def _m1_cell(source):
-    return f"""# M1 in steps: choose months, check the estimate, export, see the result
+    # Years come from the campaign chosen in cell 0; the period bar of the module changes them.
+    return """# M1 in steps: choose the period and months, check the estimate, export, see the result
 from M1_wizard import run_m1
-ui_m1 = run_m1(years={_years_arg(source)})"""
+ui_m1 = run_m1()"""
 
 
 def _m2_cell(source):
-    return f"""# M2 in steps: choose mosaics, check the estimate, assemble the COGs, see the result
+    return """# M2 in steps: choose the period and mosaics, check the estimate, assemble the COGs, see the result
 from M2_wizard import run_m2
-ui_m2 = run_m2(years={_years_arg(source)})"""
+ui_m2 = run_m2()"""
 
 
 M4_CELL = """# M4 in steps: samples, bands and network, live training, comparison
@@ -182,11 +183,10 @@ ui_m4 = run_m4()"""
 
 
 def _m5_cell(source):
-    match = re.search(r"periodicity_active=(\[[^\]]*\])", source)
-    periodicity = match.group(1) if match else '["monthly"]'
-    return f"""# M5 in steps: choose, check the plan, classify with the live map
+    # Periodicity always follows M0 (the campaign); years start from the campaign's.
+    return """# M5 in steps: choose the period, model and regions, check the plan, classify with the live map
 from M5_wizard import run_m5
-ui_m5 = run_m5(years={_years_arg(source)}, periodicity_active={periodicity})"""
+ui_m5 = run_m5()"""
 
 
 M6_CELL = """# M6 in steps: what is ready, check, publish, dashboard

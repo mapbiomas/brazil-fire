@@ -25,7 +25,7 @@ class ResolveYearsTests(unittest.TestCase):
     def test_none_returns_all_sentinel2_years(self):
         years = resolve_years(None, sensor='sentinel2')
         self.assertEqual(years[0], CURRENT_YEAR)
-        self.assertEqual(years[-1], 2017)
+        self.assertEqual(years[-1], 2019)
 
     def test_explicit_list_is_sorted_and_deduplicated(self):
         self.assertEqual(

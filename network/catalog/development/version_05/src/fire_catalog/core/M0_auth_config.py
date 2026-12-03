@@ -732,7 +732,7 @@ def get_sensor_start_year(sensor=None):
     """First full year available to the M1/M2 sensor collections."""
     sensor = (sensor or _single(GLOBAL_OPTS['SENSOR'])).lower()
     start_years = {
-        'sentinel2': 2017,
+        'sentinel2': 2019,  # first years of S2 L2A are too sparse for monthly mosaics
         'landsat': 1985,
         'hls': 2013,
         'modis': 2000,

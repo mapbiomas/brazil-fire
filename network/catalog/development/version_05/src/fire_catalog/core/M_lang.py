@@ -604,6 +604,11 @@ class L:
     W_MOSAICS = "Mosaics:"
     W_TASKS = "Tasks:"
     W_NONE = "none"
+    W_YEARS = "Period"
+    W_YEARS_FROM = "From"
+    W_YEARS_TO = "to"
+    W_YEARS_ALL = "All years"
+    W_YEARS_COUNT = "{n} year(s) · sensor range {first}–{last}"
     W_NOTHING_CHOSEN = "Nothing chosen yet. Go back and mark the months."
     M1W_ACTION = "Export {n} mosaics"
     M1W_EST_HEAD = "{time} on Earth Engine for {n} tasks"
@@ -853,6 +858,11 @@ STRINGS_ES = {
     "W_MOSAICS": "Mosaicos:",
     "W_TASKS": "Tareas:",
     "W_NONE": "ninguno",
+    "W_YEARS": "Período",
+    "W_YEARS_FROM": "De",
+    "W_YEARS_TO": "a",
+    "W_YEARS_ALL": "Todos los años",
+    "W_YEARS_COUNT": "{n} año(s) · rango del sensor {first}–{last}",
     "W_NOTHING_CHOSEN": "Nada elegido aún. Vuelve y marca los meses.",
     "M1W_ACTION": "Exportar {n} mosaicos",
     "M1W_EST_HEAD": "{time} en Earth Engine para {n} tareas",
@@ -1547,6 +1557,11 @@ STRINGS_PT = {
     "W_MOSAICS": "Mosaicos:",
     "W_TASKS": "Tarefas:",
     "W_NONE": "nenhum",
+    "W_YEARS": "Período",
+    "W_YEARS_FROM": "De",
+    "W_YEARS_TO": "até",
+    "W_YEARS_ALL": "Todos os anos",
+    "W_YEARS_COUNT": "{n} ano(s) · sensor cobre {first}–{last}",
     "W_NOTHING_CHOSEN": "Nada escolhido ainda. Volte e marque os meses.",
     "M1W_ACTION": "Exportar {n} mosaicos",
     "M1W_EST_HEAD": "{time} no Earth Engine para {n} tarefas",
