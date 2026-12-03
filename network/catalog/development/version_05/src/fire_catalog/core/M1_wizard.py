@@ -127,6 +127,21 @@ def grid_children(dispatcher):
             if c is not None and not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
 
 
+def follow_rebuilds(ui, show):
+    """Show the grid again each time the UI rebuilds itself (Sync, a new period).
+
+    ``_build_ui`` makes new tabs, buttons and checkboxes; without this the wizard
+    keeps showing the old ones, which no longer drive the selection.
+    """
+    original = ui._build_ui
+
+    def rebuild(*args, **kwargs):
+        out = original(*args, **kwargs)
+        show()
+        return out
+    ui._build_ui = rebuild
+
+
 def run_m1(years=None):
     """M1 in one cell: choose the period and months, check the estimate, export, see the result.
 
@@ -143,14 +158,14 @@ def run_m1(years=None):
     def show_grid():
         app.wiz.set_page(0, PipelineStepUI.get_status_css(), app.years.widget,
                          *grid_children(dispatcher), dispatcher.log_output)
+        app._observe_checks()
 
     def change_years(chosen):
         dispatcher.requested_years = chosen
         dispatcher._build_ui()
-        show_grid()
-        app._observe_checks()
 
     app.years = YearRange(dispatcher.requested_years, on_change=change_years)
+    follow_rebuilds(dispatcher, show_grid)
     show_grid()
     app.wiz.run_in_cell("ui_m1.run()")
     app.wiz.display()

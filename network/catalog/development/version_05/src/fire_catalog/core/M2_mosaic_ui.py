@@ -290,8 +290,11 @@ class MosaicAssemblerUI(PipelineStepUI):
                 print(f"[WARN] M2: could not sync GCS cache: {e}")
 
     def _on_select_all(self, _):
+        """Select what is still to do: READY chunks and UPDATE COGs, not finished COGs."""
         for chk in self.chk_dict.values():
-            if not chk.disabled: chk.value = True
+            meta = getattr(chk, '_meta', {})
+            if not chk.disabled and (not meta.get('has_cog') or meta.get('country_update')):
+                chk.value = True
 
     def _on_select_none(self, _):
         for chk in self.chk_dict.values():
