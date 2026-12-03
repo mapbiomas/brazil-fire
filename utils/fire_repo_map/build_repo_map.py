@@ -28,6 +28,7 @@ PAGES_APPS = {
     "utils/fire_dashboard": "dashboard/",
     "global_analises": "global_analises/",
     "utils/fire_repo_map": "repo_map/",
+    "mapbiomas_fire_monitor/fire_origin_analysis/version_01": "fire_origin/",
     "utils/fire_showcase": "",
 }
 
