@@ -5,7 +5,7 @@
   "es-ES": "Paraguay",
   "pt-BR": "Paraguay"
  },
- "fetched": "2026-11-19",
+ "fetched": "2026-11-30",
  "source": "https://prd.plataforma.mapbiomas.org/api/v1/paraguay/legends",
  "subtheme": "cobertura-copy-7vfmaa_coverage-t1qv1l",
  "subtheme_name": {
@@ -16,7 +16,7 @@
  "legends": [
   {
    "id": "1a2bd55e-dc18-4513-b28b-4334ad716684",
-   "key": "coverage-esks72",
+   "key": "coverage-6wpszm",
    "name": {
     "en-US": "Coverage",
     "es-ES": "Cobertura",
@@ -25,7 +25,7 @@
    "items": [
     {
      "id": "76bacce3-3fce-4879-a93c-c7ef842a29d3",
-     "key": "woody-natural-vegetation-hpthre",
+     "key": "woody-natural-vegetation-jnaygj",
      "pixelValue": 1,
      "level": 1,
      "name": {
@@ -42,7 +42,7 @@
      "children": [
       {
        "id": "71a08f56-7563-4952-bffb-6f5317c84761",
-       "key": "closed-natural-woodlands-4vpeil",
+       "key": "closed-natural-woodlands-sghn3m",
        "pixelValue": 3,
        "level": 2,
        "name": {
@@ -59,7 +59,7 @@
       },
       {
        "id": "3c3e322d-9e26-42a2-854f-ce3c7134482a",
-       "key": "open-natural-woodlands-5qa23r",
+       "key": "open-natural-woodlands-zb9sjx",
        "pixelValue": 4,
        "level": 2,
        "name": {
@@ -76,7 +76,7 @@
       },
       {
        "id": "2157bda4-97cd-4a68-bdda-f25a19875b40",
-       "key": "flooded-natural-woodlands-2zn0d3",
+       "key": "flooded-natural-woodlands-uco35y",
        "pixelValue": 6,
        "level": 2,
        "name": {
@@ -95,7 +95,7 @@
     },
     {
      "id": "f76c9964-edba-4667-bc1e-940fe3870542",
-     "key": "herbaceous-natural-vegetation-ob6e5z",
+     "key": "herbaceous-natural-vegetation-xoo6v3",
      "pixelValue": 10,
      "level": 1,
      "name": {
@@ -112,7 +112,7 @@
      "children": [
       {
        "id": "05307030-e4d1-4a04-8144-f8b288ba9ac0",
-       "key": "flooded-grasslands-rjr4vf",
+       "key": "flooded-grasslands-cb0ggk",
        "pixelValue": 11,
        "level": 2,
        "name": {
@@ -129,7 +129,7 @@
       },
       {
        "id": "596e9a9a-ada7-45a8-867e-b7ba0b551652",
-       "key": "grassland-iyopd4",
+       "key": "grassland-zg14wp",
        "pixelValue": 12,
        "level": 2,
        "name": {
@@ -148,7 +148,7 @@
     },
     {
      "id": "be09db0a-fed4-44f4-ae8e-a9017b988b30",
-     "key": "agricultural-areas-chsdz5",
+     "key": "agricultural-areas-j4i970",
      "pixelValue": 14,
      "level": 1,
      "name": {
@@ -165,7 +165,7 @@
      "children": [
       {
        "id": "8a963b8f-1833-42a5-9d3c-030710230fb0",
-       "key": "pasture-izm7tb",
+       "key": "pasture-ainf26",
        "pixelValue": 15,
        "level": 2,
        "name": {
@@ -182,7 +182,7 @@
       },
       {
        "id": "4ae95942-7e2c-48a9-a9b9-e0e6d9db9577",
-       "key": "agriculture-13mibq",
+       "key": "agriculture-ro4tys",
        "pixelValue": 18,
        "level": 2,
        "name": {
@@ -199,7 +199,7 @@
       },
       {
        "id": "98fc7332-9130-49c0-baea-35a7c07c1684",
-       "key": "forest-plantation-f3p8iz",
+       "key": "forest-plantation-emum3b",
        "pixelValue": 9,
        "level": 2,
        "name": {
@@ -218,7 +218,7 @@
     },
     {
      "id": "123826e7-31ab-40eb-ba55-fd8b598a91d6",
-     "key": "areas-sin-vegetacion-nk4bl3",
+     "key": "non-vegetated-area-cql0z1",
      "pixelValue": 22,
      "level": 1,
      "name": {
@@ -235,7 +235,7 @@
      "children": [
       {
        "id": "268e7d70-6915-4c9a-b2fb-8430211d7dba",
-       "key": "non-vegetated-area-0jdmev",
+       "key": "non-vegetated-area-uqskq2",
        "pixelValue": 25,
        "level": 2,
        "name": {
@@ -254,7 +254,7 @@
     },
     {
      "id": "0a8e11e8-1d57-461b-8aef-336177a5afff",
-     "key": "cuerpo-de-agua-x9cwfe",
+     "key": "water-body-azxuh9",
      "pixelValue": 26,
      "level": 1,
      "name": {
@@ -271,7 +271,7 @@
      "children": [
       {
        "id": "e955f774-4a9d-4693-8535-6edc8e17e1d1",
-       "key": "water-body-zw4f1t",
+       "key": "water-body-qp5fr4",
        "pixelValue": 33,
        "level": 2,
        "name": {
