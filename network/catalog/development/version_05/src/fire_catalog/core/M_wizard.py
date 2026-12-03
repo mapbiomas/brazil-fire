@@ -275,7 +275,8 @@ class YearRange:
 class Wizard:
     """Header, step bar, live summary, one page per step and Back / Next / main action."""
 
-    def __init__(self, title, subtitle, steps, badge_label=None, badge_value=None):
+    def __init__(self, title, subtitle, steps, badge_label=None, badge_value=None, brand=True):
+        """``brand=False`` hides the logo footer (IPAM, MapBiomas Fire, supporters)."""
         from M_theme import campaign_label
         self.steps = list(steps)
         self.pages = [widgets.VBox() for _ in self.steps]
@@ -302,7 +303,7 @@ class Wizard:
         nav.add_class("fc-nav")
         self.root = widgets.VBox([style_widget(), widgets.HTML(f"<style>{_CSS}</style>"), self.header, self.stepper,
                                   self.summary, *self.pages, nav, self.details_box,
-                                  widgets.HTML(brand_footer_html())])
+                                  *([widgets.HTML(brand_footer_html())] if brand else [])])
         self.root.add_class("fc-root")
         self.stepper.observe(lambda _c: self._show(), names="value")
         self.back.on_click(lambda _b: self.go(self.stepper.value - 1))

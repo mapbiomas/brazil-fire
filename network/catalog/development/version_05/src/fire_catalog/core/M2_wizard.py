@@ -56,7 +56,8 @@ class M2Wizard:
     def __init__(self, assembler, wizard=None, resources=None):
         self.assembler = assembler
         self.wiz = wizard or Wizard(L.M2_HEADER_TITLE, L.M2_HEADER_SUBTITLE,
-                                    [L.W_STEP_CHOOSE_MOSAICS, L.W_STEP_CHECK, L.W_STEP_ASSEMBLE, L.W_STEP_RESULT])
+                                    [L.W_STEP_CHOOSE_MOSAICS, L.W_STEP_CHECK, L.W_STEP_ASSEMBLE, L.W_STEP_RESULT],
+                                    brand=False)  # no logo footer in M2
         self._resources = resources
         self.check = widgets.HTML()
         self.status = widgets.HTML()
