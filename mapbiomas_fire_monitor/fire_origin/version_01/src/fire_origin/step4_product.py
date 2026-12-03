@@ -76,6 +76,9 @@ def run(cfg, wait=True):
         if not gee.asset_exists(f"{cfg.burned_asset_col}/brazil-{y}-{m}"):
             print(f"{gee.YELLOW}⏭️ {name}: burned area not published yet. Skipping.{gee.RESET}")
             continue
+        if name not in rasters:
+            print(f"{gee.YELLOW}⏭️ {name}: no trajectory raster yet (run steps 3 and 3.1 first). Skipping.{gee.RESET}")
+            continue
         try:
             done = gee.asset_time(target)
             if gee.up_to_date(done, sources_time(cfg, y, m, rasters)):

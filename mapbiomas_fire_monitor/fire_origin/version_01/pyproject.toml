@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mapbiomas-fire-origin"
-version = "0.4.6"
+version = "0.4.7"
 description = "Fire trajectory and origin product (ST-DBSCAN) of the MapBiomas Fire Monitor"
 readme = "README.md"
 requires-python = ">=3.10"
