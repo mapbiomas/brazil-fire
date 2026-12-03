@@ -92,6 +92,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 - **2026-12-03** – 0.4.6: every step runs only the months of the chosen period; step 4 also skips a month whose product is newer than the trajectory rasters it uses. The changed-months list is only shown in the status.
 - **2026-12-03** – 0.4.7: step 4 skips a month that has no trajectory raster yet (before, it exported the product with no trajectory). Once the raster is uploaded, step 4 redoes the month by itself.
 - **2026-12-03** – 0.4.8: the "wait for the GEE tasks" box starts unticked in every step.
+- **2026-12-03** – 0.4.9: the period starts as 2025-01 to 2025-12.
 
 ## 📚 Data sources
 
