@@ -47,7 +47,7 @@ projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1/
 └── fire_origin/            images  YYYY_MM, 30 m, 5 bands (step 4, the product)
 ```
 
-`_changed_months.json` lists the months that step 2 wrote or changed (a continuing event also corrects the time in previous months). Steps 2.1, 3, 3.1 and 4 read it to redo only what became out of date.
+`_changed_months.json` lists the months that step 2 wrote or changed (a continuing event also corrects the time in previous months); the panel marks them as changed. Every step runs only the chosen period and redoes a month only when its source is newer than its output, so include the changed months in the period of the next steps.
 
 ## ▶️ Run
 
@@ -89,6 +89,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 - **2026-12-02** – P9–P11: English names, step 2.1 rebuilds changed months, backward-first search.
 - **2026-12-02** – This version became the first definitive one (`version_01`); the single notebook was kept as `prototype/` until this version was validated, then removed (Git history). P12: package `fire_origin` (`src/`), interface notebook `notebooks/fire_origin.ipynb` and offline tests. The package's step 4 builds exactly the same GEE operations as the single notebook (checked symbolically).
 - **2026-12-02** – 0.4.4: steps 2.1, 3 and 3.1 redo a month only when its source is newer than its output (event CSV → table and GeoTIFF; GeoTIFF → image). A rerun after a lost connection continues where it stopped, and the order of runs across accounts no longer matters for these steps.
+- **2026-12-03** – 0.4.6: every step runs only the months of the chosen period; step 4 also skips a month whose product is newer than the trajectory rasters it uses. The changed-months list is only shown in the status.
 
 ## 📚 Data sources
 

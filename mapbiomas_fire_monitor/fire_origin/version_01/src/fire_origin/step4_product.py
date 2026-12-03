@@ -49,10 +49,19 @@ def consolidate_month(cfg, year, month, rasters):
 
 
 def months_to_build(cfg):
-    """Every month within the search distance of a rebuilt raster (the search reaches 3 months each way)."""
-    reach = max(abs(o) for o in cfg.search_order)
-    rebuilt = gee.months_to_redo(cfg)
-    return sorted(mm for mm in {shift_month(y, m, k) for y, m in rebuilt for k in range(-reach, reach + 1)} if mm[0] >= 2019)
+    """Months of the chosen period (from 2019 on)."""
+    return [mm for mm in gee.months_to_redo(cfg) if mm[0] >= 2019]
+
+
+def sources_time(cfg, year, month, rasters):
+    """Newest update among the inputs of a month's product: the burned-area image and the trajectory rasters it can use."""
+    times = [gee.asset_time(f"{cfg.burned_asset_col}/brazil-{year}-{month}")]
+    for offset in cfg.search_order:
+        y, m = shift_month(year, month, offset)
+        if ym(y, m) in rasters:
+            times.append(gee.asset_time(f"{cfg.gee_raster_collection}/{ym(y, m)}"))
+    times = [t for t in times if t is not None]
+    return max(times) if times else None
 
 
 def run(cfg, wait=True):
@@ -68,9 +77,13 @@ def run(cfg, wait=True):
             print(f"{gee.YELLOW}⏭️ {name}: burned area not published yet. Skipping.{gee.RESET}")
             continue
         try:
-            if gee.asset_exists(target):
+            done = gee.asset_time(target)
+            if gee.up_to_date(done, sources_time(cfg, y, m, rasters)):
+                print(f"⏭️ {name}: product already up to date (newer than its trajectory rasters).")
+                continue
+            if done is not None:
                 ee.data.deleteAsset(target)
-                print(f"♻️ {name}: old image deleted")
+                print(f"♻️ {name}: old image deleted (a trajectory raster is newer)")
             task = ee.batch.Export.image.toAsset(
                 image=consolidate_month(cfg, y, m, rasters), description=f"fire_origin_{cfg.version}_{name}",
                 assetId=target, scale=30, region=cfg.region(), maxPixels=1e13, pyramidingPolicy=PYRAMIDING)

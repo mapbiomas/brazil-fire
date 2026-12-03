@@ -142,5 +142,6 @@ def write_changed_months(cfg, months):
 
 
 def months_to_redo(cfg):
-    """Window plus the months changed by step 2, in order."""
-    return sorted(set(cfg.months()) | read_changed_months(cfg))
+    """Months of the chosen period. Each step then skips a month whose output is newer than its source, so the
+    months changed by step 2 are redone when their period is run (the changed-months list is only shown in the status)."""
+    return list(cfg.months())
