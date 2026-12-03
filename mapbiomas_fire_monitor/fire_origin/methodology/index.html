@@ -152,7 +152,6 @@
   #flowSvg .el { cursor: pointer; }
   #flowSvg .el:focus { outline: none; }
   #flowSvg .el:focus-visible rect.box { stroke: var(--ink); stroke-width: 2.5; }
-  #flowSvg .bnm { cursor: pointer; }
   .fo-box { font-family: var(--f-sans); height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 6px 10px; line-height: 1.25; }
   .fo-box b { font-size: 14.5px; font-weight: 700; color: var(--ink); }
   .fo-box span { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
@@ -162,15 +161,6 @@
   details.tech { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px 16px; margin-top: 16px; }
   details.tech summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
   .tech td.mono { font-size: 12px; word-break: break-all; }
-  ol.bn { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  ol.bn li { background: var(--sunk); border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; scroll-margin-top: 80px; }
-  ol.bn li.hl { box-shadow: 0 0 0 3px var(--accent); }
-  ol.bn .k { grid-row: span 3; width: 30px; height: 30px; border-radius: 50%; background: var(--bad); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
-  ol.bn .t { font-weight: 700; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  ol.bn .d { color: var(--muted); font-size: 14px; }
-  ol.bn .i { font-size: 14px; }
-  .b-part { background: var(--warn-soft, #f3e6c6); color: #96702a; }
-  .b-prop { background: var(--accent-soft); color: var(--accent); }
   .lane-gee { fill: #e3ecdc; } .lane-gcs { fill: #dde7f2; } .lane-colab { fill: #f5e6d0; }
   :root[data-theme="dark"] .lane-gee { fill: #26302a; } :root[data-theme="dark"] .lane-gcs { fill: #232b35; } :root[data-theme="dark"] .lane-colab { fill: #33291f; }
   /* fluxo (antigo) */
@@ -197,6 +187,7 @@
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
   .tbl { overflow-x: auto; }
+  td.pathcell { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; min-width: 230px; }
   .badge { font-size: 12px; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
   .b-ok { background: var(--ok-soft); color: var(--ok); }
   .b-wait { background: var(--sunk); color: var(--muted); }
@@ -371,7 +362,6 @@
         <div class="legend">
           <span><i style="background:var(--muted);height:3px;width:20px;border-radius:2px;vertical-align:3px"></i><span data-i18n="lgData"></span></span>
           <span><i style="background:var(--accent);height:3px;width:20px;border-radius:2px;vertical-align:3px"></i><span data-i18n="lgTask"></span></span>
-          <span><i style="background:var(--bad);border-radius:50%"></i><span data-i18n="lgBn"></span></span>
         </div>
         <div class="detail" id="flowDetail"></div>
       </div>
@@ -393,8 +383,6 @@
           <thead><tr><th data-i18n="sth1"></th><th data-i18n="sth2"></th><th data-i18n="sth3"></th><th data-i18n="sth4"></th><th data-i18n="sth5"></th><th data-i18n="sth6"></th></tr></thead>
           <tbody id="storeRows"></tbody>
         </table></div>
-        <h3 data-i18n="c8bnH"></h3>
-        <ol class="bn" id="bnList"></ol>
       </details>
       <div class="links">
         <a id="lkV1" target="_blank" rel="noopener" href="https://colab.research.google.com/github/mapbiomas/brazil-fire/blob/main/mapbiomas_fire_monitor/fire_origin/version_01/notebooks/fire_origin.ipynb"></a>
@@ -413,7 +401,7 @@
    ===================================================================== */
 const I18N = {
 pt: {
-  cap1: "exporta os focos", cap2_1: "sobe a tabela", cap3_1: "sobe o raster", cap4: "gera o produto", lgData: "dados passam por aqui", lgTask: "tarefa no GEE", lgOpt: "", lgBn: "ponto de atenção (visão técnica)",
+  cap1: "exporta os focos", cap2_1: "sobe a tabela", cap3_1: "sobe o raster", cap4: "gera o produto", lgData: "dados passam por aqui", lgTask: "tarefa no GEE", lgOpt: "",
   t7f: "Fluxo detalhado", s1h: "Como funciona, em 4 passos", s1p: "Usando os focos de calor mensais detectados por satélite, este produto transforma esses pontos soltos em uma história: quais focos fazem parte do mesmo evento de fogo, em que ordem o fogo avançou e onde ele provavelmente começou.", f1t: "Focos de calor", f1d: "Satélites detectam pontos de fogo ativo, cada um com data, hora e posição.", f2t: "Eventos de fogo", f2d: "Focos próximos no espaço e no tempo são agrupados: cada grupo é um evento de fogo.", f3t: "Trajetória de propagação", f3d: "Dentro de cada evento, o horário de cada foco vira um valor de 0 (início) a 1 (fim): é a trajetória do fogo.", f4t: "Área queimada do mês", f4d: "Cada pixel da área queimada recebe a trajetória de propagação do evento de fogo e a delimitação da zona e do ponto de origem.", more: "Saiba mais →", inT: "Entra:", inD: "focos de calor do mês e cicatriz de área queimada do Monitor do Fogo.", outT: "Sai:", outD: "um mapa mensal de 30 m com 5 bandas: trajetória de propagação, evento, hora, zona e ponto de origem.", goDetail: "Para quem desenvolve o produto:", goDetailLink: "fluxo detalhado e arquivos →",
   
   
@@ -445,7 +433,7 @@ pt: {
   "t8": "Guia técnico",
   "c1p": "Os dados passam por três lugares: o Google Earth Engine (GEE), onde estão os focos, as cicatrizes e o produto final; o Cloud Storage (bucket), onde ficam os arquivos intermediários; e o Colab, onde roda o Python. Os números são as etapas, com os mesmos nomes das abas do notebook.",
   "c1hint": "Clique em um bloco para ver o que ele faz.",
-  "techToggle": "Visão técnica: armazenamento e pontos de atenção",
+  "techToggle": "Visão técnica: armazenamento",
   "flowAria": "Esquema do fluxo em três faixas: Earth Engine, Cloud Storage e Colab",
   "lnGEE": "Google Earth Engine",
   "lnGCS": "Cloud Storage (bucket)",
@@ -463,11 +451,11 @@ pt: {
   "fLap": "Lapsetime = 18 h",
   "fMax": "maior Lapsetime = 60 h",
   "fR": "Tempo relativo R = 18 ÷ 60 = 0,3",
-  "c8h": "Guia técnico: armazenamento e pontos de atenção",
-  "c8p": "Para quem desenvolve o produto: onde cada etapa da v1 grava e lê, e os pontos que mais pesam no processamento. Caminhos: pasta fire_origin/v1 no bucket e fire_origin_v1 no GEE.",
+  "c8h": "Guia técnico: armazenamento",
+  "c8p": "Para quem desenvolve o produto: onde cada etapa da v1 grava e lê. Caminhos: pasta fire_origin/v1 no bucket e fire_origin_v1 no GEE.",
   "c8sum": "Abrir os detalhes técnicos",
   "gaH": "O que há na pasta fire_origin_v1 do GEE",
-  "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Cada pasta guarda um arquivo por mês, com o nome AAAA_MM.",
+  "gaP": "Cada pasta guarda um arquivo por mês, com o nome AAAA_MM.",
   "gah1": "Pasta",
   "gah2": "Etapa",
   "gah3": "O que é",
@@ -479,11 +467,8 @@ pt: {
   "sth4": "Formato",
   "sth5": "Quem grava",
   "sth6": "Quem lê",
-  "c8bnH": "Pontos de atenção da v1",
   
   
-  "stProp": "melhoria futura",
-  "ideaL": "Na v1:",
   "fl": {"d0": ["Focos mensais", "Entrada · asset do GEE", "Focos de calor de todos os satélites na América do Sul, um asset por mês."], "d1": ["1 · Focos (CSV)", "Focos do mês no bucket", "A Etapa 1 exporta os focos do mês para o bucket, com data e hora padronizadas e um ID por foco."], "p2": ["2 · Eventos", "ST-DBSCAN e tempo relativo R", "Junta os focos do mês com os do mês anterior, agrupa em eventos (ST-DBSCAN), mantém o número dos eventos que continuam e calcula Lapsetime e tempo relativo R. Atualiza os meses anteriores quando um evento continua."], "d2": ["CSV de eventos", "Evento, Lapsetime e tempo relativo R por foco", "Um CSV por mês e a lista dos meses alterados (JSON). As etapas seguintes refazem um mês só quando o CSV dele é mais novo que o resultado."], "d3": ["2.1 · Tabela de eventos", "Para consulta no GEE", "Etapa 2.1: o CSV de eventos vira uma tabela no GEE, para consultas e análises. Refaz um mês só quando o CSV é mais novo que a tabela."], "p3": ["3 · Trajetória", "Focos em pixels de 0,001°", "Põe os focos em pixels de 0,001°, preenche até 15 pixels em volta e interpola o tempo relativo R dentro de cada evento. Em cada pixel fica o menor tempo relativo R."], "d4": ["GeoTIFF da trajetória", "3 bandas, 0,001°", "Raster com tempo relativo R, data e hora e número do evento, na extensão dos focos do mês."], "d5": ["3.1 · Raster de trajetória", "Imagem mensal no GEE", "Etapa 3.1: o GeoTIFF é ingerido como imagem numa coleção do GEE."], "d6": ["Cicatriz mensal", "Entrada · Monitor do Fogo", "Cicatrizes mensais de área queimada do Monitor do Fogo."], "d7": ["4 · Trajetória e Origem do Fogo", "Produto final · 30 m, 5 bandas", "Etapa 4: trajetória dos rasters de M a M-3 (e, se faltar, M+1 a M+3) dentro da cicatriz do mês, com zona e ponto de origem."]},
   title: "Trajetória e Origem do Fogo · Metodologia",
   kicker: "Monitor do Fogo · Trajetória e Origem do Fogo",
@@ -566,7 +551,7 @@ pt: {
   themeD: "Tema escuro", themeL: "Tema claro"
 },
 en: {
-  cap1: "exports the hotspots", cap2_1: "uploads the table", cap3_1: "uploads the raster", cap4: "builds the product", lgData: "data flows here", lgTask: "GEE task", lgOpt: "", lgBn: "point of attention (technical view)",
+  cap1: "exports the hotspots", cap2_1: "uploads the table", cap3_1: "uploads the raster", cap4: "builds the product", lgData: "data flows here", lgTask: "GEE task", lgOpt: "",
   t7f: "Detailed workflow", s1h: "How it works, in 4 steps", s1p: "Using the monthly hotspots detected by satellites, this product turns those loose points into a story: which hotspots belong to the same fire event, in what order the fire advanced and where it probably started.", f1t: "Hotspots", f1d: "Satellites detect active-fire points, each with a date, a time and a position.", f2t: "Fire events", f2d: "Hotspots that are close in space and time are grouped: each group is a fire event.", f3t: "Spread trajectory", f3d: "Inside each event, the time of each hotspot becomes a value from 0 (start) to 1 (end): the trajectory of the fire.", f4t: "Burned area of the month", f4d: "Each burned-area pixel receives the spread trajectory of the fire event and the delimitation of the origin zone and point.", more: "Learn more →", inT: "In:", inD: "the month's hotspots and the Fire Monitor burned-area scar.", outT: "Out:", outD: "a 30 m monthly map with 5 bands: spread trajectory, event, time, origin zone and point.", goDetail: "For the people who develop the product:", goDetailLink: "detailed workflow and files →",
   
   
@@ -598,7 +583,7 @@ en: {
   "t8": "Technical guide",
   "c1p": "Data passes through three places: Google Earth Engine (GEE), where the hotspots, the scars and the final product live; Cloud Storage (bucket), where the intermediate files are kept; and Colab, where Python runs. The numbers are the steps, with the same names as the notebook tabs.",
   "c1hint": "Click a block to see what it does.",
-  "techToggle": "Technical view: storage and points of attention",
+  "techToggle": "Technical view: storage",
   "flowAria": "Workflow diagram in three lanes: Earth Engine, Cloud Storage and Colab",
   "lnGEE": "Google Earth Engine",
   "lnGCS": "Cloud Storage (bucket)",
@@ -616,8 +601,8 @@ en: {
   "fLap": "Lapsetime = 18 h",
   "fMax": "largest Lapsetime = 60 h",
   "fR": "Relative time R = 18 ÷ 60 = 0.3",
-  "c8h": "Technical guide: storage and points of attention",
-  "c8p": "For the people who develop the product: where each v1 step writes and reads, and the points that weigh most on processing. Paths: folder fire_origin/v1 in the bucket and fire_origin_v1 in GEE.",
+  "c8h": "Technical guide: storage",
+  "c8p": "For the people who develop the product: where each v1 step writes and reads. Paths: folder fire_origin/v1 in the bucket and fire_origin_v1 in GEE.",
   "c8sum": "Open the technical details",
   "gaH": "What is in the GEE folder fire_origin_v1",
   "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Each folder holds one file per month, named YYYY_MM.",
@@ -632,11 +617,8 @@ en: {
   "sth4": "Format",
   "sth5": "Written by",
   "sth6": "Read by",
-  "c8bnH": "Points of attention in v1",
   
   
-  "stProp": "future improvement",
-  "ideaL": "In v1:",
   "fl": {"d0": ["Monthly hotspots", "Input · GEE asset", "Hotspots from all satellites over South America, one asset per month."], "d1": ["1 · Hotspots (CSV)", "The month's hotspots in the bucket", "Step 1 exports the month's hotspots to the bucket, with standard date and time and one ID per hotspot."], "p2": ["2 · Events", "ST-DBSCAN and relative time R", "Joins the month's hotspots with the previous month's, groups them into events (ST-DBSCAN), keeps the number of continuing events and computes Lapsetime and relative time R. Updates earlier months when an event continues."], "d2": ["Event CSV", "Event, Lapsetime and relative time R per hotspot", "One CSV per month plus the list of changed months (JSON). The next steps redo a month only when its CSV is newer than their output."], "d3": ["2.1 · Event table", "For queries in GEE", "Step 2.1: the event CSV becomes a table in GEE, for queries and analysis. A month is rebuilt only when its CSV is newer than the table."], "p3": ["3 · Trajectory", "Hotspots into 0.001° pixels", "Puts the hotspots into 0.001° pixels, fills up to 15 pixels around them and interpolates relative time R within each event. Each pixel keeps the lowest relative time R."], "d4": ["Trajectory GeoTIFF", "3 bands, 0.001°", "Raster with relative time R, date and time and event number, over the extent of the month's hotspots."], "d5": ["3.1 · Trajectory raster", "Monthly image in GEE", "Step 3.1: the GeoTIFF is ingested as an image in a GEE collection."], "d6": ["Monthly scar", "Input · Fire Monitor", "Monthly burned-area scars from the Fire Monitor."], "d7": ["4 · Fire Trajectory and Origin", "Final product · 30 m, 5 bands", "Step 4: trajectory from the rasters of M to M-3 (and, where missing, M+1 to M+3) inside the month's scar, with origin zone and point."]},
   title: "Fire Trajectory and Origin · Methodology",
   kicker: "Fire Monitor · Fire Trajectory and Origin",
@@ -719,7 +701,7 @@ en: {
   themeD: "Dark theme", themeL: "Light theme"
 },
 es: {
-  cap1: "exporta los focos", cap2_1: "sube la tabla", cap3_1: "sube el ráster", cap4: "genera el producto", lgData: "los datos pasan por aquí", lgTask: "tarea en GEE", lgOpt: "", lgBn: "punto de atención (vista técnica)",
+  cap1: "exporta los focos", cap2_1: "sube la tabla", cap3_1: "sube el ráster", cap4: "genera el producto", lgData: "los datos pasan por aquí", lgTask: "tarea en GEE", lgOpt: "",
   t7f: "Flujo detallado", s1h: "Cómo funciona, en 4 pasos", s1p: "Usando los focos de calor mensuales detectados por satélite, este producto convierte esos puntos sueltos en una historia: qué focos forman parte del mismo evento de fuego, en qué orden avanzó el fuego y dónde probablemente empezó.", f1t: "Focos de calor", f1d: "Los satélites detectan puntos de fuego activo, cada uno con fecha, hora y posición.", f2t: "Eventos de fuego", f2d: "Los focos cercanos en el espacio y en el tiempo se agrupan: cada grupo es un evento de fuego.", f3t: "Trayectoria de propagación", f3d: "Dentro de cada evento, la hora de cada foco pasa a ser un valor de 0 (inicio) a 1 (fin): es la trayectoria del fuego.", f4t: "Área quemada del mes", f4d: "Cada píxel del área quemada recibe la trayectoria de propagación del evento de fuego y la delimitación de la zona y del punto de origen.", more: "Saber más →", inT: "Entra:", inD: "los focos de calor del mes y la cicatriz de área quemada del Monitor del Fuego.", outT: "Sale:", outD: "un mapa mensual de 30 m con 5 bandas: trayectoria de propagación, evento, hora, zona y punto de origen.", goDetail: "Para quienes desarrollan el producto:", goDetailLink: "flujo detallado y archivos →",
   
   
@@ -751,7 +733,7 @@ es: {
   "t8": "Guía técnica",
   "c1p": "Los datos pasan por tres lugares: Google Earth Engine (GEE), donde están los focos, las cicatrices y el producto final; Cloud Storage (bucket), donde quedan los archivos intermedios; y Colab, donde corre Python. Los números son las etapas, con los mismos nombres de las pestañas del notebook.",
   "c1hint": "Haz clic en un bloque para ver qué hace.",
-  "techToggle": "Vista técnica: almacenamiento y puntos de atención",
+  "techToggle": "Vista técnica: almacenamiento",
   "flowAria": "Esquema del flujo en tres franjas: Earth Engine, Cloud Storage y Colab",
   "lnGEE": "Google Earth Engine",
   "lnGCS": "Cloud Storage (bucket)",
@@ -769,8 +751,8 @@ es: {
   "fLap": "Lapsetime = 18 h",
   "fMax": "mayor Lapsetime = 60 h",
   "fR": "Tiempo relativo R = 18 ÷ 60 = 0,3",
-  "c8h": "Guía técnica: almacenamiento y puntos de atención",
-  "c8p": "Para quienes desarrollan el producto: dónde graba y lee cada etapa de la v1 y los puntos que más pesan en el procesamiento. Rutas: carpeta fire_origin/v1 en el bucket y fire_origin_v1 en GEE.",
+  "c8h": "Guía técnica: almacenamiento",
+  "c8p": "Para quienes desarrollan el producto: dónde graba y lee cada etapa de la v1. Rutas: carpeta fire_origin/v1 en el bucket y fire_origin_v1 en GEE.",
   "c8sum": "Abrir los detalles técnicos",
   "gaH": "Qué hay en la carpeta fire_origin_v1 de GEE",
   "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Cada carpeta guarda un archivo por mes, con el nombre AAAA_MM.",
@@ -785,11 +767,8 @@ es: {
   "sth4": "Formato",
   "sth5": "Quién escribe",
   "sth6": "Quién lee",
-  "c8bnH": "Puntos de atención de la v1",
   
   
-  "stProp": "mejora futura",
-  "ideaL": "En la v1:",
   "fl": {"d0": ["Focos mensuales", "Entrada · asset de GEE", "Focos de calor de todos los satélites en América del Sur, un asset por mes."], "d1": ["1 · Focos (CSV)", "Focos del mes en el bucket", "La etapa 1 exporta los focos del mes al bucket, con fecha y hora estandarizadas y un ID por foco."], "p2": ["2 · Eventos", "ST-DBSCAN y tiempo relativo R", "Une los focos del mes con los del mes anterior, los agrupa en eventos (ST-DBSCAN), mantiene el número de los eventos que continúan y calcula Lapsetime y tiempo relativo R. Actualiza los meses anteriores cuando un evento continúa."], "d2": ["CSV de eventos", "Evento, Lapsetime y tiempo relativo R por foco", "Un CSV por mes y la lista de meses modificados (JSON). Las etapas siguientes rehacen un mes solo cuando su CSV es más nuevo que el resultado."], "d3": ["2.1 · Tabla de eventos", "Para consulta en GEE", "Etapa 2.1: el CSV de eventos se convierte en una tabla en GEE, para consultas y análisis. Rehace un mes solo cuando el CSV es más nuevo que la tabla."], "p3": ["3 · Trayectoria", "Focos en píxeles de 0,001°", "Coloca los focos en píxeles de 0,001°, rellena hasta 15 píxeles alrededor e interpola el tiempo relativo R dentro de cada evento. En cada píxel queda el menor tiempo relativo R."], "d4": ["GeoTIFF de la trayectoria", "3 bandas, 0,001°", "Ráster con tiempo relativo R, fecha y hora y número de evento, en la extensión de los focos del mes."], "d5": ["3.1 · Ráster de trayectoria", "Imagen mensual en GEE", "Etapa 3.1: el GeoTIFF se ingiere como imagen en una colección de GEE."], "d6": ["Cicatriz mensual", "Entrada · Monitor del Fuego", "Cicatrices mensuales de área quemada del Monitor del Fuego."], "d7": ["4 · Trayectoria y Origen del Fuego", "Producto final · 30 m, 5 bandas", "Etapa 4: trayectoria de los rásteres de M a M-3 (y, donde falte, M+1 a M+3) dentro de la cicatriz del mes, con zona y punto de origen."]},
   title: "Trayectoria y Origen del Fuego · Metodología",
   kicker: "Monitor del Fuego · Trayectoria y Origen del Fuego",
@@ -1324,6 +1303,7 @@ const STORE = [
   ["bio", "gee", tri("Biomas IBGE (região de exportação)", "IBGE biomes (export region)", "Biomas IBGE (región de exportación)"), tri("tabela GEE", "GEE table", "tabla GEE"), "—", tri("Etapa 4", "Step 4", "Etapa 4")],
   ["d7", "gee", tri("Produto final", "Final product", "Producto final"), tri("imagem GEE 30 m, 5 bandas (Float32, Int32, Float64, UInt8, UInt8)", "GEE image 30 m, 5 bands (Float32, Int32, Float64, UInt8, UInt8)", "imagen GEE 30 m, 5 bandas (Float32, Int32, Float64, UInt8, UInt8)"), tri("Etapa 4 (tarefa GEE)", "Step 4 (GEE task)", "Etapa 4 (tarea GEE)"), tri("usuários", "users", "usuarios")]
 ];
+const GEE_ROOT = "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1";
 // pastas do GEE: [nome, etapa, o que é, conteúdo]
 const GAE = [
   ["fire_events", "2.1",
@@ -1347,41 +1327,6 @@ const GAE = [
    tri("5 bandas: fire_relative_time (Float32, tempo relativo R; 2 = queimado sem trajetória), fire_cluster_id (Int32, número do evento), fire_time_start (Float64, tempo do foco em ms), fire_origin_zone (UInt8, 1 onde R ≤ 0,1) e fire_origin_point (UInt8, 1 onde R = 0).",
        "5 bands: fire_relative_time (Float32, relative time R; 2 = burned without trajectory), fire_cluster_id (Int32, event number), fire_time_start (Float64, hotspot time in ms), fire_origin_zone (UInt8, 1 where R ≤ 0.1) and fire_origin_point (UInt8, 1 where R = 0).",
        "5 bandas: fire_relative_time (Float32, tiempo relativo R; 2 = quemado sin trayectoria), fire_cluster_id (Int32, número del evento), fire_time_start (Float64, tiempo del foco en ms), fire_origin_zone (UInt8, 1 donde R ≤ 0,1) y fire_origin_point (UInt8, 1 donde R = 0).")]
-];
-// gargalos: número, onde aparece no esquema, situação, textos
-const BN = [
-  { at: ["p3"], st: "part",
-    t: tri("Rasterização é a etapa mais pesada do Colab", "Rasterization is the heaviest Colab step", "La rasterización es la etapa más pesada de Colab"),
-    d: tri("O raster de 0,001° cobre a extensão de todos os focos da América do Sul (dezenas de milhares de pixels de lado, 3 bandas em Float64), gravado em blocos de 2048 pixels.",
-           "The 0.001° raster covers the extent of every South American hotspot (tens of thousands of pixels per side, 3 Float64 bands), written in blocks of 2048 pixels.",
-           "El ráster de 0,001° cubre la extensión de todos los focos de América del Sur (decenas de miles de píxeles por lado, 3 bandas Float64), escrito en bloques de 2048 píxeles."),
-    i: tri("Só os blocos com focos são processados. Melhoria prevista: tempo em minutos (se os focos tiverem precisão de minuto) e R em Float32 no GeoTIFF, para não precisar de Float64.",
-           "Only blocks with hotspots are processed. Planned improvement: time in minutes (if hotspots have minute precision) and R as Float32 in the GeoTIFF, so Float64 is not needed.",
-           "Solo se procesan los bloques con focos. Mejora prevista: tiempo en minutos (si los focos tienen precisión de minuto) y R en Float32 en el GeoTIFF, para no necesitar Float64.") },
-  { at: ["loop"], st: "done",
-    t: tri("Atualização retroativa", "Retroactive update", "Actualización retroactiva"),
-    d: tri("Um evento que continua no mês seguinte muda o tempo relativo dos meses anteriores (até 6 meses).",
-           "An event that continues into the next month changes the relative time of earlier months (up to 6 months).",
-           "Un evento que continúa en el mes siguiente cambia el tiempo relativo de los meses anteriores (hasta 6 meses)."),
-    i: tri("Só os eventos que continuaram são recalculados e só os arquivos que mudaram são regravados. As Etapas 2.1, 3 e 3.1 refazem um mês só quando a origem é mais nova que o resultado (CSV de eventos → tabela e GeoTIFF; GeoTIFF → imagem). Por isso dá para retomar depois de uma queda de conexão e rodar etapas em contas diferentes ao mesmo tempo.",
-           "Only events that continued are recalculated and only files that changed are rewritten. Steps 2.1, 3 and 3.1 redo a month only when its source is newer than its output (event CSV → table and GeoTIFF; GeoTIFF → image). So a run can resume after a lost connection, and steps can run on different accounts at the same time.",
-           "Solo se recalculan los eventos que continuaron y solo se reescriben los archivos que cambiaron. Las etapas 2.1, 3 y 3.1 rehacen un mes solo cuando el origen es más nuevo que el resultado (CSV de eventos → tabla y GeoTIFF; GeoTIFF → imagen). Así se puede retomar después de una caída de conexión y correr etapas en cuentas distintas al mismo tiempo.") },
-  { at: ["d7"], st: "part",
-    t: tri("Efeito cascata no produto final", "Cascade into the final product", "Efecto cascada en el producto final"),
-    d: tri("Um mês alterado pela retroativa muda o próprio raster e o produto final de até 3 meses antes e depois. No GEE, cada imagem precisa ser apagada e exportada de novo.",
-           "A month changed by the retroactive update changes its own raster and the final product of up to 3 months before and after. In GEE each image must be deleted and exported again.",
-           "Un mes modificado por la retroactiva cambia su propio ráster y el producto final de hasta 3 meses antes y después. En GEE, cada imagen debe borrarse y exportarse de nuevo."),
-    i: tri("A Etapa 4 refaz um mês quando algum raster de trajetória que ele usa é mais novo que o produto. A busca começa para trás, então só os pixels sem trajetória anterior dependem dos meses seguintes.",
-           "Step 4 redoes a month when a trajectory raster it uses is newer than the product. The search goes backwards first, so only pixels with no earlier trajectory depend on the following months.",
-           "La etapa 4 rehace un mes cuando algún ráster de trayectoria que usa es más nuevo que el producto. La búsqueda empieza hacia atrás, así que solo los píxeles sin trayectoria anterior dependen de los meses siguientes.") },
-  { at: ["d4"], st: "prop",
-    t: tri("Duas resoluções", "Two resolutions", "Dos resoluciones"),
-    d: tri("A trajetória é calculada a ~110 m (0,001°) e o produto é exportado a 30 m: o detalhe abaixo de ~110 m vem da cicatriz, não da trajetória.",
-           "The trajectory is computed at ~110 m (0.001°) and the product is exported at 30 m: detail finer than ~110 m comes from the scar, not from the trajectory.",
-           "La trayectoria se calcula a ~110 m (0,001°) y el producto se exporta a 30 m: el detalle menor a ~110 m viene de la cicatriz, no de la trayectoria."),
-    i: tri("Trajetória a 0,001° e produto a 30 m. Possível melhoria: documentar essa diferença ou avaliar gerar a trajetória já na grade de 30 m.",
-           "Trajectory at 0.001° and product at 30 m. Possible improvement: document this difference or consider computing the trajectory on the 30 m grid.",
-           "Trayectoria a 0,001° y producto a 30 m. Posible mejora: documentar esta diferencia o evaluar generar la trayectoria ya en la grilla de 30 m.") }
 ];
 const S1 = { sel: "p2", tech: false };
 const ym = p => lang === "en" ? p.replace(/AAAA/g, "YYYY") : p;
@@ -1423,9 +1368,6 @@ function drawFlow() {
       <foreignObject x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-box"><b>${t}</b><span>${sub}</span></div></foreignObject></g>`;
     markers[id] = [b.x + b.w - 4, b.y + 4];
   });
-  if (S1.tech) BN.forEach((g, k) => g.at.forEach(a => {
-    const [x, y] = markers[a]; h += `<g class="bnm" data-bn="${k + 1}"><circle cx="${x}" cy="${y}" r="13" fill="${bad}" stroke="${sur}" stroke-width="2.5"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="font-family:var(--f-sans)">${k + 1}</text></g>`;
-  }));
   $("flowSvg").innerHTML = h;
   // painel de detalhes
   const [t, , desc] = L.fl[S1.sel], lane = L[LANES[EL[S1.sel].lane][3]];
@@ -1437,14 +1379,10 @@ function drawFlow() {
 }
 function renderTech() {
   const L = I18N[lang], val = v => typeof v === "string" ? v : v[lang];
-  $("gaeRows").innerHTML = GAE.map(([n, e, w, c]) => `<tr><td class="mono">${n}</td><td>${e}</td><td>${w[lang]}</td><td>${c[lang]}</td></tr>`).join("");
+  $("gaeRows").innerHTML = GAE.map(([n, e, w, c]) => `<tr><td class="pathcell">${GEE_ROOT}/${n}</td><td>${e}</td><td>${w[lang]}</td><td>${c[lang]}</td></tr>`).join("");
   $("storeRows").innerHTML = STORE.map(([k, w, item, fmt, by, to]) => `<tr><td>${item[lang]}</td><td>${L[LANES[w][3]]}</td><td class="mono">${ym(PATHS[k])}</td><td>${val(fmt)}</td><td>${val(by)}</td><td>${val(to)}</td></tr>`).join("");
-  const stl = { done: ["b-ok", L.stDone], part: ["b-part", L.stPart], prop: ["b-prop", L.stProp] };
-  $("bnList").innerHTML = BN.map((g, k) => `<li id="bn${k + 1}"><span class="k">${k + 1}</span><span class="t">${g.t[lang]} ${g.st === "prop" ? `<span class="badge b-prop">${L.stProp}</span>` : ""}</span><span class="d">${g.d[lang]}</span><span class="i"><b>${L.ideaL}</b> ${g.i[lang]}</span></li>`).join("");
 }
 $("flowSvg").addEventListener("click", e => {
-  const m = e.target.closest(".bnm");
-  if (m) { $("techDetails").open = true; const li = $("bn" + m.dataset.bn); document.querySelectorAll("ol.bn li").forEach(x => x.classList.remove("hl")); li.classList.add("hl"); li.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   const g = e.target.closest(".el"); if (!g) return; S1.sel = g.dataset.id; drawFlow();
 });
 $("flowSvg").addEventListener("keydown", e => { const g = e.target.closest(".el"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); S1.sel = g.dataset.id; drawFlow(); } });
