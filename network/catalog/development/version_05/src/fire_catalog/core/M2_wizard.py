@@ -12,7 +12,7 @@ import ipywidgets as widgets
 
 from M_lang import L
 from M_wizard import Wizard, estimate_html, fmt_minutes
-from M1_wizard import follow_rebuilds, grid_children, selected_items
+from M1_wizard import follow_rebuilds, grid_children, period_bar, selected_items
 
 # Rough minutes to download the chunks of one band, build the COG and upload it.
 MINUTES_PER_BAND = 2.0
@@ -147,7 +147,7 @@ def run_m2(years=None):
     app = M2Wizard(assembler)
 
     def show_grid():
-        app.wiz.set_page(0, PipelineStepUI.get_status_css(), app.years.widget, *grid_children(assembler))
+        app.wiz.set_page(0, PipelineStepUI.get_status_css(), period_bar(app.years, assembler), *grid_children(assembler))
         app._observe_checks()
 
     def change_years(chosen):

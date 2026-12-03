@@ -90,6 +90,7 @@ class RebuildingAssembler:
         self._load_tab()
         sync = widgets.Button(description="sync")
         sync.on_click(lambda _b: self._build_ui())
+        self.btn_refresh = sync
         pick = widgets.Button(description="pending")
         pick.on_click(lambda _b: __import__("M2_mosaic_ui").MosaicAssemblerUI._on_select_all(self, None))
         self.main_area.children = [widgets.VBox(list(self.chk_dict.values())), widgets.HBox([pick, sync])]
@@ -112,7 +113,10 @@ def test_sync_puts_the_new_grid_on_screen_and_select_pending_picks_update_and_re
         footer.children[0].click()                                   # Select pending
         assert [c.value for c in asm.chk_dict.values()] == [True, True, False]
         assert "2025_01" in app.wiz.summary_text and "2025_02" in app.wiz.summary_text
-        footer.children[1].click()                                   # Sync
+        bar = _shown(app)[0 if not hasattr(_shown(app)[0], "value") else 1]
+        assert bar is app.years.widget and bar.children[-1] is asm.btn_refresh  # Sync sits in the period bar
+        assert asm.btn_refresh not in footer.children
+        asm.btn_refresh.click()                                      # Sync
     assert asm.builds == 3  # first build + 2 Syncs
 
 

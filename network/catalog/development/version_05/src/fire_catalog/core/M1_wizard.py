@@ -127,6 +127,31 @@ def grid_children(dispatcher):
             if c is not None and not (isinstance(c, widgets.HTML) and "border-left:4px" in (c.value or "")[:600])]
 
 
+def _drop(widget, target):
+    """Take ``target`` out of every box under ``widget``."""
+    kids = getattr(widget, "children", None)
+    if not kids:
+        return
+    if target in kids:
+        widget.children = tuple(c for c in kids if c is not target)
+    for child in widget.children:
+        _drop(child, target)
+
+
+def period_bar(years, ui):
+    """The From / to / All years bar with the UI's Sync button at its end (out of the footer)."""
+    if not hasattr(years, "_base"):
+        years._base = tuple(years.widget.children)
+    button = getattr(ui, "btn_refresh", None)
+    if button is None:
+        return years.widget
+    for child in ui.main_area.children:
+        _drop(child, button)
+    button.layout.margin = "0 0 0 auto"  # right end of the bar
+    years.widget.children = years._base + (button,)
+    return years.widget
+
+
 def follow_rebuilds(ui, show):
     """Show the grid again each time the UI rebuilds itself (Sync, a new period).
 
@@ -156,7 +181,7 @@ def run_m1(years=None):
     app = M1Wizard(dispatcher)
 
     def show_grid():
-        app.wiz.set_page(0, PipelineStepUI.get_status_css(), app.years.widget,
+        app.wiz.set_page(0, PipelineStepUI.get_status_css(), period_bar(app.years, dispatcher),
                          *grid_children(dispatcher), dispatcher.log_output)
         app._observe_checks()
 
