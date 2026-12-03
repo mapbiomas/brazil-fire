@@ -382,6 +382,12 @@
       <div class="num">08</div><h2 data-i18n="c8h"></h2>
       <div class="prose"><p data-i18n="c8p"></p></div>
       <details class="tech" id="techDetails"><summary data-i18n="c8sum"></summary>
+        <h3 data-i18n="gaH"></h3>
+        <p class="hint" data-i18n="gaP"></p>
+        <div class="tbl"><table>
+          <thead><tr><th data-i18n="gah1"></th><th data-i18n="gah2"></th><th data-i18n="gah3"></th><th data-i18n="gah4"></th></tr></thead>
+          <tbody id="gaeRows"></tbody>
+        </table></div>
         <h3 data-i18n="c8stH"></h3>
         <div class="tbl"><table>
           <thead><tr><th data-i18n="sth1"></th><th data-i18n="sth2"></th><th data-i18n="sth3"></th><th data-i18n="sth4"></th><th data-i18n="sth5"></th><th data-i18n="sth6"></th></tr></thead>
@@ -460,6 +466,12 @@ pt: {
   "c8h": "Guia técnico: armazenamento e pontos de atenção",
   "c8p": "Para quem desenvolve o produto: onde cada etapa da v1 grava e lê, e os pontos que mais pesam no processamento. Caminhos: pasta fire_origin/v1 no bucket e fire_origin_v1 no GEE.",
   "c8sum": "Abrir os detalhes técnicos",
+  "gaH": "O que há na pasta fire_origin_v1 do GEE",
+  "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Cada pasta guarda um arquivo por mês, com o nome AAAA_MM.",
+  "gah1": "Pasta",
+  "gah2": "Etapa",
+  "gah3": "O que é",
+  "gah4": "Conteúdo",
   "c8stH": "Onde cada coisa é salva",
   "sth1": "Item",
   "sth2": "Onde",
@@ -607,6 +619,12 @@ en: {
   "c8h": "Technical guide: storage and points of attention",
   "c8p": "For the people who develop the product: where each v1 step writes and reads, and the points that weigh most on processing. Paths: folder fire_origin/v1 in the bucket and fire_origin_v1 in GEE.",
   "c8sum": "Open the technical details",
+  "gaH": "What is in the GEE folder fire_origin_v1",
+  "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Each folder holds one file per month, named YYYY_MM.",
+  "gah1": "Folder",
+  "gah2": "Step",
+  "gah3": "What it is",
+  "gah4": "Content",
   "c8stH": "Where each thing is stored",
   "sth1": "Item",
   "sth2": "Where",
@@ -754,6 +772,12 @@ es: {
   "c8h": "Guía técnica: almacenamiento y puntos de atención",
   "c8p": "Para quienes desarrollan el producto: dónde graba y lee cada etapa de la v1 y los puntos que más pesan en el procesamiento. Rutas: carpeta fire_origin/v1 en el bucket y fire_origin_v1 en GEE.",
   "c8sum": "Abrir los detalles técnicos",
+  "gaH": "Qué hay en la carpeta fire_origin_v1 de GEE",
+  "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Cada carpeta guarda un archivo por mes, con el nombre AAAA_MM.",
+  "gah1": "Carpeta",
+  "gah2": "Etapa",
+  "gah3": "Qué es",
+  "gah4": "Contenido",
   "c8stH": "Dónde se guarda cada cosa",
   "sth1": "Elemento",
   "sth2": "Dónde",
@@ -1300,6 +1324,30 @@ const STORE = [
   ["bio", "gee", tri("Biomas IBGE (região de exportação)", "IBGE biomes (export region)", "Biomas IBGE (región de exportación)"), tri("tabela GEE", "GEE table", "tabla GEE"), "—", tri("Etapa 4", "Step 4", "Etapa 4")],
   ["d7", "gee", tri("Produto final", "Final product", "Producto final"), tri("imagem GEE 30 m, 5 bandas (Float32, Int32, Float64, UInt8, UInt8)", "GEE image 30 m, 5 bands (Float32, Int32, Float64, UInt8, UInt8)", "imagen GEE 30 m, 5 bandas (Float32, Int32, Float64, UInt8, UInt8)"), tri("Etapa 4 (tarefa GEE)", "Step 4 (GEE task)", "Etapa 4 (tarea GEE)"), tri("usuários", "users", "usuarios")]
 ];
+// pastas do GEE: [nome, etapa, o que é, conteúdo]
+const GAE = [
+  ["fire_events", "2.1",
+   tri("Tabelas de eventos, uma por mês (events_AAAA_MM). Cada linha é um foco já ligado ao seu evento. Serve para consulta e análise no GEE; as etapas seguintes não dependem dela.",
+       "Event tables, one per month (events_YYYY_MM). Each row is a hotspot already linked to its event. For queries and analysis in GEE; the next steps do not depend on it.",
+       "Tablas de eventos, una por mes (events_AAAA_MM). Cada fila es un foco ya vinculado a su evento. Sirve para consulta y análisis en GEE; las etapas siguientes no dependen de ella."),
+   tri("Colunas: CLUSTER_ID (número do evento), DataHora, Lapsetime (horas desde o primeiro foco do evento), R_lapsetime (tempo relativo R), latitude e longitude.",
+       "Columns: CLUSTER_ID (event number), DataHora, Lapsetime (hours since the event's first hotspot), R_lapsetime (relative time R), latitude and longitude.",
+       "Columnas: CLUSTER_ID (número del evento), DataHora, Lapsetime (horas desde el primer foco del evento), R_lapsetime (tiempo relativo R), latitude y longitude.")],
+  ["trajectory_fire_hotspots_events", "3.1",
+   tri("Raster intermediário, 0,001° (cerca de 110 m), uma imagem por mês. É a trajetória interpolada, e a Etapa 4 lê esta pasta. Não é o produto final.",
+       "Intermediate raster, 0.001° (about 110 m), one image per month. It is the interpolated trajectory, and step 4 reads this folder. It is not the final product.",
+       "Ráster intermedio, 0,001° (unos 110 m), una imagen por mes. Es la trayectoria interpolada, y la etapa 4 lee esta carpeta. No es el producto final."),
+   tri("3 bandas Float64: R_lapsetime (tempo relativo R, de 0 a 1), system_time_start (tempo do foco, em milissegundos) e CLUSTER_ID (número do evento).",
+       "3 Float64 bands: R_lapsetime (relative time R, 0 to 1), system_time_start (hotspot time, in milliseconds) and CLUSTER_ID (event number).",
+       "3 bandas Float64: R_lapsetime (tiempo relativo R, de 0 a 1), system_time_start (tiempo del foco, en milisegundos) y CLUSTER_ID (número del evento).")],
+  ["burned_area_trajectory_and_origin", "4",
+   tri("Produto final: a trajetória e a origem do fogo dentro da cicatriz de queimada de cada mês, a 30 m. É a pasta para usar nas análises.",
+       "Final product: the fire trajectory and origin inside each month's burned-area scar, at 30 m. This is the folder to use in analyses.",
+       "Producto final: la trayectoria y el origen del fuego dentro de la cicatriz de quemada de cada mes, a 30 m. Es la carpeta para usar en los análisis."),
+   tri("5 bandas: fire_relative_time (Float32, tempo relativo R; 2 = queimado sem trajetória), fire_cluster_id (Int32, número do evento), fire_time_start (Float64, tempo do foco em ms), fire_origin_zone (UInt8, 1 onde R ≤ 0,1) e fire_origin_point (UInt8, 1 onde R = 0).",
+       "5 bands: fire_relative_time (Float32, relative time R; 2 = burned without trajectory), fire_cluster_id (Int32, event number), fire_time_start (Float64, hotspot time in ms), fire_origin_zone (UInt8, 1 where R ≤ 0.1) and fire_origin_point (UInt8, 1 where R = 0).",
+       "5 bandas: fire_relative_time (Float32, tiempo relativo R; 2 = quemado sin trayectoria), fire_cluster_id (Int32, número del evento), fire_time_start (Float64, tiempo del foco en ms), fire_origin_zone (UInt8, 1 donde R ≤ 0,1) y fire_origin_point (UInt8, 1 donde R = 0).")]
+];
 // gargalos: número, onde aparece no esquema, situação, textos
 const BN = [
   { at: ["p3"], st: "part",
@@ -1389,6 +1437,7 @@ function drawFlow() {
 }
 function renderTech() {
   const L = I18N[lang], val = v => typeof v === "string" ? v : v[lang];
+  $("gaeRows").innerHTML = GAE.map(([n, e, w, c]) => `<tr><td class="mono">${n}</td><td>${e}</td><td>${w[lang]}</td><td>${c[lang]}</td></tr>`).join("");
   $("storeRows").innerHTML = STORE.map(([k, w, item, fmt, by, to]) => `<tr><td>${item[lang]}</td><td>${L[LANES[w][3]]}</td><td class="mono">${ym(PATHS[k])}</td><td>${val(fmt)}</td><td>${val(by)}</td><td>${val(to)}</td></tr>`).join("");
   const stl = { done: ["b-ok", L.stDone], part: ["b-part", L.stPart], prop: ["b-prop", L.stProp] };
   $("bnList").innerHTML = BN.map((g, k) => `<li id="bn${k + 1}"><span class="k">${k + 1}</span><span class="t">${g.t[lang]} ${g.st === "prop" ? `<span class="badge b-prop">${L.stProp}</span>` : ""}</span><span class="d">${g.d[lang]}</span><span class="i"><b>${L.ideaL}</b> ${g.i[lang]}</span></li>`).join("");
