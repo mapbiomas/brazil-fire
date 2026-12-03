@@ -93,8 +93,9 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 - **2026-12-03** – 0.4.7: step 4 skips a month that has no trajectory raster yet (before, it exported the product with no trajectory). Once the raster is uploaded, step 4 redoes the month by itself.
 - **2026-12-03** – 0.4.8: the "wait for the GEE tasks" box starts unticked in every step.
 - **2026-12-03** – 0.4.9: the period starts as 2025-01 to 2025-12.
-- **2026-12-03** – 0.5.0: GEE folders renamed: `fire_events` (2.1), `trajectory_fire_hotspots_events` (3.1) and `burned_area_trajectory_and_origin` (4, the product). Assets under the old names are moved automatically (no reprocessing); only what is pending is processed.
-- **2026-12-03** – 0.5.1: the product folder is `burned_area_trajectory_and_origin` (images from `fire_origin` or `fire_trajectory_and_origin` are moved there automatically).
+- **2026-12-03** – 0.5.0: GEE folders renamed: `fire_events` (2.1), `trajectory_fire_hotspots_events` (3.1) and `burned_area_trajectory_and_origin` (4, the product). 
+- **2026-12-03** – 0.5.1: the product folder is `burned_area_trajectory_and_origin`.
+- **2026-12-03** – 0.5.2: the automatic move of assets from the old folder names was removed (already done).
 
 ## 📚 Data sources
 

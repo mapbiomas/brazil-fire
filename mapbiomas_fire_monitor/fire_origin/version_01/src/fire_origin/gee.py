@@ -125,26 +125,6 @@ def prepare_gee(cfg):
         if not asset_exists(path):
             ee.data.createAsset({"type": kind}, path)
             print(f"🆕 Created ({kind}): {path}")
-    move_legacy_assets(cfg)
-
-
-def move_legacy_assets(cfg):
-    """One-time move of the images/tables created under the old folder names (events, trajectory_raster,
-    fire_origin, fire_trajectory_and_origin) into the new ones. Moving keeps the data, so only what is still pending gets reprocessed.
-    Order: tables, rasters, then products, so each product stays newer than the rasters it uses."""
-    old = [(f"{cfg.gee_root}/events", cfg.gee_events_folder),
-           (f"{cfg.gee_root}/trajectory_raster", cfg.gee_raster_collection),
-           (f"{cfg.gee_root}/fire_origin", cfg.gee_product_collection),
-           (f"{cfg.gee_root}/fire_trajectory_and_origin", cfg.gee_product_collection)]
-    for src, dst in old:
-        if not asset_exists(src):
-            continue
-        have = list_children(dst)
-        for name in sorted(list_children(src)):
-            if name in have:
-                continue
-            ee.data.renameAsset(f"{src}/{name}", f"{dst}/{name}")
-            print(f"📦 Moved {name}: {src.split('/')[-1]} → {dst.split('/')[-1]}")
 
 
 def read_changed_months(cfg):
