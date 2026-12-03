@@ -9,7 +9,7 @@ LEGACY = "projects/earthengine-legacy/assets/projects/mapbiomas-workspace/FOGO/M
 
 def test_full_asset_name():
     c = Config()
-    assert gee.full_asset_name(c.gee_events_folder + "/events_2019_01") == LEGACY + "/events/events_2019_01"
+    assert gee.full_asset_name(c.gee_events_folder + "/events_2019_01") == LEGACY + "/fire_events/events_2019_01"
     assert gee.full_asset_name(LEGACY) == LEGACY                                      # already complete
     assert gee.full_asset_name("projects/my-cloud/assets/folder/x") == "projects/my-cloud/assets/folder/x"
 
@@ -25,5 +25,5 @@ def test_table_ingestion_manifest_uses_full_name(monkeypatch):
     monkeypatch.setattr(gee, "gcs_time", lambda fs, p: None)
     monkeypatch.setattr(step2_1_table.time, "sleep", lambda s: None)
     step2_1_table.run(Config(start_year=2019, start_month=1, end_year=2019, end_month=1), wait=False)
-    assert sent[0]["name"] == LEGACY + "/events/events_2019_01"
+    assert sent[0]["name"] == LEGACY + "/fire_events/events_2019_01"
     assert sent[0]["sources"][0]["uris"][0].endswith("/02_events/events_2019_01.csv")

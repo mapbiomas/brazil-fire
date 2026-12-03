@@ -42,9 +42,9 @@ gs://mapbiomas-fire/monitor/fire_origin/v1/
 └── 03_trajectory_raster/   trajectory_YYYY_MM.tif
 
 projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1/
-├── events/                 tables  events_YYYY_MM        (step 2.1)
-├── trajectory_raster/      images  YYYY_MM, 0.001°       (step 3.1)
-└── fire_origin/            images  YYYY_MM, 30 m, 5 bands (step 4, the product)
+├── fire_events/                      tables  events_YYYY_MM        (step 2.1)
+├── trajectory_fire_hotspots_events/  images  YYYY_MM, 0.001°       (step 3.1)
+└── fire_trajectory_and_origin/       images  YYYY_MM, 30 m, 5 bands (step 4, the product)
 ```
 
 `_changed_months.json` lists the months that step 2 wrote or changed (a continuing event also corrects the time in previous months); the panel marks them as changed. Every step runs only the chosen period and redoes a month only when its source is newer than its output, so include the changed months in the period of the next steps.
@@ -93,6 +93,7 @@ Locally: `pip install -e ".[test]"` then `pytest -q`.
 - **2026-12-03** – 0.4.7: step 4 skips a month that has no trajectory raster yet (before, it exported the product with no trajectory). Once the raster is uploaded, step 4 redoes the month by itself.
 - **2026-12-03** – 0.4.8: the "wait for the GEE tasks" box starts unticked in every step.
 - **2026-12-03** – 0.4.9: the period starts as 2025-01 to 2025-12.
+- **2026-12-03** – 0.5.0: GEE folders renamed: `fire_events` (2.1), `trajectory_fire_hotspots_events` (3.1) and `fire_trajectory_and_origin` (4, the product). Assets under the old names are moved automatically (no reprocessing); only what is pending is processed.
 
 ## 📚 Data sources
 
