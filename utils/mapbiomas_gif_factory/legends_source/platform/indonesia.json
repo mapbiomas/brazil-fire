@@ -4,7 +4,7 @@
   "en-US": "Indonesia",
   "id-ID": "Indonesia"
  },
- "fetched": "2026-11-19",
+ "fetched": "2026-11-30",
  "source": "https://prd.plataforma.mapbiomas.org/api/v1/indonesia/legends",
  "subtheme": "coverage-copia-p0wwe2_coverage-wdzhq4",
  "subtheme_name": {
@@ -24,7 +24,7 @@
    "items": [
     {
      "id": "d22e9713-d9d4-4827-bf65-7f39bab26965",
-     "key": "forest-u3ikn4",
+     "key": "forest-2xzxr9",
      "pixelValue": 1,
      "level": 1,
      "name": {
@@ -40,7 +40,7 @@
      "children": [
       {
        "id": "f45a935a-64e6-47de-9139-5392650ac7e6",
-       "key": "forest-formation-kb3atl",
+       "key": "forest-formation-7cc54y",
        "pixelValue": 3,
        "level": 2,
        "name": {
@@ -56,7 +56,7 @@
       },
       {
        "id": "d64cb8b1-2788-4918-977d-369edd22da7d",
-       "key": "mangrove-8b3myl",
+       "key": "mangrove-8b39vp",
        "pixelValue": 5,
        "level": 2,
        "name": {
@@ -72,7 +72,7 @@
       },
       {
        "id": "5fe47177-6923-43a7-baa6-1638462e91c7",
-       "key": "peat-swamp-forest-zh5mx9",
+       "key": "peat-swamp-forest-ws8mda",
        "pixelValue": 76,
        "level": 2,
        "name": {
@@ -88,7 +88,7 @@
       },
       {
        "id": "ed7dd7d9-5f9e-420c-b5fe-e7664fae90d4",
-       "key": "sago-9gde8g",
+       "key": "sago-xyaioq",
        "pixelValue": 64,
        "level": 2,
        "name": {
@@ -106,7 +106,7 @@
     },
     {
      "id": "d52386df-6631-4c4e-b480-6af730651cbc",
-     "key": "non-forest-natural-formation-mg5g7a",
+     "key": "non-forest-natural-formation-yr6686",
      "pixelValue": 10,
      "level": 1,
      "name": {
@@ -122,7 +122,7 @@
      "children": [
       {
        "id": "08323b85-e4d2-4b40-a509-44ca33f4a8c5",
-       "key": "savannah-jl8f3n",
+       "key": "savannah-w5rsy2",
        "pixelValue": 12,
        "level": 2,
        "name": {
@@ -138,7 +138,7 @@
       },
       {
        "id": "a185d2f5-76b6-4ea4-9469-531aac9d3da8",
-       "key": "wetland-n8o22e",
+       "key": "wetland-ji59ve",
        "pixelValue": 11,
        "level": 2,
        "name": {
@@ -154,7 +154,7 @@
       },
       {
        "id": "3a58e953-d446-4a4d-bd31-e20257e8db22",
-       "key": "other-natural-vegetation-6euwnl",
+       "key": "other-natural-vegetation-0emenq",
        "pixelValue": 13,
        "level": 2,
        "name": {
@@ -172,7 +172,7 @@
     },
     {
      "id": "af664b4a-315a-413f-91b9-88bd73be2581",
-     "key": "agriculture-zju2b9",
+     "key": "agriculture-fmx0ca",
      "pixelValue": 18,
      "level": 1,
      "name": {
@@ -188,7 +188,7 @@
      "children": [
       {
        "id": "3fd3fa08-5ec6-48f7-bf8f-d3cb5e112ef8",
-       "key": "rice-paddy-dp85y2",
+       "key": "rice-paddy-xv5ak0",
        "pixelValue": 40,
        "level": 2,
        "name": {
@@ -204,7 +204,7 @@
       },
       {
        "id": "9c6e1cee-8f66-4919-bd86-3b5f043cd7de",
-       "key": "coffee-0tcijz",
+       "key": "coffee-k2e9fz",
        "pixelValue": 46,
        "level": 2,
        "name": {
@@ -220,7 +220,7 @@
       },
       {
        "id": "98aebac3-2bd4-4619-a69f-4e125db2528a",
-       "key": "oil-palm-3rdvsn",
+       "key": "oil-palm-7d3u66",
        "pixelValue": 35,
        "level": 2,
        "name": {
@@ -236,7 +236,7 @@
       },
       {
        "id": "4b774215-0a3b-4cdb-8e2b-acfb934a86ac",
-       "key": "rubber-0dqdhv",
+       "key": "rubber-tq6u0c",
        "pixelValue": 49,
        "level": 2,
        "name": {
@@ -252,7 +252,7 @@
       },
       {
        "id": "e609a4a9-0e9f-42f2-8b3c-b96c085b054e",
-       "key": "perennial-crops-zswb74",
+       "key": "perennial-crops-rimogk",
        "pixelValue": 48,
        "level": 2,
        "name": {
@@ -268,7 +268,7 @@
       },
       {
        "id": "f8cf743e-8867-4d97-a5b4-9cb7446241bd",
-       "key": "timber-plantation-tbbfme",
+       "key": "timber-plantation-xebwvn",
        "pixelValue": 80,
        "level": 2,
        "name": {
@@ -284,11 +284,11 @@
       },
       {
        "id": "af14f01d-801d-4460-a558-2dd45df2e1a6",
-       "key": "forestplantation-sj44xv",
+       "key": "forest-plantation-qqojai",
        "pixelValue": 9,
        "level": 2,
        "name": {
-        "en-US": "ForestPlantation",
+        "en-US": "Forest Plantation",
         "id-ID": "Hutan tanaman"
        },
        "parentId": "af664b4a-315a-413f-91b9-88bd73be2581",
@@ -300,7 +300,7 @@
       },
       {
        "id": "5347c59e-c0d9-43b1-8d1e-96538351ccc2",
-       "key": "other-agriculture-qwrce5",
+       "key": "other-agriculture-sxaztv",
        "pixelValue": 21,
        "level": 2,
        "name": {
@@ -318,7 +318,7 @@
     },
     {
      "id": "7e44c4f8-e142-4395-a99a-8f813cce66d9",
-     "key": "non-vegetated-area-ud42rx",
+     "key": "non-vegetated-area-cdaguu",
      "pixelValue": 22,
      "level": 1,
      "name": {
@@ -334,7 +334,7 @@
      "children": [
       {
        "id": "2b62c5b0-d39d-4bcf-bfa3-3741bc4e8b70",
-       "key": "mining-pit-d2die5",
+       "key": "mining-pit-6nvuio",
        "pixelValue": 30,
        "level": 2,
        "name": {
@@ -350,7 +350,7 @@
       },
       {
        "id": "99743d5b-410f-46e0-8f2d-454c34b01571",
-       "key": "urban-area-l3w9ur",
+       "key": "urban-area-ovfljl",
        "pixelValue": 24,
        "level": 2,
        "name": {
@@ -366,7 +366,7 @@
       },
       {
        "id": "b5c581bf-7453-4028-a319-2d43736e04f9",
-       "key": "rocky-surface-ezr4hx",
+       "key": "rocky-surface-32z9j3",
        "pixelValue": 92,
        "level": 2,
        "name": {
@@ -382,7 +382,7 @@
       },
       {
        "id": "badf27af-3a10-4da3-a92e-5dc4bf6c3c15",
-       "key": "other-non-vegetation-3jj2zr",
+       "key": "other-non-vegetation-07k9ds",
        "pixelValue": 25,
        "level": 2,
        "name": {
@@ -400,7 +400,7 @@
     },
     {
      "id": "0649af7d-8ff5-4f7b-b71b-6395cd49bd47",
-     "key": "water-body-4k9e43",
+     "key": "water-body-y0dxa0",
      "pixelValue": 26,
      "level": 1,
      "name": {
@@ -416,7 +416,7 @@
      "children": [
       {
        "id": "21e74f52-20f0-4c74-b8fc-f3a8fea42c02",
-       "key": "aquaculture-44wcqh",
+       "key": "aquaculture-27jypi",
        "pixelValue": 31,
        "level": 2,
        "name": {
@@ -432,7 +432,7 @@
       },
       {
        "id": "df2495ca-887a-472e-88c8-5dc577989e1d",
-       "key": "river-lake-ocean-0uw2k0",
+       "key": "river-lake-ocean-jv244h",
        "pixelValue": 33,
        "level": 2,
        "name": {
@@ -450,7 +450,7 @@
     },
     {
      "id": "5c5736bf-26f2-40d8-b461-2a6315ac273f",
-     "key": "not-observed-dyzkqx",
+     "key": "not-observed-hfg2xh",
      "pixelValue": 27,
      "level": 1,
      "name": {

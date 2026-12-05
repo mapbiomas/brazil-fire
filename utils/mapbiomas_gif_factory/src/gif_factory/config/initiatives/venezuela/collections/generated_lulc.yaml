@@ -1,7 +1,7 @@
 # ARQUIVO GERADO por sync/catalog_build.py a partir das fontes oficiais. Não edite à mão:
 # ajuste sync/generator.yaml e rode o script de novo.
 name: Uso e cobertura — Coleção 4
-description: Gerado de https://prd.plataforma.mapbiomas.org/api/v1/venezuela/legends (2026-11-19) e projects/mapbiomas-public/assets/venezuela/lulc/collection4/mapbiomas_venezuela_collection4_coverage_v1
+description: Gerado de https://prd.plataforma.mapbiomas.org/api/v1/venezuela/legends (2026-11-30) e projects/mapbiomas-public/assets/venezuela/lulc/collection4/mapbiomas_venezuela_collection4_coverage_v1
 dataset: gen_venezuela_lulc
 title_collection: MapBiomas Venezuela · Coleção 4
 category: land_cover
@@ -16,17 +16,17 @@ products:
       - 4
       - 5
       - 6
-      - 11
       - 12
-      - 29
+      - 11
       - 32
       - 66
       - 50
-      - 13
+      - 77
       - 81
       - 82
       - 23
       - 68
+      - 92
       - 33
       - 34
       - 15
@@ -37,7 +37,6 @@ products:
       - 30
       - 25
       - 31
-      - 27
       to:
       - 100
       - 100
@@ -64,7 +63,6 @@ products:
       - 200
       - 200
       - 200
-      - 300
     visualization: gen_venezuela_lulc_nivel0
   lulc_nivel1:
     name: Uso e cobertura - Nível 1
@@ -79,15 +77,12 @@ products:
       - 9
       - 11
       - 12
-      - 13
       - 15
       - 18
       - 21
       - 23
       - 24
       - 25
-      - 27
-      - 29
       - 30
       - 31
       - 32
@@ -96,8 +91,10 @@ products:
       - 50
       - 66
       - 68
+      - 77
       - 81
       - 82
+      - 92
       to:
       - 1
       - 1
@@ -106,15 +103,12 @@ products:
       - 14
       - 10
       - 10
-      - 10
       - 14
       - 14
       - 14
       - 22
       - 22
       - 22
-      - 27
-      - 10
       - 22
       - 26
       - 10
@@ -125,6 +119,8 @@ products:
       - 22
       - 10
       - 10
+      - 10
+      - 22
   lulc_nivel2:
     name: Uso e cobertura - Nível 2 (todas as classes)
     asset: projects/mapbiomas-public/assets/venezuela/lulc/collection4/mapbiomas_venezuela_collection4_coverage_v1
