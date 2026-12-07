@@ -508,7 +508,7 @@ pt: {
   kicker: "Monitor do Fogo · Trajetória e Origem do Fogo",
   h1: "Do foco de calor à origem do fogo",
   lede: "Como os focos de calor detectados por satélite viram eventos de fogo, como estimamos a ordem em que cada evento se espalhou e como isso se torna um mapa de 30 m com a trajetória e a origem provável do fogo.",
-  n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "focos para formar um evento",
+  n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "mínimo de focos para formar um evento",
   n4: "meses de busca de trajetória para cada cicatriz", dlPng: "Baixar figura (PNG) ⤓",
   "numsH": "Parâmetros para formar um evento de fogo", "x_ev": "evento", "x_lim": "limite", 
   t1: "Visão geral", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", 
@@ -663,7 +663,7 @@ en: {
   kicker: "Fire Monitor · Fire Trajectory and Origin",
   h1: "From hotspot to fire origin",
   lede: "How satellite hotspots become fire events, how we estimate the order in which each event spread, and how this becomes a 30 m map of the fire's trajectory and likely origin.",
-  n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "hotspots to form an event",
+  n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "minimum number of hotspots to form an event",
   n4: "months searched for the trajectory of each scar", dlPng: "Download figure (PNG) ⤓",
   "numsH": "Parameters to form a fire event", "x_ev": "event", "x_lim": "limit", 
   t1: "Overview", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", 
@@ -818,7 +818,7 @@ es: {
   kicker: "Monitor del Fuego · Trayectoria y Origen del Fuego",
   h1: "Del foco de calor al origen del fuego",
   lede: "Cómo los focos de calor detectados por satélite se convierten en eventos de fuego, cómo estimamos el orden en que se propagó cada evento y cómo eso se transforma en un mapa de 30 m con la trayectoria y el origen probable del fuego.",
-  n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "focos para formar un evento",
+  n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "mínimo de focos para formar un evento",
   n4: "meses de búsqueda de trayectoria para cada cicatriz", dlPng: "Descargar figura (PNG) ⤓",
   "numsH": "Parámetros para formar un evento de fuego", "x_ev": "evento", "x_lim": "límite", 
   t1: "Visión general", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", 
@@ -1578,9 +1578,9 @@ function drawNums() {
   h1 += `<line x1="${s0}" y1="88" x2="230" y2="88" stroke="${acc}" stroke-width="2.5"/><line x1="${s0}" y1="82" x2="${s0}" y2="94" stroke="${acc}" stroke-width="2"/><line x1="230" y1="82" x2="230" y2="94" stroke="${acc}" stroke-width="2"/>` +
         tx(s0 - 8, 92, L.x_lim + " " + km(2.2), { a: "end", c: acc, s: 12 });
   $("nx1").innerHTML = h1;
-  // 2 · tempo: focos ao longo de 60 h, cada intervalo até 48 h; faixa do limite a partir do primeiro foco
+  // 2 · tempo: focos ao longo de 60 h, cada intervalo até 48 h; régua do limite embaixo
   const X = t => 20 + t * 3.4, T = [0, 14, 32, 58], y = 54;
-  const bar = (x0, x1, yy, t) => `<line x1="${x0}" y1="${yy}" x2="${x1}" y2="${yy}" stroke="${acc}" stroke-width="2.5"/><line x1="${x0}" y1="${yy - 6}" x2="${x0}" y2="${yy + 6}" stroke="${acc}" stroke-width="2"/><line x1="${x1}" y1="${yy - 6}" x2="${x1}" y2="${yy + 6}" stroke="${acc}" stroke-width="2"/>` + tx(x0 - 8, yy + 4, t, { a: "end", c: acc, s: 12 });
+  const bar = (x0, x1, yy, t) => `<line x1="${x0}" y1="${yy}" x2="${x1}" y2="${yy}" stroke="${acc}" stroke-width="2.5"/><line x1="${x0}" y1="${yy - 6}" x2="${x0}" y2="${yy + 6}" stroke="${acc}" stroke-width="2"/><line x1="${x1}" y1="${yy - 6}" x2="${x1}" y2="${yy + 6}" stroke="${acc}" stroke-width="2"/>` + tx((x0 + x1) / 2, yy - 9, t, { c: acc, s: 12 });
   let h2 = `<line x1="${X(0)}" y1="${y}" x2="${X(60)}" y2="${y}" stroke="${line}" stroke-width="2"/>` + bar(230 - 48 * 3.4, 230, 88, L.x_lim + " 48 h");
   T.slice(1).forEach((t, i) => { const a0 = X(T[i]) + 4, a1 = X(t) - 4, mx = (a0 + a1) / 2;
     h2 += `<path d="M${a0},${y - 10} Q${mx},${y - 34} ${a1},${y - 10}" fill="none" stroke="${bad}" stroke-width="2"/>` + tx(mx, y - 28, (t - T[i]) + " h", { s: 12.5 }); });
