@@ -1608,7 +1608,7 @@ visualizations:
   gen_colombia_lulc_nivel0:
     name: Uso e cobertura - Nível 0 (natural e antrópico)
     min: 0
-    max: 300
+    max: 200
     palette:
     - auto_bg
     - auto_bg
@@ -1811,106 +1811,6 @@ visualizations:
     - auto_bg
     - auto_bg
     - ffe082
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - d5d5e5
     discrete_labels:
     - ''
     - ''
@@ -2113,112 +2013,12 @@ visualizations:
     - ''
     - ''
     - Antrópico
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - No definido
     label: Classe
     cmap_type: categorical
   gen_colombia_lulc_nivel1:
     name: Uso e cobertura - Nível 1
     min: 0
-    max: 26
+    max: 27
     palette:
     - auto_bg
     - 1f8d49
@@ -2247,6 +2047,7 @@ visualizations:
     - auto_bg
     - auto_bg
     - 2532e4
+    - ffffff
     discrete_labels:
     - ''
     - Formación boscosa
@@ -2274,7 +2075,8 @@ visualizations:
     - ''
     - ''
     - ''
-    - Cuerpo de agua
+    - Superficie de agua
+    - No observado
     label: Classe
     cmap_type: categorical
   gen_colombia_lulc_nivel2:
@@ -2297,10 +2099,10 @@ visualizations:
     - d6bc74
     - d89f5c
     - auto_bg
+    - edde8e
     - auto_bg
     - auto_bg
-    - auto_bg
-    - auto_bg
+    - e974ed
     - auto_bg
     - auto_bg
     - ffefc3
@@ -2309,7 +2111,7 @@ visualizations:
     - d4271e
     - db4d4f
     - auto_bg
-    - auto_bg
+    - ffffff
     - auto_bg
     - ffaa5f
     - 9c0027
@@ -2322,7 +2124,7 @@ visualizations:
     - auto_bg
     - auto_bg
     - auto_bg
-    - auto_bg
+    - c71585
     - auto_bg
     - auto_bg
     - auto_bg
@@ -2357,7 +2159,7 @@ visualizations:
     - auto_bg
     - auto_bg
     - be83f7
-    - '757272'
+    - c12100
     - auto_bg
     - auto_bg
     - auto_bg
@@ -2375,16 +2177,16 @@ visualizations:
     - Bosque inundable
     - ''
     - ''
-    - Silvicultura
+    - Plantaciones forestales
     - ''
     - Formación natural no forestal inundable
     - Formación herbácea
     - Otra formación natural no forestal
     - ''
+    - Pastos (beta)
     - ''
     - ''
-    - ''
-    - ''
+    - Agricultura (beta)
     - ''
     - ''
     - Mosaico de agricultura o pasto
@@ -2393,7 +2195,7 @@ visualizations:
     - Infraestructura urbana
     - Otra área sin vegetación
     - ''
-    - ''
+    - No observado
     - ''
     - Afloramiento rocoso
     - Minería
@@ -2406,7 +2208,7 @@ visualizations:
     - ''
     - ''
     - ''
-    - ''
+    - Arroz
     - ''
     - ''
     - ''
@@ -3471,7 +3273,7 @@ visualizations:
     - ''
     - ''
     - ''
-    - ForestPlantation
+    - Forest Plantation
     - ''
     - Wetland
     - Savannah
@@ -6348,7 +6150,7 @@ visualizations:
   gen_venezuela_lulc_nivel0:
     name: Uso e cobertura - Nível 0 (natural e antrópico)
     min: 0
-    max: 300
+    max: 200
     palette:
     - auto_bg
     - auto_bg
@@ -6551,106 +6353,6 @@ visualizations:
     - auto_bg
     - auto_bg
     - ffe082
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - auto_bg
-    - d5d5e5
     discrete_labels:
     - ''
     - ''
@@ -6853,112 +6555,12 @@ visualizations:
     - ''
     - ''
     - Antrópico
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - ''
-    - No definido
     label: Classe
     cmap_type: categorical
   gen_venezuela_lulc_nivel1:
     name: Uso e cobertura - Nível 1
     min: 0
-    max: 27
+    max: 26
     palette:
     - auto_bg
     - 1f8d49
@@ -6987,7 +6589,6 @@ visualizations:
     - auto_bg
     - auto_bg
     - 2532e4
-    - ffffff
     discrete_labels:
     - ''
     - Formaciones boscosas
@@ -7016,13 +6617,12 @@ visualizations:
     - ''
     - ''
     - Cuerpos de agua
-    - No observado
     label: Classe
     cmap_type: categorical
   gen_venezuela_lulc_nivel2:
     name: Uso e cobertura - Nível 2 (todas as classes)
     min: 0
-    max: 82
+    max: 92
     palette:
     - auto_bg
     - auto_bg
@@ -7037,7 +6637,7 @@ visualizations:
     - auto_bg
     - '519799'
     - d6bc74
-    - d89f5c
+    - auto_bg
     - auto_bg
     - edde8e
     - auto_bg
@@ -7051,9 +6651,9 @@ visualizations:
     - d4271e
     - db4d4f
     - auto_bg
-    - ffffff
     - auto_bg
-    - ffaa5f
+    - auto_bg
+    - auto_bg
     - 9c0027
     - 091077
     - fc8114
@@ -7101,12 +6701,22 @@ visualizations:
     - auto_bg
     - auto_bg
     - auto_bg
-    - auto_bg
+    - 86b074
     - auto_bg
     - auto_bg
     - auto_bg
     - dfeb62
     - 6fc179
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - auto_bg
+    - d98a45
     discrete_labels:
     - ''
     - ''
@@ -7121,7 +6731,7 @@ visualizations:
     - ''
     - Herbazal/Arbustal inundable
     - Sabana/Herbazal
-    - Otras formaciones naturales no forestales
+    - ''
     - ''
     - Uso pecuario/Tierras en descanso
     - ''
@@ -7131,14 +6741,14 @@ visualizations:
     - ''
     - Uso agropecuario/Tierras en descanso
     - ''
-    - Playa o duna
+    - Playa, duna o banco de arena
     - Uso urbano
     - Otras áreas antrópicas sin vegetación
     - ''
-    - No observado
     - ''
-    - Afloramiento rocoso
-    - Uso Minero
+    - ''
+    - ''
+    - Uso minero
     - Acuicultura
     - Planicie de marea hipersalina
     - Río, lago u océano
@@ -7185,12 +6795,22 @@ visualizations:
     - ''
     - ''
     - ''
-    - ''
+    - Herbazal/Arbustal tepuyano
     - ''
     - ''
     - ''
     - Herbazal/Arbustal andino
     - Herbazal/Arbustal andino inundable
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - Roca expuesta
     label: Classe
     cmap_type: categorical
   gen_suriname_lulc_nivel0:
