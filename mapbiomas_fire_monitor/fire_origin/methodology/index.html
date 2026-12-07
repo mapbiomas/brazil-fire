@@ -77,13 +77,13 @@
   nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: c; }
   nav.toc li { counter-increment: c; }
   nav.toc a { display: flex; gap: 10px; padding: 6px 0; color: var(--muted); text-decoration: none; font-size: 14px; border-left: 2px solid var(--line); padding-left: 12px; }
-  nav.toc a::before { content: counter(c); font: 600 12px var(--f-mono); color: var(--muted); min-width: 1ch; padding-top: 2px; }
+  nav.toc a::before { content: counter(c); font: 700 12.5px var(--f-sans); color: var(--muted); min-width: 1ch; padding-top: 2px; }
   nav.toc a.on { color: var(--ink); border-left-color: var(--accent); }
   @media (max-width: 980px) { .wrap { grid-template-columns: minmax(0, 1fr); } nav.toc { display: none; } }
 
   section.ch { padding-top: 34px; scroll-margin-top: 64px; }
   section.ch + section.ch { border-top: 1px solid var(--line); margin-top: 48px; }
-  .num { font: 600 13px var(--f-mono); color: var(--accent); }
+  .num { font: 800 15px/1 var(--f-sans); letter-spacing: .12em; color: var(--accent); }
   h2 { font: 800 clamp(24px, 2.8vw, 34px)/1.18 var(--f-serif); margin: 6px 0 12px; letter-spacing: -.015em; }
   h3 { font-size: 17px; margin: 28px 0 8px; }
   .prose { max-width: 70ch; }
@@ -320,14 +320,8 @@
       <div class="num">04</div><h2 data-i18n="c4h"></h2>
       <div class="prose"><p data-i18n="c4p"></p></div>
       <div class="fig">
-        <p class="hint" style="margin:0 0 10px" data-i18n="c4ctl"></p>
-        <canvas id="monthCv" style="height: 250px" role="img" data-i18n-aria="monthAria"></canvas>
-        <div class="legend">
-          <span><i style="background:var(--ok)"></i><span data-i18n="lgRecalc"></span></span>
-          <span><i style="background:var(--muted)"></i><span data-i18n="lgKept"></span></span>
-          <span><i style="background:transparent;border:2px dashed var(--accent)"></i><span data-i18n="lgFile"></span></span>
-        </div>
-        <p class="explain" id="monthExplain"></p>
+        <svg id="monthSvg" viewBox="0 0 900 330" role="img" data-i18n-aria="monthAria" style="width:100%;height:auto;display:block"></svg>
+        <p class="explain" data-i18n="m4v2"></p>
       </div>
     </section>
 
@@ -528,14 +522,15 @@ pt: {
   c3hint: "Para ver outro evento, clique em um foco dele no simulador acima. O gráfico mostra o tempo relativo R (0 = primeiro foco, 1 = último) de cada foco ao longo do tempo.",
   c4h: "Eventos que continuam ao longo dos meses",
   c4p: "O processamento é mensal, mas um evento de fogo pode seguir por meses. Ao processar um mês, os focos do mês anterior entram junto: se um evento continua, os focos novos herdam o mesmo número de evento, e o tempo do evento inteiro é recalculado nos meses anteriores (até 6 meses para trás).",
-  c4ctl: "Ao processar outubro:",
-  monthAria: "Linha do tempo de março a outubro com cinco eventos",
-  lgRecalc: "calculado ou recalculado (correto)", lgWrong: "recalculado com valor errado", lgKept: "mantido como estava", lgFile: "arquivo do mês regravado",
   
-  m4v2: "Ao processar outubro, só o evento C (o único com focos em setembro e em outubro) é recalculado, usando todos os focos dele, e só os arquivos de setembro e outubro são regravados. Os eventos A, B, D e E ficam como estavam.",
-  c4exH: "Exemplo: o evento C, de 25/09 a 05/10",
-  c4th1: "Foco", c4th2: "Tempo relativo R ao processar setembro", c4th3: "Tempo relativo R depois de processar outubro",
+  
+  
+  
+  
+  
+  
   "evoH": "Como o fogo avançou dentro da cicatriz (exemplo em pixels de 30 m)", "evoT": "Tempo relativo R até ", "evoPlay": "▶ Ver o fogo avançar", "evoHint": "Cada quadradinho é um pixel queimado da cicatriz. A cor é o tempo relativo R: do ponto de origem (R = 0) até o fim do evento (R = 1). Arraste ou clique para ver a ordem em que a cicatriz queimou.", "lgHot": "foco de calor", "lgOrig": "ponto de origem (R = 0)", "lgZone": "zona de origem (R ≤ 0,1)", "lgIso": "linhas brancas: R = 0,25 · 0,5 · 0,75", "lgNot": "ainda não queimou", "x_start": "início",
+  "monthAria": "Um evento de 25/09 a 05/10 processado em setembro e depois em outubro", "m4v2": "Exemplo: um evento que começa em 25/09 e termina em 05/10. Ao processar setembro, ele só tem os focos de setembro, e o último recebe tempo relativo R = 1. Ao processar outubro, os focos de setembro entram junto: os focos novos herdam o mesmo número de evento, o tempo relativo R é recalculado com o evento inteiro (o último foco de setembro passa de 1 para 0,5) e o arquivo de setembro é regravado. Eventos que não continuam ficam como estavam.", "c4r1": "1 · Ao processar setembro", "c4r2": "2 · Ao processar outubro", "c4m1": "setembro", "c4m2": "outubro", "c4ev": "evento 12", "c4same": "evento 12 (mesmo número)", "c4na": "ainda não processado", "c4w1": "grava setembro", "c4w2": "regrava setembro", "c4w3": "grava outubro",
   c5h: "Do ponto ao pixel",
   c5p: "Os focos agrupados viram um raster de 0,001° (cerca de 110 m) com três bandas: tempo relativo R, tempo e número do evento. Em volta dos focos, os pixels vazios recebem o valor do foco mais próximo, até 15 pixels (cerca de 1,6 km). Depois, dentro de cada evento com 3 ou mais focos, o tempo relativo R é interpolado linearmente nos triângulos que ligam os focos; fora desses triângulos fica o valor do foco mais próximo. O tempo e o número do evento sempre vêm do foco mais próximo.",
   gridAria: "Grade de pixels de 0,001 grau com os valores do tempo relativo R",
@@ -680,14 +675,15 @@ en: {
   c3hint: "To see another event, click one of its hotspots in the simulator above. The chart shows each hotspot's relative time R (0 = first hotspot, 1 = last) over time.",
   c4h: "Events that continue across months",
   c4p: "Processing is monthly, but a fire event can continue for months. When a month is processed, the previous month's hotspots come along: if an event continues, the new hotspots inherit the same event number, and the time of the whole event is recalculated in the previous months (up to 6 months back).",
-  c4ctl: "When processing October:",
-  monthAria: "Timeline from March to October with five events",
-  lgRecalc: "calculated or recalculated (correct)", lgWrong: "recalculated with a wrong value", lgKept: "kept as it was", lgFile: "month file rewritten",
   
-  m4v2: "When processing October, only event C (the only one with hotspots in both September and October) is recalculated, using all of its hotspots, and only the September and October files are rewritten. Events A, B, D and E stay as they were.",
-  c4exH: "Example: event C, from 25 Sep to 5 Oct",
-  c4th1: "Hotspot", c4th2: "Relative time R when September was processed", c4th3: "Relative time R after processing October",
+  
+  
+  
+  
+  
+  
   "evoH": "How the fire advanced inside the scar (example with 30 m pixels)", "evoT": "Relative time R up to ", "evoPlay": "▶ Watch the fire advance", "evoHint": "Each small square is a burned pixel of the scar. The colour is relative time R: from the origin point (R = 0) to the end of the event (R = 1). Drag or click to see the order in which the scar burned.", "lgHot": "hotspot", "lgOrig": "origin point (R = 0)", "lgZone": "origin zone (R ≤ 0.1)", "lgIso": "white lines: R = 0.25 · 0.5 · 0.75", "lgNot": "not burned yet", "x_start": "start",
+  "monthAria": "An event from 25 Sep to 5 Oct processed in September and then in October", "m4v2": "Example: an event that starts on 25 Sep and ends on 5 Oct. When September is processed, it only has September's hotspots, and the last one gets relative time R = 1. When October is processed, September's hotspots come along: the new hotspots inherit the same event number, relative time R is recalculated with the whole event (the last September hotspot goes from 1 to 0.5) and the September file is rewritten. Events that do not continue stay as they were.", "c4r1": "1 · Processing September", "c4r2": "2 · Processing October", "c4m1": "September", "c4m2": "October", "c4ev": "event 12", "c4same": "event 12 (same number)", "c4na": "not processed yet", "c4w1": "writes September", "c4w2": "rewrites September", "c4w3": "writes October",
   c5h: "From point to pixel",
   c5p: "The clustered hotspots become a 0.001° raster (about 110 m) with three bands: relative time R, time and event number. Around the hotspots, empty pixels take the value of the nearest hotspot, up to 15 pixels (about 1.6 km). Then, within each event with 3 or more hotspots, relative time R is linearly interpolated inside the triangles linking the hotspots; outside these triangles the nearest hotspot's value stays. Time and event number always come from the nearest hotspot.",
   gridAria: "Grid of 0.001 degree pixels with relative time R values",
@@ -832,14 +828,15 @@ es: {
   c3hint: "Para ver otro evento, haz clic en uno de sus focos en el simulador de arriba. El gráfico muestra el tiempo relativo R (0 = primer foco, 1 = último) de cada foco a lo largo del tiempo.",
   c4h: "Eventos que continúan a lo largo de los meses",
   c4p: "El procesamiento es mensual, pero un evento de fuego puede seguir durante meses. Al procesar un mes, los focos del mes anterior entran también: si un evento continúa, los focos nuevos heredan el mismo número de evento y el tiempo de todo el evento se recalcula en los meses anteriores (hasta 6 meses atrás).",
-  c4ctl: "Al procesar octubre:",
-  monthAria: "Línea de tiempo de marzo a octubre con cinco eventos",
-  lgRecalc: "calculado o recalculado (correcto)", lgWrong: "recalculado con valor erróneo", lgKept: "se mantiene igual", lgFile: "archivo del mes reescrito",
   
-  m4v2: "Al procesar octubre, solo el evento C (el único con focos en septiembre y en octubre) se recalcula, usando todos sus focos, y solo se reescriben los archivos de septiembre y octubre. Los eventos A, B, D y E quedan como estaban.",
-  c4exH: "Ejemplo: el evento C, del 25/09 al 05/10",
-  c4th1: "Foco", c4th2: "Tiempo relativo R al procesar septiembre", c4th3: "Tiempo relativo R después de procesar octubre",
+  
+  
+  
+  
+  
+  
   "evoH": "Cómo avanzó el fuego dentro de la cicatriz (ejemplo en píxeles de 30 m)", "evoT": "Tiempo relativo R hasta ", "evoPlay": "▶ Ver el fuego avanzar", "evoHint": "Cada cuadradito es un píxel quemado de la cicatriz. El color es el tiempo relativo R: desde el punto de origen (R = 0) hasta el fin del evento (R = 1). Arrastra o haz clic para ver el orden en que se quemó la cicatriz.", "lgHot": "foco de calor", "lgOrig": "punto de origen (R = 0)", "lgZone": "zona de origen (R ≤ 0,1)", "lgIso": "líneas blancas: R = 0,25 · 0,5 · 0,75", "lgNot": "aún no se quemó", "x_start": "inicio",
+  "monthAria": "Un evento del 25/09 al 05/10 procesado en septiembre y después en octubre", "m4v2": "Ejemplo: un evento que empieza el 25/09 y termina el 05/10. Al procesar septiembre, solo tiene los focos de septiembre, y el último recibe tiempo relativo R = 1. Al procesar octubre, los focos de septiembre entran también: los focos nuevos heredan el mismo número de evento, el tiempo relativo R se recalcula con todo el evento (el último foco de septiembre pasa de 1 a 0,5) y el archivo de septiembre se vuelve a grabar. Los eventos que no continúan quedan como estaban.", "c4r1": "1 · Al procesar septiembre", "c4r2": "2 · Al procesar octubre", "c4m1": "septiembre", "c4m2": "octubre", "c4ev": "evento 12", "c4same": "evento 12 (mismo número)", "c4na": "aún no procesado", "c4w1": "graba septiembre", "c4w2": "vuelve a grabar septiembre", "c4w3": "graba octubre",
   c5h: "Del punto al píxel",
   c5p: "Los focos agrupados se convierten en un ráster de 0,001° (unos 110 m) con tres bandas: tiempo relativo R, tiempo y número de evento. Alrededor de los focos, los píxeles vacíos reciben el valor del foco más cercano, hasta 15 píxeles (unos 1,6 km). Después, dentro de cada evento con 3 o más focos, el tiempo relativo R se interpola linealmente en los triángulos que unen los focos; fuera de esos triángulos queda el valor del foco más cercano. El tiempo y el número del evento siempre vienen del foco más cercano.",
   gridAria: "Grilla de píxeles de 0,001 grados con los valores del tiempo relativo R",
@@ -1140,37 +1137,43 @@ $("play3").addEventListener("click", () => {
 });
 
 /* ---------- capítulo 4: entre meses ---------- */
-const S4 = { v: "new" };
-const MONTHS = ["03", "04", "05", "06", "07", "08", "09", "10"];
-// eventos em dias desde 1/mar (aprox. 30,5 dias/mês)
-const MEV = [
-  { k: "A", a: 17, b: 32 }, { k: "B", a: 0, b: 207 }, { k: "C", a: 207, b: 218 }, { k: "D", a: 221, b: 233 }, { k: "E", a: 172, b: 193 }
-];
-const MLAB = { pt: ["mar", "abr", "mai", "jun", "jul", "ago", "set", "out"], en: ["Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"], es: ["mar", "abr", "may", "jun", "jul", "ago", "sep", "oct"] };
+// um evento de 25/09 a 05/10 (dias desde 25/09 0h): setembro sozinho e depois setembro + outubro
+const EVT_D = [0, .8, 1.6, 2.5, 3.4, 4.3, 5.2, 6.3, 7.4, 8.5, 9.5, 10.4], SEP_END = 6;
 function drawMonths() {
-  const { ctx, w, h } = prep($("monthCv")), padL = 34, padT = 34, W = w - padL - 10, D = 30.5 * 8, dx = d => padL + W * d / D;
-  const rows = MEV.length, rh = (h - padT - 10) / rows;
-  // estado de cada evento e arquivos regravados
-  const st = {}, files = new Set();
-  if (S4.v === "old") { Object.assign(st, { A: "wrong", B: "wrong", C: "recalc", E: "recalc" }); [1, 2, 3, 4, 5, 6, 7].forEach(m => files.add(m)); }
-  else { Object.assign(st, { A: "kept", B: "kept", C: "recalc", E: "kept" }); files.add(6); files.add(7); }
-  st.D = "recalc"; // D é novo em outubro: calculado normalmente nas duas versões
-  // janela retroativa (abr–out)
-  ctx.fillStyle = css("--accent-soft"); ctx.globalAlpha = .5; ctx.fillRect(dx(30.5), padT - 6, dx(D) - dx(30.5), h - padT); ctx.globalAlpha = 1;
-  MONTHS.forEach((m, i) => {
-    const x = dx(i * 30.5);
-    ctx.fillStyle = css("--grid"); ctx.fillRect(x, padT - 6, 1, h - padT);
-    ctx.fillStyle = css("--muted"); ctx.font = "12px " + css("--f-sans"); ctx.fillText(MLAB[lang][i], x + 6, 14);
-    if (files.has(i)) { ctx.setLineDash([4, 3]); ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1.5; ctx.strokeRect(x + 2, padT - 4, dx(30.5) - dx(0) - 4, h - padT - 2); ctx.setLineDash([]); }
-  });
-  ctx.fillStyle = css("--muted"); ctx.font = "11px " + css("--f-sans"); ctx.fillText(lang === "en" ? "6-month window" : lang === "es" ? "ventana de 6 meses" : "janela de 6 meses", dx(30.5) + 6, 28);
-  MEV.forEach((e, r) => {
-    const y = padT + r * rh + rh / 2, col = { recalc: css("--ok"), wrong: css("--bad"), kept: css("--muted") }[st[e.k]];
-    ctx.strokeStyle = col; ctx.lineWidth = Math.min(14, rh * .45); ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(dx(e.a), y); ctx.lineTo(Math.max(dx(e.b), dx(e.a) + 1), y); ctx.stroke();
-    ctx.fillStyle = css("--ink"); ctx.font = "600 12px " + css("--f-sans"); ctx.fillText(e.k, 6, y + 4);
-  });
-  $("monthExplain").textContent = T(S4.v === "old" ? "m4v1" : "m4v2");
+  const L = I18N[lang], acc = css("--accent"), ink = css("--ink"), mut = css("--muted"), soft = css("--accent-soft"), line = css("--line"), ff = css("--f-sans").replace(/"/g, "'");
+  const X = d => 150 + d * 64, xm = X(SEP_END), x1 = X(11.2);
+  const tx = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.s || 14}" font-weight="${o.w || 600}" fill="${o.c || ink}" style="font-family:${ff}">${t}</text>`;
+  let h = `<defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${acc}"/></marker></defs>`;
+  h += `<rect x="${X(-.6)}" y="8" width="${xm - X(-.6)}" height="26" rx="8" fill="${css("--sunk")}"/><rect x="${xm + 4}" y="8" width="${x1 - xm - 4}" height="26" rx="8" fill="${css("--sunk")}"/>` +
+    tx((X(-.6) + xm) / 2, 26, L.c4m1, { w: 700, c: mut }) + tx((xm + x1) / 2, 26, L.c4m2, { w: 700, c: mut }) +
+    `<line x1="${xm + 2}" y1="40" x2="${xm + 2}" y2="322" stroke="${line}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  const row = (y, title, ds, tot, lab, files) => {
+    h += tx(16, y + 5, title, { a: "start", w: 700, s: 14.5 });
+    const xa = X(ds[0]) - 16, xb = X(ds[ds.length - 1]) + 16;
+    h += `<rect x="${xa}" y="${y - 20}" width="${xb - xa}" height="40" rx="20" fill="${soft}" stroke="${acc}" stroke-width="1.6" stroke-dasharray="5 4"/>` + tx(xa + 4, y - 28, lab, { a: "start", c: acc, s: 13, w: 700 });
+    h += `<line x1="${X(ds[0])}" y1="${y}" x2="${X(ds[ds.length - 1])}" y2="${y}" stroke="${line}" stroke-width="2"/>`;
+    ds.forEach(d => { h += `<circle cx="${X(d)}" cy="${y}" r="9" fill="${rColor(d / tot)}" stroke="#fff" stroke-width="1.5"/>`; });
+    return files;
+  };
+  const sep = EVT_D.filter(d => d < SEP_END), y1 = 96, y2 = 236;
+  row(y1, "", sep, sep[sep.length - 1], L.c4ev);
+  h += tx((xm + x1) / 2, y1 + 5, L.c4na, { c: mut, s: 13, w: 500 });
+  row(y2, "", EVT_D, EVT_D[EVT_D.length - 1], L.c4same);
+  // títulos das linhas
+  h += tx(16, y1 - 46, L.c4r1, { a: "start", w: 800, s: 14.5 }) + tx(16, y2 - 46, L.c4r2, { a: "start", w: 800, s: 14.5 });
+  // valores de R
+  const last = sep[sep.length - 1], lastAll = EVT_D[EVT_D.length - 1];
+  h += tx(X(0), y1 + 36, "R = 0", { s: 13 }) + tx(X(last), y1 + 36, "R = 1", { s: 13, c: acc, w: 800 });
+  h += tx(X(0), y2 + 36, "R = 0", { s: 13 }) + tx(X(last), y2 + 36, "R = " + fmtN(last / lastAll, 1), { s: 13, c: acc, w: 800 }) + tx(X(lastAll), y2 + 36, "R = 1", { s: 13 });
+  // o mesmo foco muda de valor
+  h += `<circle cx="${X(last)}" cy="${y1}" r="14" fill="none" stroke="${acc}" stroke-width="2.2"/><circle cx="${X(last)}" cy="${y2}" r="14" fill="none" stroke="${acc}" stroke-width="2.2"/>`;
+  h += `<path d="M${X(last) + 18},${y1 + 14} C${X(last) + 60},${y1 + 60} ${X(last) + 60},${y2 - 70} ${X(last) + 18},${y2 - 16}" fill="none" stroke="${acc}" stroke-width="2" marker-end="url(#m4a)"/>` +
+    tx(X(last) + 58, (y1 + y2) / 2 + 4, "1 → " + fmtN(last / lastAll, 1), { a: "start", c: acc, w: 800 });
+  // arquivos gravados
+  const tag = (x, y, t, on) => { const w = t.length * 7.4 + 22; return `<rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="22" rx="11" fill="${on ? acc : "none"}" stroke="${acc}" stroke-width="1.4"/>` + tx(x, y, t, { s: 12, w: 700, c: on ? "#fff" : acc }); };
+  h += tag((X(-.6) + xm) / 2, y1 + 66, L.c4w1, false);
+  h += tag((X(-.6) + xm) / 2, y2 + 72, L.c4w2, true) + tag((xm + x1) / 2, y2 + 72, L.c4w3, false);
+  $("monthSvg").innerHTML = h;
 }
 
 /* ---------- capítulo 5: do ponto ao pixel ---------- */
