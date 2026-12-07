@@ -68,7 +68,7 @@
   .nums > div { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; }
   .nums b { display: block; font: 700 34px/1.1 var(--f-serif); color: var(--accent); }
   .nums span { font-size: 14.5px; color: var(--muted); }
-  .nums svg { width: 100%; max-width: 280px; height: auto; margin: 12px 0 8px; display: block; }
+  .nums svg { width: 100%; max-width: 320px; height: auto; margin: 14px 0 0; display: block; }
   .nums p { margin: auto 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
 
   /* layout com sumário */
@@ -246,10 +246,9 @@
   <div id="numsFig">
   <p class="nums-h" data-i18n="numsH"></p>
   <div class="nums">
-    <div><b>2,2 km</b><span data-i18n="n1"></span><svg id="nx1" viewBox="0 0 240 96" role="img" data-i18n-aria="e1"></svg><p data-i18n="e1"></p></div>
-    <div><b>48 h</b><span data-i18n="n2"></span><svg id="nx2" viewBox="0 0 240 96" role="img" data-i18n-aria="e2"></svg><p data-i18n="e2"></p></div>
-    <div><b>2</b><span data-i18n="n3"></span><svg id="nx3" viewBox="0 0 240 96" role="img" data-i18n-aria="e3"></svg><p data-i18n="e3"></p></div>
-    <div><b>±3</b><span data-i18n="n4"></span><svg id="nx4" viewBox="0 0 240 96" role="img" data-i18n-aria="e4"></svg><p data-i18n="e4"></p></div>
+    <div><b>2,2 km</b><span data-i18n="n1"></span><svg id="nx1" viewBox="0 0 240 100" role="img" data-i18n-aria="n1"></svg></div>
+    <div><b>48 h</b><span data-i18n="n2"></span><svg id="nx2" viewBox="0 0 240 100" role="img" data-i18n-aria="n2"></svg></div>
+    <div><b>2</b><span data-i18n="n3"></span><svg id="nx3" viewBox="0 0 240 100" role="img" data-i18n-aria="n3"></svg></div>
   </div>
   </div>
   <div class="dlrow"><button type="button" class="btn dl" data-fig="numsFig" data-name="trajetoria-origem-fogo_parametros" data-i18n="dlPng"></button></div>
@@ -511,7 +510,7 @@ pt: {
   lede: "Como os focos de calor detectados por satélite viram eventos de fogo, como estimamos a ordem em que cada evento se espalhou e como isso se torna um mapa de 30 m com a trajetória e a origem provável do fogo.",
   n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "focos para formar um evento",
   n4: "meses de busca de trajetória para cada cicatriz", dlPng: "Baixar figura (PNG) ⤓",
-  "numsH": "Parâmetros do método · com um exemplo de cada", "e1": "Ex.: com poucas horas de diferença, um foco a 1,5 km é vizinho; a 3 km, não.", "e2": "Ex.: bem perto um do outro, focos com 20 h de diferença são vizinhos; com 60 h, não.", "e3": "Ex.: um foco sem nenhum vizinho fica de fora; dois focos vizinhos já formam um evento.", "e4": "Ex.: a cicatriz de outubro busca a trajetória em out, set, ago e jul; só depois em nov, dez e jan.", "x_ev": "evento", "x_out": "fica de fora", "x_lim": "limite", "x_back": "1º para trás", "x_fwd": "depois para frente", "x_m": ["jul", "ago", "set", "out", "nov", "dez", "jan"],
+  "numsH": "Parâmetros para formar um evento de fogo", "x_ev": "evento", "x_lim": "limite", 
   t1: "Visão geral", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", 
   c1h: "Fluxo detalhado (para quem desenvolve)",
   dIn: "Entra", dOut: "Sai", dWhere: "Onde roda", 
@@ -666,7 +665,7 @@ en: {
   lede: "How satellite hotspots become fire events, how we estimate the order in which each event spread, and how this becomes a 30 m map of the fire's trajectory and likely origin.",
   n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "hotspots to form an event",
   n4: "months searched for the trajectory of each scar", dlPng: "Download figure (PNG) ⤓",
-  "numsH": "Method parameters · with an example of each", "e1": "E.g.: a few hours apart, a hotspot 1.5 km away is a neighbour; one 3 km away is not.", "e2": "E.g.: very close to each other, hotspots 20 h apart are neighbours; 60 h apart, they are not.", "e3": "E.g.: a hotspot with no neighbour is left out; two neighbouring hotspots already form an event.", "e4": "E.g.: the October scar searches the trajectory in Oct, Sep, Aug and Jul; only then in Nov, Dec and Jan.", "x_ev": "event", "x_out": "left out", "x_lim": "limit", "x_back": "backwards first", "x_fwd": "then forwards", "x_m": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"],
+  "numsH": "Parameters to form a fire event", "x_ev": "event", "x_lim": "limit", 
   t1: "Overview", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", 
   c1h: "Detailed workflow (for developers)",
   dIn: "Input", dOut: "Output", dWhere: "Runs on", 
@@ -821,7 +820,7 @@ es: {
   lede: "Cómo los focos de calor detectados por satélite se convierten en eventos de fuego, cómo estimamos el orden en que se propagó cada evento y cómo eso se transforma en un mapa de 30 m con la trayectoria y el origen probable del fuego.",
   n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "focos para formar un evento",
   n4: "meses de búsqueda de trayectoria para cada cicatriz", dlPng: "Descargar figura (PNG) ⤓",
-  "numsH": "Parámetros del método · con un ejemplo de cada uno", "e1": "Ej.: con pocas horas de diferencia, un foco a 1,5 km es vecino; a 3 km, no.", "e2": "Ej.: muy cerca uno del otro, focos con 20 h de diferencia son vecinos; con 60 h, no.", "e3": "Ej.: un foco sin ningún vecino queda fuera; dos focos vecinos ya forman un evento.", "e4": "Ej.: la cicatriz de octubre busca la trayectoria en oct, sep, ago y jul; solo después en nov, dic y ene.", "x_ev": "evento", "x_out": "queda fuera", "x_lim": "límite", "x_back": "1º hacia atrás", "x_fwd": "luego hacia adelante", "x_m": ["jul", "ago", "sep", "oct", "nov", "dic", "ene"],
+  "numsH": "Parámetros para formar un evento de fuego", "x_ev": "evento", "x_lim": "límite", 
   t1: "Visión general", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", 
   c1h: "Flujo detallado (para quienes desarrollan)",
   dIn: "Entra", dOut: "Sale", dWhere: "Dónde se ejecuta", 
@@ -1563,38 +1562,34 @@ function renderStatic() {
 }
 /* exemplos estáticos dos parâmetros (cabeçalho) */
 function drawNums() {
-  const L = I18N[lang], acc = css("--accent"), ink = css("--ink"), mut = css("--muted"), bad = css("--bad"), sunk = css("--sunk"), line = css("--line");
-  const tx = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.s || 13}" font-weight="${o.w || 600}" fill="${o.c || mut}" style="font-family:${css("--f-sans").replace(/"/g, "'")}">${t}</text>`;
-  const dot = (x, y, on) => on ? `<circle cx="${x}" cy="${y}" r="8" fill="${bad}"/>` : `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${mut}" stroke-width="2"/>`;
-  const km = v => fmtN(v, v % 1 ? 1 : 0) + " km";
-  // 1 · distância: A, vizinho a 1,5 km, outro a 3 km; linha do limite em 2,2 km
-  const X = d => 22 + d * 64, lim = X(2.2);
-  $("nx1").innerHTML = `<rect x="${X(0)}" y="22" width="${lim - X(0)}" height="40" rx="8" fill="${css("--accent-soft")}"/>
-    <line x1="${lim}" y1="14" x2="${lim}" y2="70" stroke="${acc}" stroke-width="2" stroke-dasharray="4 3"/>${tx(lim, 11, L.x_lim + " " + km(2.2), { c: acc, s: 11.5 })}
-    <line x1="${X(0)}" y1="42" x2="${X(1.5)}" y2="42" stroke="${bad}" stroke-width="2.5"/><line x1="${X(1.5)}" y1="42" x2="${X(3)}" y2="42" stroke="${mut}" stroke-width="1.5" stroke-dasharray="3 4"/>
-    ${dot(X(0), 42, 1)}${dot(X(1.5), 42, 1)}${dot(X(3), 42, 0)}
-    ${tx(X(1.5), 86, km(1.5) + " ✓", { c: ink })}${tx(X(3), 86, km(3) + " ✗")}${tx(X(0), 86, "0", { c: ink })}`;
-  // 2 · tempo: régua de 0 a 72 h, faixa até 48 h
-  const H = h => 22 + h * 2.75, h48 = H(48);
-  $("nx2").innerHTML = `<rect x="${H(0)}" y="22" width="${h48 - H(0)}" height="40" rx="8" fill="${css("--accent-soft")}"/>
-    <line x1="${h48}" y1="14" x2="${h48}" y2="70" stroke="${acc}" stroke-width="2" stroke-dasharray="4 3"/>${tx(h48, 11, L.x_lim + " 48 h", { c: acc, s: 11.5 })}
-    <line x1="${H(0)}" y1="42" x2="${H(72)}" y2="42" stroke="${line}" stroke-width="2"/>
-    ${dot(H(0), 42, 1)}${dot(H(20), 42, 1)}${dot(H(60), 42, 0)}
-    ${tx(H(0), 86, "0 h", { c: ink })}${tx(H(20), 86, "20 h ✓", { c: ink })}${tx(H(60), 86, "60 h ✗")}`;
-  // 3 · mínimo de focos: par ligado vira evento; foco sozinho fica de fora
-  $("nx3").innerHTML = `<ellipse cx="66" cy="42" rx="54" ry="28" fill="${css("--accent-soft")}" stroke="${acc}" stroke-width="2" stroke-dasharray="5 4"/>
-    <line x1="44" y1="44" x2="88" y2="38" stroke="${bad}" stroke-width="2.5"/>${dot(44, 44, 1)}${dot(88, 38, 1)}
-    ${tx(66, 88, L.x_ev + " ✓", { c: ink })}${dot(186, 42, 0)}${tx(186, 88, L.x_out + " ✗")}`;
-  // 4 · ±3 meses: ordem de busca da cicatriz de outubro
-  const ord = [4, 3, 2, 1, 5, 6, 7], bw = 30, gx = 3, x0 = (240 - (7 * bw + 6 * gx)) / 2;
-  $("nx4").innerHTML = L.x_m.map((m, i) => { const x = x0 + i * (bw + gx), main = i === 3, back = i < 3;
-      return `<rect x="${x}" y="30" width="${bw}" height="32" rx="6" fill="${main ? acc : back ? css("--accent-soft") : sunk}" stroke="${main ? acc : line}"/>
-        ${tx(x + bw / 2, 51, m, { c: main ? "#fff" : ink, s: 11.5, w: 700 })}${tx(x + bw / 2, 22, ord[i], { c: i <= 3 ? acc : mut, s: 12, w: 800 })}`; }).join("") +
-    `<path d="M${x0 + 3 * (bw + gx) - 2},76 L${x0 + 2},76" stroke="${acc}" stroke-width="2" marker-end="url(#nxa)"/>
-     <path d="M${x0 + 4 * (bw + gx) + 2},76 L${x0 + 7 * bw + 6 * gx - 2},76" stroke="${mut}" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#nxb)"/>
-     <defs><marker id="nxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${acc}"/></marker>
-     <marker id="nxb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${mut}"/></marker></defs>
-     ${tx(x0 + 1.5 * (bw + gx) + bw / 2, 92, L.x_back, { c: acc, s: 11 })}${tx(x0 + 5 * (bw + gx) + bw / 2, 92, L.x_fwd, { s: 11 })}`;
+  const L = I18N[lang], acc = css("--accent"), ink = css("--ink"), mut = css("--muted"), bad = css("--bad"), soft = css("--accent-soft"), line = css("--line");
+  const ff = css("--f-sans").replace(/"/g, "'");
+  const tx = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.s || 13}" font-weight="${o.w || 700}" fill="${o.c || ink}" style="font-family:${ff}">${t}</text>`;
+  const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="${bad}"/>`;
+  const km = v => fmtN(v, 1) + " km";
+  // 1 · distância: focos ligados, cada ligação com a distância (todas até 2,2 km); escala de 2,2 km embaixo
+  const K = 32, P = [[44, 60], [74, 37], [130, 56], [192, 29]], D = [1.2, 1.8, 2.1];
+  let h1 = "";
+  P.slice(1).forEach((q, i) => { const p0 = P[i]; h1 += `<line x1="${p0[0]}" y1="${p0[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${bad}" stroke-width="2.5"/>`; });
+  h1 += P.map(([x, y]) => dot(x, y)).join("");
+  const lab = [[52, 38, "end"], [100, 74, "middle"], [170, 64, "start"]];
+  D.forEach((d, i) => { h1 += tx(lab[i][0], lab[i][1], km(d), { a: lab[i][2], s: 12.5 }); });
+  const s0 = 230 - 2.2 * K;
+  h1 += `<line x1="${s0}" y1="88" x2="230" y2="88" stroke="${acc}" stroke-width="2.5"/><line x1="${s0}" y1="82" x2="${s0}" y2="94" stroke="${acc}" stroke-width="2"/><line x1="230" y1="82" x2="230" y2="94" stroke="${acc}" stroke-width="2"/>` +
+        tx(s0 - 8, 92, L.x_lim + " " + km(2.2), { a: "end", c: acc, s: 12 });
+  $("nx1").innerHTML = h1;
+  // 2 · tempo: focos ao longo de 60 h, cada intervalo até 48 h; faixa do limite a partir do primeiro foco
+  const X = t => 20 + t * 3.4, T = [0, 14, 32, 58], y = 54;
+  const bar = (x0, x1, yy, t) => `<line x1="${x0}" y1="${yy}" x2="${x1}" y2="${yy}" stroke="${acc}" stroke-width="2.5"/><line x1="${x0}" y1="${yy - 6}" x2="${x0}" y2="${yy + 6}" stroke="${acc}" stroke-width="2"/><line x1="${x1}" y1="${yy - 6}" x2="${x1}" y2="${yy + 6}" stroke="${acc}" stroke-width="2"/>` + tx(x0 - 8, yy + 4, t, { a: "end", c: acc, s: 12 });
+  let h2 = `<line x1="${X(0)}" y1="${y}" x2="${X(60)}" y2="${y}" stroke="${line}" stroke-width="2"/>` + bar(230 - 48 * 3.4, 230, 88, L.x_lim + " 48 h");
+  T.slice(1).forEach((t, i) => { const a0 = X(T[i]) + 4, a1 = X(t) - 4, mx = (a0 + a1) / 2;
+    h2 += `<path d="M${a0},${y - 10} Q${mx},${y - 34} ${a1},${y - 10}" fill="none" stroke="${bad}" stroke-width="2"/>` + tx(mx, y - 28, (t - T[i]) + " h", { s: 12.5 }); });
+  h2 += T.map(t => dot(X(t), y)).join("");
+  $("nx2").innerHTML = h2;
+  // 3 · mínimo de focos: dois focos vizinhos já formam um evento
+  $("nx3").innerHTML = `<ellipse cx="120" cy="48" rx="92" ry="34" fill="${soft}" stroke="${acc}" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="74" y1="52" x2="166" y2="44" stroke="${bad}" stroke-width="2.5"/>${dot(74, 52)}${dot(166, 44)}
+    ${tx(120, 38, km(1.2) + " · 6 h", { s: 12.5 })}${tx(120, 96, L.x_ev + " ✓", { c: acc })}`;
 }
 /* baixar figura em PNG (sem botões nem links "Saiba mais") */
 let h2cP;
