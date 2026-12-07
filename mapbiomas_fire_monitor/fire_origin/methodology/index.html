@@ -61,10 +61,15 @@
   .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
   h1 { font: 800 clamp(32px, 4.8vw, 54px)/1.08 var(--f-serif); margin: 10px 0 16px; max-width: 17ch; letter-spacing: -.025em; }
   .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 62ch; margin: 0; }
-  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 32px; }
-  .nums div { background: var(--surface); padding: 16px 18px; }
-  .nums b { display: block; font: 700 30px/1.1 var(--f-serif); color: var(--accent); }
-  .nums span { font-size: 13px; color: var(--muted); }
+  .dlrow { display: flex; justify-content: flex-end; margin-top: 10px; }
+  #numsFig { padding: 2px 0 4px; }
+  .nums-h { margin: 32px 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .nums > div { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; }
+  .nums b { display: block; font: 700 34px/1.1 var(--f-serif); color: var(--accent); }
+  .nums span { font-size: 14.5px; color: var(--muted); }
+  .nums svg { width: 100%; max-width: 280px; height: auto; margin: 12px 0 8px; display: block; }
+  .nums p { margin: auto 0 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
 
   /* layout com sumário */
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 80px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; }
@@ -238,12 +243,16 @@
     <h1 data-i18n="h1"></h1>
     <p class="lede" data-i18n="lede"></p>
   </div><canvas id="heroCv" aria-hidden="true"></canvas></div>
+  <div id="numsFig">
+  <p class="nums-h" data-i18n="numsH"></p>
   <div class="nums">
-    <div><b>2,2 km</b><span data-i18n="n1"></span></div>
-    <div><b>48 h</b><span data-i18n="n2"></span></div>
-    <div><b>2</b><span data-i18n="n3"></span></div>
-    <div><b>±3</b><span data-i18n="n4"></span></div>
+    <div><b>2,2 km</b><span data-i18n="n1"></span><svg id="nx1" viewBox="0 0 240 96" role="img" data-i18n-aria="e1"></svg><p data-i18n="e1"></p></div>
+    <div><b>48 h</b><span data-i18n="n2"></span><svg id="nx2" viewBox="0 0 240 96" role="img" data-i18n-aria="e2"></svg><p data-i18n="e2"></p></div>
+    <div><b>2</b><span data-i18n="n3"></span><svg id="nx3" viewBox="0 0 240 96" role="img" data-i18n-aria="e3"></svg><p data-i18n="e3"></p></div>
+    <div><b>±3</b><span data-i18n="n4"></span><svg id="nx4" viewBox="0 0 240 96" role="img" data-i18n-aria="e4"></svg><p data-i18n="e4"></p></div>
   </div>
+  </div>
+  <div class="dlrow"><button type="button" class="btn dl" data-fig="numsFig" data-name="trajetoria-origem-fogo_parametros" data-i18n="dlPng"></button></div>
 </header>
 
 <div class="wrap">
@@ -258,12 +267,13 @@
     <section class="ch" id="c1">
       <div class="num">01</div><h2 data-i18n="s1h"></h2>
       <div class="prose"><p data-i18n="s1p"></p></div>
-      <div class="fig">
+      <div class="fig" id="fig4">
         <div class="simple">
         <div class="sstep"><span class="sn">1</span><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="#d9480f"><circle cx="14" cy="14" r="4.5"/><circle cx="40" cy="48" r="4.5"/><circle cx="62" cy="20" r="4.5"/><circle cx="88" cy="50" r="4.5"/><circle cx="104" cy="16" r="4.5"/><circle cx="76" cy="30" r="4.5"/><circle cx="24" cy="34" r="4.5"/></g></svg><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></div>        <span class="sarrow" aria-hidden="true">→</span>        <div class="sstep"><span class="sn">2</span><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M18 36 C14 14 44 8 62 14 C86 8 106 22 100 42 C94 58 56 60 34 54 C24 52 20 46 18 36Z" fill="#fbe4d6" stroke="#d9480f" stroke-width="2" stroke-dasharray="5 4"/><g fill="#b42318"><circle cx="38" cy="30" r="4.5"/><circle cx="54" cy="40" r="4.5"/><circle cx="66" cy="26" r="4.5"/><circle cx="82" cy="38" r="4.5"/><circle cx="48" cy="22" r="4.5"/></g></svg><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p><a class="more" href="#c2" data-i18n="more"></a></div>        <span class="sarrow" aria-hidden="true">→</span>        <div class="sstep"><span class="sn">3</span><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M14 46 C34 40 44 22 62 26 C80 30 90 14 108 12" fill="none" stroke="#bdb2a3" stroke-width="2" stroke-dasharray="4 4"/><circle cx="16" cy="46" r="6" fill="#7f1d1d"/><circle cx="40" cy="36" r="5.5" fill="#b42318"/><circle cx="62" cy="26" r="5.5" fill="#d9480f"/><circle cx="84" cy="22" r="5.5" fill="#f08c28"/><circle cx="106" cy="12" r="5.5" fill="#f6b64a"/><circle cx="16" cy="46" r="9.5" fill="none" stroke="#2b2420" stroke-width="2"/></svg><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p><a class="more" href="#c3" data-i18n="more"></a></div>        <span class="sarrow" aria-hidden="true">→</span>        <div class="sstep"><span class="sn">4</span><svg viewBox="0 0 120 64" aria-hidden="true"><g><rect x="14" y="10" width="20" height="14" fill="#7f1d1d"/><rect x="36" y="10" width="20" height="14" fill="#b42318"/><rect x="58" y="10" width="20" height="14" fill="#d9480f"/><rect x="80" y="10" width="20" height="14" fill="#f08c28"/><rect x="14" y="26" width="20" height="14" fill="#b42318"/><rect x="36" y="26" width="20" height="14" fill="#d9480f"/><rect x="58" y="26" width="20" height="14" fill="#f08c28"/><rect x="80" y="26" width="20" height="14" fill="#f6b64a"/><rect x="36" y="42" width="20" height="14" fill="#f08c28"/><rect x="58" y="42" width="20" height="14" fill="#f6b64a"/><rect x="80" y="42" width="20" height="14" fill="#fad98a"/></g></svg><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p><a class="more" href="#c6" data-i18n="more"></a></div>
         </div>
         <div class="sio"><div><b data-i18n="inT"></b> <span data-i18n="inD"></span></div><div><b data-i18n="outT"></b> <span data-i18n="outD"></span></div></div>
-        <p class="hint" style="margin:14px 0 0"><span data-i18n="goDetail"></span> <a href="#c7" data-i18n="goDetailLink"></a></p>
+        <p class="hint noexp" style="margin:14px 0 0"><span data-i18n="goDetail"></span> <a href="#c7" data-i18n="goDetailLink"></a></p>
+        <div class="dlrow"><button type="button" class="btn dl" data-fig="fig4" data-name="trajetoria-origem-fogo_4-passos" data-i18n="dlPng"></button></div>
       </div>
       <details class="tech gloss"><summary data-i18n="glH"></summary><dl id="glossDl"></dl></details>
     </section>
@@ -500,7 +510,8 @@ pt: {
   h1: "Do foco de calor à origem do fogo",
   lede: "Como os focos de calor detectados por satélite viram eventos de fogo, como estimamos a ordem em que cada evento se espalhou e como isso se torna um mapa de 30 m com a trajetória e a origem provável do fogo.",
   n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "focos para formar um evento",
-  n4: "meses de busca de trajetória para cada cicatriz",
+  n4: "meses de busca de trajetória para cada cicatriz", dlPng: "Baixar figura (PNG) ⤓",
+  "numsH": "Parâmetros do método · com um exemplo de cada", "e1": "Ex.: com poucas horas de diferença, um foco a 1,5 km é vizinho; a 3 km, não.", "e2": "Ex.: bem perto um do outro, focos com 20 h de diferença são vizinhos; com 60 h, não.", "e3": "Ex.: um foco sem nenhum vizinho fica de fora; dois focos vizinhos já formam um evento.", "e4": "Ex.: a cicatriz de outubro busca a trajetória em out, set, ago e jul; só depois em nov, dez e jan.", "x_ev": "evento", "x_out": "fica de fora", "x_lim": "limite", "x_back": "1º para trás", "x_fwd": "depois para frente", "x_m": ["jul", "ago", "set", "out", "nov", "dez", "jan"],
   t1: "Visão geral", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", 
   c1h: "Fluxo detalhado (para quem desenvolve)",
   dIn: "Entra", dOut: "Sai", dWhere: "Onde roda", 
@@ -654,7 +665,8 @@ en: {
   h1: "From hotspot to fire origin",
   lede: "How satellite hotspots become fire events, how we estimate the order in which each event spread, and how this becomes a 30 m map of the fire's trajectory and likely origin.",
   n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "hotspots to form an event",
-  n4: "months searched for the trajectory of each scar",
+  n4: "months searched for the trajectory of each scar", dlPng: "Download figure (PNG) ⤓",
+  "numsH": "Method parameters · with an example of each", "e1": "E.g.: a few hours apart, a hotspot 1.5 km away is a neighbour; one 3 km away is not.", "e2": "E.g.: very close to each other, hotspots 20 h apart are neighbours; 60 h apart, they are not.", "e3": "E.g.: a hotspot with no neighbour is left out; two neighbouring hotspots already form an event.", "e4": "E.g.: the October scar searches the trajectory in Oct, Sep, Aug and Jul; only then in Nov, Dec and Jan.", "x_ev": "event", "x_out": "left out", "x_lim": "limit", "x_back": "backwards first", "x_fwd": "then forwards", "x_m": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan"],
   t1: "Overview", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", 
   c1h: "Detailed workflow (for developers)",
   dIn: "Input", dOut: "Output", dWhere: "Runs on", 
@@ -808,7 +820,8 @@ es: {
   h1: "Del foco de calor al origen del fuego",
   lede: "Cómo los focos de calor detectados por satélite se convierten en eventos de fuego, cómo estimamos el orden en que se propagó cada evento y cómo eso se transforma en un mapa de 30 m con la trayectoria y el origen probable del fuego.",
   n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "focos para formar un evento",
-  n4: "meses de búsqueda de trayectoria para cada cicatriz",
+  n4: "meses de búsqueda de trayectoria para cada cicatriz", dlPng: "Descargar figura (PNG) ⤓",
+  "numsH": "Parámetros del método · con un ejemplo de cada uno", "e1": "Ej.: con pocas horas de diferencia, un foco a 1,5 km es vecino; a 3 km, no.", "e2": "Ej.: muy cerca uno del otro, focos con 20 h de diferencia son vecinos; con 60 h, no.", "e3": "Ej.: un foco sin ningún vecino queda fuera; dos focos vecinos ya forman un evento.", "e4": "Ej.: la cicatriz de octubre busca la trayectoria en oct, sep, ago y jul; solo después en nov, dic y ene.", "x_ev": "evento", "x_out": "queda fuera", "x_lim": "límite", "x_back": "1º hacia atrás", "x_fwd": "luego hacia adelante", "x_m": ["jul", "ago", "sep", "oct", "nov", "dic", "ene"],
   t1: "Visión general", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", 
   c1h: "Flujo detallado (para quienes desarrollan)",
   dIn: "Entra", dOut: "Sale", dWhere: "Dónde se ejecuta", 
@@ -1548,7 +1561,65 @@ function renderStatic() {
   $("themeBtn").textContent = th ? "☀" : "☾"; $("themeBtn").title = $("themeBtn").ariaLabel = th ? L.themeL : L.themeD;
   history.replaceState(null, "", `${location.pathname}?lang=${lang}${location.hash}`);
 }
-function drawAll() { drawHero(); drawFlowViews(); renderGloss(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
+/* exemplos estáticos dos parâmetros (cabeçalho) */
+function drawNums() {
+  const L = I18N[lang], acc = css("--accent"), ink = css("--ink"), mut = css("--muted"), bad = css("--bad"), sunk = css("--sunk"), line = css("--line");
+  const tx = (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.s || 13}" font-weight="${o.w || 600}" fill="${o.c || mut}" style="font-family:${css("--f-sans").replace(/"/g, "'")}">${t}</text>`;
+  const dot = (x, y, on) => on ? `<circle cx="${x}" cy="${y}" r="8" fill="${bad}"/>` : `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${mut}" stroke-width="2"/>`;
+  const km = v => fmtN(v, v % 1 ? 1 : 0) + " km";
+  // 1 · distância: A, vizinho a 1,5 km, outro a 3 km; linha do limite em 2,2 km
+  const X = d => 22 + d * 64, lim = X(2.2);
+  $("nx1").innerHTML = `<rect x="${X(0)}" y="22" width="${lim - X(0)}" height="40" rx="8" fill="${css("--accent-soft")}"/>
+    <line x1="${lim}" y1="14" x2="${lim}" y2="70" stroke="${acc}" stroke-width="2" stroke-dasharray="4 3"/>${tx(lim, 11, L.x_lim + " " + km(2.2), { c: acc, s: 11.5 })}
+    <line x1="${X(0)}" y1="42" x2="${X(1.5)}" y2="42" stroke="${bad}" stroke-width="2.5"/><line x1="${X(1.5)}" y1="42" x2="${X(3)}" y2="42" stroke="${mut}" stroke-width="1.5" stroke-dasharray="3 4"/>
+    ${dot(X(0), 42, 1)}${dot(X(1.5), 42, 1)}${dot(X(3), 42, 0)}
+    ${tx(X(1.5), 86, km(1.5) + " ✓", { c: ink })}${tx(X(3), 86, km(3) + " ✗")}${tx(X(0), 86, "0", { c: ink })}`;
+  // 2 · tempo: régua de 0 a 72 h, faixa até 48 h
+  const H = h => 22 + h * 2.75, h48 = H(48);
+  $("nx2").innerHTML = `<rect x="${H(0)}" y="22" width="${h48 - H(0)}" height="40" rx="8" fill="${css("--accent-soft")}"/>
+    <line x1="${h48}" y1="14" x2="${h48}" y2="70" stroke="${acc}" stroke-width="2" stroke-dasharray="4 3"/>${tx(h48, 11, L.x_lim + " 48 h", { c: acc, s: 11.5 })}
+    <line x1="${H(0)}" y1="42" x2="${H(72)}" y2="42" stroke="${line}" stroke-width="2"/>
+    ${dot(H(0), 42, 1)}${dot(H(20), 42, 1)}${dot(H(60), 42, 0)}
+    ${tx(H(0), 86, "0 h", { c: ink })}${tx(H(20), 86, "20 h ✓", { c: ink })}${tx(H(60), 86, "60 h ✗")}`;
+  // 3 · mínimo de focos: par ligado vira evento; foco sozinho fica de fora
+  $("nx3").innerHTML = `<ellipse cx="66" cy="42" rx="54" ry="28" fill="${css("--accent-soft")}" stroke="${acc}" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="44" y1="44" x2="88" y2="38" stroke="${bad}" stroke-width="2.5"/>${dot(44, 44, 1)}${dot(88, 38, 1)}
+    ${tx(66, 88, L.x_ev + " ✓", { c: ink })}${dot(186, 42, 0)}${tx(186, 88, L.x_out + " ✗")}`;
+  // 4 · ±3 meses: ordem de busca da cicatriz de outubro
+  const ord = [4, 3, 2, 1, 5, 6, 7], bw = 30, gx = 3, x0 = (240 - (7 * bw + 6 * gx)) / 2;
+  $("nx4").innerHTML = L.x_m.map((m, i) => { const x = x0 + i * (bw + gx), main = i === 3, back = i < 3;
+      return `<rect x="${x}" y="30" width="${bw}" height="32" rx="6" fill="${main ? acc : back ? css("--accent-soft") : sunk}" stroke="${main ? acc : line}"/>
+        ${tx(x + bw / 2, 51, m, { c: main ? "#fff" : ink, s: 11.5, w: 700 })}${tx(x + bw / 2, 22, ord[i], { c: i <= 3 ? acc : mut, s: 12, w: 800 })}`; }).join("") +
+    `<path d="M${x0 + 3 * (bw + gx) - 2},76 L${x0 + 2},76" stroke="${acc}" stroke-width="2" marker-end="url(#nxa)"/>
+     <path d="M${x0 + 4 * (bw + gx) + 2},76 L${x0 + 7 * bw + 6 * gx - 2},76" stroke="${mut}" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#nxb)"/>
+     <defs><marker id="nxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${acc}"/></marker>
+     <marker id="nxb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${mut}"/></marker></defs>
+     ${tx(x0 + 1.5 * (bw + gx) + bw / 2, 92, L.x_back, { c: acc, s: 11 })}${tx(x0 + 5 * (bw + gx) + bw / 2, 92, L.x_fwd, { s: 11 })}`;
+}
+/* baixar figura em PNG (sem botões nem links "Saiba mais") */
+let h2cP;
+const loadH2C = () => h2cP || (h2cP = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"; sc.onload = () => ok(window.html2canvas); sc.onerror = no; document.head.appendChild(sc); }));
+async function svgPng(sv, k) { // SVG -> PNG (data URL) no tamanho em que aparece na tela, k vezes maior
+  const r = sv.getBoundingClientRect(), c = sv.cloneNode(true);
+  c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("width", r.width); c.setAttribute("height", r.height);
+  const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c));
+  const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; });
+  const cv = document.createElement("canvas"); cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k);
+  cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); return [cv.toDataURL("image/png"), r.width, r.height];
+}
+async function saveFig(id, name) {
+  const el = $(id), h2c = await loadH2C(), bg = getComputedStyle(el).backgroundColor, K = 3;
+  const pngs = await Promise.all([...el.querySelectorAll("svg")].map(sv => svgPng(sv, K)));
+  const cv = await h2c(el, { scale: K, backgroundColor: bg && bg !== "rgba(0, 0, 0, 0)" ? bg : css("--bg"), logging: false,
+    ignoreElements: e => e.classList && (e.classList.contains("more") || e.classList.contains("dl") || e.classList.contains("noexp")),
+    // desenhos viram imagens do mesmo tamanho (evita cortes na exportação)
+    onclone: doc => { const box = doc.getElementById(id);
+      box.querySelectorAll("svg").forEach((sv, i) => { const [u, w, h] = pngs[i], im = doc.createElement("img"); im.src = u; im.style.cssText = getComputedStyle(el.querySelectorAll("svg")[i]).cssText; im.style.width = w + "px"; im.style.height = h + "px"; im.style.display = "block"; sv.replaceWith(im); });
+      const hh = box.querySelector(".nums-h"); if (hh) hh.style.marginTop = "0"; box.style.padding = "16px"; } });
+  cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }, "image/png");
+}
+document.addEventListener("click", e => { const b = e.target.closest("button.dl"); if (b) saveFig(b.dataset.fig, b.dataset.name + "_" + lang); });
+function drawAll() { drawNums(); drawHero(); drawFlowViews(); renderGloss(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
 document.querySelector(".pill").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; renderStatic(); drawAll(); });
 $("themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
