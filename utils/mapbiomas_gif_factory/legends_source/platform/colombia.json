@@ -1,22 +1,22 @@
 {
  "project": "colombia",
  "name": {
-  "en-US": "Colômbia",
+  "en-US": "Colombia",
   "es-ES": "Colombia",
-  "pt-BR": "Colômbia"
+  "pt-BR": " Colômbia"
  },
- "fetched": "2026-11-19",
+ "fetched": "2026-12-07",
  "source": "https://prd.plataforma.mapbiomas.org/api/v1/colombia/legends",
- "subtheme": "coverage_lclu",
+ "subtheme": "cobertura-copia-6txd0l_coverage-col-4-oldb0k",
  "subtheme_name": {
-  "en-US": "Coverage",
-  "es-ES": "Cobertura",
-  "pt-BR": "Cobertura"
+  "en-US": "Coverage Col. 4",
+  "es-ES": "Cobertura ",
+  "pt-BR": "Cobertura col. 4"
  },
  "legends": [
   {
-   "id": "ee16f9e7-20eb-43ad-8c35-ddb2ee78f8b3",
-   "key": "coverage-1khwa5",
+   "id": "ce6d9684-32b1-458a-bb3c-150882729053",
+   "key": "coverage-byoeua",
    "name": {
     "en-US": "Coverage",
     "es-ES": "Cobertura",
@@ -24,8 +24,8 @@
    },
    "items": [
     {
-     "id": "ca84b40e-01ec-4ccb-ac42-426fe0405b93",
-     "key": "forest-formation-4jtr3o",
+     "id": "160f8eaf-d6e4-4116-8206-1a07a0772994",
+     "key": "forest-formation-02xvj4",
      "pixelValue": 1,
      "level": 1,
      "name": {
@@ -41,8 +41,8 @@
      "badges": null,
      "children": [
       {
-       "id": "3f79efc1-e16d-45ef-8e6b-b2955c93c483",
-       "key": "forest-h5s31m",
+       "id": "77b17696-41f4-4450-a883-5afe46dc5db2",
+       "key": "forest-nbu3po",
        "pixelValue": 3,
        "level": 2,
        "name": {
@@ -50,7 +50,7 @@
         "es-ES": "Bosque",
         "pt-BR": "Floresta"
        },
-       "parentId": "ca84b40e-01ec-4ccb-ac42-426fe0405b93",
+       "parentId": "160f8eaf-d6e4-4116-8206-1a07a0772994",
        "color": "#1F8D49",
        "order": 0,
        "hasDescriptions": true,
@@ -58,8 +58,8 @@
        "badges": null
       },
       {
-       "id": "04f20783-b6b7-4077-a83c-2c0720403ee1",
-       "key": "mangrove-w450t0",
+       "id": "5ac5c4c7-2702-48e9-bb6e-c8950ba6755f",
+       "key": "mangrove-ezxjrm",
        "pixelValue": 5,
        "level": 2,
        "name": {
@@ -67,7 +67,7 @@
         "es-ES": "Manglar",
         "pt-BR": "Mangue"
        },
-       "parentId": "ca84b40e-01ec-4ccb-ac42-426fe0405b93",
+       "parentId": "160f8eaf-d6e4-4116-8206-1a07a0772994",
        "color": "#04381D",
        "order": 1,
        "hasDescriptions": true,
@@ -75,8 +75,8 @@
        "badges": null
       },
       {
-       "id": "0a39aca2-07e2-410a-b9cb-2e49d9cf7f16",
-       "key": "flooded-forest-qw219f",
+       "id": "8746be61-fe97-4ba8-a7e3-6ae932187e5d",
+       "key": "flooded-forest-hmtxou",
        "pixelValue": 6,
        "level": 2,
        "name": {
@@ -84,7 +84,7 @@
         "es-ES": "Bosque inundable",
         "pt-BR": "Floresta Inundável"
        },
-       "parentId": "ca84b40e-01ec-4ccb-ac42-426fe0405b93",
+       "parentId": "160f8eaf-d6e4-4116-8206-1a07a0772994",
        "color": "#026975",
        "order": 2,
        "hasDescriptions": true,
@@ -92,8 +92,8 @@
        "badges": null
       },
       {
-       "id": "4cb61c68-79cb-4c66-8781-90751448066c",
-       "key": "wooded-sand-vegetation-lmbgn4",
+       "id": "f19b4d62-3319-4dca-a212-2961630d452f",
+       "key": "wooded-sand-vegetation-rq31w6",
        "pixelValue": 49,
        "level": 2,
        "name": {
@@ -101,7 +101,7 @@
         "es-ES": "Vegetación leñosa sobre arena",
         "pt-BR": "Vegetação Lenhosa em Restinga"
        },
-       "parentId": "ca84b40e-01ec-4ccb-ac42-426fe0405b93",
+       "parentId": "160f8eaf-d6e4-4116-8206-1a07a0772994",
        "color": "#02D659",
        "order": 3,
        "hasDescriptions": true,
@@ -111,8 +111,8 @@
      ]
     },
     {
-     "id": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
-     "key": "natural-non-forest-formation-vzcp8n",
+     "id": "098c173a-786e-4ec5-b536-519b1ce71846",
+     "key": "natural-non-forest-formation-3f0p9i",
      "pixelValue": 10,
      "level": 1,
      "name": {
@@ -128,8 +128,8 @@
      "badges": null,
      "children": [
       {
-       "id": "f0b5ab75-142b-441c-87d0-b9d5e8801e28",
-       "key": "wetland-ao82pt",
+       "id": "b382f4fd-d2e3-4cac-929b-a68fc883373d",
+       "key": "wetland-gr7v3q",
        "pixelValue": 11,
        "level": 2,
        "name": {
@@ -137,7 +137,7 @@
         "es-ES": "Formación natural no forestal inundable",
         "pt-BR": "Formação Natural Não Florestal Inundável"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#519799",
        "order": 0,
        "hasDescriptions": true,
@@ -145,8 +145,8 @@
        "badges": null
       },
       {
-       "id": "71d1196a-c8f7-4b74-9dcb-6433a73aaaf1",
-       "key": "grasslands-herbaceous-cip2ay",
+       "id": "92df19e8-c444-47e9-9240-82caa95d9506",
+       "key": "grasslands-herbaceous-oyvyby",
        "pixelValue": 12,
        "level": 2,
        "name": {
@@ -154,7 +154,7 @@
         "es-ES": "Formación herbácea",
         "pt-BR": "Formação Campestre"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#D6BC74",
        "order": 1,
        "hasDescriptions": true,
@@ -162,8 +162,8 @@
        "badges": null
       },
       {
-       "id": "3fe152f2-1378-46b3-969f-ce7ad5540122",
-       "key": "hypersaline-tidal-flat-jt51c9",
+       "id": "16309fa2-1218-4aad-a72b-7b1c1ba1d8f0",
+       "key": "hypersaline-tidal-flat-f521nr",
        "pixelValue": 32,
        "level": 2,
        "name": {
@@ -171,7 +171,7 @@
         "es-ES": "Planicie de marea hipersalina",
         "pt-BR": "Planície de Maré Hipersalina"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#FC8114",
        "order": 2,
        "hasDescriptions": true,
@@ -179,8 +179,8 @@
        "badges": null
       },
       {
-       "id": "937608ac-8690-40ea-b3ac-0f79f24ccd36",
-       "key": "rocky-outcrop-k8giog",
+       "id": "29a3cb37-bbc3-465b-a2ab-f20dbb7196bf",
+       "key": "rocky-outcrop-3spjs7",
        "pixelValue": 29,
        "level": 2,
        "name": {
@@ -188,7 +188,7 @@
         "es-ES": "Afloramiento rocoso",
         "pt-BR": "Afloramento Rochoso"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#FFAA5F",
        "order": 3,
        "hasDescriptions": true,
@@ -196,8 +196,8 @@
        "badges": null
       },
       {
-       "id": "afa0ad22-94d4-49ea-a93a-e4848d2e8d6c",
-       "key": "herbaceous-sand-vegetation-88t8pc",
+       "id": "57aadb26-fafb-40e8-80d6-2067972bf13b",
+       "key": "herbaceous-sand-vegetation-mb1vtw",
        "pixelValue": 50,
        "level": 2,
        "name": {
@@ -205,7 +205,7 @@
         "es-ES": "Vegetación herbácea sobre arena",
         "pt-BR": "Vegetação Herbácea em Restinga"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#AD5100",
        "order": 4,
        "hasDescriptions": true,
@@ -213,8 +213,8 @@
        "badges": null
       },
       {
-       "id": "1271002c-413c-4fae-a977-a0efdd26a04c",
-       "key": "other-non-forest-formation-698aqu",
+       "id": "016f496a-62ac-4e20-b2e9-a06a03b43403",
+       "key": "other-non-forest-formation-1w50ph",
        "pixelValue": 13,
        "level": 2,
        "name": {
@@ -222,7 +222,7 @@
         "es-ES": "Otra formación natural no forestal",
         "pt-BR": "Outra Formação Natural Não Florestal"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#D89F5C",
        "order": 5,
        "hasDescriptions": true,
@@ -230,8 +230,8 @@
        "badges": null
       },
       {
-       "id": "b4d942fb-f7f9-487d-8c6e-5b8c593ea653",
-       "key": "andinean-herbaceous-and-shrubby-vegetation-ylq2aa",
+       "id": "74897889-59d6-4da9-9d52-5157907f5c72",
+       "key": "andinean-herbaceous-and-shrubby-vegetation-b8osx0",
        "pixelValue": 81,
        "level": 2,
        "name": {
@@ -239,7 +239,7 @@
         "es-ES": "Herbazales o arbustales andinos",
         "pt-BR": "Campos ou Arbustais Andinos"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#DFEB62",
        "order": 6,
        "hasDescriptions": true,
@@ -247,8 +247,8 @@
        "badges": null
       },
       {
-       "id": "423423f7-82ce-44dc-8f96-531bce4321ca",
-       "key": "flooded-andinean-herbaceous-and-shrubby-vegetation-4zrgrc",
+       "id": "db21dbd4-23b9-4a33-b81e-2b1592ff68e7",
+       "key": "flooded-andinean-herbaceous-and-shrubby-vegetation-emj6hb",
        "pixelValue": 82,
        "level": 2,
        "name": {
@@ -256,7 +256,7 @@
         "es-ES": "Herbazales o arbustales andinos inundables",
         "pt-BR": "Campos ou Arbustais Andinos Inundáveis"
        },
-       "parentId": "7860aeba-52b9-426d-9267-5aeaeddbedd5",
+       "parentId": "098c173a-786e-4ec5-b536-519b1ce71846",
        "color": "#6FC179",
        "order": 7,
        "hasDescriptions": true,
@@ -266,8 +266,8 @@
      ]
     },
     {
-     "id": "05a3281c-0001-4fee-88fa-19aac0abfafa",
-     "key": "agricultural-and-livestock-area-hmls63",
+     "id": "1d86efc1-b63f-4beb-a974-64445c8b529f",
+     "key": "agricultural-and-livestock-area-q6luk9",
      "pixelValue": 14,
      "level": 1,
      "name": {
@@ -283,16 +283,16 @@
      "badges": null,
      "children": [
       {
-       "id": "976fb5ed-195a-4ea8-aaee-dd1c62ae48f0",
-       "key": "forest-plantation-k6ih19",
+       "id": "58161411-ce18-4f35-81c2-857696b6b72f",
+       "key": "forest-plantation-sfp7yh",
        "pixelValue": 9,
        "level": 2,
        "name": {
         "en-US": "Forest plantation",
-        "es-ES": "Silvicultura",
+        "es-ES": "Plantaciones forestales",
         "pt-BR": "Silvicultura"
        },
-       "parentId": "05a3281c-0001-4fee-88fa-19aac0abfafa",
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
        "color": "#7A5900",
        "order": 0,
        "hasDescriptions": true,
@@ -300,8 +300,8 @@
        "badges": null
       },
       {
-       "id": "2d5b7e24-3f42-473e-af1a-ec440e7d9f48",
-       "key": "palm-oil-c2ttlg",
+       "id": "b853f4a2-bb21-4b6a-b42b-b06cc18e1873",
+       "key": "palm-oil-16lu0f",
        "pixelValue": 35,
        "level": 2,
        "name": {
@@ -309,7 +309,7 @@
         "es-ES": "Palma aceitera",
         "pt-BR": "Dendê"
        },
-       "parentId": "05a3281c-0001-4fee-88fa-19aac0abfafa",
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
        "color": "#9065D0",
        "order": 1,
        "hasDescriptions": true,
@@ -317,8 +317,8 @@
        "badges": null
       },
       {
-       "id": "40218792-e0b5-4a41-89ea-76ce2062f2c9",
-       "key": "banana-241qj1",
+       "id": "59c022a2-d4e1-4f8b-a522-f53e6cab6e13",
+       "key": "banana-7y7653",
        "pixelValue": 74,
        "level": 2,
        "name": {
@@ -326,7 +326,7 @@
         "es-ES": "Plátano y banano",
         "pt-BR": "Banana e Plátano"
        },
-       "parentId": "05a3281c-0001-4fee-88fa-19aac0abfafa",
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
        "color": "#BE83F7",
        "order": 2,
        "hasDescriptions": true,
@@ -334,8 +334,8 @@
        "badges": null
       },
       {
-       "id": "962830a7-5d85-45c4-9c3c-e798a07ff468",
-       "key": "mosaic-of-agriculture-and-pasture-qgzczc",
+       "id": "7fb13497-0993-47e5-a9a9-f927a7aad38a",
+       "key": "mosaic-of-agriculture-and-pasture-lpwwa1",
        "pixelValue": 21,
        "level": 2,
        "name": {
@@ -343,18 +343,69 @@
         "es-ES": "Mosaico de agricultura o pasto",
         "pt-BR": "Mosaico de Agricultura ou Pastagem"
        },
-       "parentId": "05a3281c-0001-4fee-88fa-19aac0abfafa",
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
        "color": "#FFEFC3",
        "order": 3,
        "hasDescriptions": true,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "a51b6aba-42fa-4e35-a7a7-ee427426b4b1",
+       "key": "rice-4fg5th",
+       "pixelValue": 40,
+       "level": 2,
+       "name": {
+        "en-US": "Rice",
+        "es-ES": "Arroz",
+        "pt-BR": "Rice"
+       },
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
+       "color": "#C71585",
+       "order": 4,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "f12d0e6b-27b1-4b73-83e4-c13cade92e4a",
+       "key": "agriculture-beta-azrdni",
+       "pixelValue": 18,
+       "level": 2,
+       "name": {
+        "en-US": "Agriculture (beta)",
+        "es-ES": "Agricultura (beta)",
+        "pt-BR": "Agricultura (beta)"
+       },
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
+       "color": "#E974ED",
+       "order": 5,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "d1334f3c-1302-4a05-ad47-fdd2e1651c86",
+       "key": "pasture-beta-5ehn6n",
+       "pixelValue": 15,
+       "level": 2,
+       "name": {
+        "en-US": "Pasture (beta)",
+        "es-ES": "Pastos (beta)",
+        "pt-BR": "Pastagens (beta)"
+       },
+       "parentId": "1d86efc1-b63f-4beb-a974-64445c8b529f",
+       "color": "#EDDE8E",
+       "order": 6,
+       "hasDescriptions": false,
        "visible": true,
        "badges": null
       }
      ]
     },
     {
-     "id": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
-     "key": "non-vegetated-area-sluif9",
+     "id": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
+     "key": "non-vegetated-area-55y2pi",
      "pixelValue": 22,
      "level": 1,
      "name": {
@@ -370,8 +421,8 @@
      "badges": null,
      "children": [
       {
-       "id": "50285d2f-72e7-41ad-bb2d-c25abaee77c6",
-       "key": "beach-dune-and-sand-spot-iqwkdb",
+       "id": "0d94fbc1-6b96-4394-9ae4-edc0b95c4957",
+       "key": "beach-dune-and-sand-spot-3rx461",
        "pixelValue": 23,
        "level": 2,
        "name": {
@@ -379,7 +430,7 @@
         "es-ES": "Playas, dunas y bancos de arena",
         "pt-BR": "Praias, Dunas e Bancos de Areia"
        },
-       "parentId": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
+       "parentId": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
        "color": "#FFA07A",
        "order": 0,
        "hasDescriptions": true,
@@ -387,8 +438,8 @@
        "badges": null
       },
       {
-       "id": "078996c4-1211-4651-9969-61e7507dc1e9",
-       "key": "infrastructure-r8ylaj",
+       "id": "fd04088a-b972-4d06-8fe2-0a2a2a3af71d",
+       "key": "infrastructure-ziedmf",
        "pixelValue": 24,
        "level": 2,
        "name": {
@@ -396,7 +447,7 @@
         "es-ES": "Infraestructura urbana",
         "pt-BR": "Infraestrutura Urbana"
        },
-       "parentId": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
+       "parentId": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
        "color": "#D4271E",
        "order": 1,
        "hasDescriptions": true,
@@ -404,8 +455,8 @@
        "badges": null
       },
       {
-       "id": "e1098bf5-b8cb-44b8-90d3-362c11158209",
-       "key": "mining-xza7g6",
+       "id": "478a0d00-8532-45c0-9572-451167d8b341",
+       "key": "mining-xz135m",
        "pixelValue": 30,
        "level": 2,
        "name": {
@@ -413,7 +464,7 @@
         "es-ES": "Minería",
         "pt-BR": "Mineração"
        },
-       "parentId": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
+       "parentId": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
        "color": "#9C0027",
        "order": 2,
        "hasDescriptions": true,
@@ -421,8 +472,8 @@
        "badges": null
       },
       {
-       "id": "cd60959b-3d9b-4101-b378-d108110dfa1e",
-       "key": "other-natural-non-vegetated-area-van4mq",
+       "id": "d60dd5e8-e1ed-4172-a70f-89aac2964687",
+       "key": "other-natural-non-vegetated-area-5ozfuz",
        "pixelValue": 68,
        "level": 2,
        "name": {
@@ -430,7 +481,7 @@
         "es-ES": "Otra área  natural sin vegetación",
         "pt-BR": "Outra Área Natural Sem Vegetação"
        },
-       "parentId": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
+       "parentId": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
        "color": "#E97A7A",
        "order": 3,
        "hasDescriptions": true,
@@ -438,8 +489,8 @@
        "badges": null
       },
       {
-       "id": "3d242a1d-4242-4deb-bf50-b5f38b5baab0",
-       "key": "other-non-vegetated-area-s6d8wt",
+       "id": "7f2914a0-ae54-45f6-8512-9d3cc35c6948",
+       "key": "other-non-vegetated-area-dup0wi",
        "pixelValue": 25,
        "level": 2,
        "name": {
@@ -447,7 +498,7 @@
         "es-ES": "Otra área sin vegetación",
         "pt-BR": "Outra Área Sem Vegetação"
        },
-       "parentId": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
+       "parentId": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
        "color": "#DB4D4F",
        "order": 4,
        "hasDescriptions": true,
@@ -455,8 +506,8 @@
        "badges": null
       },
       {
-       "id": "819f61c4-a896-403d-afaa-78f9ca8bd8ee",
-       "key": "solar-panel-farm-cqmdn1",
+       "id": "f1c22305-d0bc-48b2-9931-4b7c4691ff83",
+       "key": "solar-panel-farm-m2sejj",
        "pixelValue": 75,
        "level": 2,
        "name": {
@@ -464,8 +515,8 @@
         "es-ES": "Parques solares",
         "pt-BR": "Parques Solares"
        },
-       "parentId": "09b5c55f-161c-46f9-a176-f4eb3a251ff6",
-       "color": "#757272",
+       "parentId": "8c85eb56-e47e-422c-8d6c-60d8e020776d",
+       "color": "#C12100",
        "order": 5,
        "hasDescriptions": true,
        "visible": true,
@@ -474,13 +525,13 @@
      ]
     },
     {
-     "id": "2f4f3716-6c25-422c-85e8-aa98a56ca146",
-     "key": "water-body-nclx5k",
+     "id": "8881abf4-359f-4c5f-b342-c7d889e9119b",
+     "key": "water-body-92vms4",
      "pixelValue": 26,
      "level": 1,
      "name": {
       "en-US": "Water body",
-      "es-ES": "Cuerpo de agua",
+      "es-ES": "Superficie de agua",
       "pt-BR": "Corpo D'água"
      },
      "parentId": null,
@@ -491,8 +542,8 @@
      "badges": null,
      "children": [
       {
-       "id": "30fdb138-6d0a-4f36-ac42-be6daf3ea660",
-       "key": "river-lake-or-ocean-25ycgy",
+       "id": "1b9a796b-fb6e-44c0-889b-ef61004ea0c9",
+       "key": "river-lake-or-ocean-f5f51h",
        "pixelValue": 33,
        "level": 2,
        "name": {
@@ -500,7 +551,7 @@
         "es-ES": "Río, lago u océano",
         "pt-BR": "Rio, Lago ou Oceano"
        },
-       "parentId": "2f4f3716-6c25-422c-85e8-aa98a56ca146",
+       "parentId": "8881abf4-359f-4c5f-b342-c7d889e9119b",
        "color": "#2532E4",
        "order": 0,
        "hasDescriptions": true,
@@ -508,8 +559,8 @@
        "badges": null
       },
       {
-       "id": "848fb51e-4cff-44d8-97e4-5af071c520b0",
-       "key": "aquaculture-5vlztc",
+       "id": "23446db5-9439-47f6-ae95-7701b5d4a50d",
+       "key": "aquaculture-ktm17g",
        "pixelValue": 31,
        "level": 2,
        "name": {
@@ -517,7 +568,7 @@
         "es-ES": "Acuicultura",
         "pt-BR": "Aquicultura"
        },
-       "parentId": "2f4f3716-6c25-422c-85e8-aa98a56ca146",
+       "parentId": "8881abf4-359f-4c5f-b342-c7d889e9119b",
        "color": "#091077",
        "order": 1,
        "hasDescriptions": true,
@@ -525,8 +576,8 @@
        "badges": null
       },
       {
-       "id": "eac15a60-ea11-4241-8ebe-961ec3240626",
-       "key": "glacier-10lfio",
+       "id": "5a008d5d-4b89-4f5b-93f2-67ed7d9f2991",
+       "key": "glacier-ihlmw3",
        "pixelValue": 34,
        "level": 2,
        "name": {
@@ -534,7 +585,7 @@
         "es-ES": "Glaciar y nival",
         "pt-BR": "Geleira e Nival"
        },
-       "parentId": "2f4f3716-6c25-422c-85e8-aa98a56ca146",
+       "parentId": "8881abf4-359f-4c5f-b342-c7d889e9119b",
        "color": "#93DFE6",
        "order": 2,
        "hasDescriptions": true,
@@ -542,12 +593,29 @@
        "badges": null
       }
      ]
+    },
+    {
+     "id": "9c0fe2d3-0d5f-48c8-be20-3b6b7d9d55d0",
+     "key": "class-31-ea8zp0",
+     "pixelValue": 27,
+     "level": 1,
+     "name": {
+      "en-US": "Class 31",
+      "es-ES": "No observado",
+      "pt-BR": "Não Observado"
+     },
+     "parentId": null,
+     "color": "#FFFFFF",
+     "order": 5,
+     "hasDescriptions": false,
+     "visible": true,
+     "badges": null
     }
    ]
   },
   {
-   "id": "b808b857-2738-4e03-ba9a-ab3964318d82",
-   "key": "natural-and-anthropic-use-xs4tnh",
+   "id": "ac0d2f49-e600-4aeb-82c5-0f9a417f5b17",
+   "key": "natural-and-anthropic-use-bqdrut",
    "name": {
     "en-US": "Natural and Anthropic use",
     "es-ES": "Uso natural y antropico",
@@ -555,8 +623,8 @@
    },
    "items": [
     {
-     "id": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
-     "key": "natural-wi9oj3",
+     "id": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
+     "key": "natural-pzefuz",
      "pixelValue": 100,
      "level": 1,
      "name": {
@@ -572,8 +640,8 @@
      "badges": null,
      "children": [
       {
-       "id": "becc7ab7-cf66-4054-9a74-6064d2106266",
-       "key": "forest-dc87ku",
+       "id": "e702b034-2d78-4df7-813b-e68fb0184132",
+       "key": "forest-n1fv42",
        "pixelValue": 3,
        "level": 2,
        "name": {
@@ -581,7 +649,7 @@
         "es-ES": "Formación forestal",
         "pt-BR": "Formação florestal"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 0,
        "hasDescriptions": false,
@@ -589,8 +657,8 @@
        "badges": null
       },
       {
-       "id": "fcfdf420-7383-4346-ab78-726bd82db5b7",
-       "key": "mangrove-y6tvr6",
+       "id": "9db75677-96b6-4bf8-9e0e-e4d7f9996e53",
+       "key": "mangrove-woi6kb",
        "pixelValue": 5,
        "level": 2,
        "name": {
@@ -598,7 +666,7 @@
         "es-ES": "Manglar",
         "pt-BR": "Mangue"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 1,
        "hasDescriptions": false,
@@ -606,8 +674,8 @@
        "badges": null
       },
       {
-       "id": "16ce763a-4886-4981-86bb-5c53f5c7f1ff",
-       "key": "flooded-forest-d5w0hg",
+       "id": "e77bfdb6-15f7-416c-a018-5559b30c8bfe",
+       "key": "flooded-forest-v4zxb8",
        "pixelValue": 6,
        "level": 2,
        "name": {
@@ -615,7 +683,7 @@
         "es-ES": "Bosque inundable",
         "pt-BR": "Floresta Inundável"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 2,
        "hasDescriptions": false,
@@ -623,8 +691,8 @@
        "badges": null
       },
       {
-       "id": "cd682944-17d2-4693-aadb-324bb4b90627",
-       "key": "wooded-sand-vegetation-045p0i",
+       "id": "9a7cc644-2d89-447e-9be8-b752cf846c0f",
+       "key": "wooded-sand-vegetation-4xy4q8",
        "pixelValue": 49,
        "level": 2,
        "name": {
@@ -632,7 +700,7 @@
         "es-ES": "Vegetación leñosa sobre arena",
         "pt-BR": "Vegetação Lenhosa em Restinga"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 3,
        "hasDescriptions": false,
@@ -640,8 +708,8 @@
        "badges": null
       },
       {
-       "id": "0f3155de-3c74-4a48-96f3-05199f634bae",
-       "key": "wetland-dkyb5x",
+       "id": "23b1a013-aa12-438a-8385-06241febae98",
+       "key": "wetland-vz84sv",
        "pixelValue": 11,
        "level": 2,
        "name": {
@@ -649,7 +717,7 @@
         "es-ES": "Formación natural no forestal inundable",
         "pt-BR": "Formação Natural Não Florestal Inundável"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 4,
        "hasDescriptions": false,
@@ -657,8 +725,8 @@
        "badges": null
       },
       {
-       "id": "5c0e3ad6-0680-4cb2-9995-d4d426abaf54",
-       "key": "grasslands-herbaceous-xammdn",
+       "id": "03727399-c0ea-46e4-9cd3-b808cf822fe0",
+       "key": "grasslands-herbaceous-ptxwtd",
        "pixelValue": 12,
        "level": 2,
        "name": {
@@ -666,7 +734,7 @@
         "es-ES": "Formación herbácea",
         "pt-BR": "Formação Campestre"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 5,
        "hasDescriptions": false,
@@ -674,8 +742,8 @@
        "badges": null
       },
       {
-       "id": "b14443cb-08da-45e8-8d03-55e97587e4e8",
-       "key": "hypersaline-tidal-flat-u8ohmj",
+       "id": "308c9540-d273-44aa-b1f0-309325fdad75",
+       "key": "hypersaline-tidal-flat-dt287n",
        "pixelValue": 32,
        "level": 2,
        "name": {
@@ -683,7 +751,7 @@
         "es-ES": "Planicie de marea hipersalina",
         "pt-BR": "Planície de Maré Hipersalina"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 6,
        "hasDescriptions": false,
@@ -691,8 +759,8 @@
        "badges": null
       },
       {
-       "id": "79e30f09-30ed-4861-9064-71728b30d9b3",
-       "key": "rocky-outcrop-9pbcwi",
+       "id": "06040907-c831-4a4a-a728-a65d568d4582",
+       "key": "rocky-outcrop-9yy77a",
        "pixelValue": 29,
        "level": 2,
        "name": {
@@ -700,7 +768,7 @@
         "es-ES": "Afloramiento rocoso",
         "pt-BR": "Afloramento Rochoso"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 7,
        "hasDescriptions": false,
@@ -708,8 +776,8 @@
        "badges": null
       },
       {
-       "id": "ff97bfed-47dd-423d-ae2f-79703c35c39b",
-       "key": "herbaceous-sandbank-vegetation-hq3kb8",
+       "id": "8fba60f7-5cb5-42d3-a294-9d2ed093a436",
+       "key": "herbaceous-sandbank-vegetation-e9mepc",
        "pixelValue": 50,
        "level": 2,
        "name": {
@@ -717,7 +785,7 @@
         "es-ES": "Vegetación herbácea sobre arena",
         "pt-BR": "Vegetação Herbácea em Restinga"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 8,
        "hasDescriptions": false,
@@ -725,8 +793,8 @@
        "badges": null
       },
       {
-       "id": "65041cf7-57ad-4a60-a2eb-40ae04da900c",
-       "key": "beach-dune-and-sand-spot-oowono",
+       "id": "c29e3deb-b030-494d-bf99-d55cebc8e805",
+       "key": "beach-dune-and-sand-spot-5riwb7",
        "pixelValue": 23,
        "level": 2,
        "name": {
@@ -734,7 +802,7 @@
         "es-ES": "Playas, dunas y bancos de arena",
         "pt-BR": "Praias, Dunas e Bancos de Areia"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 9,
        "hasDescriptions": false,
@@ -742,8 +810,8 @@
        "badges": null
       },
       {
-       "id": "56364afb-7268-41fb-8118-62eb53e4c5e7",
-       "key": "other-non-forest-formation-jhfj68",
+       "id": "1175e468-de84-4259-911f-0df8f19f6134",
+       "key": "other-non-forest-formation-5dnhju",
        "pixelValue": 13,
        "level": 2,
        "name": {
@@ -751,7 +819,7 @@
         "es-ES": "Otra formación natural no forestal",
         "pt-BR": "Outra Formação Natural Não Florestal"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 10,
        "hasDescriptions": false,
@@ -759,8 +827,8 @@
        "badges": null
       },
       {
-       "id": "af1afc76-7dc0-4e7a-af9b-1ea3dc7f40bf",
-       "key": "other-natural-non-vegetated-area-j4aw8l",
+       "id": "743c352b-9a8b-47fd-b07d-3599813cd0da",
+       "key": "other-natural-non-vegetated-area-60wrai",
        "pixelValue": 68,
        "level": 2,
        "name": {
@@ -768,7 +836,7 @@
         "es-ES": "Otra area natural sin vegetación",
         "pt-BR": "Outra área natural sem vegetação"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 11,
        "hasDescriptions": false,
@@ -776,8 +844,8 @@
        "badges": null
       },
       {
-       "id": "ecbf3baa-171b-4d09-98fd-b9cd08276bcd",
-       "key": "river-lake-or-ocean-hc689h",
+       "id": "1e852224-19e7-41a6-8e99-eb6b81b56203",
+       "key": "river-lake-or-ocean-xsptb2",
        "pixelValue": 33,
        "level": 2,
        "name": {
@@ -785,7 +853,7 @@
         "es-ES": "Río, lago u océano",
         "pt-BR": "Rio, Lago ou Oceano"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 12,
        "hasDescriptions": false,
@@ -793,8 +861,8 @@
        "badges": null
       },
       {
-       "id": "01d53fe5-c8c9-49d0-a648-ee0dc5a5b36e",
-       "key": "glacier-5gkfp6",
+       "id": "88a8408e-6678-4f2d-9205-df3e4a410aa3",
+       "key": "glacier-evfr05",
        "pixelValue": 34,
        "level": 2,
        "name": {
@@ -802,7 +870,7 @@
         "es-ES": "Glaciar",
         "pt-BR": "Geleira"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 13,
        "hasDescriptions": false,
@@ -810,8 +878,8 @@
        "badges": null
       },
       {
-       "id": "a6968f86-83f2-42b9-96cc-f02b91d565e0",
-       "key": "andinean-herbaceous-and-shrubby-vegetation-kz7h9j",
+       "id": "42ba5a49-b320-4c9e-9c47-b0070f5d0244",
+       "key": "andinean-herbaceous-and-shrubby-vegetation-7n57xa",
        "pixelValue": 81,
        "level": 2,
        "name": {
@@ -819,7 +887,7 @@
         "es-ES": "Herbazales o arbustales andinos",
         "pt-BR": "Campos ou Arbustais Andinos"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 14,
        "hasDescriptions": false,
@@ -827,8 +895,8 @@
        "badges": null
       },
       {
-       "id": "2871b01e-f41c-4263-8b88-5fb6173afe19",
-       "key": "flooded-andinean-herbaceous-and-shrubby-vegetation-pb7n57",
+       "id": "4adf0037-6adb-41ae-b4fb-580bc1702ace",
+       "key": "flooded-andinean-herbaceous-and-shrubby-vegetation-vgaoer",
        "pixelValue": 82,
        "level": 2,
        "name": {
@@ -836,7 +904,7 @@
         "es-ES": "Herbazales o arbustales andinos inundables",
         "pt-BR": "Campos ou Arbustais Andinos Inundáveis"
        },
-       "parentId": "cfd345e7-ebe7-4773-8569-17d4d05735c1",
+       "parentId": "ecc3a32a-b543-421a-8c8c-d385d4800ba2",
        "color": "#66bb6a",
        "order": 15,
        "hasDescriptions": false,
@@ -846,8 +914,8 @@
      ]
     },
     {
-     "id": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
-     "key": "anthropic-y9yedp",
+     "id": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+     "key": "anthropic-dp9xow",
      "pixelValue": 200,
      "level": 1,
      "name": {
@@ -863,16 +931,16 @@
      "badges": null,
      "children": [
       {
-       "id": "cf122544-7287-4684-bc47-5c60500e135d",
-       "key": "silviculture-p7me0h",
+       "id": "0c315dd1-65c5-45a3-bb49-c1326fdfaf6d",
+       "key": "silviculture-iq4c2d",
        "pixelValue": 9,
        "level": 2,
        "name": {
         "en-US": "Silviculture",
-        "es-ES": "Silvicultura",
+        "es-ES": "Plantaciones forestales",
         "pt-BR": "Silvicultura"
        },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
        "color": "#ffe082",
        "order": 0,
        "hasDescriptions": false,
@@ -880,8 +948,8 @@
        "badges": null
       },
       {
-       "id": "ea9db599-de54-4a48-bbc9-aed8f6906d23",
-       "key": "palm-oil-nua0wh",
+       "id": "c9093955-0b61-43ad-89cf-4e347c9402fc",
+       "key": "palm-oil-y1mlo0",
        "pixelValue": 35,
        "level": 2,
        "name": {
@@ -889,7 +957,7 @@
         "es-ES": "Palma aceitera",
         "pt-BR": "Dendê"
        },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
        "color": "#ffe082",
        "order": 1,
        "hasDescriptions": false,
@@ -897,93 +965,8 @@
        "badges": null
       },
       {
-       "id": "b0cc4256-7514-4915-b731-02777caf4b37",
-       "key": "mosaic-of-agriculture-and-pasture-go9xxb",
-       "pixelValue": 21,
-       "level": 2,
-       "name": {
-        "en-US": "Mosaic of agriculture and pasture",
-        "es-ES": "Mosaico de agricultura o pasto",
-        "pt-BR": "Mosaico de Agricultura ou Pastagem"
-       },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
-       "color": "#ffe082",
-       "order": 2,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      },
-      {
-       "id": "ee393ccb-1bb8-4d26-823a-ee0dcb36e2a5",
-       "key": "infraestructure-87rwx7",
-       "pixelValue": 24,
-       "level": 2,
-       "name": {
-        "en-US": "Infraestructure",
-        "es-ES": "Infraestructura urbana",
-        "pt-BR": "Infraestrutura Urbana"
-       },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
-       "color": "#ffe082",
-       "order": 3,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      },
-      {
-       "id": "da9a9806-8923-4945-91b8-fdbccd52c64d",
-       "key": "mining-9no4t0",
-       "pixelValue": 30,
-       "level": 2,
-       "name": {
-        "en-US": "Mining",
-        "es-ES": "Minería",
-        "pt-BR": "Mineração"
-       },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
-       "color": "#ffe082",
-       "order": 4,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      },
-      {
-       "id": "4a833b9b-a514-4e48-9f0c-41b7567ecb52",
-       "key": "other-non-vegetation-area-fudbc4",
-       "pixelValue": 25,
-       "level": 2,
-       "name": {
-        "en-US": "Other non vegetation area",
-        "es-ES": "Otra área sin vetegación",
-        "pt-BR": "Outra área sem vegetação"
-       },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
-       "color": "#ffe082",
-       "order": 5,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      },
-      {
-       "id": "1d0bebb8-2088-4fdb-adf1-455d784f2ff1",
-       "key": "aquaculture-8l7bz8",
-       "pixelValue": 31,
-       "level": 2,
-       "name": {
-        "en-US": "Aquaculture",
-        "es-ES": "Acuicultura",
-        "pt-BR": "Aquicultura"
-       },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
-       "color": "#ffe082",
-       "order": 6,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      },
-      {
-       "id": "216c812f-78c5-47c2-af53-2616b3444389",
-       "key": "banana-c58uct",
+       "id": "d572f9f1-017e-474d-a668-3356dd9e0acb",
+       "key": "banana-zgftps",
        "pixelValue": 74,
        "level": 2,
        "name": {
@@ -991,7 +974,92 @@
         "es-ES": "Platano y banano",
         "pt-BR": "Banana e Plátano"
        },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#ffe082",
+       "order": 2,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "24d6bcaa-3f12-4a5e-824e-6bab6f6e5347",
+       "key": "mosaic-of-agriculture-and-pasture-m1vvyk",
+       "pixelValue": 21,
+       "level": 2,
+       "name": {
+        "en-US": "Mosaic of agriculture and pasture",
+        "es-ES": "Mosaico de agricultura o pasto",
+        "pt-BR": "Mosaico de Agricultura ou Pastagem"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#ffe082",
+       "order": 3,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "28ec4979-15f5-49df-a165-6c8058f07f6f",
+       "key": "rice-hn9blk",
+       "pixelValue": 40,
+       "level": 2,
+       "name": {
+        "en-US": "Rice",
+        "es-ES": "Arroz",
+        "pt-BR": "Rice"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#FFE082",
+       "order": 4,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "a624f3b5-f89a-41f3-95db-03ec2e9ae2a9",
+       "key": "agriculture-beta-zr8h0h",
+       "pixelValue": 18,
+       "level": 2,
+       "name": {
+        "en-US": "Agriculture (beta)",
+        "es-ES": "Agricultura (beta)",
+        "pt-BR": "Agricultura (beta)"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#FFE082",
+       "order": 5,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "3874a746-1dbe-4092-8584-a02bb33eac99",
+       "key": "pasture-beta-pcoi4u",
+       "pixelValue": 15,
+       "level": 2,
+       "name": {
+        "en-US": "Pasture (beta)",
+        "es-ES": "Pastos (beta)",
+        "pt-BR": "Pastagens (beta)"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#FFE082",
+       "order": 6,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "77764b0d-4019-4fee-9a3f-b803176c2c0d",
+       "key": "infraestructure-6hwmsa",
+       "pixelValue": 24,
+       "level": 2,
+       "name": {
+        "en-US": "Infraestructure",
+        "es-ES": "Infraestructura urbana",
+        "pt-BR": "Infraestrutura Urbana"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
        "color": "#ffe082",
        "order": 7,
        "hasDescriptions": false,
@@ -999,8 +1067,59 @@
        "badges": null
       },
       {
-       "id": "d8437239-efea-46f4-a670-c918af64b55b",
-       "key": "solar-panel-farm-k28j3d",
+       "id": "715802e0-cc47-4195-9135-3cc4c787f516",
+       "key": "mining-ieprq9",
+       "pixelValue": 30,
+       "level": 2,
+       "name": {
+        "en-US": "Mining",
+        "es-ES": "Minería",
+        "pt-BR": "Mineração"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#ffe082",
+       "order": 8,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "abce367c-8fa4-42ca-a714-3e6632708f3d",
+       "key": "other-non-vegetation-area-ebj1bi",
+       "pixelValue": 25,
+       "level": 2,
+       "name": {
+        "en-US": "Other non vegetation area",
+        "es-ES": "Otra área sin vetegación",
+        "pt-BR": "Outra área sem vegetação"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#ffe082",
+       "order": 9,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "0645dac6-4d6a-4639-853a-3e3f4800ee3c",
+       "key": "aquaculture-ft2wrc",
+       "pixelValue": 31,
+       "level": 2,
+       "name": {
+        "en-US": "Aquaculture",
+        "es-ES": "Acuicultura",
+        "pt-BR": "Aquicultura"
+       },
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
+       "color": "#ffe082",
+       "order": 10,
+       "hasDescriptions": false,
+       "visible": true,
+       "badges": null
+      },
+      {
+       "id": "fb0f3b6b-9bc7-4d33-8842-2b3441a30e28",
+       "key": "solar-panel-farm-hdvkqx",
        "pixelValue": 75,
        "level": 2,
        "name": {
@@ -1008,62 +1127,9 @@
         "es-ES": "Parques solares",
         "pt-BR": "Parques Solares"
        },
-       "parentId": "50ee81a8-b3b7-44d3-b1e4-1bf776483d62",
+       "parentId": "950dd896-4a31-45b4-aec1-17089be4d0cf",
        "color": "#ffe082",
-       "order": 8,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      }
-     ]
-    },
-    {
-     "id": "39264d9b-dd91-4f13-947f-aa3c48af08c3",
-     "key": "not-defined-q3rat1",
-     "pixelValue": 300,
-     "level": 1,
-     "name": {
-      "en-US": "Not defined",
-      "es-ES": "No definido",
-      "pt-BR": "Não definido"
-     },
-     "parentId": null,
-     "color": "#d5d5e5",
-     "order": 2,
-     "hasDescriptions": false,
-     "visible": true,
-     "badges": null,
-     "children": [
-      {
-       "id": "4b4ad113-40ba-4b03-8bb2-e01d6637f178",
-       "key": "not-defined-ysi928",
-       "pixelValue": 0,
-       "level": 2,
-       "name": {
-        "en-US": "Not defined",
-        "es-ES": "Non definido",
-        "pt-BR": "Não definido"
-       },
-       "parentId": "39264d9b-dd91-4f13-947f-aa3c48af08c3",
-       "color": "#d5d5e5",
-       "order": 0,
-       "hasDescriptions": false,
-       "visible": true,
-       "badges": null
-      },
-      {
-       "id": "6a96c10b-bcc9-4c33-b38b-09e8c6ddb585",
-       "key": "no-data-eliis6",
-       "pixelValue": 27,
-       "level": 2,
-       "name": {
-        "en-US": "No data",
-        "es-ES": "Sin información",
-        "pt-BR": "Sem informação"
-       },
-       "parentId": "39264d9b-dd91-4f13-947f-aa3c48af08c3",
-       "color": "#d5d5e5",
-       "order": 1,
+       "order": 11,
        "hasDescriptions": false,
        "visible": true,
        "badges": null
