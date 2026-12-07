@@ -168,7 +168,6 @@
   @media (max-width: 760px) { .detail .wide { grid-column: auto; } }
   /* seletor de visualização do fluxo */
   .fviews { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-  .fviews .seg { min-width: min(100%, 470px); }
   .loc { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; font-weight: 600; white-space: nowrap; vertical-align: 1px; }
   .loc-gee { background: #e3ecdc; color: #2f5a35; } .loc-gcs { background: #dde7f2; color: #264a72; } .loc-colab { background: #f5e6d0; color: #7a4a12; }
   :root[data-theme="dark"] .loc-gee { background: #2f3d32; color: #b9d8b0; } :root[data-theme="dark"] .loc-gcs { background: #2a3645; color: #b5cdea; } :root[data-theme="dark"] .loc-colab { background: #42331f; color: #ecc996; }
@@ -382,8 +381,7 @@
       <div class="prose"><p data-i18n="c1p"></p></div>
       <div class="fig">
         <div class="fviews">
-          <div class="seg" id="flowSeg" role="group"><button type="button" data-v="a" data-i18n="vA"></button><button type="button" data-v="l" data-i18n="vL"></button><button type="button" data-v="k" data-i18n="vK"></button></div>
-          <span class="hint" id="flowHint" style="margin:0"></span>
+                    <span class="hint" id="flowHint" style="margin:0"></span>
         </div>
         <div id="flowA">
           <div class="flowwrap"><svg id="flowSvg" viewBox="0 0 1300 470" role="img" data-i18n-aria="flowAria"></svg></div>
@@ -410,7 +408,7 @@
         </table></div>
         <h3 data-i18n="c8stH"></h3>
         <div class="tbl"><table>
-          <thead><tr><th data-i18n="sth1"></th><th data-i18n="sth2"></th><th data-i18n="sth3"></th><th data-i18n="sth4"></th><th data-i18n="sth5"></th><th data-i18n="sth6"></th></tr></thead>
+          <thead><tr><th data-i18n="sth1"></th><th data-i18n="sth2"></th><th data-i18n="sth3"></th></tr></thead>
           <tbody id="storeRows"></tbody>
         </table></div>
       </details>
@@ -463,9 +461,6 @@ pt: {
   "t8": "Guia técnico",
   "c1p": "Os dados passam por três lugares: o Google Earth Engine (GEE), onde estão os focos, as cicatrizes e o produto final; o Cloud Storage (bucket), onde ficam os arquivos intermediários; e o Colab, onde roda o Python. Os números são as etapas, com os mesmos nomes das abas do notebook.",
   "c1hint": "Clique em um bloco para ver o que ele faz, onde fica e em que formato.",
-  "vA": "Mapa em faixas",
-  "vL": "Linha do processo",
-  "vK": "Colunas por lugar",
   "glH": "Glossário: os termos usados nesta página",
   "gl": [["Foco de calor", "Ponto onde um satélite detectou fogo ativo, com data, hora e posição."], ["Evento de fogo", "Grupo de focos próximos no espaço e no tempo. Um foco entra quando tem ao menos um vizinho a até 2,2 km e 48 h."], ["ST-DBSCAN", "Método de agrupamento que usa distância e tempo ao mesmo tempo. É ele que forma os eventos."], ["Lapsetime", "Horas passadas desde o primeiro foco do evento até cada foco."], ["Tempo relativo R", "Lapsetime dividido pelo maior Lapsetime do evento: 0 no primeiro foco, 1 no último."], ["Trajetória de propagação", "O tempo relativo R levado para os pixels: mostra em que ordem o fogo avançou."], ["Cicatriz", "Área queimada no mês, mapeada pelo Monitor do Fogo a 30 m."], ["Zona de origem", "Pixels com tempo relativo R ≤ 0,1: onde o fogo estava nos primeiros 10% da duração do evento."], ["Ponto de origem", "Pixels com tempo relativo R = 0: onde estava o primeiro foco do evento."], ["Bucket", "Pasta na nuvem (Google Cloud Storage) onde ficam os arquivos intermediários."], ["Asset do GEE", "Tabela ou imagem guardada no Google Earth Engine."]],
   "flowAria": "Esquema do fluxo em três faixas: Earth Engine, Cloud Storage e Colab",
@@ -486,7 +481,7 @@ pt: {
   "fMax": "maior Lapsetime = 60 h",
   "fR": "Tempo relativo R = 18 ÷ 60 = 0,3",
   "c8h": "Guia técnico: armazenamento",
-  "c8p": "Para quem desenvolve o produto: onde cada etapa da v1 grava e lê. Caminhos: pasta fire_origin/v1 no bucket e fire_origin_v1 no GEE.",
+  "c8p": "Para quem desenvolve o produto: onde fica cada arquivo da v1. Formato e quem grava e lê aparecem ao clicar nos blocos do fluxo detalhado. Caminhos: pasta fire_origin/v1 no bucket e fire_origin_v1 no GEE.",
   "c8sum": "Abrir os detalhes técnicos",
   "gaH": "O que há na pasta fire_origin_v1 do GEE",
   "gaP": "Cada pasta guarda um arquivo por mês, com o nome AAAA_MM.",
@@ -618,9 +613,6 @@ en: {
   "t8": "Technical guide",
   "c1p": "Data passes through three places: Google Earth Engine (GEE), where the hotspots, the scars and the final product live; Cloud Storage (bucket), where the intermediate files are kept; and Colab, where Python runs. The numbers are the steps, with the same names as the notebook tabs.",
   "c1hint": "Click a block to see what it does, where it is stored and in what format.",
-  "vA": "Lane map",
-  "vL": "Process line",
-  "vK": "Columns by place",
   "glH": "Glossary: the terms used on this page",
   "gl": [["Hotspot", "A point where a satellite detected active fire, with a date, a time and a position."], ["Fire event", "A group of hotspots close in space and time. A hotspot joins when it has at least one neighbour within 2.2 km and 48 h."], ["ST-DBSCAN", "A clustering method that uses distance and time together. It is what forms the events."], ["Lapsetime", "Hours from the event's first hotspot to each hotspot."], ["Relative time R", "Lapsetime divided by the event's largest Lapsetime: 0 at the first hotspot, 1 at the last."], ["Spread trajectory", "Relative time R carried into pixels: it shows the order in which the fire advanced."], ["Scar", "The month's burned area, mapped by the Fire Monitor at 30 m."], ["Origin zone", "Pixels with relative time R ≤ 0.1: where the fire was during the first 10% of the event's duration."], ["Origin point", "Pixels with relative time R = 0: where the event's first hotspot was."], ["Bucket", "A cloud folder (Google Cloud Storage) that holds the intermediate files."], ["GEE asset", "A table or image stored in Google Earth Engine."]],
   "flowAria": "Workflow diagram in three lanes: Earth Engine, Cloud Storage and Colab",
@@ -641,7 +633,7 @@ en: {
   "fMax": "largest Lapsetime = 60 h",
   "fR": "Relative time R = 18 ÷ 60 = 0.3",
   "c8h": "Technical guide: storage",
-  "c8p": "For the people who develop the product: where each v1 step writes and reads. Paths: folder fire_origin/v1 in the bucket and fire_origin_v1 in GEE.",
+  "c8p": "For the people who develop the product: where each v1 file is stored. Format and who writes and reads it appear when you click the blocks of the detailed workflow. Paths: folder fire_origin/v1 in the bucket and fire_origin_v1 in GEE.",
   "c8sum": "Open the technical details",
   "gaH": "What is in the GEE folder fire_origin_v1",
   "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Each folder holds one file per month, named YYYY_MM.",
@@ -773,9 +765,6 @@ es: {
   "t8": "Guía técnica",
   "c1p": "Los datos pasan por tres lugares: Google Earth Engine (GEE), donde están los focos, las cicatrices y el producto final; Cloud Storage (bucket), donde quedan los archivos intermedios; y Colab, donde corre Python. Los números son las etapas, con los mismos nombres de las pestañas del notebook.",
   "c1hint": "Haz clic en un bloque para ver qué hace, dónde se guarda y en qué formato.",
-  "vA": "Mapa en franjas",
-  "vL": "Línea del proceso",
-  "vK": "Columnas por lugar",
   "glH": "Glosario: los términos usados en esta página",
   "gl": [["Foco de calor", "Punto donde un satélite detectó fuego activo, con fecha, hora y posición."], ["Evento de fuego", "Grupo de focos cercanos en el espacio y en el tiempo. Un foco entra cuando tiene al menos un vecino a hasta 2,2 km y 48 h."], ["ST-DBSCAN", "Método de agrupamiento que usa distancia y tiempo a la vez. Es el que forma los eventos."], ["Lapsetime", "Horas transcurridas desde el primer foco del evento hasta cada foco."], ["Tiempo relativo R", "Lapsetime dividido por el mayor Lapsetime del evento: 0 en el primer foco, 1 en el último."], ["Trayectoria de propagación", "El tiempo relativo R llevado a los píxeles: muestra en qué orden avanzó el fuego."], ["Cicatriz", "Área quemada en el mes, mapeada por el Monitor del Fuego a 30 m."], ["Zona de origen", "Píxeles con tiempo relativo R ≤ 0,1: donde estaba el fuego en el primer 10% de la duración del evento."], ["Punto de origen", "Píxeles con tiempo relativo R = 0: donde estaba el primer foco del evento."], ["Bucket", "Carpeta en la nube (Google Cloud Storage) donde quedan los archivos intermedios."], ["Asset de GEE", "Tabla o imagen guardada en Google Earth Engine."]],
   "flowAria": "Esquema del flujo en tres franjas: Earth Engine, Cloud Storage y Colab",
@@ -796,7 +785,7 @@ es: {
   "fMax": "mayor Lapsetime = 60 h",
   "fR": "Tiempo relativo R = 18 ÷ 60 = 0,3",
   "c8h": "Guía técnica: almacenamiento",
-  "c8p": "Para quienes desarrollan el producto: dónde graba y lee cada etapa de la v1. Rutas: carpeta fire_origin/v1 en el bucket y fire_origin_v1 en GEE.",
+  "c8p": "Para quienes desarrollan el producto: dónde está cada archivo de la v1. El formato y quién lo escribe y lee aparecen al hacer clic en los bloques del flujo detallado. Rutas: carpeta fire_origin/v1 en el bucket y fire_origin_v1 en GEE.",
   "c8sum": "Abrir los detalles técnicos",
   "gaH": "Qué hay en la carpeta fire_origin_v1 de GEE",
   "gaP": "projects/mapbiomas-workspace/FOGO/MONITORAMENTO/fire_origin_v1. Cada carpeta guarda un archivo por mes, con el nombre AAAA_MM.",
@@ -1314,8 +1303,6 @@ const EL = {
   d2: { lane: "gcs", x: 640, y: 255 }, d3: { lane: "gee", x: 640, y: 92 }, p3: { lane: "colab", x: 820, y: 395, proc: 1 },
   d4: { lane: "gcs", x: 960, y: 255 }, d5: { lane: "gee", x: 960, y: 112 }, d6: { lane: "gee", x: 1200, y: 44, h: 60 }, d7: { lane: "gee", x: 1200, y: 126, h: 84 }
 };
-const BW = 176, BH = 84;
-const box = id => { const e = EL[id], h = e.h || BH; return { x: e.x - BW / 2, y: e.y - h / 2, w: BW, h, cx: e.x, cy: e.y }; };
 // setas: [de, para, rotulo, tracejada]
 const ARROWS = [
   ["d0", "d1", "1"], ["d1", "p2", ""], ["p2", "d2", ""], ["d2", "d3", "2.1"], ["d2", "p3", ""], ["p3", "d4", ""], ["d4", "d5", "3.1"], ["d5", "d7", "4"], ["d6", "d7", ""]
@@ -1373,50 +1360,8 @@ const GAE = [
        "5 bands: fire_relative_time (Float32, relative time R; 2 = burned without trajectory), fire_cluster_id (Int32, event number), fire_time_start (Float64, hotspot time in ms), fire_origin_zone (UInt8, 1 where R ≤ 0.1) and fire_origin_point (UInt8, 1 where R = 0).",
        "5 bandas: fire_relative_time (Float32, tiempo relativo R; 2 = quemado sin trayectoria), fire_cluster_id (Int32, número del evento), fire_time_start (Float64, tiempo del foco en ms), fire_origin_zone (UInt8, 1 donde R ≤ 0,1) y fire_origin_point (UInt8, 1 donde R = 0).")]
 ];
-const S1 = { sel: "p2", view: "a" };
+const S1 = { sel: "p2", view: "l" };
 const ym = p => lang === "en" ? p.replace(/AAAA/g, "YYYY") : p;
-function arrowPath(a, b) {
-  const A = box(a), B = box(b);
-  if (Math.abs(A.cx - B.cx) < 5) { // vertical
-    const up = B.cy < A.cy; return [`M${A.cx},${up ? A.y : A.y + A.h} L${B.cx},${up ? B.y + B.h : B.y}`, A.cx, (A.cy + B.cy) / 2];
-  }
-  const x1 = A.x + A.w, y1 = A.cy, x2 = B.x, y2 = B.cy;
-  if (a === "d0") { const tx = B.cx, ty = B.y; return [`M${x1},${y1} C${tx},${y1} ${tx},${y1} ${tx},${ty}`, tx - 2, (y1 + ty) / 2 + 8]; }
-  const mx = (x1 + x2) / 2; return [`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, mx, (y1 + y2) / 2];
-}
-function drawFlow() {
-  const L = I18N[lang], acc = css("--accent"), mut = css("--muted"), ink = css("--ink"), bad = css("--bad"), line = css("--line"), sur = css("--surface");
-  let h = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${mut}"/></marker></defs>`;
-  Object.entries(LANES).forEach(([k, [y0, y1, cls, key]]) => {
-    h += `<rect class="${cls}" x="0" y="${y0}" width="1300" height="${y1 - y0}" rx="14"/><text x="16" y="${y0 + 24}" font-size="13" font-weight="700" fill="${mut}" style="font-family:var(--f-sans);letter-spacing:.04em;text-transform:uppercase">${L[key]}</text>`;
-  });
-  const markers = {};
-  ARROWS.forEach(([a, b, lab, dash]) => {
-    const [d, lx, ly] = arrowPath(a, b);
-    h += `<path d="${d}" fill="none" stroke="${lab ? acc : mut}" stroke-width="${lab ? 2.4 : 2}" ${dash ? 'stroke-dasharray="6 5"' : ""} marker-end="url(#ah)"/>`;
-    if (lab) {
-      h += `<g><circle cx="${lx}" cy="${ly}" r="15" fill="${acc}"/><text x="${lx}" y="${ly + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="font-family:var(--f-sans)">${lab}</text></g>`;
-      const cp = { "1": [lx + 24, ly + 4, "start"], "2.1": [lx + 24, ly + 4, "start"], "3.1": [lx + 24, ly + 4, "start"] }[lab], ctext = L["cap" + lab.replace(".", "_")];
-      if (cp && ctext) h += `<text x="${cp[0]}" y="${cp[1]}" text-anchor="${cp[2]}" font-size="12.5" font-weight="600" fill="${acc}" style="font-family:var(--f-sans)">${ctext}</text>`;
-    }
-    markers["a:" + a + ">" + b] = [lx - 28, ly];
-  });
-  // laço mês anterior / retroativa entre o CSV agrupado e o ST-DBSCAN
-  const D2 = box("d2"), P2 = box("p2"), lx0 = D2.x + 22, ly0 = D2.y + D2.h, lx1 = P2.x + P2.w - 22, ly1 = P2.y;
-  h += `<path d="M${lx0},${ly0} C${lx0},${ly0 + 34} ${lx1},${ly1 - 34} ${lx1},${ly1}" fill="none" stroke="${acc}" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ah)" marker-start="url(#ah)"/>`;
-  h += `<text x="${(lx0 + lx1) / 2 + 30}" y="${(ly0 + ly1) / 2 + 4}" font-size="11.5" fill="${acc}" font-weight="600" style="font-family:var(--f-sans)">${L.loop}</text>`;
-  markers.loop = [(lx0 + lx1) / 2 + 6, (ly0 + ly1) / 2 - 12];
-  Object.keys(EL).forEach(id => {
-    const b = box(id), e = EL[id], [t, sub] = L.fl[id], on = S1.sel === id;
-    h += `<g class="el" data-id="${id}" tabindex="0" role="button" aria-pressed="${on}">
-      <rect class="box" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${e.proc ? 22 : 10}" fill="${sur}" stroke="${on ? acc : e.proc ? acc : line}" stroke-width="${on ? 3 : e.proc ? 1.8 : 1.2}" ${e.opt ? 'stroke-dasharray="6 4"' : ""}/>
-      <foreignObject x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-box"><b>${t}</b><span>${sub}</span></div></foreignObject></g>`;
-    markers[id] = [b.x + b.w - 4, b.y + 4];
-  });
-  $("flowSvg").innerHTML = h;
-  // painel de detalhes
-  drawDetail();
-}
 // painel de detalhes: onde fica e formato sempre visíveis (aparece ao clicar num bloco)
 function drawDetail() {
   const L = I18N[lang], [t, , desc] = L.fl[S1.sel], lk = EL[S1.sel].lane, row = STORE.find(r => r[0] === S1.sel);
@@ -1425,7 +1370,7 @@ function drawDetail() {
   else det += `<div><h4>${L.dPath}</h4>${locB(lk)}<span class="path" style="display:block;margin-top:6px">${ym(PATHS[S1.sel])}</span></div><div><h4>${L.dFmt}</h4>${sval(row[3])}</div><div><h4>${L.dBy}</h4>${sval(row[4])}<h4 style="margin-top:8px">${L.dTo}</h4>${sval(row[5])}</div>`;
   $("flowDetail").innerHTML = det;
 }
-/* duas outras imagens do mesmo fluxo (linha do processo e colunas por lugar); detalhes só ao clicar */
+/* fluxo detalhado em linha do processo; detalhes só ao clicar */
 const sval = v => typeof v === "string" ? v : v[lang];
 const locB = w => `<span class="loc loc-${w}">${I18N[lang][LANES[w][3]]}</span>`;
 const LOCS = { gee: "GEE", gcs: "bucket", colab: "Colab" };
@@ -1435,11 +1380,6 @@ const LAYOUTS = {
     box: { d0: [75, 215, 134, 122], d1: [240, 215, 134, 122], p2: [405, 215, 134, 122], d2: [570, 215, 134, 122], p3: [735, 215, 134, 122],
            d4: [900, 215, 134, 122], d5: [1065, 215, 134, 122], d7: [1230, 215, 134, 122], d3: [570, 58, 134, 96], d6: [1230, 58, 134, 96] },
     cap: {} },
-  k: { vb: [900, 900], minW: 0, maxW: 900, sub: true, tag: false,
-    cols: [["gee", 0, 400], ["gcs", 410, 640], ["colab", 650, 900]],
-    box: { d0: [110, 95, 180, 70], d1: [525, 195, 180, 70], p2: [775, 295, 180, 70], d2: [525, 395, 180, 70], d3: [290, 395, 170, 70],
-           p3: [775, 495, 180, 70], d4: [525, 595, 180, 70], d5: [290, 705, 170, 82], d6: [100, 705, 170, 82], d7: [200, 830, 200, 84] },
-    cap: { "1": [0, 28, "middle"], "2.1": [0, 50, "middle"], "3.1": [-12, 28, "start"], "4": [50, 4, "start"] } }
 };
 function diagArrow(A, B) {
   const c = (o) => ({ cx: o[0], cy: o[1], x: o[0] - o[2] / 2, y: o[1] - o[3] / 2, w: o[2], h: o[3] }), P = c(A), Q = c(B);
@@ -1484,20 +1424,17 @@ function drawDiag(v) {
 }
 function drawFlowViews() {
   const L = I18N[lang], v = S1.view, svg = $("flowSvg");
-  $("flowSeg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
   $("flowHint").textContent = L.c1hint;
-  $("flowLocLg").innerHTML = v === "l" ? Object.keys(LOCS).map(locB).join(" ") : "";
-  if (v === "a") { svg.classList.remove("big"); svg.setAttribute("viewBox", "0 0 1300 470"); svg.style.minWidth = ""; svg.style.maxWidth = ""; drawFlow(); return; }
+  $("flowLocLg").innerHTML = Object.keys(LOCS).map(locB).join(" ");
   const G = LAYOUTS[v];
   svg.setAttribute("viewBox", `0 0 ${G.vb[0]} ${G.vb[1]}`); svg.style.minWidth = G.minW + "px"; svg.style.maxWidth = G.maxW ? G.maxW + "px" : "";
   svg.classList.toggle("big", !!G.big); svg.innerHTML = drawDiag(v); drawDetail();
 }
 function renderGloss() { $("glossDl").innerHTML = I18N[lang].gl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(""); }
-$("flowSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S1.view = b.dataset.v; drawFlowViews(); });
 function renderTech() {
   const L = I18N[lang], val = v => typeof v === "string" ? v : v[lang];
   $("gaeRows").innerHTML = GAE.map(([n, e, w, c]) => `<tr><td class="pathcell">${GEE_ROOT}/${n}</td><td>${e}</td><td>${w[lang]}</td><td>${c[lang]}</td></tr>`).join("");
-  $("storeRows").innerHTML = STORE.map(([k, w, item, fmt, by, to]) => `<tr><td>${item[lang]}</td><td>${L[LANES[w][3]]}</td><td class="mono">${ym(PATHS[k])}</td><td>${val(fmt)}</td><td>${val(by)}</td><td>${val(to)}</td></tr>`).join("");
+  $("storeRows").innerHTML = STORE.map(([k, w, item]) => `<tr><td>${item[lang]}</td><td>${locB(w)}</td><td class="mono">${ym(PATHS[k])}</td></tr>`).join("");
 }
 $("flowSvg").addEventListener("click", e => {
   const g = e.target.closest(".el"); if (!g) return; S1.sel = g.dataset.id; drawFlowViews();
