@@ -124,16 +124,6 @@
   .band dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
   .band dd { margin: 0; }
   .band .ty { font: 12px var(--f-mono); color: var(--muted); margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
-  .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 6px 0 4px; }
-  .sbtn { border: 0; border-radius: 12px; padding: 10px 6px 8px; cursor: pointer; text-align: center; font-family: var(--f-sans); line-height: 1.2; position: relative; }
-  .sbtn b { display: block; font-size: 22px; font-weight: 800; }
-  .sbtn span { display: block; font-size: 12.5px; font-weight: 600; }
-  .sbtn em { display: block; font-size: 11.5px; font-style: normal; opacity: .85; margin-top: 2px; }
-  .sbtn[aria-pressed="false"] { opacity: .35; text-decoration: line-through; }
-  .sbtn.main { box-shadow: 0 0 0 3px var(--ink); }
-  .strip-note { display: grid; grid-template-columns: 4fr 3fr; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-  .strip-note div { border-top: 2px solid var(--line); padding-top: 4px; }
-  @media (max-width: 640px) { .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } .sbtn b { font-size: 18px; } }
   .simple { display: flex; gap: 6px; align-items: stretch; }
   .sstep { flex: 1 1 0; min-width: 0; background: var(--sunk); border-radius: 14px; padding: 14px 14px 12px; position: relative; display: flex; flex-direction: column; gap: 4px; }
   .sstep svg { width: 100%; height: 64px; margin: 4px 0 2px; }
@@ -352,7 +342,6 @@
           <div><label><span data-i18n="cStep"></span></label>
             <div class="seg" id="stepSeg" style="flex-direction:column"><button type="button" data-s="1" data-i18n="step1"></button><button type="button" data-s="2" data-i18n="step2"></button><button type="button" data-s="3" data-i18n="step3"></button></div></div>
           <div class="note" id="gridNote"></div>
-          <p class="hint" style="margin:0" data-i18n="c5hint"></p>
         </div>
       </div>
     </section>
@@ -362,13 +351,17 @@
       <div class="num">06</div><h2 data-i18n="c6h"></h2>
       <div class="prose"><p data-i18n="c6p"></p></div>
       <div class="fig">
-        <h3 style="margin:0 0 4px;font-size:15px" data-i18n="c6ordH"></h3>
-        <div class="strip" id="strip"></div>
-        <div class="strip-note"><div data-i18n="c6back"></div><div data-i18n="c6fwd"></div></div>
-        <p class="hint" data-i18n="c6chips"></p>
-        <h3 style="margin:16px 0 6px;font-size:15px" data-i18n="c6mapH"></h3>
-        <canvas id="compCv" style="aspect-ratio: 18 / 8" role="img" data-i18n-aria="compAria"></canvas>
-        <div class="legend" id="compLegend"></div>
+        <h3 style="margin:0 0 10px;font-size:15px" data-i18n="evoH"></h3>
+        <div class="fig-grid">
+          <div><canvas id="evoCv" style="aspect-ratio: 16 / 10" role="img" data-i18n-aria="evoH"></canvas>
+            <div class="legend"><span data-i18n="lgStart"></span><span class="ramp" id="rampBar3"></span><span data-i18n="lgEnd"></span></div></div>
+          <div class="ctl">
+            <div><label><span data-i18n="evoT"></span><b id="vEvo"></b></label><input type="range" id="sEvo" min="0" max="100" step="1" value="100"></div>
+            <button type="button" class="btn" id="evoPlay" data-i18n="evoPlay"></button>
+            <div class="legend" id="evoLegend" style="flex-direction:column;align-items:flex-start;gap:6px"></div>
+            <p class="hint" style="margin:0" data-i18n="evoHint"></p>
+          </div>
+        </div>
       </div>
       <div class="prose"><h3 data-i18n="c6bH"></h3></div>
       <div class="bands" id="bands"></div>
@@ -433,7 +426,7 @@ pt: {
   t7f: "Fluxo detalhado", s1h: "Como funciona, em 4 passos", s1p: "Usando os focos de calor mensais detectados por satélite, este produto transforma esses pontos soltos em uma história: quais focos fazem parte do mesmo evento de fogo, em que ordem o fogo avançou e onde ele provavelmente começou.", f1t: "Focos de calor", f1d: "Satélites detectam pontos de fogo ativo, cada um com data, hora e posição.", f2t: "Eventos de fogo", f2d: "Focos próximos no espaço e no tempo são agrupados: cada grupo é um evento de fogo.", f3t: "Trajetória de propagação", f3d: "Dentro de cada evento, o horário de cada foco vira um valor de 0 (início) a 1 (fim): é a trajetória do fogo.", f4t: "Área queimada do mês", f4d: "Cada pixel da área queimada recebe a trajetória de propagação do evento de fogo e a delimitação da zona e do ponto de origem.", more: "Saiba mais →", inT: "Entra:", inD: "focos de calor do mês e cicatriz de área queimada do Monitor do Fogo.", outT: "Sai:", outD: "um mapa mensal de 30 m com 5 bandas: trajetória de propagação, evento, hora, zona e ponto de origem.", goDetail: "Para quem desenvolve o produto:", goDetailLink: "fluxo detalhado e arquivos →",
   
   
-  c6back: "Os meses anteriores vêm primeiro", c6fwd: "Os seguintes só completam o que falta",
+  
   p10: "Nomes de pastas e arquivos em inglês, por etapa (01_hotspots, 02_events, 03_trajectory_raster); banda fire_relative_time", p11: "Etapa 2.1 mantida: refaz os meses alterados e espera a ingestão", p12: "Busca da trajetória primeiro para trás (M, M-1, M-2, M-3) e só depois para frente", p13: "Código em pacote no GitHub e notebook em formato de interface; a Etapa 4 pode avisar quando termina", p14: "Tempo em minutos, se os focos tiverem precisão de minuto",
   dIO: "Lê e grava", io_p2: "Lê o CSV de focos do mês e o CSV agrupado do mês anterior; grava o CSV agrupado do mês e regrava meses anteriores (retroativa).", io_p3: "Lê o CSV agrupado; monta o raster no disco do Colab (temporário) e envia o GeoTIFF ao bucket.",
   b5u: "Localizar a ignição provável.",
@@ -455,9 +448,9 @@ pt: {
   bVal: "Valores",
   bHow: "Como sai",
   bWhat: "O que é",
-  c6mapH: "De onde vem a trajetória de cada pixel da cicatriz",
-  c6main: "mês da cicatriz",
-  c6ordH: "Qual mês fornece a trajetória (cicatriz de outubro de 2026)",
+  
+  
+  
   "t8": "Guia técnico",
   "c1p": "Os dados passam por três lugares: o Google Earth Engine (GEE), onde estão os focos, as cicatrizes e o produto final; o Cloud Storage (bucket), onde ficam os arquivos intermediários; e o Colab, onde roda o Python. Os números são as etapas, com os mesmos nomes das abas do notebook.",
   "c1hint": "Clique em um bloco para ver o que ele faz, onde fica e em que formato.",
@@ -542,17 +535,17 @@ pt: {
   m4v2: "Ao processar outubro, só o evento C (o único com focos em setembro e em outubro) é recalculado, usando todos os focos dele, e só os arquivos de setembro e outubro são regravados. Os eventos A, B, D e E ficam como estavam.",
   c4exH: "Exemplo: o evento C, de 25/09 a 05/10",
   c4th1: "Foco", c4th2: "Tempo relativo R ao processar setembro", c4th3: "Tempo relativo R depois de processar outubro",
+  "evoH": "Como o fogo avançou dentro da cicatriz (exemplo em pixels de 30 m)", "evoT": "Tempo relativo R até ", "evoPlay": "▶ Ver o fogo avançar", "evoHint": "Cada quadradinho é um pixel queimado da cicatriz. A cor é o tempo relativo R: do ponto de origem (R = 0) até o fim do evento (R = 1). Arraste ou clique para ver a ordem em que a cicatriz queimou.", "lgHot": "foco de calor", "lgOrig": "ponto de origem (R = 0)", "lgZone": "zona de origem (R ≤ 0,1)", "lgIso": "linhas brancas: R = 0,25 · 0,5 · 0,75", "lgNot": "ainda não queimou", "x_start": "início",
   c5h: "Do ponto ao pixel",
-  c5p: "Os focos agrupados viram um raster de 0,001° (cerca de 110 m) com três bandas: tempo relativo R, tempo e número do evento. Em volta dos focos, os pixels vazios recebem o valor do foco mais próximo, até 15 pixels (cerca de 1,6 km). Dentro de cada evento, R é interpolado linearmente entre os focos (triângulos ligando os focos).",
+  c5p: "Os focos agrupados viram um raster de 0,001° (cerca de 110 m) com três bandas: tempo relativo R, tempo e número do evento. Em volta dos focos, os pixels vazios recebem o valor do foco mais próximo, até 15 pixels (cerca de 1,6 km). Depois, dentro de cada evento com 3 ou mais focos, o tempo relativo R é interpolado linearmente nos triângulos que ligam os focos; fora desses triângulos fica o valor do foco mais próximo. O tempo e o número do evento sempre vêm do foco mais próximo.",
   gridAria: "Grade de pixels de 0,001 grau com os valores do tempo relativo R",
   cStep: "Etapa", step1: "1 · focos nos pixels", step2: "2 · + vizinho mais próximo (até 15 px)", step3: "3 · + interpolação linear do tempo relativo R",
   
   gridMsg: "Às vezes dois ou mais focos caem no mesmo pixel (0,001°, cerca de 110 m), e o pixel só guarda um valor. Fica o foco de menor tempo relativo R, o que aconteceu primeiro. Assim, o ponto de origem (R = 0) nunca é apagado por um foco posterior. Neste exemplo, {n} pixel(s) receberam mais de um foco.", kept: "preservado ✔", lost: "perdido ✘",
-  c5hint: "A grade mostra o evento que está selecionado no simulador (clique em um foco lá para trocar). Avance as etapas para ver como os focos viram pixels.",
   c6h: "Produto final: trajetória dentro da cicatriz",
-  c6p: "Cada mês tem a sua cicatriz de área queimada, mapeada pelo Monitor do Fogo. Para dizer em que ordem cada pixel queimou, o produto busca a trajetória nos rasters de focos. Como os focos vêm antes da cicatriz, a busca começa no próprio mês e vai para trás (M, M-1, M-2, M-3); só onde ainda não há trajetória, olha para frente (M+1, M+2, M+3). Pixel queimado sem nenhuma trajetória recebe tempo relativo R = 2. Zona e ponto de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
-  c6chips: "Clique num mês para ligar ou desligar: o número é a ordem de busca e o percentual, quanto da cicatriz recebe a trajetória daquele mês.",
-  compAria: "Cicatriz de área queimada preenchida pela trajetória de cada mês",
+  c6p: "Cada mês tem a sua cicatriz de área queimada, mapeada pelo Monitor do Fogo. Para dizer em que ordem cada pixel queimou, o produto busca a trajetória nos rasters de focos. Como os focos podem vir antes da cicatriz, a busca começa no próprio mês e vai para trás (M, M-1, M-2, M-3); só onde ainda não há trajetória, olha para frente (M+1, M+2, M+3). Pixel queimado sem nenhuma trajetória recebe tempo relativo R = 2. Zona e ponto de origem são calculados no fim, sobre essa trajetória consolidada, a 30 m.",
+  
+  
   lgFallback: "sem trajetória (tempo relativo R = 2)", lgOut: "fora da cicatriz",
   c6bH: "Produto final: as 5 bandas de cada mês",
   bth1: "Banda", bth2: "O que é", bth3: "Valores", bth4: "Tipo",
@@ -585,7 +578,7 @@ en: {
   t7f: "Detailed workflow", s1h: "How it works, in 4 steps", s1p: "Using the monthly hotspots detected by satellites, this product turns those loose points into a story: which hotspots belong to the same fire event, in what order the fire advanced and where it probably started.", f1t: "Hotspots", f1d: "Satellites detect active-fire points, each with a date, a time and a position.", f2t: "Fire events", f2d: "Hotspots that are close in space and time are grouped: each group is a fire event.", f3t: "Spread trajectory", f3d: "Inside each event, the time of each hotspot becomes a value from 0 (start) to 1 (end): the trajectory of the fire.", f4t: "Burned area of the month", f4d: "Each burned-area pixel receives the spread trajectory of the fire event and the delimitation of the origin zone and point.", more: "Learn more →", inT: "In:", inD: "the month's hotspots and the Fire Monitor burned-area scar.", outT: "Out:", outD: "a 30 m monthly map with 5 bands: spread trajectory, event, time, origin zone and point.", goDetail: "For the people who develop the product:", goDetailLink: "detailed workflow and files →",
   
   
-  c6back: "Earlier months come first", c6fwd: "Later months only fill what is missing",
+  
   p10: "Folder and file names in English, by step (01_hotspots, 02_events, 03_trajectory_raster); band fire_relative_time", p11: "Step 2.1 kept: rebuilds changed months and waits for the ingestion", p12: "Trajectory search goes backwards first (M, M-1, M-2, M-3), then forwards", p13: "Code as a GitHub package and a notebook in interface format; step 4 can report when it finishes", p14: "Time in minutes, if hotspots have minute precision",
   dIO: "Reads and writes", io_p2: "Reads the month's hotspot CSV and the previous month's clustered CSV; writes the month's clustered CSV and rewrites previous months (retroactive update).", io_p3: "Reads the clustered CSV; builds the raster on the Colab disk (temporary) and uploads the GeoTIFF to the bucket.",
   b5u: "Locate the likely ignition.",
@@ -607,9 +600,9 @@ en: {
   bVal: "Values",
   bHow: "How",
   bWhat: "What",
-  c6mapH: "Where each scar pixel's trajectory comes from",
-  c6main: "scar month",
-  c6ordH: "Which month supplies the trajectory (October 2026 scar)",
+  
+  
+  
   "t8": "Technical guide",
   "c1p": "Data passes through three places: Google Earth Engine (GEE), where the hotspots, the scars and the final product live; Cloud Storage (bucket), where the intermediate files are kept; and Colab, where Python runs. The numbers are the steps, with the same names as the notebook tabs.",
   "c1hint": "Click a block to see what it does, where it is stored and in what format.",
@@ -694,17 +687,17 @@ en: {
   m4v2: "When processing October, only event C (the only one with hotspots in both September and October) is recalculated, using all of its hotspots, and only the September and October files are rewritten. Events A, B, D and E stay as they were.",
   c4exH: "Example: event C, from 25 Sep to 5 Oct",
   c4th1: "Hotspot", c4th2: "Relative time R when September was processed", c4th3: "Relative time R after processing October",
+  "evoH": "How the fire advanced inside the scar (example with 30 m pixels)", "evoT": "Relative time R up to ", "evoPlay": "▶ Watch the fire advance", "evoHint": "Each small square is a burned pixel of the scar. The colour is relative time R: from the origin point (R = 0) to the end of the event (R = 1). Drag or click to see the order in which the scar burned.", "lgHot": "hotspot", "lgOrig": "origin point (R = 0)", "lgZone": "origin zone (R ≤ 0.1)", "lgIso": "white lines: R = 0.25 · 0.5 · 0.75", "lgNot": "not burned yet", "x_start": "start",
   c5h: "From point to pixel",
-  c5p: "The clustered hotspots become a 0.001° raster (about 110 m) with three bands: relative time R, time and event number. Around the hotspots, empty pixels take the value of the nearest hotspot, up to 15 pixels (about 1.6 km). Within each event, R is linearly interpolated between hotspots (triangles linking the hotspots).",
+  c5p: "The clustered hotspots become a 0.001° raster (about 110 m) with three bands: relative time R, time and event number. Around the hotspots, empty pixels take the value of the nearest hotspot, up to 15 pixels (about 1.6 km). Then, within each event with 3 or more hotspots, relative time R is linearly interpolated inside the triangles linking the hotspots; outside these triangles the nearest hotspot's value stays. Time and event number always come from the nearest hotspot.",
   gridAria: "Grid of 0.001 degree pixels with relative time R values",
   cStep: "Step", step1: "1 · hotspots into pixels", step2: "2 · + nearest hotspot (up to 15 px)", step3: "3 · + linear interpolation of relative time R",
   
   gridMsg: "Sometimes two or more hotspots fall in the same pixel (0.001°, about 110 m), and the pixel keeps only one value. The hotspot with the lowest relative time R, the one that happened first, stays. So the origin point (R = 0) is never erased by a later hotspot. In this example, {n} pixel(s) received more than one hotspot.", kept: "kept ✔", lost: "lost ✘",
-  c5hint: "The grid shows the event selected in the simulator (click a hotspot there to switch). Step through the stages to see how the hotspots become pixels.",
   c6h: "Final product: trajectory inside the scar",
-  c6p: "Each month has its own burned-area scar, mapped by the Fire Monitor. To tell in which order each pixel burned, the product looks for the trajectory in the hotspot rasters. Since hotspots come before the scar, the search starts at the scar's own month and goes backwards (M, M-1, M-2, M-3); only where there is still no trajectory does it look forward (M+1, M+2, M+3). A burned pixel with no trajectory gets relative time R = 2. Origin zone and point are computed at the end, from this consolidated trajectory, at 30 m.",
-  c6chips: "Click a month to switch it on or off: the number is the search order and the percentage is how much of the scar gets that month's trajectory.",
-  compAria: "Burned-area scar filled by each month's trajectory",
+  c6p: "Each month has its own burned-area scar, mapped by the Fire Monitor. To tell in which order each pixel burned, the product looks for the trajectory in the hotspot rasters. Since hotspots may come before the scar, the search starts at the scar's own month and goes backwards (M, M-1, M-2, M-3); only where there is still no trajectory does it look forward (M+1, M+2, M+3). A burned pixel with no trajectory gets relative time R = 2. Origin zone and point are computed at the end, from this consolidated trajectory, at 30 m.",
+  
+  
   lgFallback: "no trajectory (relative time R = 2)", lgOut: "outside the scar",
   c6bH: "Final product: the 5 bands of each month",
   bth1: "Band", bth2: "Meaning", bth3: "Values", bth4: "Type",
@@ -737,7 +730,7 @@ es: {
   t7f: "Flujo detallado", s1h: "Cómo funciona, en 4 pasos", s1p: "Usando los focos de calor mensuales detectados por satélite, este producto convierte esos puntos sueltos en una historia: qué focos forman parte del mismo evento de fuego, en qué orden avanzó el fuego y dónde probablemente empezó.", f1t: "Focos de calor", f1d: "Los satélites detectan puntos de fuego activo, cada uno con fecha, hora y posición.", f2t: "Eventos de fuego", f2d: "Los focos cercanos en el espacio y en el tiempo se agrupan: cada grupo es un evento de fuego.", f3t: "Trayectoria de propagación", f3d: "Dentro de cada evento, la hora de cada foco pasa a ser un valor de 0 (inicio) a 1 (fin): es la trayectoria del fuego.", f4t: "Área quemada del mes", f4d: "Cada píxel del área quemada recibe la trayectoria de propagación del evento de fuego y la delimitación de la zona y del punto de origen.", more: "Saber más →", inT: "Entra:", inD: "los focos de calor del mes y la cicatriz de área quemada del Monitor del Fuego.", outT: "Sale:", outD: "un mapa mensual de 30 m con 5 bandas: trayectoria de propagación, evento, hora, zona y punto de origen.", goDetail: "Para quienes desarrollan el producto:", goDetailLink: "flujo detallado y archivos →",
   
   
-  c6back: "Los meses anteriores van primero", c6fwd: "Los siguientes solo completan lo que falta",
+  
   p10: "Nombres de carpetas y archivos en inglés, por etapa (01_hotspots, 02_events, 03_trajectory_raster); banda fire_relative_time", p11: "Etapa 2.1 se mantiene: rehace los meses modificados y espera la ingesta", p12: "La búsqueda de la trayectoria va primero hacia atrás (M, M-1, M-2, M-3) y después hacia adelante", p13: "Código en paquete en GitHub y notebook en formato de interfaz; la etapa 4 puede avisar cuando termina", p14: "Tiempo en minutos, si los focos tienen precisión de minuto",
   dIO: "Lee y escribe", io_p2: "Lee el CSV de focos del mes y el CSV agrupado del mes anterior; escribe el CSV agrupado del mes y reescribe meses anteriores (retroactiva).", io_p3: "Lee el CSV agrupado; arma el ráster en el disco de Colab (temporal) y sube el GeoTIFF al bucket.",
   b5u: "Localizar la ignición probable.",
@@ -759,9 +752,9 @@ es: {
   bVal: "Valores",
   bHow: "Cómo sale",
   bWhat: "Qué es",
-  c6mapH: "De dónde viene la trayectoria de cada píxel de la cicatriz",
-  c6main: "mes de la cicatriz",
-  c6ordH: "Qué mes aporta la trayectoria (cicatriz de octubre de 2026)",
+  
+  
+  
   "t8": "Guía técnica",
   "c1p": "Los datos pasan por tres lugares: Google Earth Engine (GEE), donde están los focos, las cicatrices y el producto final; Cloud Storage (bucket), donde quedan los archivos intermedios; y Colab, donde corre Python. Los números son las etapas, con los mismos nombres de las pestañas del notebook.",
   "c1hint": "Haz clic en un bloque para ver qué hace, dónde se guarda y en qué formato.",
@@ -846,17 +839,17 @@ es: {
   m4v2: "Al procesar octubre, solo el evento C (el único con focos en septiembre y en octubre) se recalcula, usando todos sus focos, y solo se reescriben los archivos de septiembre y octubre. Los eventos A, B, D y E quedan como estaban.",
   c4exH: "Ejemplo: el evento C, del 25/09 al 05/10",
   c4th1: "Foco", c4th2: "Tiempo relativo R al procesar septiembre", c4th3: "Tiempo relativo R después de procesar octubre",
+  "evoH": "Cómo avanzó el fuego dentro de la cicatriz (ejemplo en píxeles de 30 m)", "evoT": "Tiempo relativo R hasta ", "evoPlay": "▶ Ver el fuego avanzar", "evoHint": "Cada cuadradito es un píxel quemado de la cicatriz. El color es el tiempo relativo R: desde el punto de origen (R = 0) hasta el fin del evento (R = 1). Arrastra o haz clic para ver el orden en que se quemó la cicatriz.", "lgHot": "foco de calor", "lgOrig": "punto de origen (R = 0)", "lgZone": "zona de origen (R ≤ 0,1)", "lgIso": "líneas blancas: R = 0,25 · 0,5 · 0,75", "lgNot": "aún no se quemó", "x_start": "inicio",
   c5h: "Del punto al píxel",
-  c5p: "Los focos agrupados se convierten en un ráster de 0,001° (unos 110 m) con tres bandas: tiempo relativo R, tiempo y número de evento. Alrededor de los focos, los píxeles vacíos reciben el valor del foco más cercano, hasta 15 píxeles (unos 1,6 km). Dentro de cada evento, R se interpola linealmente entre los focos (triángulos que unen los focos).",
+  c5p: "Los focos agrupados se convierten en un ráster de 0,001° (unos 110 m) con tres bandas: tiempo relativo R, tiempo y número de evento. Alrededor de los focos, los píxeles vacíos reciben el valor del foco más cercano, hasta 15 píxeles (unos 1,6 km). Después, dentro de cada evento con 3 o más focos, el tiempo relativo R se interpola linealmente en los triángulos que unen los focos; fuera de esos triángulos queda el valor del foco más cercano. El tiempo y el número del evento siempre vienen del foco más cercano.",
   gridAria: "Grilla de píxeles de 0,001 grados con los valores del tiempo relativo R",
   cStep: "Etapa", step1: "1 · focos en los píxeles", step2: "2 · + foco más cercano (hasta 15 px)", step3: "3 · + interpolación lineal del tiempo relativo R",
   
   gridMsg: "A veces dos o más focos caen en el mismo píxel (0,001°, unos 110 m), y el píxel guarda un solo valor. Queda el foco de menor tiempo relativo R, el que ocurrió primero. Así, el punto de origen (R = 0) nunca se borra por un foco posterior. En este ejemplo, {n} píxel(es) recibieron más de un foco.", kept: "conservado ✔", lost: "perdido ✘",
-  c5hint: "La grilla muestra el evento seleccionado en el simulador (haz clic allí en un foco para cambiarlo). Avanza las etapas para ver cómo los focos se convierten en píxeles.",
   c6h: "Producto final: trayectoria dentro de la cicatriz",
-  c6p: "Cada mes tiene su cicatriz de área quemada, mapeada por el Monitor del Fuego. Para saber en qué orden se quemó cada píxel, el producto busca la trayectoria en los rásteres de focos. Como los focos vienen antes que la cicatriz, la búsqueda empieza en el propio mes y va hacia atrás (M, M-1, M-2, M-3); solo donde aún no hay trayectoria, mira hacia adelante (M+1, M+2, M+3). Un píxel quemado sin trayectoria recibe tiempo relativo R = 2. La zona y el punto de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
-  c6chips: "Haz clic en un mes para activarlo o desactivarlo: el número es el orden de búsqueda y el porcentaje, cuánto de la cicatriz recibe la trayectoria de ese mes.",
-  compAria: "Cicatriz de área quemada rellenada con la trayectoria de cada mes",
+  c6p: "Cada mes tiene su cicatriz de área quemada, mapeada por el Monitor del Fuego. Para saber en qué orden se quemó cada píxel, el producto busca la trayectoria en los rásteres de focos. Como los focos pueden venir antes que la cicatriz, la búsqueda empieza en el propio mes y va hacia atrás (M, M-1, M-2, M-3); solo donde aún no hay trayectoria, mira hacia adelante (M+1, M+2, M+3). Un píxel quemado sin trayectoria recibe tiempo relativo R = 2. La zona y el punto de origen se calculan al final, sobre esa trayectoria consolidada, a 30 m.",
+  
+  
   lgFallback: "sin trayectoria (tiempo relativo R = 2)", lgOut: "fuera de la cicatriz",
   c6bH: "Producto final: las 5 bandas de cada mes",
   bth1: "Banda", bth2: "Qué es", bth3: "Valores", bth4: "Tipo",
@@ -1254,45 +1247,96 @@ function drawGrid() {
 $("stepSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S5.step = +b.dataset.s; drawGrid(); });
 
 /* ---------- capítulo 6: produto final ---------- */
-const OFFS = [0, -1, -2, -3, 1, 2, 3];
-// cor pela prioridade: 1º (o próprio mês) mais escuro, 7º mais claro
-const OCOL = ["#7f1d1d", "#b42318", "#d9480f", "#e8590c", "#f08c28", "#f6b64a", "#fad98a"];
-const DARKTXT = k => k >= 4;  // texto escuro sobre os tons claros
 const MES = { pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] };
-const BASE_M = 9; // outubro (0 = janeiro)
-const mName = o => { const m = (BASE_M + o + 12) % 12, y = BASE_M + o > 11 ? 2027 : 2026; return `${MES[lang][m]}/${String(y).slice(2)}`; };
-const ordinal = k => lang === "en" ? ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th"][k] : (k + 1) + "º";
-const ON = Object.fromEntries(OFFS.map(o => [o, true]));
-const COMP = (() => { // cicatriz e cobertura de cada mês numa grade 90×40
-  const r = rng(21), nx = 90, ny = 40, scar = new Uint8Array(nx * ny), cov = {};
-  const ell = [[30, 20, 22, 12], [58, 16, 18, 10], [70, 27, 12, 8]];
-  for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) scar[y * nx + x] = ell.some(([cx, cy, a, b]) => ((x - cx) / a) ** 2 + ((y - cy) / b) ** 2 <= 1) ? 1 : 0;
-  const blobs = { 0: [[30, 20, 14], [60, 16, 10]], "-1": [[16, 18, 9], [44, 26, 8]], 1: [[72, 26, 8], [50, 10, 6]], "-2": [[22, 28, 7], [26, 10, 7]],
-    2: [[66, 10, 7], [78, 30, 5]], "-3": [[10, 22, 6], [40, 30, 6]], 3: [[56, 24, 6], [82, 25, 5]] };
-  OFFS.forEach(o => { const m = new Uint8Array(nx * ny);
-    blobs[o].forEach(([cx, cy, rad]) => { for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { const d = Math.hypot(x - cx, (y - cy) * 1.1) + (r() - .5) * 2; if (d <= rad) m[y * nx + x] = 1; } });
-    cov[o] = m; });
-  return { nx, ny, scar, cov };
-})();
-function drawComp() {
-  const { ctx, w, h } = prep($("compCv")), { nx, ny, scar, cov } = COMP, s = Math.min(w / nx, h / ny), ox = (w - s * nx) / 2, oy = (h - s * ny) / 2;
-  const count = Object.fromEntries(OFFS.map(o => [o, 0])); let fb = 0, tot = 0;
+// cicatriz em raster (pixels de 30 m): o fogo parte da origem e avança por caminhos de custo aleatório
+const EVO = (() => {
+  const r = rng(27), nx = 84, ny = 52, N = nx * ny, scar = new Uint8Array(N), R = new Float32Array(N).fill(NaN);
+  const lobes = [[44, 28, 30, 19], [60, 16, 15, 11], [24, 36, 15, 12], [62, 36, 12, 9]];
+  const noise = new Float32Array(N).map(() => r());
   for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
-    const i = y * nx + x;
-    if (!scar[i]) { ctx.fillStyle = css("--grid"); ctx.globalAlpha = .5; ctx.fillRect(ox + x * s, oy + y * s, Math.ceil(s), Math.ceil(s)); ctx.globalAlpha = 1; continue; }
-    tot++; const o = OFFS.find(o2 => ON[o2] && cov[o2][i]);
-    if (o === undefined) { fb++; ctx.fillStyle = css("--fallback"); } else { count[o]++; ctx.fillStyle = OCOL[OFFS.indexOf(o)]; }
-    ctx.fillRect(ox + x * s, oy + y * s, Math.ceil(s), Math.ceil(s));
+    const v = Math.max(...lobes.map(([cx, cy, a, b]) => 1 - Math.hypot((x - cx) / a, (y - cy) / b)));
+    if (v + .07 * Math.sin(x * .55 + 1) * Math.cos(y * .6) + .04 * Math.sin((x + y) * .9) > 0) scar[y * nx + x] = 1;
   }
-  const pct = v => fmtN(100 * v / tot) + "%";
-  $("compLegend").innerHTML = `<span><i style="background:var(--fallback)"></i>${T("lgFallback")} · ${pct(fb)}</span><span><i style="background:var(--grid)"></i>${T("lgOut")}</span>`;
-  $("strip").innerHTML = [-3, -2, -1, 0, 1, 2, 3].map(o => {
-    const k = OFFS.indexOf(o);
-    return `<button type="button" class="sbtn${o === 0 ? " main" : ""}" data-o="${o}" aria-pressed="${ON[o]}" style="background:${OCOL[k]};color:${DARKTXT(k) ? "#3b2a12" : "#fff"}">
-      <b>${k + 1}</b><span>${mName(o)}</span><em>${pct(count[o])}</em></button>`;
-  }).join("");
+  // Dijkstra a partir da origem (custo maior a sudoeste: o fogo avança mais devagar contra o vento)
+  const o = 64 + 9 * nx, D = new Float64Array(N).fill(Infinity), heap = [[0, o]]; D[o] = 0;
+  const push = it => { heap.push(it); let i = heap.length - 1; while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, rr = l + 1; let m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (rr < heap.length && heap[rr][0] < heap[m][0]) m = rr; if (m === i) break; [heap[m], heap[i]] = [heap[i], heap[m]]; i = m; } } return top; };
+  while (heap.length) {
+    const [d, i] = pop(); if (d > D[i]) continue;
+    const x = i % nx, y = (i - x) / nx;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= nx || Y >= ny) continue;
+      const j = Y * nx + X; if (!scar[j]) continue;
+      const nd = d + Math.hypot(dx, dy) * (0.6 + noise[j] * 0.8);
+      if (nd < D[j]) { D[j] = nd; push([nd, j]); }
+    }
+  }
+  for (let i = 0; i < N; i++) if (scar[i] && !isFinite(D[i])) scar[i] = 0;
+  let mx = 0; for (let i = 0; i < N; i++) if (scar[i] && isFinite(D[i])) mx = Math.max(mx, D[i]);
+  for (let i = 0; i < N; i++) if (scar[i] && isFinite(D[i])) R[i] = D[i] / mx;
+  // canto sem foco por perto: queimado sem trajetória (R = 2)
+  for (let i = 0; i < N; i++) { const x = i % nx, y = (i - x) / nx; if (scar[i] && Math.hypot(x - 10, (y - 44) * 1.2) < 9) R[i] = 2; }
+  // focos de calor: amostra dos pixels com trajetória, mais densos na borda que avança
+  const hot = [o]; let k = 0;
+  while (hot.length < 34 && k++ < 5000) { const i = Math.floor(r() * N); if (scar[i] && R[i] <= 1 && hot.every(j => Math.hypot(j % nx - i % nx, Math.floor(j / nx) - Math.floor(i / nx)) > 4)) hot.push(i); }
+  return { nx, ny, scar, R, o, hot };
+})();
+const S6 = { t: 1, play: null };
+function drawEvo() {
+  const { ctx, w, h } = prep($("evoCv")), { nx, ny, scar, R, o, hot } = EVO, s = Math.min(w / nx, h / ny), ox = (w - s * nx) / 2, oy = (h - s * ny) / 2, t = S6.t;
+  const X = i => ox + (i % nx) * s, Y = i => oy + Math.floor(i / nx) * s;
+  ctx.fillStyle = css("--grid"); ctx.globalAlpha = .45; ctx.fillRect(ox, oy, nx * s, ny * s); ctx.globalAlpha = 1;
+  for (let i = 0; i < nx * ny; i++) {
+    if (!scar[i]) continue;
+    const v = R[i];
+    ctx.fillStyle = v === 2 ? (t >= 1 ? css("--fallback") : css("--surface")) : v <= t ? rColor(v) : css("--surface");
+    ctx.fillRect(X(i), Y(i), Math.ceil(s), Math.ceil(s));
+  }
+  // grade dos pixels
+  ctx.strokeStyle = css("--bg"); ctx.globalAlpha = .35; ctx.lineWidth = .5; ctx.beginPath();
+  for (let c = 0; c <= nx; c++) { ctx.moveTo(ox + c * s, oy); ctx.lineTo(ox + c * s, oy + ny * s); }
+  for (let r = 0; r <= ny; r++) { ctx.moveTo(ox, oy + r * s); ctx.lineTo(ox + nx * s, oy + r * s); }
+  ctx.stroke(); ctx.globalAlpha = 1;
+  // contorno da cicatriz, linhas de R (0,25 · 0,5 · 0,75) e zona de origem (R ≤ 0,1), seguindo a borda dos pixels
+  const cls = v => isNaN(v) ? -1 : v === 2 ? 9 : v > t ? 8 : Math.min(3, Math.floor(v * 4));
+  const edge = (test, col, lw) => {
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath();
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+      const i = y * nx + x;
+      if (x < nx - 1 && test(i, i + 1)) { ctx.moveTo(ox + (x + 1) * s, oy + y * s); ctx.lineTo(ox + (x + 1) * s, oy + (y + 1) * s); }
+      if (y < ny - 1 && test(i, i + nx)) { ctx.moveTo(ox + x * s, oy + (y + 1) * s); ctx.lineTo(ox + (x + 1) * s, oy + (y + 1) * s); }
+    }
+    ctx.stroke();
+  };
+  edge((a, b) => { const ca = cls(R[a]), cb = cls(R[b]); return ca >= 0 && cb >= 0 && ca <= 3 && cb <= 3 && ca !== cb; }, "#fff", 1.6);
+  edge((a, b) => (scar[a] && R[a] <= .1 && R[a] <= t) !== (scar[b] && R[b] <= .1 && R[b] <= t), css("--ink"), 2);
+  edge((a, b) => !!scar[a] !== !!scar[b], css("--ink"), 1.2);
+  // focos de calor já ocorridos
+  hot.forEach(i => { if (R[i] > t) return; ctx.beginPath(); ctx.arc(X(i) + s / 2, Y(i) + s / 2, Math.max(3.5, s * .55), 0, 2 * Math.PI); ctx.fillStyle = css("--bad"); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.4; ctx.stroke(); });
+  // ponto de origem
+  const cx = X(o) + s / 2, cy = Y(o) + s / 2, rr = Math.max(8, s * 1.4);
+  ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 2 * Math.PI); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fill(); ctx.strokeStyle = css("--ink"); ctx.lineWidth = 2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, rr * .35, 0, 2 * Math.PI); ctx.fillStyle = css("--ink"); ctx.fill();
+  const lab = `${T("x_start")} · ${lang === "en" ? "Oct 27" : "27 " + MES[lang][9]}`;
+  ctx.font = "700 13px " + css("--f-sans"); ctx.textAlign = "left"; ctx.lineJoin = "round";
+  ctx.strokeStyle = css("--bg"); ctx.lineWidth = 4; ctx.strokeText(lab, cx + rr + 6, cy - rr - 2); ctx.fillStyle = css("--ink"); ctx.fillText(lab, cx + rr + 6, cy - rr - 2);
+  $("vEvo").textContent = fmtN(t, 2); $("sEvo").value = Math.round(t * 100);
+  const sw = (bg, extra = "") => `<i style="background:${bg};${extra}"></i>`;
+  $("evoLegend").innerHTML = [
+    `<span>${sw(css("--bad"), "border-radius:50%;width:11px;height:11px;border:1.5px solid #fff;box-shadow:0 0 0 1px " + css("--line"))}${T("lgHot")}</span>`,
+    `<span>${sw("#fff", "border-radius:50%;width:11px;height:11px;border:2px solid " + css("--ink"))}${T("lgOrig")}</span>`,
+    `<span>${sw("transparent", "border:2px solid " + css("--ink"))}${T("lgZone")}</span>`,
+    `<span>${sw(css("--surface"), "border:1px solid " + css("--line"))}${T("lgNot")}</span>`,
+    `<span>${sw(css("--fallback"))}${T("lgFallback")}</span>`,
+    `<span>${sw(css("--grid"))}${T("lgOut")}</span>`,
+    `<span style="color:var(--muted)">${T("lgIso")}</span>`].join("");
 }
-$("strip").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ON[b.dataset.o] = !ON[b.dataset.o]; drawComp(); });
+$("sEvo").addEventListener("input", e => { if (S6.play) { clearInterval(S6.play); S6.play = null; } S6.t = +e.target.value / 100; drawEvo(); });
+$("evoPlay").addEventListener("click", () => {
+  if (S6.play) clearInterval(S6.play);
+  S6.t = 0; drawEvo();
+  S6.play = setInterval(() => { S6.t = Math.min(1, S6.t + .02); drawEvo(); if (S6.t >= 1) { clearInterval(S6.play); S6.play = null; } }, 60);
+});
 
 /* =====================================================================
    Fluxo em faixas (GEE, bucket, Colab) e visão técnica
@@ -1488,7 +1532,7 @@ function renderStatic() {
   document.querySelectorAll(".pill button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("logo").src = "logos/" + LOGOS[lang]; $("logo").alt = { pt: "Monitor do Fogo", en: "Fire Monitor", es: "Monitor del Fuego" }[lang];
   $("lkV1").textContent = L.lkV1; $("lkGh").textContent = L.lkGh;
-  $("rampBar").style.background = rampCss; $("rampBar2").style.background = rampCss;
+  $("rampBar").style.background = rampCss; $("rampBar2").style.background = rampCss; $("rampBar3").style.background = rampCss;
   const sw = { b1: rampCss, b2: `linear-gradient(90deg,${CAT.slice(0, 5).join(",")})`, b3: `linear-gradient(90deg,${css("--sunk")},${css("--muted")})`, b4: `linear-gradient(90deg,${rColor(0)},${rColor(.1)})`, b5: rColor(0) };
   $("bands").innerHTML = BANDS.map(([n, d, v, t, k]) => `<div class="band"><span class="nm">${n}</span><span class="tt"><span class="sw" style="background:${sw[d]}"></span>${L[d]}</span>
     <dl><dt>${L.bWhat}</dt><dd>${L[d + "w"]}</dd><dt>${L.bHow}</dt><dd>${L[d + "h"]}</dd><dt>${L.bVal}</dt><dd>${L[v]}</dd><dt>${L.bUse}</dt><dd>${L[d + "u"]}</dd></dl>
@@ -1551,7 +1595,7 @@ async function saveFig(id, name) {
   cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name + ".png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }, "image/png");
 }
 document.addEventListener("click", e => { const b = e.target.closest("button.dl"); if (b) saveFig(b.dataset.fig, b.dataset.name + "_" + lang); });
-function drawAll() { drawNums(); drawHero(); drawFlowViews(); renderGloss(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawComp(); }
+function drawAll() { drawNums(); drawHero(); drawFlowViews(); renderGloss(); renderTech(); drawFormula(); fillEventSelect(); updateSimText(); drawSim(); drawLanes(); drawRule(); drawTraj(); drawMonths(); drawGrid(); drawEvo(); }
 document.querySelector(".pill").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.lang; renderStatic(); drawAll(); });
 $("themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
