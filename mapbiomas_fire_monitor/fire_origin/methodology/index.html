@@ -352,6 +352,7 @@
           <div class="ctl">
             <div><label><span data-i18n="evoT"></span><b id="vEvo"></b></label><input type="range" id="sEvo" min="0" max="100" step="1" value="100"></div>
             <button type="button" class="btn" id="evoPlay" data-i18n="evoPlay"></button>
+            <button type="button" class="btn" id="evoGif" data-i18n="evoGif"></button>
             <div class="legend" id="evoLegend" style="flex-direction:column;align-items:flex-start;gap:6px"></div>
             <p class="hint" style="margin:0" data-i18n="evoHint"></p>
           </div>
@@ -529,7 +530,7 @@ pt: {
   
   
   
-  "evoH": "Como o fogo avançou dentro da cicatriz (exemplo em pixels de 30 m)", "evoT": "Tempo relativo R até ", "evoPlay": "▶ Ver o fogo avançar", "evoHint": "Cada quadradinho é um pixel queimado da cicatriz. A cor é o tempo relativo R: do ponto de origem (R = 0) até o fim do evento (R = 1). Arraste ou clique para ver a ordem em que a cicatriz queimou.", "lgHot": "foco de calor", "lgOrig": "ponto de origem (R = 0)", "lgZone": "zona de origem (R ≤ 0,1)", "lgIso": "linhas brancas: R = 0,25 · 0,5 · 0,75", "lgNot": "ainda não queimou", "x_start": "início",
+  "evoH": "Como o fogo avançou dentro da cicatriz (exemplo em pixels de 30 m)", "evoT": "Tempo relativo R até ", "evoPlay": "▶ Ver o fogo avançar", "evoGif": "⤓ Baixar animação (GIF)", "evoGifBusy": "Gerando GIF…", "evoHint": "Cada quadradinho é um pixel queimado da cicatriz. A cor é o tempo relativo R: do ponto de origem (R = 0) até o fim do evento (R = 1). Arraste ou clique para ver a ordem em que a cicatriz queimou.", "lgHot": "foco de calor", "lgOrig": "ponto de origem (R = 0)", "lgZone": "zona de origem (R ≤ 0,1)", "lgIso": "linhas brancas: R = 0,25 · 0,5 · 0,75", "lgNot": "ainda não queimou", "x_start": "início",
   "monthAria": "Um evento de 25/09 a 05/10 processado em setembro e depois em outubro", "m4v2": "Exemplo: um evento que começa em 25/09 e termina em 05/10. Ao processar setembro, ele só tem os focos de setembro, e o último recebe tempo relativo R = 1. Ao processar outubro, os focos de setembro entram junto: os focos novos herdam o mesmo número de evento, o tempo relativo R é recalculado com o evento inteiro (o último foco de setembro passa de 1 para 0,5) e o arquivo de setembro é regravado. Eventos que não continuam ficam como estavam.", "c4r1": "1 · Ao processar setembro", "c4r2": "2 · Ao processar outubro", "c4m1": "setembro", "c4m2": "outubro", "c4ev": "evento 12", "c4same": "evento 12 (mesmo número)", "c4na": "ainda não processado", "c4w1": "grava setembro", "c4w2": "regrava setembro", "c4w3": "grava outubro",
   c5h: "Do ponto ao pixel",
   c5p: "Os focos agrupados viram um raster de 0,001° (cerca de 110 m) com três bandas: tempo relativo R, tempo e número do evento. Em volta dos focos, os pixels vazios recebem o valor do foco mais próximo, até 15 pixels (cerca de 1,6 km). Depois, dentro de cada evento com 3 ou mais focos, o tempo relativo R é interpolado linearmente nos triângulos que ligam os focos; fora desses triângulos fica o valor do foco mais próximo. O tempo e o número do evento sempre vêm do foco mais próximo.",
@@ -682,7 +683,7 @@ en: {
   
   
   
-  "evoH": "How the fire advanced inside the scar (example with 30 m pixels)", "evoT": "Relative time R up to ", "evoPlay": "▶ Watch the fire advance", "evoHint": "Each small square is a burned pixel of the scar. The colour is relative time R: from the origin point (R = 0) to the end of the event (R = 1). Drag or click to see the order in which the scar burned.", "lgHot": "hotspot", "lgOrig": "origin point (R = 0)", "lgZone": "origin zone (R ≤ 0.1)", "lgIso": "white lines: R = 0.25 · 0.5 · 0.75", "lgNot": "not burned yet", "x_start": "start",
+  "evoH": "How the fire advanced inside the scar (example with 30 m pixels)", "evoT": "Relative time R up to ", "evoPlay": "▶ Watch the fire advance", "evoGif": "⤓ Download animation (GIF)", "evoGifBusy": "Building GIF…", "evoHint": "Each small square is a burned pixel of the scar. The colour is relative time R: from the origin point (R = 0) to the end of the event (R = 1). Drag or click to see the order in which the scar burned.", "lgHot": "hotspot", "lgOrig": "origin point (R = 0)", "lgZone": "origin zone (R ≤ 0.1)", "lgIso": "white lines: R = 0.25 · 0.5 · 0.75", "lgNot": "not burned yet", "x_start": "start",
   "monthAria": "An event from 25 Sep to 5 Oct processed in September and then in October", "m4v2": "Example: an event that starts on 25 Sep and ends on 5 Oct. When September is processed, it only has September's hotspots, and the last one gets relative time R = 1. When October is processed, September's hotspots come along: the new hotspots inherit the same event number, relative time R is recalculated with the whole event (the last September hotspot goes from 1 to 0.5) and the September file is rewritten. Events that do not continue stay as they were.", "c4r1": "1 · Processing September", "c4r2": "2 · Processing October", "c4m1": "September", "c4m2": "October", "c4ev": "event 12", "c4same": "event 12 (same number)", "c4na": "not processed yet", "c4w1": "writes September", "c4w2": "rewrites September", "c4w3": "writes October",
   c5h: "From point to pixel",
   c5p: "The clustered hotspots become a 0.001° raster (about 110 m) with three bands: relative time R, time and event number. Around the hotspots, empty pixels take the value of the nearest hotspot, up to 15 pixels (about 1.6 km). Then, within each event with 3 or more hotspots, relative time R is linearly interpolated inside the triangles linking the hotspots; outside these triangles the nearest hotspot's value stays. Time and event number always come from the nearest hotspot.",
@@ -835,7 +836,7 @@ es: {
   
   
   
-  "evoH": "Cómo avanzó el fuego dentro de la cicatriz (ejemplo en píxeles de 30 m)", "evoT": "Tiempo relativo R hasta ", "evoPlay": "▶ Ver el fuego avanzar", "evoHint": "Cada cuadradito es un píxel quemado de la cicatriz. El color es el tiempo relativo R: desde el punto de origen (R = 0) hasta el fin del evento (R = 1). Arrastra o haz clic para ver el orden en que se quemó la cicatriz.", "lgHot": "foco de calor", "lgOrig": "punto de origen (R = 0)", "lgZone": "zona de origen (R ≤ 0,1)", "lgIso": "líneas blancas: R = 0,25 · 0,5 · 0,75", "lgNot": "aún no se quemó", "x_start": "inicio",
+  "evoH": "Cómo avanzó el fuego dentro de la cicatriz (ejemplo en píxeles de 30 m)", "evoT": "Tiempo relativo R hasta ", "evoPlay": "▶ Ver el fuego avanzar", "evoGif": "⤓ Descargar animación (GIF)", "evoGifBusy": "Generando GIF…", "evoHint": "Cada cuadradito es un píxel quemado de la cicatriz. El color es el tiempo relativo R: desde el punto de origen (R = 0) hasta el fin del evento (R = 1). Arrastra o haz clic para ver el orden en que se quemó la cicatriz.", "lgHot": "foco de calor", "lgOrig": "punto de origen (R = 0)", "lgZone": "zona de origen (R ≤ 0,1)", "lgIso": "líneas blancas: R = 0,25 · 0,5 · 0,75", "lgNot": "aún no se quemó", "x_start": "inicio",
   "monthAria": "Un evento del 25/09 al 05/10 procesado en septiembre y después en octubre", "m4v2": "Ejemplo: un evento que empieza el 25/09 y termina el 05/10. Al procesar septiembre, solo tiene los focos de septiembre, y el último recibe tiempo relativo R = 1. Al procesar octubre, los focos de septiembre entran también: los focos nuevos heredan el mismo número de evento, el tiempo relativo R se recalcula con todo el evento (el último foco de septiembre pasa de 1 a 0,5) y el archivo de septiembre se vuelve a grabar. Los eventos que no continúan quedan como estaban.", "c4r1": "1 · Al procesar septiembre", "c4r2": "2 · Al procesar octubre", "c4m1": "septiembre", "c4m2": "octubre", "c4ev": "evento 12", "c4same": "evento 12 (mismo número)", "c4na": "aún no procesado", "c4w1": "graba septiembre", "c4w2": "vuelve a grabar septiembre", "c4w3": "graba octubre",
   c5h: "Del punto al píxel",
   c5p: "Los focos agrupados se convierten en un ráster de 0,001° (unos 110 m) con tres bandas: tiempo relativo R, tiempo y número de evento. Alrededor de los focos, los píxeles vacíos reciben el valor del foco más cercano, hasta 15 píxeles (unos 1,6 km). Después, dentro de cada evento con 3 o más focos, el tiempo relativo R se interpola linealmente en los triángulos que unen los focos; fuera de esos triángulos queda el valor del foco más cercano. El tiempo y el número del evento siempre vienen del foco más cercano.",
@@ -1339,6 +1340,58 @@ $("evoPlay").addEventListener("click", () => {
   if (S6.play) clearInterval(S6.play);
   S6.t = 0; drawEvo();
   S6.play = setInterval(() => { S6.t = Math.min(1, S6.t + .02); drawEvo(); if (S6.t >= 1) { clearInterval(S6.play); S6.play = null; } }, 60);
+});
+/* baixar a animação em GIF: quadros do canvas, paleta das cores mais usadas, compressão LZW */
+function lzwGif(ix) {
+  const out = []; let buf = 0, nb = 0, size = 9, next = 258, dict = new Map();
+  const emit = (c, n) => { buf |= c << nb; nb += n; while (nb >= 8) { out.push(buf & 255); buf >>= 8; nb -= 8; } };
+  emit(256, size); let cur = ix[0];
+  for (let i = 1; i < ix.length; i++) {
+    const k = ix[i], key = cur * 256 + k, hit = dict.get(key);
+    if (hit !== undefined) { cur = hit; continue; }
+    emit(cur, size);
+    if (next === 4096) { emit(256, size); size = 9; next = 258; dict = new Map(); }
+    else { if (next >= (1 << size)) size++; dict.set(key, next++); }
+    cur = k;
+  }
+  emit(cur, size); emit(257, size); if (nb) emit(0, 8 - nb);
+  return out;
+}
+function makeGif(frames, w, h, delays) {
+  // paleta: 255 cores mais frequentes (5 bits por canal) + índice 255 reservado
+  const cnt = new Map(), q = (d, i) => ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3);
+  frames.forEach(d => { for (let i = 0; i < d.length; i += 4) { const k = q(d, i); cnt.set(k, (cnt.get(k) || 0) + 1); } });
+  const top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 255).map(e => e[0]);
+  const pal = new Uint8Array(768); top.forEach((k, i) => { pal[i * 3] = ((k >> 10) & 31) * 255 / 31; pal[i * 3 + 1] = ((k >> 5) & 31) * 255 / 31; pal[i * 3 + 2] = (k & 31) * 255 / 31; });
+  const cache = new Map(), near = k => {
+    let v = cache.get(k); if (v !== undefined) return v;
+    const r = ((k >> 10) & 31) * 255 / 31, g = ((k >> 5) & 31) * 255 / 31, b = (k & 31) * 255 / 31; let best = 0, bd = 1e9;
+    for (let i = 0; i < top.length; i++) { const dr = pal[i * 3] - r, dg = pal[i * 3 + 1] - g, db = pal[i * 3 + 2] - b, dd = dr * dr * .3 + dg * dg * .59 + db * db * .11; if (dd < bd) { bd = dd; best = i; } }
+    cache.set(k, best); return best;
+  };
+  const o = [71, 73, 70, 56, 57, 97, w & 255, w >> 8, h & 255, h >> 8, 0xF7, 0, 0, ...pal,
+    0x21, 0xFF, 11, ...[..."NETSCAPE2.0"].map(c => c.charCodeAt(0)), 3, 1, 0, 0, 0];
+  frames.forEach((d, f) => {
+    const ix = new Uint8Array(w * h); for (let i = 0; i < ix.length; i++) ix[i] = near(q(d, i * 4));
+    o.push(0x21, 0xF9, 4, 0, delays[f] & 255, delays[f] >> 8, 0, 0, 0x2C, 0, 0, 0, 0, w & 255, w >> 8, h & 255, h >> 8, 0, 8);
+    const z = lzwGif(ix); for (let i = 0; i < z.length; i += 255) { const part = z.slice(i, i + 255); o.push(part.length, ...part); } o.push(0);
+  });
+  o.push(0x3B); return new Blob([new Uint8Array(o)], { type: "image/gif" });
+}
+$("evoGif").addEventListener("click", async e => {
+  const btn = e.currentTarget; if (btn.disabled) return;
+  if (S6.play) { clearInterval(S6.play); S6.play = null; }
+  const keep = S6.t, cv = $("evoCv"), W = 720, H = Math.round(W * cv.height / cv.width), tmp = document.createElement("canvas");
+  tmp.width = W; tmp.height = H; const tc = tmp.getContext("2d", { willReadFrequently: true });
+  btn.disabled = true; const frames = [], delays = [];
+  for (let i = 0; i <= 50; i++) {
+    S6.t = i / 50; drawEvo(); tc.fillStyle = css("--bg"); tc.fillRect(0, 0, W, H); tc.drawImage(cv, 0, 0, W, H);
+    frames.push(tc.getImageData(0, 0, W, H).data); delays.push(i === 50 ? 200 : 6);
+    btn.textContent = T("evoGifBusy") + " " + Math.round(i * 2) + "%"; await new Promise(r => setTimeout(r, 0));
+  }
+  const blob = makeGif(frames, W, H, delays), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "trajetoria-origem-fogo_cicatriz_" + lang + ".gif"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  S6.t = keep; drawEvo(); btn.disabled = false; btn.textContent = T("evoGif");
 });
 
 /* =====================================================================
