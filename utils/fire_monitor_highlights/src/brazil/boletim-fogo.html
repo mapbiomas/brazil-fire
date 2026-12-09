@@ -3445,7 +3445,7 @@ function baixarRankPNG() {
   c.textBaseline = 'middle'; c.fillStyle = C.ink2; c.font = '700 9px Montserrat, sans-serif';
   c.textAlign = 'left'; c.fillText((R.cab?.nome || 'Território').toUpperCase(), xN, yc);
   c.fillText(R.unica ? 'COR NA BARRA' : 'ÁREA QUEIMADA', xB, yc);
-  c.textAlign = 'right'; c.fillText('ÁREA · % DO TOTAL', xV, yc);
+  c.textAlign = 'right'; c.fillText('ÁREA', xV, yc);
   if (R.nota && R.cab?.var) c.fillText(R.cab.var.toUpperCase(), xD, yc);
   c.fillStyle = C.ink; c.fillRect(pad, head - 1, W - pad * 2, 1);
   R.linhas.forEach((l, k) => {
@@ -3464,7 +3464,7 @@ function baixarRankPNG() {
       c.fillStyle = C.red; c.fillRect(xB, y - 4, Math.max(1, l.v / R.max * bW), 8);
     }
     c.textAlign = 'right'; c.fillStyle = C.ink; c.font = '700 10.5px Montserrat, sans-serif';
-    c.fillText(`${haC(l.v)} · ${fmtP(l.sh)}`, xV, y);
+    c.fillText(haC(l.v), xV, y);
     if (R.nota) {
       const d = l.d;
       c.fillStyle = d == null || !Math.round(d) ? C.muted : d > 0 ? C.redD : C.good;
