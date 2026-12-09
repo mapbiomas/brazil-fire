@@ -270,6 +270,7 @@
 
   .x-filtros { display: grid; gap: 12px; }
   .x-frow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 14px; }
+  .x-campo[hidden] { display: none; }
   .x-campo { display: flex; flex-direction: column; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
   .xpane .fn { font-size: 11.5px; line-height: 1.4; color: var(--ink2); }
   .xpane .leg { font-size: 11.5px; color: var(--ink2); }
@@ -775,6 +776,7 @@
           <option value="0">Sem rótulos</option>
           <option value="5">5 maiores</option>
           <option value="10">10 maiores</option>
+          <option value="all" id="x-rot-all">Todos</option>
         </select>
       </label>
       <label class="x-campo" id="x-uf-w">Siglas dos estados
@@ -1899,7 +1901,7 @@ function lerHash() {
     modo: ['sub', 'fogo', 'calor'].includes(h.get('mp')) ? h.get('mp') : '',
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
     cont: [5, 10].includes(int('ct')) ? int('ct') : 0,
-    rot: [5, 10].includes(int('rt')) ? int('rt') : 0,
+    rot: h.get('rt') === 'all' ? 'all' : [5, 10].includes(int('rt')) ? int('rt') : 0,
     uf: h.get('uf') === '1' || h.get('rt') === 'uf',
     metrica: h.get('m') === 'var' ? 'var' : 'area',
     nivel: [1, 2, 3, 4].includes(int('nv')) ? int('nv') : 2
@@ -2012,7 +2014,7 @@ function ligarEventos() {
   $('x-rot').value = String(f().rot || 0);
   $('x-cont').value = String(f().cont || 0);
   $('x-cont').addEventListener('change', e => { f().cont = +e.target.value; refazer('x-mapa'); });
-  $('x-rot').addEventListener('change', e => { f().rot = +e.target.value; refazer('x-mapa'); });
+  $('x-rot').addEventListener('change', e => { f().rot = e.target.value === 'all' ? 'all' : +e.target.value; refazer('x-mapa'); });
   $('x-uf').value = f().uf ? '1' : '0';
   $('x-uf').addEventListener('change', e => { f().uf = e.target.value === '1'; refazer('x-mapa'); });
   $('x-fundo').addEventListener('change', e => { f().fundo = e.target.value; salvarHash(); if (X.m1) trocarFundo(X.m1, f().fundo); });
@@ -2600,7 +2602,8 @@ const UF_SIGLA = { 11: 'RO', 12: 'AC', 13: 'AM', 14: 'RR', 15: 'PA', 16: 'AP', 1
 // n: nome dos n territórios com mais área queimada; ufs: códigos dos estados que ganham a sigla.
 // Os nomes vêm primeiro e têm prioridade na hora de afastar rótulos sobrepostos.
 function rotularMapa(m, it, A, n, AE, ufs) {
-  const nomes = n ? it.filter(i => i.value > 0 && A?.[i.code]?.[1] != null).sort((a, b) => b.value - a.value).slice(0, n)
+  // n = 'all': todas as subdivisões (só oferecido quando são poucas, como biomas, regiões e estados).
+  const nomes = n ? it.filter(i => (n === 'all' || i.value > 0) && A?.[i.code]?.[1] != null).sort((a, b) => b.value - a.value).slice(0, n === 'all' ? Infinity : n)
     .map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: i.uf ? i.name : nomeT(i), dy: 0 })) : [];
   const siglas = (ufs || []).filter(c => AE?.[c]?.[1] != null)
     .map(c => ({ ll: L.latLng(AE[c][2], AE[c][1]), txt: UF_SIGLA[c], dy: 0, uf: true }));
@@ -2740,8 +2743,10 @@ async function xMapa(f, vivo, rankP) {
   const podeRot = !!AD && Object.values(AD).some(v => v[1] != null) && !!rk;
   $('x-rot-w').hidden = !podeRot;
   $('x-cont-w').hidden = !rk;
-  const nRot = podeRot ? f.rot : 0;
-  $('x-rot').value = String(f.rot || 0);
+  const poucos = !!rk && rk.length <= 30;
+  $('x-rot-all').hidden = $('x-rot-all').disabled = !poucos;
+  const nRot = podeRot && (f.rot !== 'all' || poucos) ? f.rot : 0;
+  $('x-rot').value = String(nRot || 0);
   // Siglas: Brasil (todos os estados) ou região (os estados dela: o 1º dígito do código é a região).
   const ufs = f.tipo === 'country' ? Object.keys(UF_SIGLA) : f.tipo === 'region' ? Object.keys(UF_SIGLA).filter(c => +c[0] === +f.code) : null;
   $('x-uf-w').hidden = !ufs;
