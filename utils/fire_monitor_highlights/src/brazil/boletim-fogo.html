@@ -3412,7 +3412,7 @@ async function capturarMapaPNG() {
 function baixarRankPNG() {
   const R = X.rankFig;
   if (!R || !R.linhas.length) return;
-  const s = 3, W = 580, pad = 16, b1 = R.unica ? 40 : 0, cabH = 20, head = 54 + b1 + cabH, linhaH = 22, foot = 26;
+  const s = 3, W = 580, pad = 16, b1 = R.unica ? 40 : 0, cabH = 30, head = 54 + b1 + cabH, linhaH = 22, foot = 26;
   const H = head + R.linhas.length * linhaH + foot + 6;
   const out = document.createElement('canvas');
   out.width = W * s; out.height = H * s;
@@ -3443,12 +3443,18 @@ function baixarRankPNG() {
   const xP = pad + 14, xN = pad + 24, xB = 196, bW = 130, xV = xB + bW + 124, xD = W - pad;
   const nomeMax = xB - xN - 8;
   // Cabeçalho das colunas, com linha embaixo.
-  const yc = head - cabH / 2;
+  const yc = head - 9;
   c.textBaseline = 'middle'; c.fillStyle = C.ink2; c.font = '700 9px Montserrat, sans-serif';
   c.textAlign = 'left'; c.fillText((R.cab?.nome || 'Território').toUpperCase(), xN, yc);
   c.fillText(R.unica ? 'COR NA BARRA' : 'ÁREA QUEIMADA', xB, yc);
   c.textAlign = 'right'; c.fillText('ÁREA', xV, yc);
-  if (R.nota && R.cab?.var) c.fillText(R.cab.var.toUpperCase(), xD, yc);
+  // Variação em duas linhas ("VARIAÇÃO" / "VS. MÉDIA 2019–2025"), para não invadir a coluna da área.
+  if (R.nota && R.cab?.var) {
+    const t2 = R.cab.var.replace(/^Variação\s*/, '').toUpperCase();
+    c.fillText('VARIAÇÃO', xD, yc - 11);
+    while (c.measureText(t2).width > xD - xV - 12 && parseFloat(c.font) > 6.5) c.font = `700 ${parseFloat(c.font) - .5}px Montserrat, sans-serif`;
+    c.fillText(t2, xD, yc);
+  }
   c.fillStyle = C.ink; c.fillRect(pad, head - 1, W - pad * 2, 1);
   R.linhas.forEach((l, k) => {
     const y = head + k * linhaH + linhaH / 2;
