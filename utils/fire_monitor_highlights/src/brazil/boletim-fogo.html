@@ -354,7 +354,7 @@
   .x-ranklab { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
   .x-ranklab.sep { margin-left: 8px; }
   .rk15 { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 1px; }
-  .rk15 li { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(80px, 1.3fr) 96px 80px; align-items: center; gap: 10px;
+  .rk15 li { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(80px, 1.3fr) 132px 80px; align-items: center; gap: 10px;
     padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
   .rk15 .p { text-align: right; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
   .rk15 .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
@@ -362,6 +362,12 @@
   .rk15 .b { height: 10px; border-radius: 3px; background: var(--soft); overflow: hidden; }
   .rk15 .b i { display: block; height: 100%; border-radius: 3px; background: var(--red); }
   .rk15 .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .x-b1 { display: flex; height: 34px; margin-top: 14px; border-radius: 4px; overflow: hidden; background: var(--soft); }
+  .x-b1[hidden] { display: none; }
+  .x-b1 i { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap;
+    font: 700 10.5px Montserrat, sans-serif; font-style: normal; border-right: 1px solid #fff; }
+  .rk15.unica .b { background: none; }
+  .rk15 .b .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: middle; }
   .rk15 .v small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
   .x-rotulo { background: none; border: 0; }
   .x-rotulo.uf span { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #3A3A3A; }
@@ -775,6 +781,7 @@
       <label class="x-campo" id="x-rot-w">Rótulos
         <select id="x-rot" title="Nomes dos territórios com mais área queimada no período">
           <option value="0">Sem rótulos</option>
+          <option value="3">3 maiores</option>
           <option value="5">5 maiores</option>
           <option value="10">10 maiores</option>
           <option value="all" id="x-rot-all">Todos</option>
@@ -796,6 +803,7 @@
       <label class="x-campo" id="x-cont-w">Contorno preto
         <select id="x-cont" title="Contorno preto nos territórios com mais área queimada no período">
           <option value="0">Nenhum</option>
+          <option value="3">3 maiores</option>
           <option value="5">5 maiores</option>
           <option value="10">10 maiores</option>
         </select>
@@ -837,7 +845,13 @@
         <button type="button" class="on" data-ordem="area" aria-pressed="true">Maior área</button>
         <button type="button" data-ordem="alta" aria-pressed="false">Maior aumento</button>
       </div>
+      <span class="x-ranklab sep">Barras</span>
+      <div class="x-cmp" id="x-barra" role="group" aria-label="Tipo de barra do ranking">
+        <button type="button" class="on" data-barra="lista" aria-pressed="true">Uma por território</button>
+        <button type="button" data-barra="unica" aria-pressed="false">Barra única (% do total)</button>
+      </div>
     </div>
+    <div class="x-b1" id="x-rank-b1" hidden></div>
     <ol class="rk15" id="x-rank-l" aria-live="polite"></ol>
   </section>
 
@@ -1906,10 +1920,11 @@ function lerHash() {
     anom,
     // Ordem do Top 15: 'area' (maior área queimada) ou 'alta' (maior aumento em ha contra a referência).
     ordem: h.get('o') === 'alta' ? 'alta' : 'area',
+    barra: h.get('b') === 'u' ? 'unica' : 'lista',
     modo: ['sub', 'fogo', 'calor'].includes(h.get('mp')) ? h.get('mp') : '',
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
-    cont: [5, 10].includes(int('ct')) ? int('ct') : 0,
-    rot: h.get('rt') === 'all' ? 'all' : [5, 10].includes(int('rt')) ? int('rt') : 0,
+    cont: [3, 5, 10].includes(int('ct')) ? int('ct') : 0,
+    rot: h.get('rt') === 'all' ? 'all' : [3, 5, 10].includes(int('rt')) ? int('rt') : 0,
     rotc: ['area', 'pct'].includes(h.get('rc')) ? h.get('rc') : 'nome',
     uf: h.get('uf') === '1' || h.get('rt') === 'uf',
     metrica: h.get('m') === 'var' ? 'var' : 'area',
@@ -1924,6 +1939,7 @@ function salvarHash() {
   if (f.ref) p.set('ref', f.ref);
   if (f.anom) p.set('anom', '1');
   if (f.ordem === 'alta') p.set('o', 'alta');
+  if (f.barra === 'unica') p.set('b', 'u');
   if (f.modo) p.set('mp', f.modo);
   if (f.fundo && f.fundo !== 'cinza') p.set('fd', f.fundo);
   if (f.rot) p.set('rt', f.rot);
@@ -2069,6 +2085,13 @@ function ligarEventos() {
     // A base de comparação entra no rankP: mudar para a média exige recalcular o ranking.
     if (mudouBase) xRun(); else refazer('x-rank');
   });
+  $('x-barra').addEventListener('click', e => {
+    const b = e.target.closest('[data-barra]');
+    if (!b || f().barra === b.dataset.barra) return;
+    f().barra = b.dataset.barra;
+    sincronizarOrdem();
+    refazer('x-rank');
+  });
   $('x-ordem').addEventListener('click', e => {
     const b = e.target.closest('[data-ordem]');
     if (!b || f().ordem === b.dataset.ordem) return;
@@ -2161,6 +2184,11 @@ function sincronizarCmp() {
 
 // Estado visual do filtro do ranking e do seletor de nível da legenda.
 function sincronizarOrdem() {
+  document.querySelectorAll('#x-barra [data-barra]').forEach(b => {
+    const ativo = b.dataset.barra === (X.f.barra || 'lista');
+    b.classList.toggle('on', ativo);
+    b.setAttribute('aria-pressed', String(ativo));
+  });
   document.querySelectorAll('#x-ordem [data-ordem]').forEach(b => {
     const ativo = b.dataset.ordem === X.f.ordem;
     b.classList.toggle('on', ativo);
@@ -2860,6 +2888,20 @@ function xRank(cur, ref, f, AD = null) {
     .filter(i => !alta || aum(i) > 0)
     .sort(alta ? (a, b) => aum(b) - aum(a) : (a, b) => b.value - a.value).slice(0, 15);
   const max = Math.max(1, ...it.map(i => i.value || 0));
+  // % do total: parcela de cada território na área queimada do recorte (soma de todas as subdivisões).
+  const total = cur.reduce((s, i) => s + (i.value || 0), 0);
+  const sh = i => total ? (i.value || 0) / total * 100 : 0;
+  // Barra única: um segmento por território (tons de vermelho pela posição) e "demais" em cinza.
+  const unica = f.barra === 'unica' && !!it.length;
+  const corSeg = k => d3.interpolateRgb('#7A1008', '#F6B8AE')(it.length > 1 ? k / (it.length - 1) : 0);
+  const resto = Math.max(0, 100 - it.reduce((s, i) => s + sh(i), 0));
+  $('x-rank-b1').hidden = !unica;
+  $('x-rank-l').classList.toggle('unica', unica);
+  $('x-rank-b1').innerHTML = unica ? it.map((i, k) => {
+    const p = sh(i), c = corSeg(k), nm = i.uf ? i.name : nomeT(i);
+    const txt = p >= 14 ? `${esc(nm)} ${fmtP(p)}` : p >= 4 ? fmtP(p) : '';
+    return `<i style="flex:0 0 ${p.toFixed(3)}%;background:${c};color:${corTexto(c)}" title="${esc(`${nm}: ${haC(i.value || 0)} · ${fmtP(p)} do total`)}">${txt}</i>`;
+  }).join('') + (resto > .05 ? `<i style="flex:1 1 auto;background:#D9D9D9;color:#444" title="Demais: ${fmtP(resto)} do total">${resto >= 6 ? `demais ${fmtP(resto)}` : ''}</i>` : '') : '';
   // As linhas abrem o território quando a subdivisão é um tipo navegável (mesma regra do mapa).
   const nav = !!TIPO_NOME[f.div] && f.div !== f.tipo;
   $('x-rank-t').textContent = f.anom ? `Acima da média por ${div}` : alta ? `Maior aumento por ${div}` : `Top 15 por ${div}`;
@@ -2892,8 +2934,8 @@ function xRank(cur, ref, f, AD = null) {
     return `<li${nav ? ` class="nav" data-code="${esc(i.code)}" tabindex="0" role="button"` : ''} title="${esc(dica)}">
       <span class="p">${k + 1}</span>
       <span class="n">${esc(nome)}${uf}</span>
-      <span class="b" aria-hidden="true"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span>
-      <span class="v">${haC(v)}${pa != null ? `<small>${pctArea(pa)} da área</small>` : ''}</span>
+      <span class="b" aria-hidden="true">${unica ? `<span class="sw" style="background:${corSeg(k)}"></span>` : `<i style="width:${(v / max * 100).toFixed(1)}%"></i>`}</span>
+      <span class="v">${haC(v)} · ${fmtP(sh(i))}${pa != null ? `<small>${pctArea(pa)} da área</small>` : ''}</span>
       <span class="d ${cls}">${tag}</span>
     </li>`;
   }).join('') : `<li class="vazio-l"><span class="vazio">${vazio}</span></li>`;
@@ -2903,13 +2945,14 @@ function xRank(cur, ref, f, AD = null) {
     max,
     linhas: it.map(i => {
       const v = i.value || 0, p = vp[i.code] || 0, d = p > 0 ? pct(v, p) : null;
-      return { nome: i.uf ? i.name : nomeT(i), uf: i.uf || '', v, d };
-    })
+      return { nome: i.uf ? i.name : nomeT(i), uf: i.uf || '', v, d, sh: sh(i) };
+    }),
+    unica, resto, cores: it.map((_, k) => corSeg(k))
   };
   setDl('x-rank', {
     nome: `${f.anom ? 'acima-da-media' : alta ? 'maior-aumento' : 'top15'}-por-${slug(TIPO_NOME[f.div] || f.div)}`,
-    cols: ['posicao', 'codigo', 'territorio', 'uf', `area_${f.ano}_ha`, `area_${ref.col || 'referencia'}_ha`, 'variacao_pct', 'pct_da_area_do_territorio'],
-    rows: it.map((i, k) => [k + 1, i.code, i.uf ? i.name : nomeT(i), i.uf || '', i.value || 0, vp[i.code] ?? '', vp[i.code] ? pct(i.value || 0, vp[i.code]) : '', pA(i) ?? ''])
+    cols: ['posicao', 'codigo', 'territorio', 'uf', `area_${f.ano}_ha`, `area_${ref.col || 'referencia'}_ha`, 'variacao_pct', 'pct_da_area_do_territorio', 'pct_do_total_queimado'],
+    rows: it.map((i, k) => [k + 1, i.code, i.uf ? i.name : nomeT(i), i.uf || '', i.value || 0, vp[i.code] ?? '', vp[i.code] ? pct(i.value || 0, vp[i.code]) : '', pA(i) ?? '', sh(i)])
   });
 }
 
@@ -3354,7 +3397,7 @@ async function capturarMapaPNG() {
 function baixarRankPNG() {
   const R = X.rankFig;
   if (!R || !R.linhas.length) return;
-  const s = 3, W = 580, pad = 16, head = 54, linhaH = 22, foot = 26;
+  const s = 3, W = 580, pad = 16, b1 = R.unica ? 40 : 0, head = 54 + b1, linhaH = 22, foot = 26;
   const H = head + R.linhas.length * linhaH + foot + 6;
   const out = document.createElement('canvas');
   out.width = W * s; out.height = H * s;
@@ -3367,6 +3410,20 @@ function baixarRankPNG() {
   c.fillText(R.titulo, pad + 12, 28);
   c.fillStyle = C.ink2; c.font = '500 10.5px Montserrat, sans-serif';
   c.fillText(X.resumo, pad + 12, 43);
+  if (R.unica) {
+    // Barra única no topo: segmentos proporcionais ao % do total, "demais" em cinza.
+    let x = pad; const bw = W - pad * 2, y0 = 58;
+    R.linhas.forEach((l, k) => {
+      const w = l.sh / 100 * bw;
+      c.fillStyle = R.cores[k]; c.fillRect(x, y0, Math.max(w - 1, .5), 26);
+      if (l.sh >= 6) {
+        c.fillStyle = corTexto(R.cores[k]); c.font = '700 10px Montserrat, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(fmtP(l.sh), x + w / 2, y0 + 13);
+      }
+      x += w;
+    });
+    if (R.resto > .05) { c.fillStyle = '#D9D9D9'; c.fillRect(x, y0, pad + bw - x, 26); }
+  }
   // Colunas: posição, nome, barra, área, variação.
   const xP = pad + 14, xN = pad + 24, xB = 196, bW = 130, xV = xB + bW + 124, xD = W - pad;
   const nomeMax = xB - xN - 8;
@@ -3380,10 +3437,13 @@ function baixarRankPNG() {
     let nome = l.nome + (l.uf ? ` (${l.uf})` : '');
     while (c.measureText(nome).width > nomeMax && nome.length > 4) nome = nome.slice(0, -2) + '…';
     c.fillText(nome, xN, y);
-    c.fillStyle = '#F3F2F0'; c.fillRect(xB, y - 4, bW, 8);
-    c.fillStyle = C.red; c.fillRect(xB, y - 4, Math.max(1, l.v / R.max * bW), 8);
+    if (R.unica) { c.fillStyle = R.cores[k]; c.fillRect(xB, y - 5, 10, 10); }
+    else {
+      c.fillStyle = '#F3F2F0'; c.fillRect(xB, y - 4, bW, 8);
+      c.fillStyle = C.red; c.fillRect(xB, y - 4, Math.max(1, l.v / R.max * bW), 8);
+    }
     c.textAlign = 'right'; c.fillStyle = C.ink; c.font = '700 10.5px Montserrat, sans-serif';
-    c.fillText(haC(l.v), xV, y);
+    c.fillText(`${haC(l.v)} · ${fmtP(l.sh)}`, xV, y);
     if (R.nota) {
       const d = l.d;
       c.fillStyle = d == null || !Math.round(d) ? C.muted : d > 0 ? C.redD : C.good;
