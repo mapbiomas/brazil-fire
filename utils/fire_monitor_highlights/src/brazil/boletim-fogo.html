@@ -1770,8 +1770,8 @@ const DASH = [[], [], [7, 4], [2, 3]];
 const BANDA = 'rgba(138, 138, 138, .18)';
 const CAL_RAMP = ['#FFF3F1', '#F8B1AA', '#F06A61', '#E94030', '#A82416'];
 // Divergente para variação: queda em verde, alta em vermelho, estável em cinza.
-const DIV_CORES = ['#2E7D4F', '#9CCBAE', '#E6D3A3', '#F4A49B', '#B42A1C'];  // estável em areia: o cinza sumia no fundo do mapa
-const DIV_LIM = [-50, -10, 10, 50];
+const DIV_CORES = ['#2E7D4F', '#9CCBAE', '#E6D3A3', '#F4A49B', '#D9472F', '#7A1008'];  // estável em areia: o cinza sumia no fundo do mapa
+const DIV_LIM = [-50, -10, 10, 50, 100];  // acima de 100% (mais que dobrou) em vermelho bem escuro
 
 const X_TIPOS = [
   ['country', 'Brasil'], ['biome', 'Bioma'], ['state', 'Estado'], ['city', 'Município'],
@@ -2654,7 +2654,7 @@ function classeVar(p) {
   return i;
 }
 function legVar(base) {
-  const t = ['queda de mais de 50%', 'queda de 10% a 50%', 'estável (±10%)', 'alta de 10% a 50%', 'alta de mais de 50%'];
+  const t = ['queda de mais de 50%', 'queda de 10% a 50%', 'estável (±10%)', 'alta de 10% a 50%', 'alta de 50% a 100%', 'alta de mais de 100%'];
   const sem = base === 'media' ? 'sem fogo na média histórica' : 'sem fogo nos dois anos';
   return DIV_CORES.map((c, i) => `<span><i style="background:${c}"></i>${t[i]}</span>`).join('')
     + `<span><i style="background:${SEM_DADO}"></i>${sem}</span>`;
