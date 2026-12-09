@@ -367,7 +367,8 @@
   .x-rotulo.uf span { font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #3A3A3A; }
   .x-rotulo span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
     font: 700 11px Montserrat, sans-serif; color: #111; pointer-events: none;
-    text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
+    text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; text-align: center; line-height: 1.2; }
+  .x-rotulo span small { display: block; font-size: 10px; font-weight: 600; }
   .rk15 .d { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rk15 .d.up { color: var(--red-d); }
   .rk15 .d.down { color: var(--good); }
@@ -777,6 +778,13 @@
           <option value="5">5 maiores</option>
           <option value="10">10 maiores</option>
           <option value="all" id="x-rot-all">Todos</option>
+        </select>
+      </label>
+      <label class="x-campo" id="x-rotc-w">No rótulo
+        <select id="x-rotc" title="O que mostrar em cada rótulo">
+          <option value="nome">Só o nome</option>
+          <option value="area">Nome e área</option>
+          <option value="pct">Nome, área e % do total</option>
         </select>
       </label>
       <label class="x-campo" id="x-uf-w">Siglas dos estados
@@ -1902,6 +1910,7 @@ function lerHash() {
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
     cont: [5, 10].includes(int('ct')) ? int('ct') : 0,
     rot: h.get('rt') === 'all' ? 'all' : [5, 10].includes(int('rt')) ? int('rt') : 0,
+    rotc: ['area', 'pct'].includes(h.get('rc')) ? h.get('rc') : 'nome',
     uf: h.get('uf') === '1' || h.get('rt') === 'uf',
     metrica: h.get('m') === 'var' ? 'var' : 'area',
     nivel: [1, 2, 3, 4].includes(int('nv')) ? int('nv') : 2
@@ -1919,6 +1928,7 @@ function salvarHash() {
   if (f.fundo && f.fundo !== 'cinza') p.set('fd', f.fundo);
   if (f.rot) p.set('rt', f.rot);
   if (f.uf) p.set('uf', '1');
+  if (f.rotc && f.rotc !== 'nome') p.set('rc', f.rotc);
   if (f.cont) p.set('ct', f.cont);
   if (f.metrica === 'var') p.set('m', 'var');
   if (f.nivel !== 2) p.set('nv', f.nivel);
@@ -2016,6 +2026,8 @@ function ligarEventos() {
   $('x-cont').addEventListener('change', e => { f().cont = +e.target.value; refazer('x-mapa'); });
   $('x-rot').addEventListener('change', e => { f().rot = e.target.value === 'all' ? 'all' : +e.target.value; refazer('x-mapa'); });
   $('x-uf').value = f().uf ? '1' : '0';
+  $('x-rotc').value = f().rotc || 'nome';
+  $('x-rotc').addEventListener('change', e => { f().rotc = e.target.value; refazer('x-mapa'); });
   $('x-uf').addEventListener('change', e => { f().uf = e.target.value === '1'; refazer('x-mapa'); });
   $('x-fundo').addEventListener('change', e => { f().fundo = e.target.value; salvarHash(); if (X.m1) trocarFundo(X.m1, f().fundo); });
   $('x-metrica').addEventListener('change', () => {
@@ -2601,10 +2613,13 @@ const UF_SIGLA = { 11: 'RO', 12: 'AC', 13: 'AM', 14: 'RR', 15: 'PA', 16: 'AP', 1
   26: 'PE', 27: 'AL', 28: 'SE', 29: 'BA', 31: 'MG', 32: 'ES', 33: 'RJ', 35: 'SP', 41: 'PR', 42: 'SC', 43: 'RS', 50: 'MS', 51: 'MT', 52: 'GO', 53: 'DF' };
 // n: nome dos n territórios com mais área queimada; ufs: códigos dos estados que ganham a sigla.
 // Os nomes vêm primeiro e têm prioridade na hora de afastar rótulos sobrepostos.
-function rotularMapa(m, it, A, n, AE, ufs) {
+function rotularMapa(m, it, A, n, AE, ufs, rotc = 'nome') {
+  // Linhas extras: área queimada e % do total do recorte (soma das subdivisões).
+  const tot = it.reduce((s, i) => s + (i.value || 0), 0);
+  const extra = i => rotc === 'nome' ? [] : [haC(i.value || 0), ...(rotc === 'pct' && tot ? [`${fmtP((i.value || 0) / tot * 100)} do total`] : [])];
   // n = 'all': todas as subdivisões (só oferecido quando são poucas, como biomas, regiões e estados).
   const nomes = n ? it.filter(i => (n === 'all' || i.value > 0) && A?.[i.code]?.[1] != null).sort((a, b) => b.value - a.value).slice(0, n === 'all' ? Infinity : n)
-    .map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: i.uf ? i.name : nomeT(i), dy: 0 })) : [];
+    .map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: i.uf ? i.name : nomeT(i), sub: extra(i), dy: 0 })) : [];
   const siglas = (ufs || []).filter(c => AE?.[c]?.[1] != null)
     .map(c => ({ ll: L.latLng(AE[c][2], AE[c][1]), txt: UF_SIGLA[c], dy: 0, uf: true }));
   m._rot = [...nomes, ...siglas];
@@ -2618,15 +2633,17 @@ function contornarMaiores(m, f, it, n) {
   poe(m, mvt(`/api/territories/grouping/tiles/${f.tipo}/${f.code}/${f.div}`,
     p => top.has(String(p.code)) ? { fill: false, stroke: true, color: '#000000', weight: 2.2, opacity: 1 } : [], 6));
 }
-const iconeRot = r => L.divIcon({ className: `x-rotulo${r.uf ? ' uf' : ''}`, html: `<span style="margin-top:${r.dy}px">${esc(r.txt)}</span>`, iconSize: [0, 0] });
+const iconeRot = r => L.divIcon({ className: `x-rotulo${r.uf ? ' uf' : ''}`, html: `<span style="margin-top:${r.dy}px">${esc(r.txt)}${(r.sub || []).map(t => `<small>${esc(t)}</small>`).join('')}</span>`, iconSize: [0, 0] });
 // Afasta na vertical os nomes que se sobrepõem no zoom atual (em ordem de área queimada).
 function arrumarRotulos(m) {
   const feitos = [];
   (m._rot || []).forEach(r => {
-    const p = m.latLngToContainerPoint(r.ll), w = r.txt.length * 6.6 + 6, h = 14;
-    const bate = dy => feitos.some(o => Math.abs(o.x - p.x) < (o.w + w) / 2 && Math.abs(o.y - (p.y + dy)) < h);
-    const dy = [0, 13, -13, 26, -26, 39, -39, 52, -52, 65, -65, 78, -78].find(d => !bate(d)) ?? 0;
-    feitos.push({ x: p.x, y: p.y + dy, w });
+    const sub = r.sub || [];
+    const p = m.latLngToContainerPoint(r.ll), w = Math.max(r.txt.length * 6.6, ...sub.map(t => t.length * 5.6)) + 6, h = 14 + sub.length * 12;
+    const bate = dy => feitos.some(o => Math.abs(o.x - p.x) < (o.w + w) / 2 && Math.abs(o.y - (p.y + dy)) < (o.h + h) / 2);
+    const passo = Math.max(13, h / 2);
+    const dy = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6].map(k => k * passo).find(d => !bate(d)) ?? 0;
+    feitos.push({ x: p.x, y: p.y + dy, w, h });
     if (dy !== r.dy) { r.dy = dy; r.mk?.setIcon(iconeRot(r)); }
   });
 }
@@ -2742,6 +2759,7 @@ async function xMapa(f, vivo, rankP) {
   // Rótulos só quando a subdivisão tem centroide no IBGE (municípios, estados, regiões).
   const podeRot = !!AD && Object.values(AD).some(v => v[1] != null) && !!rk;
   $('x-rot-w').hidden = !podeRot;
+  $('x-rotc-w').hidden = !podeRot || !f.rot;
   $('x-cont-w').hidden = !rk;
   const poucos = !!rk && rk.length <= 30;
   $('x-rot-all').hidden = $('x-rot-all').disabled = !poucos;
@@ -2808,7 +2826,7 @@ async function xMapa(f, vivo, rankP) {
     X.m1.fitBounds(X.mapBB, { padding: [12, 12], animate: false });
   }
   if (rk && f.cont) contornarMaiores(X.m1, f, rk, f.cont);
-  if (nRot || (ufs && f.uf)) rotularMapa(X.m1, rk || [], AD, nRot, A?.state, f.uf ? ufs : null);
+  if (nRot || (ufs && f.uf)) rotularMapa(X.m1, rk || [], AD, nRot, A?.state, f.uf ? ufs : null, f.rotc);
 }
 
 /* ---------- ranking, cobertura e comparação ---------- */
@@ -3247,7 +3265,10 @@ async function capturarMapaPNG() {
     const p = m.latLngToContainerPoint(r.ll);
     if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) return;
     c.font = r.uf ? '800 12px Montserrat, sans-serif' : '700 11px Montserrat, sans-serif'; c.fillStyle = r.uf ? '#3A3A3A' : '#111111';
-    c.strokeText(r.txt, p.x, p.y + (r.dy || 0)); c.fillText(r.txt, p.x, p.y + (r.dy || 0));
+    const sub = r.sub || [], y0 = p.y + (r.dy || 0) - sub.length * 6;
+    c.strokeText(r.txt, p.x, y0); c.fillText(r.txt, p.x, y0);
+    c.font = '600 10px Montserrat, sans-serif';
+    sub.forEach((t, k) => { c.strokeText(t, p.x, y0 + 13 + k * 12); c.fillText(t, p.x, y0 + 13 + k * 12); });
   });
 
   // Seta do norte (canto superior direito do mapa).
