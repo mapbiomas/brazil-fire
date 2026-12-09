@@ -2416,7 +2416,7 @@ function estat(series, f) {
   });
 }
 const corAno = (f, y) => y === f.ano ? SER[0] : f.anosCmp.includes(y) ? SER[1 + f.anosCmp.indexOf(y)] : null;
-const linhaAno = (label, data, cor, w, dash = []) => ({ label, data, borderColor: cor, backgroundColor: cor, borderWidth: w, borderDash: dash, pointRadius: w > 2 ? 3 : 2, pointHoverRadius: 5, tension: .25 });
+const linhaAno = (label, data, cor, w, dash = []) => ({ label, data, borderColor: cor, backgroundColor: cor, borderWidth: w, borderDash: dash, pointRadius: w > 2 ? 3 : 2, pointHoverRadius: 5, tension: .25, cubicInterpolationMode: 'monotone' });
 const linhasCmp = (f, S) => f.anosCmp.map((y, i) => linhaAno(String(y), S[y], SER[1 + i], 2, DASH[1 + i]));
 const axT = text => ({ display: true, text, color: C.ink2, font: { size: 12, weight: '700' }, padding: { top: 4, bottom: 2 } });
 // Referência dos demais anos: só a linha da média (a faixa mín.–máx. foi retirada; o mín. e o máx. seguem no tooltip e no CSV).
@@ -2426,7 +2426,7 @@ function dsReferencia(st, comFaixa = false) {
   // Faixa de ±1 desvio padrão: o de baixo preenche até o de cima (fill '+1'); só o de cima aparece na legenda.
   const cor = 'rgba(140, 140, 140, .18)';
   return [
-    { label: '_faixa_inf', data: st.map(s => s ? s.avg - s.sd : null), borderWidth: 0, pointRadius: 0, backgroundColor: cor, fill: '+1' },
+    { label: '_faixa_inf', data: st.map(s => s ? Math.max(0, s.avg - s.sd) : null), borderWidth: 0, pointRadius: 0, backgroundColor: cor, fill: '+1' },
     { label: 'Faixa: ±1 desvio padrão', data: st.map(s => s ? s.avg + s.sd : null), borderWidth: 0, pointRadius: 0, backgroundColor: cor, fill: false },
     media
   ];
@@ -2490,6 +2490,8 @@ function chipsAnos(f) {
 // Título do gráfico com o território (Brasil, Mato Grosso, Cerrado…), na tela e no PNG.
 const noTerr = (t, f) => f.label ? `${t} · ${f.label}` : t;
 
+// Área queimada não é negativa: eixo y começa em 0 (a faixa de desvio padrão é cortada em 0).
+const semNegativo = op => { if (op?.scales?.y) op.scales.y.min = 0; return op; };
 function xSaz(M, f) {
   chipsAnos(f);
   const st = estat(M, f);
@@ -2499,7 +2501,7 @@ function xSaz(M, f) {
   $('x-saz-s').textContent = `Destacado: ${mesesTxt(f)}. Linha cinza: média dos demais anos (${outros[0]}–${outros[outros.length - 1]}); faixa: ±1 desvio padrão.`;
   mkChart('x-saz', 'xc-saz', {
     type: 'line', data: { labels: MES.map(cap), datasets: ds }, plugins: [faixaPeriodo],
-    options: opLinha('Área queimada (ha)', 'Mês', st, { faixaPeriodo: { de: f.ini - 1, ate: f.fim - 1 } }, unid(maxNum(ds.filter(d => !/^(_|Faixa)/.test(d.label)).flatMap(d => d.data))))
+    options: semNegativo(opLinha('Área queimada (ha)', 'Mês', st, { faixaPeriodo: { de: f.ini - 1, ate: f.fim - 1 } }, unid(maxNum(ds.filter(d => !/^(_|Faixa)/.test(d.label)).flatMap(d => d.data)))))
   });
   setDl('x-saz', {
     nome: 'sazonalidade', cols: ['mes', ...P.anos.map(String), 'media_demais_anos', 'minimo_demais_anos', 'maximo_demais_anos'],
@@ -2522,7 +2524,7 @@ function xAcu(M, f) {
       + (d == null ? '.' : `, ${Math.abs(Math.round(d))}% ${d >= 0 ? 'acima' : 'abaixo'} da média dos demais anos.`);
   } else $('x-acu-s').textContent = 'Sem dado para o período.';
   const ds = [...dsReferencia(st), ...linhasCmp(f, S), linhaAno(String(f.ano), S[f.ano], SER[0], 3)];
-  mkChart('x-acu', 'xc-acu', { type: 'line', data: { labels, datasets: ds }, options: opLinha('Área queimada acumulada (ha)', 'Mês', st, {}, unid(maxNum(ds.flatMap(d => d.data)))) });
+  mkChart('x-acu', 'xc-acu', { type: 'line', data: { labels, datasets: ds }, options: semNegativo(opLinha('Área queimada acumulada (ha)', 'Mês', st, {}, unid(maxNum(ds.flatMap(d => d.data))))) });
   setDl('x-acu', {
     nome: 'acumulado', cols: ['mes', ...P.anos.map(String), 'media_demais_anos', 'minimo_demais_anos', 'maximo_demais_anos'],
     rows: range(a, b).map((m, i) => [MES_L[m - 1], ...P.anos.map(y => S[y][i] ?? ''), st[i]?.avg ?? '', st[i]?.min ?? '', st[i]?.max ?? ''])
