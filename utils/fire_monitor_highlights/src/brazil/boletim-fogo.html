@@ -845,11 +845,6 @@
         <button type="button" class="on" data-ordem="area" aria-pressed="true">Maior área</button>
         <button type="button" data-ordem="alta" aria-pressed="false">Maior aumento</button>
       </div>
-      <span class="x-ranklab sep">Barras</span>
-      <div class="x-cmp" id="x-barra" role="group" aria-label="Tipo de barra do ranking">
-        <button type="button" class="on" data-barra="lista" aria-pressed="true">Uma por território</button>
-        <button type="button" data-barra="unica" aria-pressed="false">Barra única (% do total)</button>
-      </div>
     </div>
     <div class="x-b1" id="x-rank-b1" hidden></div>
     <ol class="rk15" id="x-rank-l" aria-live="polite"></ol>
@@ -1931,7 +1926,6 @@ function lerHash() {
     anom,
     // Ordem do Top 15: 'area' (maior área queimada) ou 'alta' (maior aumento em ha contra a referência).
     ordem: h.get('o') === 'alta' ? 'alta' : 'area',
-    barra: h.get('b') === 'u' ? 'unica' : 'lista',
     modo: ['sub', 'fogo', 'calor'].includes(h.get('mp')) ? h.get('mp') : '',
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
     cont: [3, 5, 10].includes(int('ct')) ? int('ct') : 0,
@@ -1950,7 +1944,6 @@ function salvarHash() {
   if (f.ref) p.set('ref', f.ref);
   if (f.anom) p.set('anom', '1');
   if (f.ordem === 'alta') p.set('o', 'alta');
-  if (f.barra === 'unica') p.set('b', 'u');
   if (f.modo) p.set('mp', f.modo);
   if (f.fundo && f.fundo !== 'cinza') p.set('fd', f.fundo);
   if (f.rot) p.set('rt', f.rot);
@@ -2096,13 +2089,6 @@ function ligarEventos() {
     // A base de comparação entra no rankP: mudar para a média exige recalcular o ranking.
     if (mudouBase) xRun(); else refazer('x-rank');
   });
-  $('x-barra').addEventListener('click', e => {
-    const b = e.target.closest('[data-barra]');
-    if (!b || f().barra === b.dataset.barra) return;
-    f().barra = b.dataset.barra;
-    sincronizarOrdem();
-    refazer('x-rank');
-  });
   $('x-ordem').addEventListener('click', e => {
     const b = e.target.closest('[data-ordem]');
     if (!b || f().ordem === b.dataset.ordem) return;
@@ -2195,11 +2181,6 @@ function sincronizarCmp() {
 
 // Estado visual do filtro do ranking e do seletor de nível da legenda.
 function sincronizarOrdem() {
-  document.querySelectorAll('#x-barra [data-barra]').forEach(b => {
-    const ativo = b.dataset.barra === (X.f.barra || 'lista');
-    b.classList.toggle('on', ativo);
-    b.setAttribute('aria-pressed', String(ativo));
-  });
   document.querySelectorAll('#x-ordem [data-ordem]').forEach(b => {
     const ativo = b.dataset.ordem === X.f.ordem;
     b.classList.toggle('on', ativo);
@@ -2905,7 +2886,7 @@ function xRank(cur, ref, f, AD = null) {
   const total = cur.reduce((s, i) => s + (i.value || 0), 0);
   const sh = i => total ? (i.value || 0) / total * 100 : 0;
   // Barra única: um segmento por território (tons de vermelho pela posição) e "demais" em cinza.
-  const unica = f.barra === 'unica' && !!it.length;
+  const unica = false;   // opção de barra única removida
   const corSeg = k => d3.interpolateRgb('#7A1008', '#F6B8AE')(it.length > 1 ? k / (it.length - 1) : 0);
   const resto = Math.max(0, 100 - it.reduce((s, i) => s + sh(i), 0));
   $('x-rank-b1').hidden = !unica;
