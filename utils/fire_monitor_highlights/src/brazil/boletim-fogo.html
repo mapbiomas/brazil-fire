@@ -2503,7 +2503,8 @@ const FUNDOS = {
   cinza: { url: ESRI, attr: 'Mapa base © Esri' },
   sat: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Imagem © Esri, Maxar, Earthstar Geographics' },
   topo: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', attr: 'Mapa base © Esri' },
-  escuro: { url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png', attr: '© OpenStreetMap, © CARTO' },
+  // Esri Dark Gray: o CARTO dark_all passou a exigir chave de API (tiles com marca d'água).
+  escuro: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr: 'Mapa base © Esri' },
   branco: { url: null, attr: '' }
 };
 function trocarFundo(m, k) {
