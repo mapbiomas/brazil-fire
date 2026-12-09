@@ -777,6 +777,13 @@
           <option value="uf" id="x-rot-uf">Siglas dos estados</option>
         </select>
       </label>
+      <label class="x-campo" id="x-cont-w">Contorno preto
+        <select id="x-cont" title="Contorno preto nos territórios com mais área queimada no período">
+          <option value="0">Nenhum</option>
+          <option value="5">5 maiores</option>
+          <option value="10">10 maiores</option>
+        </select>
+      </label>
       <label class="x-campo">Formato do PNG
         <select id="x-png-fmt" title="Proporção do mapa no PNG baixado">
           <option value="retrato">Retrato (mais alto)</option>
@@ -1885,6 +1892,7 @@ function lerHash() {
     ordem: h.get('o') === 'alta' ? 'alta' : 'area',
     modo: ['sub', 'fogo', 'calor'].includes(h.get('mp')) ? h.get('mp') : '',
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
+    cont: [5, 10].includes(int('ct')) ? int('ct') : 0,
     rot: h.get('rt') === 'uf' ? 'uf' : [5, 10].includes(int('rt')) ? int('rt') : 0,
     metrica: h.get('m') === 'var' ? 'var' : 'area',
     nivel: [1, 2, 3, 4].includes(int('nv')) ? int('nv') : 2
@@ -1901,6 +1909,7 @@ function salvarHash() {
   if (f.modo) p.set('mp', f.modo);
   if (f.fundo && f.fundo !== 'cinza') p.set('fd', f.fundo);
   if (f.rot) p.set('rt', f.rot);
+  if (f.cont) p.set('ct', f.cont);
   if (f.metrica === 'var') p.set('m', 'var');
   if (f.nivel !== 2) p.set('nv', f.nivel);
   history.replaceState(null, '', `#explorer?${p}`);
@@ -1993,6 +2002,8 @@ function ligarEventos() {
   $('x-modo').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { f().modo = b.dataset.modo; refazer('x-mapa'); } });
   $('x-fundo').value = f().fundo;
   $('x-rot').value = String(f().rot || 0);
+  $('x-cont').value = String(f().cont || 0);
+  $('x-cont').addEventListener('change', e => { f().cont = +e.target.value; refazer('x-mapa'); });
   $('x-rot').addEventListener('change', e => { f().rot = e.target.value === 'uf' ? 'uf' : +e.target.value; refazer('x-mapa'); });
   $('x-fundo').addEventListener('change', e => { f().fundo = e.target.value; salvarHash(); if (X.m1) trocarFundo(X.m1, f().fundo); });
   $('x-metrica').addEventListener('change', () => {
@@ -2586,6 +2597,12 @@ function rotularMapa(m, it, A, n) {
   arrumarRotulos(m);
   if (!m._rotEv) { m._rotEv = true; m.on('zoomend', () => arrumarRotulos(m)); }
 }
+// Contorno preto só nos n territórios com mais área queimada (camada própria, acima das demais bordas).
+function contornarMaiores(m, f, it, n) {
+  const top = new Set(it.filter(i => i.value > 0).sort((a, b) => b.value - a.value).slice(0, n).map(i => String(i.code)));
+  poe(m, mvt(`/api/territories/grouping/tiles/${f.tipo}/${f.code}/${f.div}`,
+    p => top.has(String(p.code)) ? { fill: false, stroke: true, color: '#000000', weight: 2.2, opacity: 1 } : [], 6));
+}
 const iconeRot = r => L.divIcon({ className: 'x-rotulo', html: `<span style="margin-top:${r.dy}px">${esc(r.txt)}</span>`, iconSize: [0, 0] });
 // Afasta na vertical os nomes que se sobrepõem no zoom atual (em ordem de área queimada).
 function arrumarRotulos(m) {
@@ -2593,7 +2610,7 @@ function arrumarRotulos(m) {
   (m._rot || []).forEach(r => {
     const p = m.latLngToContainerPoint(r.ll), w = r.txt.length * 6.6 + 6, h = 14;
     const bate = dy => feitos.some(o => Math.abs(o.x - p.x) < (o.w + w) / 2 && Math.abs(o.y - (p.y + dy)) < h);
-    const dy = [0, 13, -13, 26, -26, 39, -39].find(d => !bate(d)) ?? 0;
+    const dy = [0, 13, -13, 26, -26, 39, -39, 52, -52, 65, -65, 78, -78].find(d => !bate(d)) ?? 0;
     feitos.push({ x: p.x, y: p.y + dy, w });
     if (dy !== r.dy) { r.dy = dy; r.mk?.setIcon(iconeRot(r)); }
   });
@@ -2710,6 +2727,7 @@ async function xMapa(f, vivo, rankP) {
   // Rótulos só quando a subdivisão tem centroide no IBGE (municípios, estados, regiões).
   const podeRot = !!AD && Object.values(AD).some(v => v[1] != null) && !!rk;
   $('x-rot-w').hidden = !podeRot;
+  $('x-cont-w').hidden = !rk;
   $('x-rot-uf').hidden = $('x-rot-uf').disabled = f.div !== 'state';
   const nRot = f.rot === 'uf' && f.div !== 'state' ? 0 : f.rot;
   $('x-rot').value = String(nRot || 0);
@@ -2770,6 +2788,7 @@ async function xMapa(f, vivo, rankP) {
     X.mapKey = key;
     X.m1.fitBounds(X.mapBB, { padding: [12, 12], animate: false });
   }
+  if (rk && f.cont) contornarMaiores(X.m1, f, rk, f.cont);
   if (podeRot && nRot) rotularMapa(X.m1, rk, AD, nRot);
 }
 
