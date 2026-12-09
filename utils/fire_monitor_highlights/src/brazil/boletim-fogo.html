@@ -361,6 +361,11 @@
   .rk15 .b { height: 10px; border-radius: 3px; background: var(--soft); overflow: hidden; }
   .rk15 .b i { display: block; height: 100%; border-radius: 3px; background: var(--red); }
   .rk15 .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rk15 .v small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .x-rotulo { background: none; border: 0; }
+  .x-rotulo span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+    font: 700 11px Montserrat, sans-serif; color: #111; pointer-events: none;
+    text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
   .rk15 .d { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rk15 .d.up { color: var(--red-d); }
   .rk15 .d.down { color: var(--good); }
@@ -764,6 +769,13 @@
           <option value="branco">Sem fundo (branco)</option>
         </select>
       </label>
+      <label class="x-campo" id="x-rot-w">Rótulos
+        <select id="x-rot" title="Nomes dos territórios com mais área queimada no período">
+          <option value="0">Sem rótulos</option>
+          <option value="5">5 maiores</option>
+          <option value="10">10 maiores</option>
+        </select>
+      </label>
       <label class="x-campo">Formato do PNG
         <select id="x-png-fmt" title="Proporção do mapa no PNG baixado">
           <option value="retrato">Retrato (mais alto)</option>
@@ -987,6 +999,8 @@ const eixoHa = (U, txt = 'Área queimada') => U.u === 'hectares' ? `${txt} (ha)`
 const maxNum = arr => Math.max(0, ...arr.filter(v => typeof v === 'number' && isFinite(v)));
 const pctTxt = p => p == null ? '—' : `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(Math.round(p))}%`;
 const fmtP = p => p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`;
+// % do território queimado: uma casa decimal abaixo de 10% (0,4%, 3,2%), inteiro acima.
+const pctArea = p => p == null ? '—' : p > 0 && p < .1 ? '<0,1%' : p < 10 ? `${p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%` : `${Math.round(p)}%`;
 const tone = p => p > 0 ? 'up' : p < 0 ? 'down' : '';
 const sumTs = (ts, y, a, b) => ts.monthly
   .filter(p => p.year === y && p.month >= a && p.month <= b)
@@ -1769,6 +1783,13 @@ const sinal = d => `${d > 0 ? '+' : '−'}${haC(Math.abs(d))}`;
 const pct = (a, b) => b > 0 ? (a - b) / b * 100 : null;
 // Totais do Brasil saem pelo agrupamento por bioma: é o que reproduz o boletim oficial.
 const gTot = f => f.tipo === 'country' ? 'biome' : f.div;
+// Área territorial e centroide oficiais do IBGE (areas-ibge.json, ao lado desta página): % do território
+// queimado e posição dos rótulos no mapa. A API do Monitor não traz a área dos territórios.
+// Valores: [área em ha, longitude, latitude] por tipo e código (biomas sem centroide).
+let areasP = null;
+const areasIBGE = () => areasP ||= fetch(new URL('areas-ibge.json', location.href)).then(r => r.ok ? r.json() : null).catch(() => null);
+const areaT = (A, tipo, code) => A?.[tipo]?.[code]?.[0] || null;
+const DO_TIPO = { city: 'do município', state: 'do estado', region: 'da região', biome: 'do bioma', country: 'do Brasil' };
 const temSub = f => !!f.div && (f.tipo === 'country' || f.div !== f.tipo);
 const cobNome = f => f.cob ? ($('x-cob').querySelector(`option[value="${f.cob}"]`)?.textContent || '') : '';
 
@@ -1863,6 +1884,7 @@ function lerHash() {
     ordem: h.get('o') === 'alta' ? 'alta' : 'area',
     modo: ['sub', 'fogo', 'calor'].includes(h.get('mp')) ? h.get('mp') : '',
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
+    rot: [5, 10].includes(int('rt')) ? int('rt') : 0,
     metrica: h.get('m') === 'var' ? 'var' : 'area',
     nivel: [1, 2, 3, 4].includes(int('nv')) ? int('nv') : 2
   };
@@ -1877,6 +1899,7 @@ function salvarHash() {
   if (f.ordem === 'alta') p.set('o', 'alta');
   if (f.modo) p.set('mp', f.modo);
   if (f.fundo && f.fundo !== 'cinza') p.set('fd', f.fundo);
+  if (f.rot) p.set('rt', f.rot);
   if (f.metrica === 'var') p.set('m', 'var');
   if (f.nivel !== 2) p.set('nv', f.nivel);
   history.replaceState(null, '', `#explorer?${p}`);
@@ -1968,6 +1991,8 @@ function ligarEventos() {
   });
   $('x-modo').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { f().modo = b.dataset.modo; refazer('x-mapa'); } });
   $('x-fundo').value = f().fundo;
+  $('x-rot').value = String(f().rot || 0);
+  $('x-rot').addEventListener('change', e => { f().rot = +e.target.value; refazer('x-mapa'); });
   $('x-fundo').addEventListener('change', e => { f().fundo = e.target.value; salvarHash(); if (X.m1) trocarFundo(X.m1, f().fundo); });
   $('x-metrica').addEventListener('change', () => {
     const v = $('x-metrica').value, x = f();
@@ -2204,11 +2229,12 @@ function xRun() {
   };
   X.jobs = {
     'x-kpi': job('x-kpi', async () => {
-      const [a, M, br] = await Promise.all([
+      const [a, M, br, A] = await Promise.all([
         gj(`/api/statistics/area/${tot}${qs(per)}`), MP,
-        f.tipo === 'country' ? null : gj(`/api/statistics/area/country/0/biome${qs(per)}`).catch(() => null)
+        f.tipo === 'country' ? null : gj(`/api/statistics/area/country/0/biome${qs(per)}`).catch(() => null),
+        areasIBGE()
       ]);
-      if (vivo()) xKpi(a, M, br, f);
+      if (vivo()) xKpi(a, M, br, f, areaT(A, f.tipo, f.code));
     }),
     'x-saz': job('x-saz', async () => { const M = await MP; if (vivo()) xSaz(M, f); }),
     'x-acu': job('x-acu', async () => { const M = await MP; if (vivo()) xAcu(M, f); }),
@@ -2217,8 +2243,8 @@ function xRun() {
     'x-mapa': job('x-mapa', () => xMapa(f, vivo, rankP)),
     'x-rank': job('x-rank', async () => {
       if (!rankP) return semSub('x-rank');
-      const [cur, prev] = await rankP;
-      if (vivo()) xRank(cur, prev, f);
+      const [[cur, prev], A] = await Promise.all([rankP, areasIBGE()]);
+      if (vivo()) xRank(cur, prev, f, A?.[f.div] || null);
     }),
     'x-uso': job('x-uso', async () => {
       const [lc, tr] = await Promise.all([gj(`/api/statistics/land-cover/${tot}${qs({ year: f.ano, monthStart: f.ini, monthEnd: f.fim, level: f.nivel })}`), lcTrans()]);
@@ -2272,9 +2298,10 @@ function tile(id, rotulo, valor, sub, cls = '') {
   $(`${id}-v`).className = `tl-v ${cls}`;
   $(`${id}-s`).textContent = sub;
 }
-function xKpi(a, M, br, f) {
+function xKpi(a, M, br, f, areaTot) {
   const v = a.areaHa || 0, py = a.previousYearVariation, av = a.averageVariation, pm = a.previousMonthVariation;
-  const share = br?.areaHa ? ` · ${fmtP(v / br.areaHa * 100)} do Brasil` : '';
+  const pT = areaTot && DO_TIPO[f.tipo] ? v / areaTot * 100 : null;
+  const share = (pT != null ? ` · ${pctArea(pT)} da área ${DO_TIPO[f.tipo]}` : '') + (br?.areaHa ? ` · ${fmtP(v / br.areaHa * 100)} do Brasil` : '');
   tile('xk1', 'Área queimada', haC(v), `${abrevP(f)} de ${f.ano}${share}`);
   tile('xk2', py ? `Contra ${py.year}` : 'Contra o ano anterior', pctTxt(py?.percentage),
     py ? `${sinal(py.areaHa)} nos mesmos meses` : 'sem dado para comparar', tone(py?.percentage));
@@ -2292,6 +2319,8 @@ function xKpi(a, M, br, f) {
     rows: [
       ['Recorte', f.label, ''], ['Período', mesesTxt(f), ''], ['Cobertura', f.cob ? cobNome(f) : 'Todas as classes', ''],
       ['Área queimada', v, 'ha'],
+      ['Área total do território (IBGE)', areaTot || '', 'ha'],
+      ['Parcela do território queimada', pT ?? '', '%'],
       ['Participação no Brasil', br?.areaHa ? v / br.areaHa * 100 : '', '%'],
       [`Diferença contra ${py?.year ?? 'o ano anterior'}`, py?.areaHa ?? '', 'ha'], [`Variação contra ${py?.year ?? 'o ano anterior'}`, py?.percentage ?? '', '%'],
       ['Diferença contra a média histórica', av?.areaHa ?? '', 'ha'], ['Variação contra a média histórica', av?.percentage ?? '', '%'],
@@ -2542,7 +2571,27 @@ function novoMapa(id) {
   return m;
 }
 const poe = (m, l) => { l.addTo(m); m._cam.push(l); return l; };
-function limparMapa(m) { m._cam.forEach(l => m.removeLayer(l)); m._cam = []; }
+function limparMapa(m) { m._cam.forEach(l => m.removeLayer(l)); m._cam = []; m._rot = []; }
+// Rótulos (nome no centroide do IBGE) dos n territórios com mais área queimada; também vão para o PNG.
+function rotularMapa(m, it, A, n) {
+  m._rot = it.filter(i => i.value > 0 && A?.[i.code]?.[1] != null).sort((a, b) => b.value - a.value).slice(0, n)
+    .map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: i.uf ? i.name : nomeT(i), dy: 0 }));
+  m._rot.forEach(r => r.mk = poe(m, L.marker(r.ll, { icon: iconeRot(r), interactive: false, keyboard: false, zIndexOffset: 1000 })));
+  arrumarRotulos(m);
+  if (!m._rotEv) { m._rotEv = true; m.on('zoomend', () => arrumarRotulos(m)); }
+}
+const iconeRot = r => L.divIcon({ className: 'x-rotulo', html: `<span style="margin-top:${r.dy}px">${esc(r.txt)}</span>`, iconSize: [0, 0] });
+// Afasta na vertical os nomes que se sobrepõem no zoom atual (em ordem de área queimada).
+function arrumarRotulos(m) {
+  const feitos = [];
+  (m._rot || []).forEach(r => {
+    const p = m.latLngToContainerPoint(r.ll), w = r.txt.length * 6.6 + 6, h = 14;
+    const bate = dy => feitos.some(o => Math.abs(o.x - p.x) < (o.w + w) / 2 && Math.abs(o.y - (p.y + dy)) < h);
+    const dy = [0, 13, -13, 26, -26, 39, -39].find(d => !bate(d)) ?? 0;
+    feitos.push({ x: p.x, y: p.y + dy, w });
+    if (dy !== r.dy) { r.dy = dy; r.mk?.setIcon(iconeRot(r)); }
+  });
+}
 function classeVar(p) {
   if (p == null) return -1;
   let i = 0;
@@ -2642,13 +2691,20 @@ async function xMapa(f, vivo, rankP) {
   const per = { year: f.ano, monthStart: f.ini, monthEnd: f.fim, landCover: f.cob };
   const fogoUrl = () => gj(`/api/maps/fire/${modoOk === 'calor' ? 'heatmap/' : ''}monthly${qs({ territoryType: f.tipo, territoryCode: f.code, ...per })}`).then(r => r.url);
 
-  const [bounds, dados] = await Promise.all([
+  const [bounds, dados, A, rk] = await Promise.all([
     gj(`/api/territories/${f.tipo}/${f.code}/bounds`),
     modoOk === 'sub'
       ? rankP.then(([cur, ref]) => ({ cur, ref }))
-      : fogoUrl().then(url => ({ url }))
+      : fogoUrl().then(url => ({ url })),
+    areasIBGE(),
+    rankP ? rankP.then(([cur]) => cur).catch(() => null) : null
   ]);
   if (!vivo()) return;
+  const AD = sub ? A?.[f.div] : null;
+  // Rótulos só quando a subdivisão tem centroide no IBGE (municípios, estados, regiões).
+  const podeRot = !!AD && Object.values(AD).some(v => v[1] != null) && !!rk;
+  $('x-rot-w').hidden = !podeRot;
+  const pAr = (code, v) => { const t = AD?.[code]?.[0]; return t ? `<br>${pctArea(v / t * 100)} da área ${DO_TIPO[f.div] || 'do território'}` : ''; };
 
   let d1, leg = '', csv = null, rot = '';
   if (modoOk === 'sub') {
@@ -2662,7 +2718,7 @@ async function xMapa(f, vivo, rankP) {
       const cor = code => { const k = classeVar(pv(code)); return k < 0 ? SEM_DADO : DIV_CORES[k]; };
       const tip = p => {
         const code = p.code, x = pv(code), base = vp[code] || 0;
-        return `<b>${esc(nomes[code] || p.name)}</b><br>${f.ano}: ${haC(v1[code] || 0)}<br>${cap(rot)}: ${haC(base)}`
+        return `<b>${esc(nomes[code] || p.name)}</b><br>${f.ano}: ${haC(v1[code] || 0)}${pAr(code, v1[code] || 0)}<br>${cap(rot)}: ${haC(base)}`
           + (x == null ? '<br>Sem fogo na base de comparação' : `<br>Variação: ${pctTxt(x)}`)
           + '<br><small>Clique para abrir este recorte</small>';
       };
@@ -2672,7 +2728,7 @@ async function xMapa(f, vivo, rankP) {
       const cls = classes(Object.values(v1));
       d1 = {
         modo: 'sub', cor: code => cls.cor(v1[code] || 0),
-        tip: p => `<b>${esc(nomes[p.code] || p.name)}</b><br>${f.ano}: ${haC(v1[p.code] || 0)}<br><small>Clique para abrir este recorte</small>`
+        tip: p => `<b>${esc(nomes[p.code] || p.name)}</b><br>${f.ano}: ${haC(v1[p.code] || 0)}${pAr(p.code, v1[p.code] || 0)}<br><small>Clique para abrir este recorte</small>`
       };
       leg = legHTML(cls);
     }
@@ -2705,6 +2761,7 @@ async function xMapa(f, vivo, rankP) {
     X.mapKey = key;
     X.m1.fitBounds(X.mapBB, { padding: [12, 12], animate: false });
   }
+  if (podeRot && f.rot) rotularMapa(X.m1, rk, AD, f.rot);
 }
 
 /* ---------- ranking, cobertura e comparação ---------- */
@@ -2724,7 +2781,8 @@ const rotulos = {
   }
 };
 
-function xRank(cur, ref, f) {
+function xRank(cur, ref, f, AD = null) {
+  const pA = i => { const t = AD?.[i.code]?.[0]; return t ? (i.value || 0) / t * 100 : null; };
   const vp = ref.v, rot = ref.rot;
   const div = (TIPO_NOME[f.div] || f.div).toLowerCase();
   const comArea = cur.filter(i => i.value > 0);
@@ -2764,12 +2822,13 @@ function xRank(cur, ref, f) {
     const uf = i.uf ? `<small>${esc(i.uf)}</small>` : '';
     const cls = d == null ? 'zero' : d > 0 ? 'up' : d < 0 ? 'down' : 'zero';
     const tag = d == null ? 'sem fogo na base' : `${d > 0 ? '▲ +' : d < 0 ? '▼ -' : ''}${Math.abs(Math.round(d))}%`;
-    const dica = `${nome}${i.uf ? ` (${i.uf})` : ''}: ${haC(v)}${rot ? ` · ${sinal(v - p)} vs. ${rot}` : ''}${nav ? ' · clique para abrir' : ''}`;
+    const pa = pA(i);
+    const dica = `${nome}${i.uf ? ` (${i.uf})` : ''}: ${haC(v)}${pa != null ? ` (${pctArea(pa)} da área)` : ''}${rot ? ` · ${sinal(v - p)} vs. ${rot}` : ''}${nav ? ' · clique para abrir' : ''}`;
     return `<li${nav ? ` class="nav" data-code="${esc(i.code)}" tabindex="0" role="button"` : ''} title="${esc(dica)}">
       <span class="p">${k + 1}</span>
       <span class="n">${esc(nome)}${uf}</span>
       <span class="b" aria-hidden="true"><i style="width:${(v / max * 100).toFixed(1)}%"></i></span>
-      <span class="v">${haC(v)}</span>
+      <span class="v">${haC(v)}${pa != null ? `<small>${pctArea(pa)} da área</small>` : ''}</span>
       <span class="d ${cls}">${tag}</span>
     </li>`;
   }).join('') : `<li class="vazio-l"><span class="vazio">${vazio}</span></li>`;
@@ -2784,8 +2843,8 @@ function xRank(cur, ref, f) {
   };
   setDl('x-rank', {
     nome: `${f.anom ? 'acima-da-media' : alta ? 'maior-aumento' : 'top15'}-por-${slug(TIPO_NOME[f.div] || f.div)}`,
-    cols: ['posicao', 'codigo', 'territorio', 'uf', `area_${f.ano}_ha`, `area_${ref.col || 'referencia'}_ha`, 'variacao_pct'],
-    rows: it.map((i, k) => [k + 1, i.code, i.uf ? i.name : nomeT(i), i.uf || '', i.value || 0, vp[i.code] ?? '', vp[i.code] ? pct(i.value || 0, vp[i.code]) : ''])
+    cols: ['posicao', 'codigo', 'territorio', 'uf', `area_${f.ano}_ha`, `area_${ref.col || 'referencia'}_ha`, 'variacao_pct', 'pct_da_area_do_territorio'],
+    rows: it.map((i, k) => [k + 1, i.code, i.uf ? i.name : nomeT(i), i.uf || '', i.value || 0, vp[i.code] ?? '', vp[i.code] ? pct(i.value || 0, vp[i.code]) : '', pA(i) ?? ''])
   });
 }
 
@@ -3134,6 +3193,14 @@ async function capturarMapaPNG() {
       c.drawImage(img, r.left - br.left, r.top - br.top, r.width, r.height);
     });
   } finally { c.globalAlpha = 1; }
+  // Rótulos dos territórios (os marcadores HTML não entram na captura).
+  c.font = '700 11px Montserrat, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.lineJoin = 'round'; c.lineWidth = 3.5; c.strokeStyle = 'rgba(255,255,255,.95)'; c.fillStyle = '#111111';
+  (m._rot || []).forEach(r => {
+    const p = m.latLngToContainerPoint(r.ll);
+    if (p.x < 0 || p.y < 0 || p.x > W || p.y > H) return;
+    c.strokeText(r.txt, p.x, p.y + (r.dy || 0)); c.fillText(r.txt, p.x, p.y + (r.dy || 0));
+  });
 
   // Seta do norte (canto superior direito do mapa).
   const nx = W - 26, ny = 16;
