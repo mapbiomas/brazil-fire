@@ -3205,7 +3205,7 @@ async function capturarMapaPNG() {
     o.fillText(l.txt, tx, y);
   });
   o.fillStyle = '#000000'; o.font = '500 9.5px Montserrat, sans-serif';
-  o.fillText(`Fonte: MapBiomas Fogo · Monitor do Fogo (${API.replace('https://', '')})${m._fundoAttr ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
+  o.fillText(`Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org)${m._fundoAttr ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
   try {
     const blob = await new Promise(r => out.toBlob(r, 'image/png'));
     if (blob) baixar(arquivo('mapa.png'), blob);
@@ -3299,9 +3299,7 @@ function baixarPNG(id) {
   }
   c.fillStyle = '#000000';
   c.font = `500 ${9.5 * s}px Montserrat, sans-serif`;
-  c.fillText(API_MODO === 'dev'
-    ? 'Fonte: API dev do Monitor do Fogo (dev-fogo.geodatin.com), dados de teste.'
-    : 'Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org).', pad, out.height - 11 * s);
+  c.fillText('Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org).', pad, out.height - 11 * s);
   out.toBlob(b => b && baixar(`${arquivo(X.dl[id].nome)}.png`, b), 'image/png');
 }
 async function copiarLink() {
