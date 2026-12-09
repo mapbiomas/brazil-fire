@@ -285,9 +285,10 @@
   .lc-w { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 12px; }
   .lc-d { position: relative; height: 190px; }
   .lc-l { display: grid; gap: 0; max-height: 280px; overflow: auto; margin: 0; padding: 0 4px 0 0; list-style: none; }
-  .lc-l li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 46px; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink); }
+  .lc-l li { display: grid; grid-template-columns: 12px minmax(0, 1fr) 46px; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--ink); }
   .lc-l i { width: 12px; height: 12px; border-radius: 3px; }
-  .lc-l .h { color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .lc-l .nm { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+  .lc-l .h { display: block; font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; }
   .lc-l .p { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .lc-res { display: flex; gap: 10px; margin-top: 12px; }
   .lc-res div { flex: 1; padding: 8px 10px; border-radius: 8px; background: var(--soft); font-size: 12px; color: var(--ink2); }
@@ -775,7 +776,7 @@
     <div class="st"></div>
     <div class="c-h">
       <div><p class="eyebrow">Ranking</p><h2 id="x-rank-t">Top 15 territórios</h2><p class="sub" id="x-rank-s"></p></div>
-      <div class="c-a"><button class="mini" data-csv="x-rank">CSV</button></div>
+      <div class="c-a"><button class="mini" data-rank-png>PNG</button><button class="mini" data-csv="x-rank">CSV</button></div>
     </div>
     <div class="x-rankopts">
       <span class="x-ranklab">Comparar</span>
@@ -2023,6 +2024,7 @@ function ligarEventos() {
     const p = e.target.closest('[data-png]'), c = e.target.closest('[data-csv]');
     if (p) baixarPNG(p.dataset.png);
     if (e.target.closest('[data-mapa-png]')) baixarMapaPNG();
+    if (e.target.closest('[data-rank-png]')) baixarRankPNG();
     if (c) baixarCSV(c.dataset.csv);
   });
   const cal = $('xc-cal');
@@ -2763,6 +2765,15 @@ function xRank(cur, ref, f) {
       <span class="d ${cls}">${tag}</span>
     </li>`;
   }).join('') : `<li class="vazio-l"><span class="vazio">${vazio}</span></li>`;
+  X.rankFig = {
+    titulo: $('x-rank-t').textContent,
+    nota: rot ? `Variação contra ${rot.startsWith('média') ? `a ${rot}` : rot} nos mesmos meses.` : '',
+    max,
+    linhas: it.map(i => {
+      const v = i.value || 0, p = vp[i.code] || 0, d = p > 0 ? pct(v, p) : null;
+      return { nome: i.uf ? i.name : nomeT(i), uf: i.uf || '', v, d };
+    })
+  };
   setDl('x-rank', {
     nome: `${f.anom ? 'acima-da-media' : alta ? 'maior-aumento' : 'top15'}-por-${slug(TIPO_NOME[f.div] || f.div)}`,
     cols: ['posicao', 'codigo', 'territorio', 'uf', `area_${f.ano}_ha`, `area_${ref.col || 'referencia'}_ha`, 'variacao_pct'],
@@ -2786,13 +2797,32 @@ function xUso(lc, tr, f) {
   $('x-uso-t').textContent = `O que queimou em ${mesesTxt(f)}`;
   $('x-uso-s').textContent = `Nível ${f.nivel} da legenda MapBiomas.${f.cob ? ' O filtro de cobertura não se aplica aqui.' : ''}`;
   $('x-uso-l').innerHTML = it.map((i, k) => `<li><i style="background:${cores[k]}${claro(cores[k]) ? `;box-shadow:inset 0 0 0 1px ${BORDA_CLARA}` : ''}"></i>`
-    + `<span>${esc(i.namePt)}</span><span class="h">${haC(i.areaHa)}</span><span class="p">${fmtP(i.areaHa / tot * 100)}</span></li>`).join('')
-    || '<li><span></span><span>Nenhuma área queimada no período.</span></li>';
+    + `<span class="nm">${esc(i.namePt)}<span class="h">${haC(i.areaHa)}</span></span><span class="p">${fmtP(i.areaHa / tot * 100)}</span></li>`).join('')
+    || '<li><span></span><span>Nenhuma área queimada no período.</span><span></span></li>';
   $('x-uso-res').innerHTML = it.length
     ? `<div>Vegetação nativa<b>${fmtP(soma(NAT_ANY) / tot * 100)}</b></div><div>Área antrópica<b>${fmtP(soma(ANTROPICAS) / tot * 100)}</b></div>`
     : '';
+  // % dentro da fatia quando ela tem espaço (ângulo e espessura), com cor de texto pelo contraste.
+  const rotRosca = {
+    id: 'rotRosca',
+    afterDatasetsDraw(ch) {
+      const { ctx } = ch;
+      ctx.save();
+      ctx.font = '700 11px Montserrat, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ch.getDatasetMeta(0).data.forEach((a, k) => {
+        const p = it[k].areaHa / tot * 100, txt = fmtP(p);
+        const ang = a.endAngle - a.startAngle, rm = (a.innerRadius + a.outerRadius) / 2;
+        if (ang * rm < ctx.measureText(txt).width + 8 || a.outerRadius - a.innerRadius < 16) return;
+        const m = (a.startAngle + a.endAngle) / 2;
+        ctx.fillStyle = corTexto(cores[k]);
+        ctx.fillText(txt, a.x + Math.cos(m) * rm, a.y + Math.sin(m) * rm);
+      });
+      ctx.restore();
+    }
+  };
   mkChart('x-uso', 'xc-uso', {
-    type: 'doughnut',
+    type: 'doughnut', plugins: [rotRosca],
     data: { labels: it.map(i => i.namePt), datasets: [{ data: it.map(i => i.areaHa), backgroundColor: cores, borderColor: cores.map(c => claro(c) ? BORDA_CLARA : '#FFFFFF'), borderWidth: cores.map(c => claro(c) ? 1 : 2) }] },
     options: {
       maintainAspectRatio: false, cutout: '58%',
@@ -3154,6 +3184,51 @@ async function baixarMapaPNG() {
   }
 }
 
+// Figura compacta do ranking: só título, linhas e fonte (sem os controles da tela).
+function baixarRankPNG() {
+  const R = X.rankFig;
+  if (!R || !R.linhas.length) return;
+  const s = 3, W = 580, pad = 16, head = 54, linhaH = 22, foot = 26;
+  const H = head + R.linhas.length * linhaH + foot + 6;
+  const out = document.createElement('canvas');
+  out.width = W * s; out.height = H * s;
+  const c = out.getContext('2d');
+  c.scale(s, s);
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+  c.fillStyle = C.red; c.fillRect(pad, 14, 4, 32);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillStyle = C.ink; c.font = '700 14px Montserrat, sans-serif';
+  c.fillText(R.titulo, pad + 12, 28);
+  c.fillStyle = C.ink2; c.font = '500 10.5px Montserrat, sans-serif';
+  c.fillText(X.resumo, pad + 12, 43);
+  // Colunas: posição, nome, barra, área, variação.
+  const xP = pad + 14, xN = pad + 24, xB = 196, bW = 130, xV = xB + bW + 124, xD = W - pad;
+  const nomeMax = xB - xN - 8;
+  R.linhas.forEach((l, k) => {
+    const y = head + k * linhaH + linhaH / 2;
+    if (k) { c.fillStyle = '#EFEFEF'; c.fillRect(pad, y - linhaH / 2, W - pad * 2, 1); }
+    c.textBaseline = 'middle';
+    c.fillStyle = C.muted; c.font = '700 10.5px Montserrat, sans-serif'; c.textAlign = 'right';
+    c.fillText(String(k + 1), xP, y);
+    c.textAlign = 'left'; c.fillStyle = C.ink; c.font = '600 11px Montserrat, sans-serif';
+    let nome = l.nome + (l.uf ? ` (${l.uf})` : '');
+    while (c.measureText(nome).width > nomeMax && nome.length > 4) nome = nome.slice(0, -2) + '…';
+    c.fillText(nome, xN, y);
+    c.fillStyle = '#F3F2F0'; c.fillRect(xB, y - 4, bW, 8);
+    c.fillStyle = C.red; c.fillRect(xB, y - 4, Math.max(1, l.v / R.max * bW), 8);
+    c.textAlign = 'right'; c.fillStyle = C.ink; c.font = '700 10.5px Montserrat, sans-serif';
+    c.fillText(haC(l.v), xV, y);
+    if (R.nota) {
+      const d = l.d;
+      c.fillStyle = d == null || !Math.round(d) ? C.muted : d > 0 ? C.redD : C.good;
+      c.fillText(d == null ? '—' : `${d > 0 ? '▲ +' : d < 0 ? '▼ −' : ''}${Math.abs(Math.round(d))}%`, xD, y);
+    }
+  });
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#000000'; c.font = '500 9px Montserrat, sans-serif';
+  c.fillText(`${R.nota ? R.nota + ' ' : ''}Fonte: MapBiomas Monitor do Fogo.`, pad, H - 10);
+  out.toBlob(b => b && baixar(`${arquivo(X.dl['x-rank']?.nome || 'ranking')}.png`, b), 'image/png');
+}
 function baixarPNG(id) {
   const card = $(id), cv = card?.querySelector('canvas');
   if (!cv || !X.dl[id]) return;
