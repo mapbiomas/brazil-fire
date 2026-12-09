@@ -1629,21 +1629,32 @@ function lulcHTML(lc, titulo, min = 6) {
     <ul class="lulc-leg">${leg.map(c => `<li title="${esc(c.outras ? `${pct1(c.p)}: ${c.inclui.join(', ')}` : pct1(c.p))}"><i style="${swatch(c)}"></i>${c.outras ? 'Outras (&lt;0,5% cada)' : c.nome}</li>`).join('')}</ul>`;
 }
 // Barras horizontais do ranking, coloridas pela mesma classe (quantil) do mapa ao lado.
-// Com total, o rótulo traz também a % do Brasil: "515.254 ha · 20%".
-function barrasH(id, nomes, vals, cls, total) {
-  const fmt = v => total ? `${nf0(v)} ha · ${fmtP(v / total * 100)}` : nf0(v);
+// Com total, o rótulo diz de que é a %: "515.254 ha queimados · 20% do total do Brasil".
+// O nome de cada território vai em cima da sua barra (título da barra), alinhado à esquerda.
+function barrasH(id, nomes, vals, cls, total, doTotal = 'do total do Brasil') {
+  const fmt = v => total ? `${nf0(v)} ha queimados · ${fmtP(v / total * 100)} ${doTotal}` : `${nf0(v)} ha queimados`;
   const U = unid(0);   // rankings sempre em hectares (os rótulos das barras já trazem "515.254 ha")
+  const nomesTopo = {
+    id: 'nomesTopo',
+    afterDatasetsDraw(ch) {
+      const { ctx, chartArea } = ch;
+      ctx.save();
+      ctx.font = '700 11.5px Montserrat, sans-serif'; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ch.getDatasetMeta(0).data.forEach((el, i) => ctx.fillText(`${i + 1}. ${ch.data.labels[i]}`, chartArea.left + 2, el.y - el.height / 2 - 3));
+      ctx.restore();
+    }
+  };
   mkChart(id, id, {
     type: 'bar',
-    data: { labels: nomes, datasets: [{ data: vals, backgroundColor: vals.map(v => cls.cor(v)), borderRadius: 3, barPercentage: .82, categoryPercentage: .9 }] },
-    plugins: [rotulos],
+    data: { labels: nomes, datasets: [{ data: vals, backgroundColor: vals.map(v => cls.cor(v)), borderRadius: 3, barPercentage: .5, categoryPercentage: .9 }] },
+    plugins: [rotulos, nomesTopo],
     options: {
       indexAxis: 'y', maintainAspectRatio: false,
-      layout: { padding: { right: total ? 104 : 58 } },
-      plugins: { legend: { display: false }, rotulos: { fmt }, tooltip: { callbacks: { label: c => fmt(c.raw) } } },
+      layout: { padding: { right: total ? 210 : 110, top: 14 } },
+      plugins: { legend: { display: false }, rotulos: { fmt }, tooltip: { callbacks: { title: c => c[0].label, label: c => fmt(c.raw) } } },
       scales: {
         x: yAxis({ ticks: { callback: U.t, font: { size: 9.5 }, maxTicksLimit: 5 }, title: axTitle(eixoHa(U)) }),
-        y: { grid: { display: false }, border: { color: C.ink }, ticks: { font: { size: 10.5 }, color: C.ink } }
+        y: { grid: { display: false }, border: { color: C.ink }, ticks: { display: false } }
       }
     }
   });
