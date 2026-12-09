@@ -774,6 +774,7 @@
           <option value="0">Sem rótulos</option>
           <option value="5">5 maiores</option>
           <option value="10">10 maiores</option>
+          <option value="uf" id="x-rot-uf">Siglas dos estados</option>
         </select>
       </label>
       <label class="x-campo">Formato do PNG
@@ -1884,7 +1885,7 @@ function lerHash() {
     ordem: h.get('o') === 'alta' ? 'alta' : 'area',
     modo: ['sub', 'fogo', 'calor'].includes(h.get('mp')) ? h.get('mp') : '',
     fundo: Object.hasOwn(FUNDOS, h.get('fd') || '') ? h.get('fd') : 'cinza',
-    rot: [5, 10].includes(int('rt')) ? int('rt') : 0,
+    rot: h.get('rt') === 'uf' ? 'uf' : [5, 10].includes(int('rt')) ? int('rt') : 0,
     metrica: h.get('m') === 'var' ? 'var' : 'area',
     nivel: [1, 2, 3, 4].includes(int('nv')) ? int('nv') : 2
   };
@@ -1992,7 +1993,7 @@ function ligarEventos() {
   $('x-modo').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b) { f().modo = b.dataset.modo; refazer('x-mapa'); } });
   $('x-fundo').value = f().fundo;
   $('x-rot').value = String(f().rot || 0);
-  $('x-rot').addEventListener('change', e => { f().rot = +e.target.value; refazer('x-mapa'); });
+  $('x-rot').addEventListener('change', e => { f().rot = e.target.value === 'uf' ? 'uf' : +e.target.value; refazer('x-mapa'); });
   $('x-fundo').addEventListener('change', e => { f().fundo = e.target.value; salvarHash(); if (X.m1) trocarFundo(X.m1, f().fundo); });
   $('x-metrica').addEventListener('change', () => {
     const v = $('x-metrica').value, x = f();
@@ -2573,9 +2574,14 @@ function novoMapa(id) {
 const poe = (m, l) => { l.addTo(m); m._cam.push(l); return l; };
 function limparMapa(m) { m._cam.forEach(l => m.removeLayer(l)); m._cam = []; m._rot = []; }
 // Rótulos (nome no centroide do IBGE) dos n territórios com mais área queimada; também vão para o PNG.
+const UF_SIGLA = { 11: 'RO', 12: 'AC', 13: 'AM', 14: 'RR', 15: 'PA', 16: 'AP', 17: 'TO', 21: 'MA', 22: 'PI', 23: 'CE', 24: 'RN', 25: 'PB',
+  26: 'PE', 27: 'AL', 28: 'SE', 29: 'BA', 31: 'MG', 32: 'ES', 33: 'RJ', 35: 'SP', 41: 'PR', 42: 'SC', 43: 'RS', 50: 'MS', 51: 'MT', 52: 'GO', 53: 'DF' };
 function rotularMapa(m, it, A, n) {
-  m._rot = it.filter(i => i.value > 0 && A?.[i.code]?.[1] != null).sort((a, b) => b.value - a.value).slice(0, n)
-    .map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: i.uf ? i.name : nomeT(i), dy: 0 }));
+  // n = 'uf': sigla de todos os estados do recorte; senão, nome dos n com mais área queimada.
+  m._rot = n === 'uf'
+    ? it.filter(i => UF_SIGLA[i.code] && A?.[i.code]?.[1] != null).map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: UF_SIGLA[i.code], dy: 0 }))
+    : it.filter(i => i.value > 0 && A?.[i.code]?.[1] != null).sort((a, b) => b.value - a.value).slice(0, n)
+      .map(i => ({ ll: L.latLng(A[i.code][2], A[i.code][1]), txt: i.uf ? i.name : nomeT(i), dy: 0 }));
   m._rot.forEach(r => r.mk = poe(m, L.marker(r.ll, { icon: iconeRot(r), interactive: false, keyboard: false, zIndexOffset: 1000 })));
   arrumarRotulos(m);
   if (!m._rotEv) { m._rotEv = true; m.on('zoomend', () => arrumarRotulos(m)); }
@@ -2704,6 +2710,9 @@ async function xMapa(f, vivo, rankP) {
   // Rótulos só quando a subdivisão tem centroide no IBGE (municípios, estados, regiões).
   const podeRot = !!AD && Object.values(AD).some(v => v[1] != null) && !!rk;
   $('x-rot-w').hidden = !podeRot;
+  $('x-rot-uf').hidden = $('x-rot-uf').disabled = f.div !== 'state';
+  const nRot = f.rot === 'uf' && f.div !== 'state' ? 0 : f.rot;
+  $('x-rot').value = String(nRot || 0);
   const pAr = (code, v) => { const t = AD?.[code]?.[0]; return t ? `<br>${pctArea(v / t * 100)} da área ${DO_TIPO[f.div] || 'do território'}` : ''; };
 
   let d1, leg = '', csv = null, rot = '';
@@ -2761,7 +2770,7 @@ async function xMapa(f, vivo, rankP) {
     X.mapKey = key;
     X.m1.fitBounds(X.mapBB, { padding: [12, 12], animate: false });
   }
-  if (podeRot && f.rot) rotularMapa(X.m1, rk, AD, f.rot);
+  if (podeRot && nRot) rotularMapa(X.m1, rk, AD, nRot);
 }
 
 /* ---------- ranking, cobertura e comparação ---------- */
