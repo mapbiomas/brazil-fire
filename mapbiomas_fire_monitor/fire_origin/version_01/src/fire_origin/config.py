@@ -8,9 +8,9 @@ from .months import month_range
 class Config:
     # --- what to process (inclusive)
     start_year: int = 2026
-    start_month: int = 10
+    start_month: int = 1
     end_year: int = 2026
-    end_month: int = 10
+    end_month: int = 11
     last_month: tuple = (2026, 11)          # last month with hotspots available
 
     # --- version and projects

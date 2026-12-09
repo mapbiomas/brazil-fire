@@ -41,7 +41,7 @@ def run_ui(cfg):
     except Exception:
         pass  # keep the configured last month
     years = list(range(2019, cfg.last_month[0] + 1))
-    default_year = 2025 if 2025 in years else years[-1]
+    default_year = years[-1]            # latest year (2026)
     months = [(f"{n} ({i + 1:02d})", i + 1) for i, n in enumerate(MONTH_NAMES)]
     year_box, month_box = w.Layout(width="110px"), w.Layout(width="140px")
     y0 = w.Dropdown(options=years, value=default_year, layout=year_box)
