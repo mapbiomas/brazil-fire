@@ -742,7 +742,7 @@
     <div class="st"></div>
     <div class="c-h">
       <div><p class="eyebrow">Mapa</p><h2 id="x-mapa-t">Onde queimou</h2><p class="sub" id="x-mapa-s"></p></div>
-      <div class="c-a"><button class="mini" data-mapa-png title="Baixar o mapa (PNG) com legenda, escala e norte">PNG</button><button class="mini" data-csv="x-mapa" title="Baixar os valores do mapa por subdivisão">CSV</button></div>
+      <div class="c-a"><button class="mini" data-mapa-png title="Baixar o mapa (PNG) com legenda, escala e norte">PNG</button><button class="mini" data-mapa-png="hd" title="Mapa em alta resolução: fundo branco e legenda dentro do mapa">PNG HD</button><button class="mini" data-csv="x-mapa" title="Baixar os valores do mapa por subdivisão">CSV</button></div>
     </div>
     <div class="x-mopts">
       <div class="x-campo"><span>Camada</span>
@@ -2111,7 +2111,8 @@ function ligarEventos() {
   $('tab-explorer').addEventListener('click', e => {
     const p = e.target.closest('[data-png]'), c = e.target.closest('[data-csv]');
     if (p) baixarPNG(p.dataset.png);
-    if (e.target.closest('[data-mapa-png]')) baixarMapaPNG();
+    const mp = e.target.closest('[data-mapa-png]');
+    if (mp) baixarMapaPNG(mp.dataset.mapaPng === 'hd');
     if (e.target.closest('[data-rank-png]')) baixarRankPNG();
     if (c) baixarCSV(c.dataset.csv);
   });
@@ -3246,10 +3247,10 @@ function svgParaImg(svg) {
 // PNG do mapa no formato escolhido: o mapa é redimensionado por um instante (retrato ou quadrado),
 // reenquadrado no território, espera os tiles e volta ao tamanho da tela depois da captura.
 const PNG_FMT = { retrato: { w: 560, r: 1.3 }, quadrado: { w: 640, r: 1 } };
-async function baixarMapaPNG() {
+async function baixarMapaPNG(hd = false) {
   const m = X.m1, fmt = PNG_FMT[$('x-png-fmt')?.value];
   if (!m) return;
-  if (!fmt) return capturarMapaPNG();
+  if (!fmt) return capturarMapaPNG(hd);
   const el = m.getContainer(), antes = { w: el.style.width, h: el.style.height, c: m.getCenter(), z: m.getZoom() };
   const w = Math.min(fmt.w, el.clientWidth || fmt.w);
   el.style.width = `${w}px`; el.style.height = `${Math.round(w * fmt.r)}px`;
@@ -3258,21 +3259,23 @@ async function baixarMapaPNG() {
   const ocupado = () => [...m._cam, m._fundo].some(l => l && l.isLoading && l.isLoading());
   for (let t = 0; t < 60 && ocupado(); t++) await new Promise(r => setTimeout(r, 150));
   await new Promise(r => setTimeout(r, 250));
-  try { await capturarMapaPNG(); }
+  try { await capturarMapaPNG(hd); }
   finally {
     el.style.width = antes.w; el.style.height = antes.h;
     m.invalidateSize({ animate: false });
     m.setView(antes.c, antes.z, { animate: false });
   }
 }
-async function capturarMapaPNG() {
+// hd: alta resolução (8x), sempre em fundo branco e com a legenda empilhada dentro do mapa.
+async function capturarMapaPNG(hd = false) {
   const m = X.m1;
   if (!m) return;
   const box = m.getContainer(), br = box.getBoundingClientRect();
-  const W = Math.round(br.width), H = Math.round(br.height), s = 3;
+  const W = Math.round(br.width), H = Math.round(br.height), s = hd ? 8 : 3;
+  const fundoEl = hd && m._fundo ? m._fundo.getContainer() : null;
   const dentro = r => r.width && r.right > br.left && r.left < br.right && r.bottom > br.top && r.top < br.bottom;
   const els = [...box.querySelectorAll('.leaflet-pane img.leaflet-tile, .leaflet-pane svg.leaflet-tile, .leaflet-pane canvas')]
-    .filter(el => dentro(el.getBoundingClientRect()) && (el.tagName !== 'IMG' || (el.complete && el.naturalWidth)));
+    .filter(el => dentro(el.getBoundingClientRect()) && (el.tagName !== 'IMG' || (el.complete && el.naturalWidth)) && !(fundoEl && fundoEl.contains(el)));
   // Ordem de desenho: z-index de cada nível (painel do Leaflet, camada), depois a ordem no documento.
   const chave = el => { const z = []; for (let a = el; a && a !== box; a = a.parentElement) z.unshift(parseInt(getComputedStyle(a).zIndex, 10) || 0); return z; };
   const cmpZ = (a, b) => { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; };
@@ -3284,7 +3287,7 @@ async function capturarMapaPNG() {
   const c = mc.getContext('2d');
   c.scale(s, s);
   const fundoCor = getComputedStyle(box).backgroundColor;
-  c.fillStyle = fundoCor && fundoCor !== 'rgba(0, 0, 0, 0)' ? fundoCor : '#F2F2F2';
+  c.fillStyle = hd ? '#FFFFFF' : fundoCor && fundoCor !== 'rgba(0, 0, 0, 0)' ? fundoCor : '#F2F2F2';
   c.fillRect(0, 0, W, H);
   try {
     itens.forEach(({ el }, i) => {
@@ -3342,6 +3345,33 @@ async function capturarMapaPNG() {
     const cs = i ? getComputedStyle(i) : null;
     return { cor: cs && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? cs.backgroundColor : null, borda: cs && cs.boxShadow !== 'none' ? (cs.boxShadow.match(/rgba?\([^)]*\)/) || [C.redD])[0] : null, txt: sp.textContent.trim() };
   }).filter(l => l.txt);
+  // HD: legenda empilhada numa caixa branca no canto inferior direito do mapa.
+  if (hd && leg.length) {
+    // Itens só de texto entre parênteses, como "(ha)", vão para o título da caixa.
+    const un = leg.filter(l => !l.cor && !l.borda && /^\(.*\)$/.test(l.txt)).map(l => l.txt);
+    const tit = un.length ? `Legenda ${un.join(' ')}` : 'Legenda';
+    leg.splice(0, leg.length, ...leg.filter(l => !un.includes(l.txt)));
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.font = '500 10px Montserrat, sans-serif';
+    const lh = 15, bw = Math.max(c.measureText(tit).width, ...leg.map(l => (l.cor || l.borda ? 16 : 0) + c.measureText(l.txt).width)) + 20;
+    const bh = 26 + leg.length * lh, bx = W - bw - 10, by = H - bh - 10;
+    c.fillStyle = 'rgba(255,255,255,.94)'; c.fillRect(bx, by, bw, bh);
+    c.strokeStyle = '#BDBDBD'; c.lineWidth = .8; c.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
+    c.fillStyle = C.ink; c.font = '700 10px Montserrat, sans-serif';
+    c.fillText(tit, bx + 10, by + 13);
+    c.font = '500 10px Montserrat, sans-serif';
+    leg.forEach((l, k) => {
+      const y = by + 28 + k * lh;
+      let tx = bx + 10;
+      if (l.cor || l.borda) {
+        if (l.cor) { c.fillStyle = l.cor; c.fillRect(tx, y - 5, 10, 10); }
+        if (l.borda) { c.strokeStyle = l.borda; c.lineWidth = 2; c.strokeRect(tx + 1, y - 4, 8, 8); }
+        tx += 16;
+      }
+      c.fillStyle = C.ink2; c.fillText(l.txt, tx, y);
+    });
+    leg.length = 0;
+  }
   const pad = 18, larg = Math.max(W, 560), med = document.createElement('canvas').getContext('2d');
   med.font = '500 11px Montserrat, sans-serif';
   let lx = pad, linhas = 1;
@@ -3383,7 +3413,7 @@ async function capturarMapaPNG() {
   o.fillText(`Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org)${m._fundoAttr ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
   try {
     const blob = await new Promise(r => out.toBlob(r, 'image/png'));
-    if (blob) baixar(arquivo('mapa.png'), blob);
+    if (blob) baixar(arquivo(hd ? 'mapa-hd.png' : 'mapa.png'), blob);
   } catch (e) {
     alert('Não foi possível gerar a imagem do mapa (o navegador bloqueou a cópia de alguma camada).');
   }
