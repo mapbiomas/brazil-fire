@@ -1084,8 +1084,8 @@ function classes(values, n = 5) {
   return { cor: x => x > 0 ? pal[idx(x)] : SEM_DADO, idx: x => x > 0 ? idx(x) + (RAMP5.length - pal.length) : -1, leg };
 }
 const fmtLeg = v => v >= 1e4 ? curto(v) : nf0(v);
-const legHTML = cls => cls.leg.map(l => `<span><i style="background:${l.c}"></i>${fmtLeg(l.de)} – ${fmtLeg(l.ate)}</span>`).join('')
-  + `<span><i style="background:${SEM_DADO}"></i>sem área queimada</span><span>(ha)</span>`;
+const legHTML = (cls, temZero = true) => cls.leg.map(l => `<span><i style="background:${l.c}"></i>${fmtLeg(l.de)} – ${fmtLeg(l.ate)}</span>`).join('')
+  + (temZero ? `<span><i style="background:${SEM_DADO}"></i>sem área queimada</span>` : '') + '<span>(ha)</span>';
 
 /* ---------- API ---------- */
 async function getJSON(path) {
@@ -2676,11 +2676,13 @@ function classeVar(p) {
   while (i < DIV_LIM.length && p > DIV_LIM[i]) i++;
   return i;
 }
-function legVar(base) {
+// usadas: classes presentes no mapa (Set de índices; -1 = sem fogo na base). As ausentes saem da legenda.
+function legVar(base, usadas = null) {
   const t = ['queda de mais de 50%', 'queda de 10% a 50%', 'estável (±10%)', 'alta de 10% a 50%', 'alta de 50% a 100%', 'alta de mais de 100%'];
-  const sem = base === 'media' ? 'sem fogo na média histórica' : 'sem fogo nos dois anos';
-  return DIV_CORES.map((c, i) => `<span><i style="background:${c}"></i>${t[i]}</span>`).join('')
-    + `<span><i style="background:${SEM_DADO}"></i>${sem}</span>`;
+  const sem = base === 'media' ? 'sem fogo na média histórica' : 'sem fogo nos 2 anos';
+  const tem = i => !usadas || usadas.has(i);
+  return DIV_CORES.map((c, i) => tem(i) ? `<span><i style="background:${c}"></i>${t[i]}</span>` : '').join('')
+    + (tem(-1) ? `<span><i style="background:${SEM_DADO}"></i>${sem}</span>` : '');
 }
 // Mapa de calor: o servidor (Earth Engine) manda uma cor só (rosa) e a intensidade vem na transparência,
 // o que deixa o mapa apagado. Cada pedaço é redesenhado num canvas com a escala CALOR_RAMPA
@@ -2793,7 +2795,8 @@ async function xMapa(f, vivo, rankP) {
   $('x-uf-w').hidden = !ufs;
   const pAr = (code, v) => { const t = AD?.[code]?.[0]; return t ? `<br>${pctArea(v / t * 100)} da área ${DO_TIPO[f.div] || 'do território'}` : ''; };
 
-  let d1, leg = '', csv = null, rot = '';
+  let d1, leg = '', csv = null, rot = '', legTit = '';
+  const porTipo = `por ${(TIPO_NOME[f.div] || '').toLowerCase()}`;
   if (modoOk === 'sub') {
     const v1 = Object.fromEntries(dados.cur.map(i => [i.code, i.value || 0]));
     const vp = dados.ref.v;
@@ -2810,14 +2813,17 @@ async function xMapa(f, vivo, rankP) {
           + '<br><small>Clique para abrir este recorte</small>';
       };
       d1 = { modo: 'sub', cor, tip };
-      leg = legVar(f.ref);
+      const codes = new Set([...dados.cur.map(i => i.code), ...Object.keys(vp)]);
+      leg = legVar(f.ref, new Set([...codes].map(c => classeVar(pv(c)))));
+      legTit = `Variação da área queimada ${porTipo} em ${f.ano} contra ${rot}`;
     } else {
       const cls = classes(Object.values(v1));
       d1 = {
         modo: 'sub', cor: code => cls.cor(v1[code] || 0),
         tip: p => `<b>${esc(nomes[p.code] || p.name)}</b><br>${f.ano}: ${haC(v1[p.code] || 0)}${pAr(p.code, v1[p.code] || 0)}<br><small>Clique para abrir este recorte</small>`
       };
-      leg = legHTML(cls);
+      leg = legHTML(cls, dados.cur.some(i => !(i.value > 0)));
+      legTit = `Área queimada ${porTipo} em ${f.ano} (ha)`;
     }
     csv = {
       nome: `mapa-por-${slug(TIPO_NOME[f.div] || f.div)}`,
@@ -2835,6 +2841,7 @@ async function xMapa(f, vivo, rankP) {
   $('x-mapa-t').textContent = `Onde queimou: ${f.label}`;
   $('x-mapa-s').textContent = `${cap(mesesTxt(f))} · ${camadaTxt}${variacao ? ` · variação contra ${rot}` : ''}.`;
   $('x-mapa-leg').innerHTML = leg;
+  $('x-mapa-leg').dataset.tit = legTit;   // título da legenda no PNG HD
   $('x-mapa-n').textContent = modoOk === 'sub'
     ? 'Passe o mouse sobre uma área para ver os valores. Clique para abrir esse território como recorte.'
     : 'Use a roda do mouse ou os botões + e − para aproximar.';
@@ -3349,24 +3356,29 @@ async function capturarMapaPNG(hd = false) {
   if (hd && leg.length) {
     // Itens só de texto entre parênteses, como "(ha)", vão para o título da caixa.
     const un = leg.filter(l => !l.cor && !l.borda && /^\(.*\)$/.test(l.txt)).map(l => l.txt);
-    const tit = un.length ? `Legenda ${un.join(' ')}` : 'Legenda';
+    const tit = $('x-mapa-leg').dataset.tit || (un.length ? `Legenda ${un.join(' ')}` : 'Legenda');
     leg.splice(0, leg.length, ...leg.filter(l => !un.includes(l.txt)));
     c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.font = '500 10px Montserrat, sans-serif';
-    const lh = 15, bw = Math.max(c.measureText(tit).width, ...leg.map(l => (l.cor || l.borda ? 16 : 0) + c.measureText(l.txt).width)) + 20;
-    const bh = 26 + leg.length * lh, bx = W - bw - 10, by = H - bh - 10;
+    c.font = '500 12px Montserrat, sans-serif';
+    const lh = 19, wItens = Math.max(...leg.map(l => (l.cor || l.borda ? 20 : 0) + c.measureText(l.txt).width));
+    // Título quebrado em linhas de até ~max(itens, 170 px).
+    c.font = '700 12.5px Montserrat, sans-serif';
+    const wMax = Math.max(wItens, 210), tl = [];
+    tit.split(' ').forEach(w => { const u = tl.length ? `${tl[tl.length - 1]} ${w}` : w; if (tl.length && c.measureText(u).width <= wMax) tl[tl.length - 1] = u; else tl.push(w); });
+    const bw = Math.max(wItens, ...tl.map(t => c.measureText(t).width)) + 24;
+    const bh = 18 + tl.length * 16 + leg.length * lh, bx = W - bw - 10, by = H - bh - 10;
     c.fillStyle = 'rgba(255,255,255,.94)'; c.fillRect(bx, by, bw, bh);
     c.strokeStyle = '#BDBDBD'; c.lineWidth = .8; c.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
-    c.fillStyle = C.ink; c.font = '700 10px Montserrat, sans-serif';
-    c.fillText(tit, bx + 10, by + 13);
-    c.font = '500 10px Montserrat, sans-serif';
+    c.fillStyle = C.ink; c.font = '700 12.5px Montserrat, sans-serif';
+    tl.forEach((t, k) => c.fillText(t, bx + 12, by + 16 + k * 16));
+    c.font = '500 12px Montserrat, sans-serif';
     leg.forEach((l, k) => {
-      const y = by + 28 + k * lh;
-      let tx = bx + 10;
+      const y = by + 20 + tl.length * 16 + k * lh;
+      let tx = bx + 12;
       if (l.cor || l.borda) {
-        if (l.cor) { c.fillStyle = l.cor; c.fillRect(tx, y - 5, 10, 10); }
-        if (l.borda) { c.strokeStyle = l.borda; c.lineWidth = 2; c.strokeRect(tx + 1, y - 4, 8, 8); }
-        tx += 16;
+        if (l.cor) { c.fillStyle = l.cor; c.fillRect(tx, y - 6, 13, 13); }
+        if (l.borda) { c.strokeStyle = l.borda; c.lineWidth = 2; c.strokeRect(tx + 1, y - 5, 11, 11); }
+        tx += 20;
       }
       c.fillStyle = C.ink2; c.fillText(l.txt, tx, y);
     });
@@ -3410,7 +3422,7 @@ async function capturarMapaPNG(hd = false) {
     o.fillText(l.txt, tx, y);
   });
   o.fillStyle = '#000000'; o.font = '500 9.5px Montserrat, sans-serif';
-  o.fillText(`Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org)${m._fundoAttr ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
+  o.fillText(`Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org)${m._fundoAttr && !hd ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
   try {
     const blob = await new Promise(r => out.toBlob(r, 'image/png'));
     if (blob) baixar(arquivo(hd ? 'mapa-hd.png' : 'mapa.png'), blob);
