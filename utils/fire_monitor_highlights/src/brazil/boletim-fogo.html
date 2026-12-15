@@ -1820,6 +1820,7 @@ const qs = o => { const q = new URLSearchParams(Object.entries(o).filter(([, v])
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const nomeT = i => { const n = i.name === i.name.toUpperCase() ? limparNome(i.name) : i.name; return i.uf ? `${n} (${i.uf})` : n; };
 const mesesTxt = f => f.ini === f.fim ? `${MES_L[f.ini - 1]} de ${f.ano}` : `${MES_L[f.ini - 1]} a ${MES_L[f.fim - 1]} de ${f.ano}`;
+const perAno = f => f.ini === 1 && f.fim === 12 ? String(f.ano) : mesesTxt(f);
 const abrevP = f => f.ini === f.fim ? cap(MES[f.ini - 1]) : `${cap(MES[f.ini - 1])}–${MES[f.fim - 1]}`;
 const num = v => v == null || !isFinite(v) ? '' : (Math.round(v * 100) / 100).toLocaleString('pt-BR', { useGrouping: false, maximumFractionDigits: 2 });
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -2831,7 +2832,7 @@ async function xMapa(f, vivo, rankP) {
       d1 = { modo: 'sub', cor, tip };
       const codes = new Set([...dados.cur.map(i => i.code), ...Object.keys(vp)]);
       leg = legVar(f.ref, new Set([...codes].map(c => classeVar(pv(c)))));
-      legTit = `Variação da área queimada ${porTipo} em ${f.ano} contra ${rot}`;
+      legTit = `Variação da área queimada ${porTipo} em ${perAno(f)} contra ${rot}`;
     } else {
       const cls = classes(Object.values(v1));
       d1 = {
@@ -2839,7 +2840,7 @@ async function xMapa(f, vivo, rankP) {
         tip: p => `<b>${esc(nomes[p.code] || p.name)}</b><br>${f.ano}: ${haC(v1[p.code] || 0)}${pAr(p.code, v1[p.code] || 0)}<br><small>Clique para abrir este recorte</small>`
       };
       leg = legHTML(cls, dados.cur.some(i => !(i.value > 0)));
-      legTit = `Área queimada ${porTipo} em ${f.ano} (ha)`;
+      legTit = `Área queimada ${porTipo} em ${perAno(f)} (ha)`;
     }
     csv = {
       nome: `mapa-por-${slug(TIPO_NOME[f.div] || f.div)}`,
