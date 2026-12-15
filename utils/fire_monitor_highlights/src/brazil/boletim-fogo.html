@@ -730,6 +730,15 @@
     </section>
   </div>
 
+  <section class="card" id="x-usomes">
+    <div class="st"></div>
+    <div class="c-h">
+      <div><p class="eyebrow">Mês a mês</p><h2 id="x-usomes-t">O que queimou em cada mês</h2><p class="sub" id="x-usomes-s"></p></div>
+      <div class="c-a"><button class="mini" data-png="x-usomes">PNG</button><button class="mini" data-csv="x-usomes">CSV</button></div>
+    </div>
+    <div class="ch alto"><canvas id="xc-usomes" role="img" aria-label="Barras empilhadas com a área queimada por classe de uso e cobertura em cada mês do ano escolhido"></canvas></div>
+  </section>
+
   <div class="x-sec" id="x-sec-ter">
     <div><h3>Territórios</h3><p id="x-ter-ctx"></p></div>
     <div class="x-sec-a">
@@ -2020,7 +2029,7 @@ function ligarEventos() {
     if (!b) return;
     f().nivel = +b.dataset.nv;
     sincronizarNivel();
-    refazer('x-uso', 'x-usoano');
+    refazer('x-uso', 'x-usoano', 'x-usomes');
   });
   document.querySelectorAll('[data-ir-filtros]').forEach(b => b.addEventListener('click', () => {
     $('x-filtros').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2141,7 +2150,7 @@ async function definirTerritorio(tipo, code, manterDiv = false) {
     inp.value = '';
     inp.disabled = false;
     X.req++;
-    ['x-kpi', 'x-saz', 'x-acu', 'x-anual', 'x-cal', 'x-mapa', 'x-rank', 'x-uso', 'x-usoano']
+    ['x-kpi', 'x-saz', 'x-acu', 'x-anual', 'x-cal', 'x-mapa', 'x-rank', 'x-uso', 'x-usoano', 'x-usomes']
       .forEach(id => status(id, `Não foi possível carregar a lista de territórios (${e.message}).`, true));
     return;
   }
@@ -2313,6 +2322,14 @@ function xRun() {
         lcTrans()
       ]);
       if (vivo()) xUsoAno(lcs, tr, f);
+    }),
+    'x-usomes': job('x-usomes', async () => {
+      const meses = Array.from({ length: f.fim - f.ini + 1 }, (_, k) => f.ini + k);
+      const [lcs, tr] = await Promise.all([
+        Promise.all(meses.map(m => gj(`/api/statistics/land-cover/${tot}${qs({ year: f.ano, monthStart: m, monthEnd: m, level: f.nivel })}`))),
+        lcTrans()
+      ]);
+      if (vivo()) xUsoMes(lcs, tr, f, meses);
     }),
     // Fora do normal?: a série do território (MP) e os rankings de cada ano até o escolhido.
     // As URLs são as mesmas do Top 15 e da média histórica, então o cache (gj) reaproveita as consultas.
@@ -3061,6 +3078,55 @@ function xUsoAno(lcs, tr, f) {
   setDl('x-usoano', {
     nome: `uso-e-cobertura-por-ano-nivel-${f.nivel}`, cols: ['ano', ...ordem.map(([, o]) => o.nome), 'total_ha'],
     rows: anos.map((y, k) => [y, ...ordem.map(([id]) => val(k, id)), tots[k]])
+  });
+}
+
+// Mesmo gráfico do "ano a ano", mas com um mês por barra, no ano escolhido.
+function xUsoMes(lcs, tr, f, meses) {
+  const cor = { ...Object.fromEntries(tr.map(t => [t.id, t.color])), ...COR_LULC };
+  const classes = new Map();
+  lcs.forEach(l => l.forEach(i => {
+    if (!(i.areaHa > 0)) return;
+    const o = classes.get(i.id) || { nome: i.namePt, t: 0 };
+    o.t += i.areaHa;
+    classes.set(i.id, o);
+  }));
+  const ordem = [...classes.entries()].sort((a, b) => b[1].t - a[1].t);
+  const val = (k, id) => lcs[k].find(i => i.id === id)?.areaHa || 0;
+  const tots = lcs.map(l => l.reduce((s, i) => s + (i.areaHa || 0), 0));
+  const U = unid(maxNum(tots));
+  const ds = ordem.map(([id, o]) => {
+    const c = cor[id] || '#B5B5B5';
+    return { label: o.nome, data: meses.map((_, k) => val(k, id)), backgroundColor: c, borderColor: claro(c) ? BORDA_CLARA : '#FFFFFF', borderWidth: 1, stack: 's' };
+  });
+  $('x-usomes-t').textContent = `O que queimou mês a mês em ${f.ano}`;
+  $('x-usomes-s').textContent = `Nível ${f.nivel} da legenda MapBiomas, nas cores oficiais.${f.cob ? ' O filtro de cobertura não se aplica aqui.' : ''}`;
+  $('xc-usomes').parentElement.style.height = `${300 + Math.ceil(ds.length / 4) * 20}px`;
+  mkChart('x-usomes', 'xc-usomes', {
+    type: 'bar',
+    data: { labels: meses.map(m => MES_L[m - 1].slice(0, 3)), datasets: ds },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', align: 'start', labels: { boxWidth: 12, boxHeight: 10, font: { size: 11 }, color: C.ink2 } },
+        tooltip: {
+          filter: i => i.raw > 0,
+          callbacks: {
+            label: c => ` ${c.dataset.label}: ${haC(c.raw)} (${fmtP(c.raw / (tots[c.dataIndex] || 1) * 100)})`,
+            footer: items => `Total: ${haC(tots[items[0].dataIndex])}`
+          }
+        }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 12, weight: '600' }, color: C.ink2 }, title: axT('Mês') },
+        y: yAxis({ stacked: true, ticks: { callback: U.t, font: { size: 12, weight: '600' }, maxTicksLimit: 6 }, title: axT(eixoHa(U)) })
+      }
+    }
+  });
+  setDl('x-usomes', {
+    nome: `uso-e-cobertura-por-mes-nivel-${f.nivel}`, cols: ['mes', ...ordem.map(([, o]) => o.nome), 'total_ha'],
+    rows: meses.map((m, k) => [MES_L[m - 1], ...ordem.map(([id]) => val(k, id)), tots[k]])
   });
 }
 

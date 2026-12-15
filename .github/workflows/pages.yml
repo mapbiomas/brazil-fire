@@ -31,11 +31,9 @@ jobs:
       - name: Assemble site
         run: |
           app=_site/fire_monitor_highlights
-          mkdir -p $app/brazil $app/peru
+          mkdir -p $app/brazil
           cp -r utils/fire_monitor_highlights/src/brazil/. $app/brazil/
           cp $app/brazil/boletim-fogo.html $app/brazil/index.html
-          cp -r utils/fire_monitor_highlights/src/peru/. $app/peru/
-          cp $app/peru/boletin-fuego.html $app/peru/index.html
           mkdir -p _site/legends
           cp -r utils/fire_legends/app/. _site/legends/
           mkdir -p _site/dashboard
@@ -56,7 +54,6 @@ jobs:
           <h1>MapBiomas Fire · Boletim / Boletín</h1>
           <ul>
             <li><a href="brazil/">Brasil · Boletim do Monitor do Fogo</a></li>
-            <li><a href="peru/">Perú · Boletín del Monitor de Fuego</a></li>
           </ul>
           EOF
           # Root page: showcase of the apps above, with the repository map tab.
