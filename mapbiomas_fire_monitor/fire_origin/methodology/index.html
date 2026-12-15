@@ -253,7 +253,6 @@
           <a href="#c2" data-i18n="t2"></a> · <a href="#c3" data-i18n="t3"></a> · <a href="#c4" data-i18n="t4"></a> · <a href="#c5" data-i18n="t5"></a> · <a href="#c6" data-i18n="t6"></a>
           <br><span data-i18n="goDetail"></span> <a href="#c7" data-i18n="goDetailLink"></a></p>
         <div class="dlrow" style="gap:10px">
-          <a class="btn dl" id="flowDlSvg" href="figures/flowchart_methodology_pt.svg" download data-i18n="fsSvg"></a>
           <a class="btn dl" id="flowDlPng" href="figures/flowchart_methodology_pt.png" download data-i18n="fsPng"></a>
         </div>
       </div>
@@ -496,7 +495,7 @@ pt: {
   h1: "Do foco de calor à origem do fogo",
   lede: "Como os focos de calor detectados por satélite viram eventos de fogo, como estimamos a ordem em que cada evento se espalhou e como isso se torna um mapa de 30 m com a trajetória e a origem provável do fogo.",
   n1: "distância máxima entre focos vizinhos", n2: "intervalo máximo entre focos vizinhos", n3: "mínimo de focos para formar um evento",
-  n4: "meses de busca de trajetória para cada cicatriz", dlPng: "Baixar figura (PNG) ⤓", fsH: "Fluxograma resumido de toda a metodologia", ovMore: "Saiba mais:", fsSvg: "Baixar editável (SVG) ⤓", fsPng: "Baixar figura (PNG) ⤓",
+  n4: "meses de busca de trajetória para cada cicatriz", dlPng: "Baixar figura (PNG) ⤓", fsH: "Fluxograma resumido de toda a metodologia", ovMore: "Saiba mais:", fsPng: "Baixar figura (PNG) ⤓",
   "numsH": "Parâmetros para formar um evento de fogo", "x_ev": "evento", "x_lim": "limite", 
   t1: "Visão geral", t2: "Evento de fogo", t3: "Trajetória", t4: "Entre meses", t5: "Do ponto ao pixel", t6: "Produto final", 
   c1h: "Fluxo detalhado (para quem desenvolve)",
@@ -649,7 +648,7 @@ en: {
   h1: "From hotspot to fire origin",
   lede: "How satellite hotspots become fire events, how we estimate the order in which each event spread, and how this becomes a 30 m map of the fire's trajectory and likely origin.",
   n1: "maximum distance between neighbouring hotspots", n2: "maximum time between neighbouring hotspots", n3: "minimum number of hotspots to form an event",
-  n4: "months searched for the trajectory of each scar", dlPng: "Download figure (PNG) ⤓", fsH: "Summary flowchart of the whole methodology", ovMore: "Learn more:", fsSvg: "Download editable (SVG) ⤓", fsPng: "Download figure (PNG) ⤓",
+  n4: "months searched for the trajectory of each scar", dlPng: "Download figure (PNG) ⤓", fsH: "Summary flowchart of the whole methodology", ovMore: "Learn more:", fsPng: "Download figure (PNG) ⤓",
   "numsH": "Parameters to form a fire event", "x_ev": "event", "x_lim": "limit", 
   t1: "Overview", t2: "Fire event", t3: "Trajectory", t4: "Across months", t5: "From point to pixel", t6: "Final product", 
   c1h: "Detailed workflow (for developers)",
@@ -802,7 +801,7 @@ es: {
   h1: "Del foco de calor al origen del fuego",
   lede: "Cómo los focos de calor detectados por satélite se convierten en eventos de fuego, cómo estimamos el orden en que se propagó cada evento y cómo eso se transforma en un mapa de 30 m con la trayectoria y el origen probable del fuego.",
   n1: "distancia máxima entre focos vecinos", n2: "intervalo máximo entre focos vecinos", n3: "mínimo de focos para formar un evento",
-  n4: "meses de búsqueda de trayectoria para cada cicatriz", dlPng: "Descargar figura (PNG) ⤓", fsH: "Flujograma resumido de toda la metodología", ovMore: "Más información:", fsSvg: "Descargar editable (SVG) ⤓", fsPng: "Descargar figura (PNG) ⤓",
+  n4: "meses de búsqueda de trayectoria para cada cicatriz", dlPng: "Descargar figura (PNG) ⤓", fsH: "Flujograma resumido de toda la metodología", ovMore: "Más información:", fsPng: "Descargar figura (PNG) ⤓",
   "numsH": "Parámetros para formar un evento de fuego", "x_ev": "evento", "x_lim": "límite", 
   t1: "Visión general", t2: "Evento de fuego", t3: "Trayectoria", t4: "Entre meses", t5: "Del punto al píxel", t6: "Producto final", 
   c1h: "Flujo detallado (para quienes desarrollan)",
@@ -1591,7 +1590,7 @@ function renderStatic() {
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", L[el.dataset.i18nAria]));
   document.querySelectorAll(".pill button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("logo").src = "logos/" + LOGOS[lang]; $("logo").alt = { pt: "Monitor do Fogo", en: "Fire Monitor", es: "Monitor del Fuego" }[lang];
-  $("flowImg").alt = L.fsH; const fb = "figures/flowchart_methodology_" + lang; $("flowImg").src = fb + ".png"; $("flowLink").href = fb + ".png"; $("flowDlPng").href = fb + ".png"; $("flowDlSvg").href = fb + ".svg";
+  $("flowImg").alt = L.fsH; const fb = "figures/flowchart_methodology_" + lang; $("flowImg").src = fb + ".png"; $("flowLink").href = fb + ".png"; $("flowDlPng").href = fb + ".png";
   $("lkV1").textContent = L.lkV1; $("lkGh").textContent = L.lkGh;
   $("rampBar").style.background = rampCss; $("rampBar2").style.background = rampCss; $("rampBar3").style.background = rampCss;
   const sw = { b1: rampCss, b2: `linear-gradient(90deg,${CAT.slice(0, 5).join(",")})`, b3: `linear-gradient(90deg,${css("--sunk")},${css("--muted")})`, b4: `linear-gradient(90deg,${rColor(0)},${rColor(.1)})`, b5: rColor(0) };
