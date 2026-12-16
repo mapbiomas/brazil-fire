@@ -1030,10 +1030,10 @@ const unid = max => max >= 1e6
 // Título do eixo: em milhões vai em duas linhas, para caber na altura dos gráficos do boletim.
 const eixoHa = (U, txt = 'Área queimada') => U.u === 'hectares' ? `${txt} (ha)` : [txt, `(${U.u})`];
 const maxNum = arr => Math.max(0, ...arr.filter(v => typeof v === 'number' && isFinite(v)));
-const pctTxt = p => p == null ? '—' : `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(Math.round(p))}%`;
-const fmtP = p => p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`;
+const pctTxt = p => p == null ? '—' : `${p > 0 ? '+' : p < 0 ? '−' : ''}${Math.abs(Math.round(p)).toLocaleString('pt-BR')}%`;
+const fmtP = p => p > 0 && p < 1 ? '<1%' : `${Math.round(p).toLocaleString('pt-BR')}%`;
 // % do território queimado: uma casa decimal abaixo de 10% (0,4%, 3,2%), inteiro acima.
-const pctArea = p => p == null ? '—' : p > 0 && p < .1 ? '<0,1%' : p < 10 ? `${p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%` : `${Math.round(p)}%`;
+const pctArea = p => p == null ? '—' : p > 0 && p < .1 ? '<0,1%' : p < 10 ? `${p.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%` : `${Math.round(p).toLocaleString('pt-BR')}%`;
 const tone = p => p > 0 ? 'up' : p < 0 ? 'down' : '';
 const sumTs = (ts, y, a, b) => ts.monthly
   .filter(p => p.year === y && p.month >= a && p.month <= b)
@@ -2520,7 +2520,7 @@ function xAcu(M, f) {
   if (k >= 0 && st[k]) {
     const d = pct(S[f.ano][k], st[k].avg);
     $('x-acu-s').textContent = `Até ${MES_L[a + k - 1]}, ${f.ano} soma ${haC(S[f.ano][k])}`
-      + (d == null ? '.' : `, ${Math.abs(Math.round(d))}% ${d >= 0 ? 'acima' : 'abaixo'} da média dos demais anos.`);
+      + (d == null ? '.' : `, ${Math.abs(Math.round(d)).toLocaleString('pt-BR')}% ${d >= 0 ? 'acima' : 'abaixo'} da média dos demais anos.`);
   } else $('x-acu-s').textContent = 'Sem dado para o período.';
   const ds = [...dsReferencia(st), ...linhasCmp(f, S), linhaAno(String(f.ano), S[f.ano], SER[0], 3)];
   mkChart('x-acu', 'xc-acu', { type: 'line', data: { labels, datasets: ds }, options: semNegativo(opLinha('Área queimada acumulada (ha)', 'Mês', st, {}, unid(maxNum(ds.flatMap(d => d.data))))) });
@@ -2947,7 +2947,7 @@ function xRank(cur, ref, f, AD = null) {
     const nome = i.uf ? i.name : nomeT(i);
     const uf = i.uf ? `<small>${esc(i.uf)}</small>` : '';
     const cls = d == null ? 'zero' : d > 0 ? 'up' : d < 0 ? 'down' : 'zero';
-    const tag = d == null ? 'sem fogo na base' : `${d > 0 ? '▲ +' : d < 0 ? '▼ -' : ''}${Math.abs(Math.round(d))}%`;
+    const tag = d == null ? 'sem fogo na base' : `${d > 0 ? '▲ +' : d < 0 ? '▼ -' : ''}${Math.abs(Math.round(d)).toLocaleString('pt-BR')}%`;
     const pa = pA(i);
     const dica = `${nome}${i.uf ? ` (${i.uf})` : ''}: ${haC(v)}${pa != null ? ` (${pctArea(pa)} da área)` : ''}${rot ? ` · ${sinal(v - p)} vs. ${rot}` : ''}${nav ? ' · clique para abrir' : ''}`;
     return `<li${nav ? ` class="nav" data-code="${esc(i.code)}" tabindex="0" role="button"` : ''} title="${esc(dica)}">
@@ -3567,7 +3567,7 @@ function baixarRankPNG() {
     if (R.nota) {
       const d = l.d;
       c.fillStyle = d == null || !Math.round(d) ? C.muted : d > 0 ? C.redD : C.good;
-      c.fillText(d == null ? '—' : `${d > 0 ? '▲ +' : d < 0 ? '▼ −' : ''}${Math.abs(Math.round(d))}%`, xD, y);
+      c.fillText(d == null ? '—' : `${d > 0 ? '▲ +' : d < 0 ? '▼ −' : ''}${Math.abs(Math.round(d)).toLocaleString('pt-BR')}%`, xD, y);
     }
   });
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';
