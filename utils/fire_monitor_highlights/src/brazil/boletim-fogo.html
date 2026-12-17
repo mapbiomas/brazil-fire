@@ -2723,7 +2723,7 @@ function legVar(base, usadas = null) {
 // Mapa de calor: o servidor (Earth Engine) manda uma cor só (rosa) e a intensidade vem na transparência,
 // o que deixa o mapa apagado. Cada pedaço é redesenhado num canvas com a escala CALOR_RAMPA
 // (amarelo → vinho) pela intensidade, mais opaco nas áreas de maior concentração.
-const CALOR_RAMPA = ['#FFE58A', '#FDB04B', '#F2672E', '#D32F2F', '#7A1010'];
+const CALOR_RAMPA = ['#FDEBCB', '#FDBA55', '#FB8C1D', '#F5471A', '#B30D0D'];
 const CALOR_ALFA_MAX = 150;   // transparência do servidor que já conta como intensidade máxima
 let CALOR_LUT_ = null;
 const calorLut = () => CALOR_LUT_ ||= (() => {
@@ -2760,8 +2760,8 @@ function camadaCalor(url) {
   return new Camada({ zIndex: 3, maxZoom: 16 });
 }
 function legCalor() {
-  return CALOR_RAMPA.map((c, i) => `<span><i style="background:${c}"></i>${['muito baixa', 'baixa', 'média', 'alta', 'muito alta'][i]}</span>`).join('')
-    + '<span><i style="background:transparent;box-shadow:inset 0 0 0 2px #000000"></i>limite do recorte</span>';
+  return CALOR_RAMPA.map((c, i) => `<span><i style="background:${c}"></i>${['Muito baixo', 'Baixo', 'Médio', 'Alto', 'Muito alto'][i]}</span>`).join('')
+    + `<span><i style="background:transparent;box-shadow:inset 0 0 0 2px #000000"></i>Limite: ${esc(X.f?.label || 'recorte')}</span>`;
 }
 function camadas(m, f, d) {
   limparMapa(m);
@@ -3453,8 +3453,8 @@ async function capturarMapaPNG(hd = false) {
     tit.split(' ').forEach(w => { const u = tl.length ? `${tl[tl.length - 1]} ${w}` : w; if (tl.length && c.measureText(u).width <= wMax) tl[tl.length - 1] = u; else tl.push(w); });
     const bw = Math.max(wItens, ...tl.map(t => c.measureText(t).width)) + 24;
     const bh = 18 + tl.length * 16 + leg.length * lh, bx = W - bw - 10, by = H - bh - 10;
-    c.fillStyle = 'rgba(255,255,255,.94)'; c.fillRect(bx, by, bw, bh);
-    c.strokeStyle = '#BDBDBD'; c.lineWidth = .8; c.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
+    c.fillStyle = 'rgba(255,255,255,.94)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 8); c.fill();
+    c.strokeStyle = '#1A1A1A'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(bx + .5, by + .5, bw - 1, bh - 1, 8); c.stroke();
     c.fillStyle = C.ink; c.font = '700 12.5px Montserrat, sans-serif';
     tl.forEach((t, k) => c.fillText(t, bx + 12, by + 16 + k * 16));
     c.font = '500 12px Montserrat, sans-serif';
@@ -3603,6 +3603,11 @@ function baixarPNGhd(id, k = 1.25) {
   amp(o.plugins?.legend?.labels);
   if (o.plugins?.legend?.labels) { const b = o.plugins.legend.labels; salvos.push([b, b.boxWidth, 'boxWidth']); b.boxWidth = (b.boxWidth || 40) * k; }
   ch.data.datasets.forEach(d => { if (!/^_|^Faixa/.test(d.label || '') && d.borderWidth) { salvos.push([d, d.borderWidth, 'borderWidth'], [d, d.pointRadius, 'pointRadius']); d.borderWidth *= 1.8; if (d.pointRadius) d.pointRadius *= 1.6; } });
+  // Visual de post: média em cinza-escuro, ano em vermelho com marcadores vazados.
+  ch.data.datasets.forEach(d => {
+    if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#4D4D4D'; }
+    else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 2.5; }
+  });
   ch.update('none');
   try { baixarPNG(id); } finally {
     salvos.forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
