@@ -3442,7 +3442,7 @@ async function capturarMapaPNG(hd = false) {
   }).filter(l => l.txt);
   // HD: legenda empilhada numa caixa branca no canto inferior direito do mapa.
   if (hd && leg.length) {
-    const g = 1.45;
+    const g = 1.15;
     // Itens só de texto entre parênteses, como "(ha)", vão para o título da caixa.
     const un = leg.filter(l => !l.cor && !l.borda && /^\(.*\)$/.test(l.txt)).map(l => l.txt);
     const tit = $('x-mapa-leg').dataset.tit || (un.length ? `Legenda ${un.join(' ')}` : 'Legenda');
@@ -3611,6 +3611,20 @@ function baixarPNGhd(id, k = 1.25) {
     if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#9A9A9A'; }
     else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius != null) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth'], [d, d.pointRadius, 'pointRadius'], [d, d.order, 'order']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 5; d.pointRadius = 7; d.order = -1; }
   });
+  // Amostra da legenda do ano: linha vermelha com marcador vazado no meio.
+  const lg = o.plugins?.legend?.labels;
+  if (lg && lg.generateLabels) {
+    const gl = lg.generateLabels; salvos.push([lg, gl, 'generateLabels']);
+    lg.generateLabels = c => gl(c).map(i => {
+      const d = c.data.datasets[i.datasetIndex];
+      if (!d || /^Média|^Faixa|^_/.test(d.label || '') || !d.pointRadius) return i;
+      const cv = document.createElement('canvas'); cv.width = 120; cv.height = 32;
+      const x = cv.getContext('2d'); x.lineCap = 'round';
+      x.strokeStyle = d.borderColor; x.lineWidth = 8; x.beginPath(); x.moveTo(6, 16); x.lineTo(114, 16); x.stroke();
+      x.fillStyle = '#FFFFFF'; x.lineWidth = 6; x.beginPath(); x.arc(60, 16, 10, 0, Math.PI * 2); x.fill(); x.stroke();
+      return { ...i, pointStyle: cv };
+    });
+  }
   ch.update('none');
   try { baixarPNG(id); } finally {
     salvos.reverse().forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
