@@ -2742,8 +2742,7 @@ function camadaCalor(url) {
 }
 function legCalor() {
   return CALOR_RAMPA.map((c, i) => `<span><i style="background:${c}"></i>${['muito baixa', 'baixa', 'média', 'alta', 'muito alta'][i]}</span>`).join('')
-    + '<span><i style="background:transparent;box-shadow:inset 0 0 0 2px #000000"></i>limite do recorte</span>'
-    + '<span>concentração de área queimada (mapa de calor)</span>';
+    + '<span><i style="background:transparent;box-shadow:inset 0 0 0 2px #000000"></i>limite do recorte</span>';
 }
 function camadas(m, f, d) {
   limparMapa(m);
@@ -2854,7 +2853,7 @@ async function xMapa(f, vivo, rankP) {
       : '<span><i style="background:transparent;box-shadow:inset 0 0 0 2px #B42A1C"></i>limite do recorte</span><span>Cicatrizes de fogo no período, na cor da plataforma Monitor do Fogo.</span>';
   }
   setDl('x-mapa', csv);
-  const camadaTxt = { sub: `por ${(TIPO_NOME[f.div] || '').toLowerCase()}`, fogo: 'cicatrizes de fogo', calor: 'mapa de calor' }[modoOk];
+  const camadaTxt = { sub: `por ${(TIPO_NOME[f.div] || '').toLowerCase()}`, fogo: 'cicatrizes de fogo', calor: 'concentração de área queimada (mapa de calor)' }[modoOk];
   $('x-mapa-t').textContent = `Onde queimou: ${f.label}`;
   $('x-mapa-s').textContent = `${cap(mesesTxt(f))} · ${camadaTxt}${variacao ? ` · variação contra ${rot}` : ''}.`;
   $('x-mapa-leg').innerHTML = leg;
