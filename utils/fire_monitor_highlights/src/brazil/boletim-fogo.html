@@ -3628,14 +3628,11 @@ function baixarPNG(id) {
   c.fillStyle = '#FFFFFF';
   c.fillRect(0, 0, out.width, out.height);
   c.fillStyle = C.red;
-  c.fillRect(pad, pad, 4 * s, 36 * s);
+  c.fillRect(pad, pad, 4 * s, 30 * s);
   c.textBaseline = 'alphabetic';
   c.fillStyle = C.ink;
-  c.font = `700 ${15 * s}px Montserrat, sans-serif`;
-  c.fillText(card.querySelector('h2')?.textContent || '', pad + 12 * s, pad + 15 * s);
-  c.fillStyle = C.ink2;
-  c.font = `500 ${11 * s}px Montserrat, sans-serif`;
-  c.fillText(X.resumo, pad + 12 * s, pad + 33 * s);
+  c.font = `700 ${21 * s}px Montserrat, sans-serif`;
+  c.fillText(card.querySelector('h2')?.textContent || '', pad + 12 * s, pad + 23 * s);
   c.textAlign = 'left';
   c.drawImage(cv, pad, head);
   if (leg) {
