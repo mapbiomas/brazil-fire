@@ -3605,7 +3605,7 @@ function baixarPNGhd(id, k = 1.25) {
   ch.data.datasets.forEach(d => { if (!/^_|^Faixa/.test(d.label || '') && d.borderWidth) { salvos.push([d, d.borderWidth, 'borderWidth'], [d, d.pointRadius, 'pointRadius']); d.borderWidth *= 1.8; if (d.pointRadius) d.pointRadius *= 1.6; } });
   // Visual de post: média em cinza-escuro, ano em vermelho com marcadores vazados.
   ch.data.datasets.forEach(d => {
-    if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#4D4D4D'; }
+    if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#9A9A9A'; }
     else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 2.5; }
   });
   ch.update('none');
