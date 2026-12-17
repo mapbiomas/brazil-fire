@@ -3382,6 +3382,7 @@ async function capturarMapaPNG(hd = false) {
   const fundoCor = getComputedStyle(box).backgroundColor;
   c.fillStyle = hd ? '#FFFFFF' : fundoCor && fundoCor !== 'rgba(0, 0, 0, 0)' ? fundoCor : '#F2F2F2';
   c.fillRect(0, 0, W, H);
+  c.save(); if (hd) c.translate(0, -H * 0.07);   // HD: sobe o mapa para sobrar espaço para a legenda embaixo
   try {
     itens.forEach(({ el }, i) => {
       const img = imgs[i];
@@ -3406,6 +3407,7 @@ async function capturarMapaPNG(hd = false) {
     sub.forEach((t, k) => { c.strokeText(t, p.x, y0 + 13 + k * 12); c.fillText(t, p.x, y0 + 13 + k * 12); });
   });
 
+  c.restore();
   // Seta do norte (canto superior direito do mapa).
   const nx = W - 26, ny = 16;
   c.fillStyle = 'rgba(255,255,255,.85)';
@@ -3420,7 +3422,7 @@ async function capturarMapaPNG(hd = false) {
   // Barra de escala (canto inferior esquerdo): comprimento "redondo" de até ~120 px.
   const yC = H / 2, a1 = m.containerPointToLatLng([W / 2 - 50, yC]), a2 = m.containerPointToLatLng([W / 2 + 50, yC]);
   const mpp = m.distance(a1, a2) / 100;
-  const alvo = mpp * 120, p10 = Math.pow(10, Math.floor(Math.log10(alvo)));
+  const alvo = mpp * (hd ? 280 : 120), p10 = Math.pow(10, Math.floor(Math.log10(alvo)));
   const metros = [5, 2, 1].map(k => k * p10).find(v => v <= alvo) || p10;
   const e = hd ? 1.9 : 1, px = metros / mpp, sx = 12, sy = H - 18 * e;
   c.fillStyle = 'rgba(255,255,255,.85)';
@@ -3481,17 +3483,17 @@ async function capturarMapaPNG(hd = false) {
     lx += w + 14;
     return p;
   });
-  const head = 58, legH = leg.length ? linhas * 18 + 10 : 0, foot = 26;
+  const head = hd ? 68 : 58, legH = leg.length ? linhas * 18 + 10 : 0, foot = 26;
   const out = document.createElement('canvas');
   out.width = (larg + pad * 2) * s; out.height = (head + H + legH + foot) * s;
   const o = out.getContext('2d');
   o.scale(s, s);
   o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, larg + pad * 2, head + H + legH + foot);
-  o.fillStyle = C.red; o.fillRect(pad, 14, 4, 34);
-  o.fillStyle = C.ink; o.font = '700 15px Montserrat, sans-serif'; o.textBaseline = 'alphabetic';
-  o.fillText($('x-mapa-t').textContent, pad + 12, 29);
-  o.fillStyle = C.ink2; o.font = '500 11px Montserrat, sans-serif';
-  o.fillText($('x-mapa-s').textContent, pad + 12, 46);
+  o.fillStyle = C.red; o.fillRect(pad, 14, 4, hd ? 46 : 34);
+  o.fillStyle = C.ink; o.font = `700 ${hd ? 24 : 15}px Montserrat, sans-serif`; o.textBaseline = 'alphabetic';
+  o.fillText($('x-mapa-t').textContent, pad + 12, hd ? 36 : 29);
+  o.fillStyle = C.ink2; o.font = `500 ${hd ? 14 : 11}px Montserrat, sans-serif`;
+  o.fillText($('x-mapa-s').textContent, pad + 12, hd ? 56 : 46);
   o.textAlign = 'left';
   const mx = pad + (larg - W) / 2;
   o.drawImage(mc, mx, head, W, H);
@@ -3607,7 +3609,7 @@ function baixarPNGhd(id, k = 1.25) {
   // Visual de post: média em cinza-escuro, ano em vermelho com marcadores vazados.
   ch.data.datasets.forEach(d => {
     if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#9A9A9A'; }
-    else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius != null) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth'], [d, d.pointRadius, 'pointRadius'], [d, d.order, 'order']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 4; d.pointRadius = 8; d.order = -1; }
+    else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius != null) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth'], [d, d.pointRadius, 'pointRadius'], [d, d.order, 'order']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 5; d.pointRadius = 7; d.order = -1; }
   });
   ch.update('none');
   try { baixarPNG(id); } finally {
