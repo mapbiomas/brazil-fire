@@ -2453,6 +2453,8 @@ const faixaPeriodo = {
   }
 };
 // U: unidade do gráfico (unid); o "(ha)" do título do eixo vira "(milhões de hectares)" quando for o caso.
+// Ordem da legenda: anos primeiro, depois a média e por último a faixa de desvio padrão.
+const ord = t => t.startsWith('Faixa') ? 2 : t.startsWith('Média') ? 1 : 0;
 function opLinha(yT, xT, st, extraPlugins = {}, U = unid(0)) {
   yT = eixoHa(U, yT.replace(' (ha)', ''));
   return {
@@ -2467,7 +2469,7 @@ function opLinha(yT, xT, st, extraPlugins = {}, U = unid(0)) {
           usePointStyle: true, pointStyleWidth: 30, boxHeight: 8, font: { size: 11.5 }, color: C.ink2, filter: i => !i.text.startsWith('_'),
           generateLabels: ch => Chart.defaults.plugins.legend.labels.generateLabels(ch).map(i => i.text.startsWith('Faixa')
             ? { ...i, pointStyle: 'rect', lineWidth: 0 }
-            : { ...i, pointStyle: 'line', lineWidth: Math.max(2, i.lineWidth || 0) })
+            : { ...i, pointStyle: 'line', lineWidth: Math.max(2, i.lineWidth || 0) }).sort((a, b) => ord(a.text) - ord(b.text))
         }
       },
       tooltip: {
