@@ -2506,9 +2506,20 @@ function xSaz(M, f) {
   const outros = P.anos.filter(y => y !== f.ano);
   $('x-saz-t').textContent = noTerr('Área queimada mês a mês, por ano', f);
   $('x-saz-s').textContent = `Destacado: ${mesesTxt(f)}. Linha cinza: média dos demais anos (${outros[0]}–${outros[outros.length - 1]})${X.semDP ? "" : "; faixa: ±1 desvio padrão"}.`;
+// Eixos X e Y em preto, com linha só nos eixos (sem a grade ao meio).
+const eixosPretos = op => {
+  ['x', 'y'].forEach(k => {
+    const s = op.scales[k];
+    s.grid = { display: false };
+    s.border = { display: true, color: '#000000', width: 1.5 };
+    s.ticks = { ...s.ticks, color: '#000000' };
+    s.title = { ...s.title, color: '#000000' };
+  });
+  return op;
+};
   mkChart('x-saz', 'xc-saz', {
-    type: 'line', data: { labels: MES.map(cap), datasets: ds }, plugins: [faixaPeriodo],
-    options: semNegativo(opLinha('Área queimada (ha)', 'Mês', st, { faixaPeriodo: { de: f.ini - 1, ate: f.fim - 1 } }, unid(maxNum(ds.filter(d => !/^(_|Faixa)/.test(d.label)).flatMap(d => d.data)))))
+    type: 'line', data: { labels: MES.map(cap), datasets: ds }, plugins: [],
+    options: eixosPretos(semNegativo(opLinha('Área queimada (ha)', 'Mês', st, {}, unid(maxNum(ds.filter(d => !/^(_|Faixa)/.test(d.label)).flatMap(d => d.data))))))
   });
   setDl('x-saz', {
     nome: 'sazonalidade', cols: ['mes', ...P.anos.map(String), 'media_demais_anos', 'minimo_demais_anos', 'maximo_demais_anos'],
