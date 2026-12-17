@@ -2520,7 +2520,7 @@ const eixosPretos = op => {
   return op;
 };
   mkChart('x-saz', 'xc-saz', {
-    type: 'line', data: { labels: MES.map(cap), datasets: ds }, plugins: [],
+    type: 'line', data: { labels: MES.map(cap), datasets: ds }, plugins: [hdMarcador],
     options: eixosPretos(semNegativo(opLinha('Área queimada (ha)', 'Mês', st, {}, unid(maxNum(ds.filter(d => !/^(_|Faixa)/.test(d.label)).flatMap(d => d.data))))))
   });
   setDl('x-saz', {
@@ -3599,6 +3599,23 @@ function baixarRankPNG() {
   out.toBlob(b => b && baixar(`${arquivo(X.dl['x-rank']?.nome || 'ranking')}.png`, b), 'image/png');
 }
 // PNG HD: aumenta as letras dos eixos e da legenda só durante o desenho do arquivo e depois restaura o gráfico.
+// Marcadores do PNG HD: bolinha branca com borda da cor da linha, sobre a linha do ano, e a mesma bolinha na amostra da legenda.
+const hdMarcador = {
+  id: 'hdMarcador',
+  afterDatasetsDraw(chart) {
+    if (!chart.$hd) return;
+    const c = chart.ctx;
+    const bola = (x, y) => { c.save(); c.beginPath(); c.arc(x, y, 7, 0, Math.PI * 2); c.fillStyle = '#FFFFFF'; c.fill(); c.lineWidth = 5; c.strokeStyle = c._hdCor; c.stroke(); c.restore(); };
+    chart.data.datasets.forEach((d, i) => {
+      if (/^Média|^Faixa|^_/.test(d.label || '') || !d.pointRadius) return;
+      c._hdCor = d.borderColor;
+      chart.getDatasetMeta(i).data.forEach(p => { if (!p.skip && p.x != null && !isNaN(p.y)) bola(p.x, p.y); });
+      const li = chart.legend?.legendItems?.findIndex(it => it.datasetIndex === i);
+      const hb = li >= 0 ? chart.legend.legendHitBoxes[li] : null;
+      if (hb) bola(hb.left + 15, hb.top + hb.height / 2);
+    });
+  }
+};
 function baixarPNGhd(id, k = 1.25) {
   const ch = CHS[id];
   if (!ch) return baixarPNG(id);
@@ -3613,22 +3630,10 @@ function baixarPNGhd(id, k = 1.25) {
     if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#9A9A9A'; }
     else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius != null) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth'], [d, d.pointRadius, 'pointRadius'], [d, d.order, 'order']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 5; d.pointRadius = 7; d.order = -1; }
   });
-  // Amostra da legenda do ano: linha vermelha com marcador vazado no meio.
-  const lg = o.plugins?.legend?.labels;
-  if (lg && lg.generateLabels) {
-    const gl = lg.generateLabels; salvos.push([lg, gl, 'generateLabels']);
-    lg.generateLabels = c => gl(c).map(i => {
-      const d = c.data.datasets[i.datasetIndex];
-      if (!d || /^Média|^Faixa|^_/.test(d.label || '') || !d.pointRadius) return i;
-      const cv = document.createElement('canvas'); cv.width = 120; cv.height = 32;
-      const x = cv.getContext('2d'); x.lineCap = 'round';
-      x.strokeStyle = d.borderColor; x.lineWidth = 8; x.beginPath(); x.moveTo(6, 16); x.lineTo(114, 16); x.stroke();
-      x.fillStyle = '#FFFFFF'; x.lineWidth = 6; x.beginPath(); x.arc(60, 16, 10, 0, Math.PI * 2); x.fill(); x.stroke();
-      return { ...i, pointStyle: cv };
-    });
-  }
   ch.update('none');
+  ch.$hd = true; ch.update('none');
   try { baixarPNG(id); } finally {
+    ch.$hd = false;
     salvos.reverse().forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
     ch.update('none');
   }
