@@ -3594,7 +3594,7 @@ function baixarRankPNG() {
   out.toBlob(b => b && baixar(`${arquivo(X.dl['x-rank']?.nome || 'ranking')}.png`, b), 'image/png');
 }
 // PNG HD: aumenta as letras dos eixos e da legenda só durante o desenho do arquivo e depois restaura o gráfico.
-function baixarPNGhd(id, k = 1.6) {
+function baixarPNGhd(id, k = 1.25) {
   const ch = CHS[id];
   if (!ch) return baixarPNG(id);
   const o = ch.options, salvos = [];
