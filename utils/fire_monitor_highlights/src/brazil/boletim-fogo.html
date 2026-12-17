@@ -2723,7 +2723,7 @@ function legVar(base, usadas = null) {
 // Mapa de calor: o servidor (Earth Engine) manda uma cor só (rosa) e a intensidade vem na transparência,
 // o que deixa o mapa apagado. Cada pedaço é redesenhado num canvas com a escala CALOR_RAMPA
 // (amarelo → vinho) pela intensidade, mais opaco nas áreas de maior concentração.
-const CALOR_RAMPA = ['#FDEBCB', '#FDBA55', '#FB8C1D', '#F5471A', '#B30D0D'];
+const CALOR_RAMPA = ['#FDE3B0', '#FDA73B', '#F4620F', '#D91A0A', '#7F0000'];
 const CALOR_ALFA_MAX = 150;   // transparência do servidor que já conta como intensidade máxima
 let CALOR_LUT_ = null;
 const calorLut = () => CALOR_LUT_ ||= (() => {
@@ -3348,7 +3348,7 @@ async function baixarMapaPNG(hd = false) {
   const w = Math.min(fmt.w, el.clientWidth || fmt.w);
   el.style.width = `${w}px`; el.style.height = `${Math.round(w * fmt.r)}px`;
   m.invalidateSize({ animate: false });
-  if (X.mapBB) m.fitBounds(X.mapBB, { padding: [12, 12], animate: false });
+  if (X.mapBB) m.fitBounds(X.mapBB, { padding: hd ? [0, 0] : [12, 12], animate: false });
   const ocupado = () => [...m._cam, m._fundo].some(l => l && l.isLoading && l.isLoading());
   for (let t = 0; t < 60 && ocupado(); t++) await new Promise(r => setTimeout(r, 150));
   await new Promise(r => setTimeout(r, 250));
@@ -3422,15 +3422,15 @@ async function capturarMapaPNG(hd = false) {
   const mpp = m.distance(a1, a2) / 100;
   const alvo = mpp * 120, p10 = Math.pow(10, Math.floor(Math.log10(alvo)));
   const metros = [5, 2, 1].map(k => k * p10).find(v => v <= alvo) || p10;
-  const px = metros / mpp, sx = 12, sy = H - 18;
+  const e = hd ? 1.9 : 1, px = metros / mpp, sx = 12, sy = H - 18 * e;
   c.fillStyle = 'rgba(255,255,255,.85)';
-  c.fillRect(sx - 6, sy - 18, px + 44, 28);
-  [0, 1, 2, 3].forEach(k => { c.fillStyle = k % 2 ? '#FFFFFF' : C.ink; c.fillRect(sx + k * px / 4, sy, px / 4, 5); });
-  c.strokeStyle = C.ink; c.lineWidth = 1; c.strokeRect(sx, sy, px, 5);
-  c.fillStyle = C.ink; c.font = '600 9px Montserrat, sans-serif'; c.textAlign = 'center';
+  c.fillRect(sx - 6, sy - 26 * e, px + 44 * e, 36 * e);
+  [0, 1, 2, 3].forEach(k => { c.fillStyle = k % 2 ? '#FFFFFF' : C.ink; c.fillRect(sx + k * px / 4, sy, px / 4, 5 * e); });
+  c.strokeStyle = C.ink; c.lineWidth = e; c.strokeRect(sx, sy, px, 5 * e);
+  c.fillStyle = C.ink; c.font = `600 ${9 * e}px Montserrat, sans-serif`; c.textAlign = 'center';
   const km = metros >= 1000 ? `${(metros / 1000).toLocaleString('pt-BR')} km` : `${metros} m`;
-  c.fillText('0', sx, sy - 4);
-  c.fillText(km, sx + px, sy - 4);
+  c.fillText('0', sx, sy - 4 * e);
+  c.fillText(km, sx + px, sy - 4 * e);
 
   // Legenda: itens do mapa na tela (amostra de cor + texto), em linhas.
   const leg = [...$('x-mapa-leg').querySelectorAll('span')].map(sp => {
@@ -3440,31 +3440,32 @@ async function capturarMapaPNG(hd = false) {
   }).filter(l => l.txt);
   // HD: legenda empilhada numa caixa branca no canto inferior direito do mapa.
   if (hd && leg.length) {
+    const g = 1.45;
     // Itens só de texto entre parênteses, como "(ha)", vão para o título da caixa.
     const un = leg.filter(l => !l.cor && !l.borda && /^\(.*\)$/.test(l.txt)).map(l => l.txt);
     const tit = $('x-mapa-leg').dataset.tit || (un.length ? `Legenda ${un.join(' ')}` : 'Legenda');
     leg.splice(0, leg.length, ...leg.filter(l => !un.includes(l.txt)));
     c.textAlign = 'left'; c.textBaseline = 'middle';
-    c.font = '500 12px Montserrat, sans-serif';
-    const lh = 19, wItens = Math.max(...leg.map(l => (l.cor || l.borda ? 20 : 0) + c.measureText(l.txt).width));
+    c.font = `500 ${12 * g}px Montserrat, sans-serif`;
+    const lh = 19 * g, wItens = Math.max(...leg.map(l => (l.cor || l.borda ? 20 * g : 0) + c.measureText(l.txt).width));
     // Título quebrado em linhas de até ~max(itens, 170 px).
-    c.font = '700 12.5px Montserrat, sans-serif';
-    const wMax = Math.max(wItens, 210), tl = [];
+    c.font = `700 ${12.5 * g}px Montserrat, sans-serif`;
+    const wMax = Math.max(wItens, 210 * g), tl = [];
     tit.split(' ').forEach(w => { const u = tl.length ? `${tl[tl.length - 1]} ${w}` : w; if (tl.length && c.measureText(u).width <= wMax) tl[tl.length - 1] = u; else tl.push(w); });
-    const bw = Math.max(wItens, ...tl.map(t => c.measureText(t).width)) + 24;
-    const bh = 18 + tl.length * 16 + leg.length * lh, bx = W - bw - 10, by = H - bh - 10;
+    const bw = Math.max(wItens, ...tl.map(t => c.measureText(t).width)) + 24 * g;
+    const bh = 18 * g + tl.length * 16 * g + leg.length * lh, bx = W - bw - 10, by = H - bh - 10;
     c.fillStyle = 'rgba(255,255,255,.94)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 8); c.fill();
     c.strokeStyle = '#1A1A1A'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(bx + .5, by + .5, bw - 1, bh - 1, 8); c.stroke();
-    c.fillStyle = C.ink; c.font = '700 12.5px Montserrat, sans-serif';
-    tl.forEach((t, k) => c.fillText(t, bx + 12, by + 16 + k * 16));
-    c.font = '500 12px Montserrat, sans-serif';
+    c.fillStyle = C.ink; c.font = `700 ${12.5 * g}px Montserrat, sans-serif`;
+    tl.forEach((t, k) => c.fillText(t, bx + 12 * g, by + 16 * g + k * 16 * g));
+    c.font = `500 ${12 * g}px Montserrat, sans-serif`;
     leg.forEach((l, k) => {
-      const y = by + 20 + tl.length * 16 + k * lh;
-      let tx = bx + 12;
+      const y = by + 20 * g + tl.length * 16 * g + k * lh;
+      let tx = bx + 12 * g;
       if (l.cor || l.borda) {
-        if (l.cor) { c.fillStyle = l.cor; c.fillRect(tx, y - 6, 13, 13); }
-        if (l.borda) { c.strokeStyle = l.borda; c.lineWidth = 2; c.strokeRect(tx + 1, y - 5, 11, 11); }
-        tx += 20;
+        if (l.cor) { c.fillStyle = l.cor; c.fillRect(tx, y - 6 * g, 13 * g, 13 * g); }
+        if (l.borda) { c.strokeStyle = l.borda; c.lineWidth = 2; c.strokeRect(tx + g, y - 5 * g, 11 * g, 11 * g); }
+        tx += 20 * g;
       }
       c.fillStyle = C.ink2; c.fillText(l.txt, tx, y);
     });
