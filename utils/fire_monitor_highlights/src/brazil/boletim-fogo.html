@@ -670,7 +670,7 @@
     <div class="st"></div>
     <div class="c-h">
       <div><p class="eyebrow">Sazonalidade</p><h2 id="x-saz-t">Área queimada mês a mês, por ano</h2><p class="sub" id="x-saz-s"></p></div>
-      <div class="c-a"><button class="mini" data-png="x-saz">PNG</button><button class="mini" data-png-hd="x-saz" title="PNG com letras maiores (eixos e legenda)">PNG HD</button><button class="mini" data-csv="x-saz">CSV</button></div>
+      <div class="c-a"><div class="chips"><button type="button" class="chip on" id="x-saz-dp" aria-pressed="true" title="Mostrar ou ocultar a faixa de ±1 desvio padrão">Desvio padrão</button></div><button class="mini" data-png="x-saz">PNG</button><button class="mini" data-png-hd="x-saz" title="PNG com letras maiores (eixos e legenda)">PNG HD</button><button class="mini" data-csv="x-saz">CSV</button></div>
     </div>
     <div class="chips x-anos" id="x-anos-cmp"></div>
     <div class="ch alto"><canvas id="xc-saz" role="img" aria-label="Linhas da área queimada em cada mês, uma por ano, com a média e a faixa dos demais anos"></canvas></div>
@@ -2023,6 +2023,12 @@ function ligarEventos() {
     sincronizarNivel();
     refazer('x-uso', 'x-usoano');
   });
+  $('x-saz-dp').addEventListener('click', e => {
+    X.semDP = !X.semDP;
+    e.currentTarget.classList.toggle('on', !X.semDP);
+    e.currentTarget.setAttribute('aria-pressed', !X.semDP);
+    refazer('x-saz');
+  });
   $('x-usomodo').addEventListener('click', e => {
     const b = e.target.closest('[data-um]');
     if (!b) return;
@@ -2496,10 +2502,10 @@ const semNegativo = op => { if (op?.scales?.y) op.scales.y.min = 0; return op; }
 function xSaz(M, f) {
   chipsAnos(f);
   const st = estat(M, f);
-  const ds = [...dsReferencia(st, true), ...linhasCmp(f, M), linhaAno(String(f.ano), M[f.ano], SER[0], 3)];
+  const ds = [...dsReferencia(st, !X.semDP), ...linhasCmp(f, M), linhaAno(String(f.ano), M[f.ano], SER[0], 3)];
   const outros = P.anos.filter(y => y !== f.ano);
   $('x-saz-t').textContent = noTerr('Área queimada mês a mês, por ano', f);
-  $('x-saz-s').textContent = `Destacado: ${mesesTxt(f)}. Linha cinza: média dos demais anos (${outros[0]}–${outros[outros.length - 1]}); faixa: ±1 desvio padrão.`;
+  $('x-saz-s').textContent = `Destacado: ${mesesTxt(f)}. Linha cinza: média dos demais anos (${outros[0]}–${outros[outros.length - 1]})${X.semDP ? "" : "; faixa: ±1 desvio padrão"}.`;
   mkChart('x-saz', 'xc-saz', {
     type: 'line', data: { labels: MES.map(cap), datasets: ds }, plugins: [faixaPeriodo],
     options: semNegativo(opLinha('Área queimada (ha)', 'Mês', st, { faixaPeriodo: { de: f.ini - 1, ate: f.fim - 1 } }, unid(maxNum(ds.filter(d => !/^(_|Faixa)/.test(d.label)).flatMap(d => d.data)))))
