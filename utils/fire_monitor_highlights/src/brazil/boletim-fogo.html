@@ -670,7 +670,7 @@
     <div class="st"></div>
     <div class="c-h">
       <div><p class="eyebrow">Sazonalidade</p><h2 id="x-saz-t">Área queimada mês a mês, por ano</h2><p class="sub" id="x-saz-s"></p></div>
-      <div class="c-a"><button class="mini" data-png="x-saz">PNG</button><button class="mini" data-csv="x-saz">CSV</button></div>
+      <div class="c-a"><button class="mini" data-png="x-saz">PNG</button><button class="mini" data-png-hd="x-saz" title="PNG com letras maiores (eixos e legenda)">PNG HD</button><button class="mini" data-csv="x-saz">CSV</button></div>
     </div>
     <div class="chips x-anos" id="x-anos-cmp"></div>
     <div class="ch alto"><canvas id="xc-saz" role="img" aria-label="Linhas da área queimada em cada mês, uma por ano, com a média e a faixa dos demais anos"></canvas></div>
@@ -2119,6 +2119,8 @@ function ligarEventos() {
   $('tab-explorer').addEventListener('click', e => {
     const p = e.target.closest('[data-png]'), c = e.target.closest('[data-csv]');
     if (p) baixarPNG(p.dataset.png);
+    const ph = e.target.closest("[data-png-hd]");
+    if (ph) baixarPNGhd(ph.dataset.pngHd);
     const mp = e.target.closest('[data-mapa-png]');
     if (mp) baixarMapaPNG(mp.dataset.mapaPng === 'hd');
     if (e.target.closest('[data-rank-png]')) baixarRankPNG();
@@ -3573,6 +3575,21 @@ function baixarRankPNG() {
   c.fillStyle = '#000000'; c.font = '500 9px Montserrat, sans-serif';
   c.fillText(`${R.nota ? R.nota + ' ' : ''}Fonte: MapBiomas Monitor do Fogo.`, pad, H - 10);
   out.toBlob(b => b && baixar(`${arquivo(X.dl['x-rank']?.nome || 'ranking')}.png`, b), 'image/png');
+}
+// PNG HD: aumenta as letras dos eixos e da legenda só durante o desenho do arquivo e depois restaura o gráfico.
+function baixarPNGhd(id, k = 1.6) {
+  const ch = CHS[id];
+  if (!ch) return baixarPNG(id);
+  const o = ch.options, salvos = [];
+  const amp = (obj) => { if (!obj) return; const f = obj.font || (obj.font = {}); salvos.push([f, f.size]); f.size = (f.size || 12) * k; };
+  Object.values(o.scales || {}).forEach(sc => { amp(sc.ticks); amp(sc.title); });
+  amp(o.plugins?.legend?.labels);
+  if (o.plugins?.legend?.labels) { const b = o.plugins.legend.labels; salvos.push([b, b.boxWidth, 'boxWidth']); b.boxWidth = (b.boxWidth || 40) * k; }
+  ch.update('none');
+  try { baixarPNG(id); } finally {
+    salvos.forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
+    ch.update('none');
+  }
 }
 function baixarPNG(id) {
   const card = $(id), cv = card?.querySelector('canvas');
