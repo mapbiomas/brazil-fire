@@ -2725,7 +2725,7 @@ function legVar(base, usadas = null) {
 // Mapa de calor: o servidor (Earth Engine) manda uma cor só (rosa) e a intensidade vem na transparência,
 // o que deixa o mapa apagado. Cada pedaço é redesenhado num canvas com a escala CALOR_RAMPA
 // (amarelo → vinho) pela intensidade, mais opaco nas áreas de maior concentração.
-const CALOR_RAMPA = ['#FDE3B0', '#FDA73B', '#F4620F', '#D91A0A', '#7F0000'];
+const CALOR_RAMPA = ['#FFF0C2', '#FFB300', '#FF7A00', '#FF2D00', '#A80000'];
 const CALOR_ALFA_MAX = 150;   // transparência do servidor que já conta como intensidade máxima
 let CALOR_LUT_ = null;
 const calorLut = () => CALOR_LUT_ ||= (() => {
