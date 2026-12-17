@@ -3509,7 +3509,7 @@ async function capturarMapaPNG(hd = false) {
     o.fillText(l.txt, tx, y);
   });
   o.fillStyle = '#000000'; o.font = '500 9.5px Montserrat, sans-serif';
-  o.fillText(`Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org)${m._fundoAttr && !hd ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
+  o.fillText(`Fonte: MapBiomas Monitor do Fogo${m._fundoAttr && !hd ? ` · ${m._fundoAttr}` : ''}`, pad, head + H + legH + foot / 2);
   try {
     const blob = await new Promise(r => out.toBlob(r, 'image/png'));
     if (blob) baixar(arquivo(hd ? 'mapa-hd.png' : 'mapa.png'), blob);
@@ -3607,11 +3607,11 @@ function baixarPNGhd(id, k = 1.25) {
   // Visual de post: média em cinza-escuro, ano em vermelho com marcadores vazados.
   ch.data.datasets.forEach(d => {
     if (/^Média/.test(d.label || '')) { salvos.push([d, d.borderColor, 'borderColor']); d.borderColor = '#9A9A9A'; }
-    else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 2.5; }
+    else if (!/^_|^Faixa/.test(d.label || '') && d.pointRadius != null) { salvos.push([d, d.pointBackgroundColor, 'pointBackgroundColor'], [d, d.pointBorderColor, 'pointBorderColor'], [d, d.pointBorderWidth, 'pointBorderWidth'], [d, d.pointRadius, 'pointRadius'], [d, d.order, 'order']); d.pointBorderColor = d.borderColor; d.pointBackgroundColor = '#FFFFFF'; d.pointBorderWidth = 4; d.pointRadius = 8; d.order = -1; }
   });
   ch.update('none');
   try { baixarPNG(id); } finally {
-    salvos.forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
+    salvos.reverse().forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
     ch.update('none');
   }
 }
@@ -3652,7 +3652,7 @@ function baixarPNG(id) {
   }
   c.fillStyle = '#000000';
   c.font = `500 ${9.5 * s}px Montserrat, sans-serif`;
-  c.fillText('Fonte: MapBiomas Monitor do Fogo (plataforma.monitorfogo.mapbiomas.org).', pad, out.height - 11 * s);
+  c.fillText('Fonte: MapBiomas Monitor do Fogo', pad, out.height - 11 * s);
   out.toBlob(b => b && baixar(`${arquivo(X.dl[id].nome)}.png`, b), 'image/png');
 }
 async function copiarLink() {
