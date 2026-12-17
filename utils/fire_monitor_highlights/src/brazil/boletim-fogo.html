@@ -3591,6 +3591,7 @@ function baixarPNGhd(id, k = 1.6) {
   Object.values(o.scales || {}).forEach(sc => { amp(sc.ticks); amp(sc.title); });
   amp(o.plugins?.legend?.labels);
   if (o.plugins?.legend?.labels) { const b = o.plugins.legend.labels; salvos.push([b, b.boxWidth, 'boxWidth']); b.boxWidth = (b.boxWidth || 40) * k; }
+  ch.data.datasets.forEach(d => { if (!/^_|^Faixa/.test(d.label || '') && d.borderWidth) { salvos.push([d, d.borderWidth, 'borderWidth'], [d, d.pointRadius, 'pointRadius']); d.borderWidth *= 1.8; if (d.pointRadius) d.pointRadius *= 1.6; } });
   ch.update('none');
   try { baixarPNG(id); } finally {
     salvos.forEach(([f, v, p]) => { if (p) f[p] = v; else f.size = v; });
