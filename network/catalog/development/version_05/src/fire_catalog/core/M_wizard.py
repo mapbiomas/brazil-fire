@@ -97,63 +97,6 @@ def estimate_html(headline, line="", detail="", tone="ok"):
             + "</div>")
 
 
-# Shared logos live in utils/_base/logos (single source); Colab reads them from main.
-LOGO_BASE = "https://raw.githubusercontent.com/mapbiomas/brazil-fire/main/utils/_base/logos/"
-FIRE_SITE = "https://fogo.mapbiomas.org/"
-IPAM_SITE = "https://ipam.org.br/"
-IPAM_LOGO = "variacoes/IPAM_Amazonia_30anos_white.png"  # white, shown on the IPAM green
-IPAM_GREEN = "#00a653"
-
-
-# Supporters shown after MapBiomas Fogo and IPAM: (file under LOGO_BASE, name, site or None, badge color or None, height px,
-# name of an L string shown on hover or None). A supporter without a logo file is drawn as a wordmark:
-# ("wordmark:<color>", name, site, ...), e.g. IAMap, whose logo is its name in bold dark green.
-# A logo made for dark backgrounds sits on a small dark badge so it reads on the light theme.
-SUPPORTERS = [
-    ("wordmark:#09371b", "IAMap", "https://iamap.org.br/", None, 17, "BRAND_IAMAP_TITLE"),
-    ("partners/EcoStage_for_dark_bg.png", "EcoStage", "https://ecostage.com.br/", "#33373a", 18, None),
-    ("partners/Google.png", "Google", None, None, 20, "BRAND_GOOGLE_TOOLS"),
-]
-
-
-def _logo(file, name, site=None, badge=None, height=20, hover=None):
-    if file.startswith("wordmark:"):
-        color = file.split(":", 1)[1]
-        title = getattr(L, hover, name) if hover else name  # a wordmark's hover is a plain tooltip
-        img = (f"<span style='display:block;font:800 {height}px/1 Nunito,Montserrat,\"Segoe UI\",system-ui,sans-serif;"
-               f"letter-spacing:-.01em;color:{color};opacity:.9'>{html.escape(name)}</span>")
-        if site:
-            return f"<a href='{site}' target='_blank' rel='noopener' title='{html.escape(title)}' style='text-decoration:none'>{img}</a>"
-        return f"<span title='{html.escape(title)}'>{img}</span>"
-    img = f"<img src='{LOGO_BASE}{html.escape(file)}' alt='{html.escape(name)}' style='height:{height}px;display:block;opacity:.85'>"
-    if badge:
-        img = f"<span style='display:block;background:{badge};border-radius:6px;padding:4px 8px'>{img}</span>"
-    if site:
-        return f"<a href='{site}' target='_blank' rel='noopener' title='{html.escape(name)}'>{img}</a>"
-    if hover:
-        head, _, items = str(getattr(L, hover, name)).partition(": ")
-        tip = (f"<b>{html.escape(head)}</b><ul>"
-               + "".join(f"<li>{html.escape(x.strip())}</li>" for x in items.split(" · ") if x.strip()) + "</ul>")
-        return f"<span class='fc-hover' tabindex='0' aria-label='{html.escape(name)}'>{img}<span class='fc-tip'>{tip}</span></span>"
-    return f"<span title='{html.escape(name)}'>{img}</span>"
-
-
-def brand_footer_html():
-    """Small footer: IPAM and the MapBiomas Fire logo (UI language), linking to their sites, then the supporters."""
-    logo = getattr(L, "BRAND_LOGO_FILE", "MapBiomas_Fire_EN.png")
-    name = getattr(L, "BRAND_FIRE_NAME", "MapBiomas Fire")
-    ipam = getattr(L, "BRAND_IPAM_TITLE", "IPAM")
-    sep = f"<span style='width:1px;height:18px;background:{TOKENS['line']}'></span>"
-    support = "".join(_logo(*s) for s in SUPPORTERS)
-    return (f"<div class='fc-brand' style='display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;"
-            f"gap:14px;margin-top:6px'>"
-            + _logo(IPAM_LOGO, ipam, IPAM_SITE, IPAM_GREEN, 20) + sep
-            + _logo(logo, name, FIRE_SITE, None, 26)
-            + (sep + f"<span style='font-size:11px;color:{TOKENS['muted']}'>{html.escape(getattr(L, 'BRAND_SUPPORT', 'Support'))}</span>"
-               + support if support else "")
-            + "</div>")
-
-
 def card_html(title, body="", chip=None, selected=False):
     """Result or choice card (title, optional chip, small body text)."""
     top = f"<b>{html.escape(str(title))}</b>" + (f" {chip}" if chip else "")
@@ -275,8 +218,7 @@ class YearRange:
 class Wizard:
     """Header, step bar, live summary, one page per step and Back / Next / main action."""
 
-    def __init__(self, title, subtitle, steps, badge_label=None, badge_value=None, brand=True):
-        """``brand=False`` hides the logo footer (IPAM, MapBiomas Fire, supporters)."""
+    def __init__(self, title, subtitle, steps, badge_label=None, badge_value=None):
         from M_theme import campaign_label
         self.steps = list(steps)
         self.pages = [widgets.VBox() for _ in self.steps]
@@ -302,8 +244,7 @@ class Wizard:
         nav = widgets.HBox([self.back, widgets.HTML(layout=widgets.Layout(flex="1")), self.cell_hint, self.action, self.next])
         nav.add_class("fc-nav")
         self.root = widgets.VBox([style_widget(), widgets.HTML(f"<style>{_CSS}</style>"), self.header, self.stepper,
-                                  self.summary, *self.pages, nav, self.details_box,
-                                  *([widgets.HTML(brand_footer_html())] if brand else [])])
+                                  self.summary, *self.pages, nav, self.details_box])
         self.root.add_class("fc-root")
         self.stepper.observe(lambda _c: self._show(), names="value")
         self.back.on_click(lambda _b: self.go(self.stepper.value - 1))

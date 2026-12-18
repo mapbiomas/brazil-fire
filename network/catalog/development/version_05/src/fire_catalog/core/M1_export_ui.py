@@ -233,7 +233,7 @@ class ExportDispatcherUI(PipelineStepUI):
         hdr = [
             widgets.HTML(f'<div style="width:100px;">{Lang.DATE}</div>'),
             widgets.HTML(f'<div style="width:60px;">{Lang.COL_TYPE}</div>'),
-            widgets.HTML(f'<div style="width:40px; text-align:center; font-weight:bold;">{Lang.BTN_SELECT_ROW}</div>')
+            widgets.HTML(f'<div style="width:56px; text-align:center; font-weight:bold;">{Lang.BTN_SELECT_ROW}</div>')
         ]
         for b in self.bands:
             h_widget = widgets.HTML(f'<div style="text-align:center; font-weight:bold; font-size:11px;">{b}</div>')
@@ -278,7 +278,7 @@ class ExportDispatcherUI(PipelineStepUI):
                     widgets.HTML(f'<div style="width:60px;font-weight:bold;color:{MUTED_INK};">{row_type}</div>'),
                 ]
                 
-                btn_s = widgets.Button(description=Lang.BTN_SELECT_ROW, layout=L(width='40px', height='28px', padding='0'))
+                btn_s = widgets.Button(description=Lang.BTN_SELECT_ROW, tooltip=Lang.BTN_SELECT_ROW_TIP, layout=L(width='56px', height='28px', padding='0'))
                 btn_s._sensor, btn_s._period, btn_s._mosaic, btn_s._date, btn_s._type = sensor, period, mosaic_method, date_str, row_type
                 btn_s.on_click(self._on_select_row)
                 cells.append(btn_s)
@@ -401,7 +401,7 @@ class ExportDispatcherUI(PipelineStepUI):
         footer = widgets.VBox([
             widgets.HBox([
                 btn_all, btn_none, self.chk_reexport, self.btn_refresh,
-                make_update_note(Lang.M1_UPDATE_M1_NOTE), self.loader_html,
+                self.loader_html,
             ], layout=L(margin='15px 0', gap='10px', align_items='center', flex_flow='row wrap'))
         ])
 

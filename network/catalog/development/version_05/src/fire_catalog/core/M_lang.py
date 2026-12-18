@@ -539,7 +539,6 @@ class L:
     EXPORT_SENT = "tasks sent."
     EXPORT_NONE_SEL = "No option selected for export."
     M1_UPDATE_LABEL = "UPDATE"
-    M1_UPDATE_M1_NOTE = "Update: Re-export GEE assets with the country-wide mask, correcting exports previously limited only by bounds."
     M1_UPDATE_M2_NOTE = "Update: Mask national COGs to the country boundary, correcting outputs created with bounds-only exports."
 
     M1_HEADER_TITLE = "M1 - Dispatcher"
@@ -547,7 +546,8 @@ class L:
     M1_TITLE_FULL = "M1 - Mosaic Dispatcher"
     M1_DESCRIPTION = "Multi-sensor interface to dispatch compositions (Assets/GCS) to the cloud."
     LABEL_PROJECT = "Project"
-    BTN_SELECT_ROW = "[S]"
+    BTN_SELECT_ROW = "All"
+    BTN_SELECT_ROW_TIP = "Select / clear every band in this row"
     COL_TYPE = "Type"
 
     # ── M2 - Mosaic ─────────────────────────────────────
@@ -1314,7 +1314,6 @@ STRINGS_ES = {
     "EXPORT_SENT": "tareas enviadas.",
     "EXPORT_NONE_SEL": "Ninguna opción seleccionada para exportación.",
     "M1_UPDATE_LABEL": "UPDATE",
-    "M1_UPDATE_M1_NOTE": "Actualización: reexportar los assets GEE con la máscara nacional, corrigiendo exportaciones limitadas solo por bounds.",
     "M1_UPDATE_M2_NOTE": "Actualización: enmascarar los COG nacionales con el límite del país, corrigiendo salidas creadas con exportaciones solo por bounds.",
     # M2 - Mosaic
     "MOSAIC_TITLE": "Montaje de Mosaicos",
@@ -1328,7 +1327,8 @@ STRINGS_ES = {
     "M1_TITLE_FULL": "M1 - Despachador de Mosaicos",
     "M1_DESCRIPTION": "Interfaz multisensor para despachar composiciones (Assets/GCS) a la nube.",
     "LABEL_PROJECT": "Proyecto",
-    "BTN_SELECT_ROW": "[S]",
+    "BTN_SELECT_ROW": "Todo",
+    "BTN_SELECT_ROW_TIP": "Seleccionar / limpiar todas las bandas de esta fila",
     "COL_TYPE": "Tipo",
     "M2_HEADER_TITLE": "M2 - Montador",
     "M2_HEADER_SUBTITLE": "Interfaz para montaje de mosaicos nacionales (COG)",
@@ -2013,7 +2013,6 @@ STRINGS_PT = {
     "EXPORT_SENT": "tarefas enviadas.",
     "EXPORT_NONE_SEL": "Nenhuma opção selecionada para exportação.",
     "M1_UPDATE_LABEL": "UPDATE",
-    "M1_UPDATE_M1_NOTE": "Atualização: reexportar os assets GEE com a máscara do país, corrigindo exports antigos limitados apenas pelos bounds.",
     "M1_UPDATE_M2_NOTE": "Atualização: mascarar os COGs nacionais pelo limite do país, corrigindo saídas geradas com exportação apenas pelos bounds.",
     # M2 - Mosaic
     "MOSAIC_TITLE": "Montagem de Mosaicos",
@@ -2027,7 +2026,8 @@ STRINGS_PT = {
     "M1_TITLE_FULL": "M1 - Despachador de Mosaicos",
     "M1_DESCRIPTION": "Interface multi-sensor para despachar composições (Assets/GCS) para a nuvem.",
     "LABEL_PROJECT": "Projeto",
-    "BTN_SELECT_ROW": "[S]",
+    "BTN_SELECT_ROW": "Todas",
+    "BTN_SELECT_ROW_TIP": "Selecionar / limpar todas as bandas desta linha",
     "COL_TYPE": "Tipo",
     "M2_HEADER_TITLE": "M2 - Montador",
     "M2_HEADER_SUBTITLE": "Interface para montagem de mosaicos nacionais (COG)",
@@ -2613,7 +2613,6 @@ STRINGS_FR = {
     "EXPORT_SENT": "tâches envoyées.",
     "EXPORT_NONE_SEL": "Aucune option sélectionnée pour l'exportation.",
     "M1_UPDATE_LABEL": "UPDATE",
-    "M1_UPDATE_M1_NOTE": "Mise à jour : réexporter les assets GEE avec le masque national, pour corriger les exports limités aux bounds.",
     "M1_UPDATE_M2_NOTE": "Mise à jour : masquer les COG nationaux selon la limite du pays, pour corriger les exports basés uniquement sur les bounds.",
     # M2 - Mosaic
     "MOSAIC_TITLE": "Assemblage de mosaïques",
@@ -2627,7 +2626,8 @@ STRINGS_FR = {
     "M1_TITLE_FULL": "M1 - Répartiteur de Mosaïques",
     "M1_DESCRIPTION": "Interface multisensor pour répartir des compositions (Assets/GCS) vers le cloud.",
     "LABEL_PROJECT": "Projet",
-    "BTN_SELECT_ROW": "[S]",
+    "BTN_SELECT_ROW": "Tout",
+    "BTN_SELECT_ROW_TIP": "Sélectionner / effacer toutes les bandes de cette ligne",
     "COL_TYPE": "Type",
     "M2_HEADER_TITLE": "M2 - Assembleur",
     "M2_HEADER_SUBTITLE": "Interface d'assemblage de mosaïques COG nationales",
@@ -3210,7 +3210,6 @@ STRINGS_ID = {
     "EXPORT_SENT": "tugas terkirim.",
     "EXPORT_NONE_SEL": "Tidak ada opsi dipilih untuk ekspor.",
     "M1_UPDATE_LABEL": "UPDATE",
-    "M1_UPDATE_M1_NOTE": "Pembaruan: ekspor ulang asset GEE dengan masker negara untuk memperbaiki ekspor lama yang hanya dibatasi bounds.",
     "M1_UPDATE_M2_NOTE": "Pembaruan: masker COG nasional ke batas negara untuk memperbaiki keluaran yang hanya memakai bounds.",
     # M2 - Mosaic
     "MOSAIC_TITLE": "Perakitan Mozaik",
@@ -3224,7 +3223,8 @@ STRINGS_ID = {
     "M1_TITLE_FULL": "M1 - Operator Mozaik",
     "M1_DESCRIPTION": "Antarmuka multi-sensor untuk mengirim komposisi (Assets/GCS) ke cloud.",
     "LABEL_PROJECT": "Proyek",
-    "BTN_SELECT_ROW": "[S]",
+    "BTN_SELECT_ROW": "Semua",
+    "BTN_SELECT_ROW_TIP": "Pilih / hapus semua band di baris ini",
     "COL_TYPE": "Tipe",
     "M2_HEADER_TITLE": "M2 - Perakit",
     "M2_HEADER_SUBTITLE": "Antarmuka perakitan mozaik COG nasional",

@@ -214,9 +214,7 @@ class UpdateManifestTests(unittest.TestCase):
     def test_update_notes_explain_m1_and_m2_routes_and_keep_amber_status(self):
         from M_ui_components import make_update_note
 
-        m1_note = make_update_note(M1_export_ui.Lang.M1_UPDATE_M1_NOTE)
         m2_note = make_update_note(M1_export_ui.Lang.M1_UPDATE_M2_NOTE)
-        self.assertIn('GEE', m1_note.value)
         self.assertIn('COG', m2_note.value)
         status_css = M1_export_ui.PipelineStepUI.get_status_css().value
         self.assertIn('.mfm-update', status_css)

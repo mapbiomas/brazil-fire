@@ -86,9 +86,9 @@ Two cells. **0 · Install** puts the catalog package in this Colab (run it once 
 
 def install_cell():
     return form("m0_install", f"""#@title 0 · Install the catalog package
-#@markdown Run once per Colab session. Change only if someone asks: a PyPI version (empty = latest stable) or a GitHub branch to test.
-VERSION = ''  #@param {{type:"string"}}
-TEST_BRANCH = ''  #@param {{type:"string"}}
+#@markdown Run once per Colab session. Change only if someone asks: a PyPI version (`latest` = latest stable) or a GitHub branch to test.
+VERSION = 'latest'  #@param {{type:"string"}}
+TEST_BRANCH = 'none'  #@param {{type:"string"}}
 
 import re, subprocess, sys
 FROM_GITHUB = 'git+https://github.com/mapbiomas/brazil-fire.git@{{}}#subdirectory={REPO_SUBDIR}'
@@ -101,10 +101,12 @@ def pip_install(package):
         return ''
     return '\\n'.join((run.stderr or run.stdout or '').strip().splitlines()[-6:]) or f'pip exit code {{run.returncode}}'
 
-if TEST_BRANCH.strip():
-    candidates = [FROM_GITHUB.format(TEST_BRANCH.strip())]
+TEST_BRANCH = '' if TEST_BRANCH.strip().lower() in ('', 'none') else TEST_BRANCH.strip()
+VERSION = '' if VERSION.strip().lower() in ('', 'latest') else VERSION.strip()
+if TEST_BRANCH:
+    candidates = [FROM_GITHUB.format(TEST_BRANCH)]
 else:  # PyPI first, then the repository's main branch
-    candidates = ['{PACKAGE}' + (f'=={{VERSION.strip()}}' if VERSION.strip() else ''), FROM_GITHUB.format('main')]
+    candidates = ['{PACKAGE}' + (f'=={{VERSION}}' if VERSION else ''), FROM_GITHUB.format('main')]
 errors = []
 for package in candidates:
     error = pip_install(package)
@@ -136,8 +138,8 @@ LANGUAGE = '{language}'  #@param [{languages}]
 #@markdown Earth Engine project that runs the tasks (your account needs access to it):
 GEE_PROJECT = 'mapbiomas-fire-485203'  #@param {{type:"string"}}
 #@markdown ---
-#@markdown **Advanced** (change only if someone asks). Campaign folder: empty = the campaign's own (e.g. MONITOR_01); MONITOR_DEV tests without touching the official folder.
-CAMPAIGN_FOLDER = ''  #@param {{type:"string"}}
+#@markdown **Advanced** (change only if someone asks). Campaign folder: `default` = the campaign's own (e.g. MONITOR_01); MONITOR_DEV tests without touching the official folder.
+CAMPAIGN_FOLDER = 'default'  #@param {{type:"string"}}
 #@markdown Google Cloud Storage bucket of the catalog:
 GCS_BUCKET = 'mapbiomas-fire'  #@param {{type:"string"}}
 
@@ -145,6 +147,7 @@ try:
     from fire_catalog.start import start
 except ImportError:
     raise RuntimeError('Run "0 · Install the catalog package" first, then this cell.') from None
+CAMPAIGN_FOLDER = '' if CAMPAIGN_FOLDER.strip().lower() in ('', 'default') else CAMPAIGN_FOLDER.strip()
 # Signing in runs here, in the cell (not from a button), so Colab can show its prompt.
 session = start(CAMPAIGN, language=LANGUAGE, gee_project=GEE_PROJECT, gcs_bucket=GCS_BUCKET,
                 campaign_folder=CAMPAIGN_FOLDER)

@@ -304,7 +304,7 @@ class MosaicAssemblerUI(PipelineStepUI):
         L = widgets.Layout
         hdr = [
             widgets.HTML(f'<div style="width:100px;">{Lang.DATE}</div>'),
-            widgets.HTML(f'<div style="width:40px; text-align:center; font-weight:bold;">{Lang.BTN_SELECT_ROW}</div>')
+            widgets.HTML(f'<div style="width:56px; text-align:center; font-weight:bold;">{Lang.BTN_SELECT_ROW}</div>')
         ]
         for b in self.bands:
             h_widget = widgets.HTML(f'<div style="text-align:center; font-weight:bold; font-size:11px;">{b}</div>')
@@ -341,7 +341,7 @@ class MosaicAssemblerUI(PipelineStepUI):
 
             cells = [widgets.HTML(f'<div style="width:100px;font-family:monospace;">{date_str}</div>')]
                 
-            btn_s = widgets.Button(description=Lang.BTN_SELECT_ROW, layout=L(width='40px', height='28px', padding='0'))
+            btn_s = widgets.Button(description=Lang.BTN_SELECT_ROW, tooltip=Lang.BTN_SELECT_ROW_TIP, layout=L(width='56px', height='28px', padding='0'))
             btn_s._sensor, btn_s._period, btn_s._mosaic, btn_s._date = sensor, period, mosaic_method, date_str
             btn_s.on_click(self._on_select_row)
             cells.append(btn_s)
