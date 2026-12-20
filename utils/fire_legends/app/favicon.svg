@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
   <g clip-path="url(#r)">
-    <rect x="0"  width="8" height="64" fill="#FBF0C4"/>
-    <rect x="8"  width="8" height="64" fill="#FADF55"/>
-    <rect x="16" width="8" height="64" fill="#F2C318"/>
-    <rect x="24" width="8" height="64" fill="#D9961A"/>
-    <rect x="32" width="8" height="64" fill="#B8560F"/>
-    <rect x="40" width="8" height="64" fill="#8E1D0C"/>
-    <rect x="48" width="8" height="64" fill="#4A0A0A"/>
-    <rect x="56" width="8" height="64" fill="#000000"/>
+    <rect x="0"  width="16" height="64" fill="#C57B14"/>
+    <rect x="16" width="16" height="64" fill="#B0540F"/>
+    <rect x="32" width="16" height="64" fill="#921E08"/>
+    <rect x="48" width="16" height="64" fill="#600407"/>
   </g>
 </svg>
